@@ -2086,6 +2086,25 @@
       ],
       "published_at_utc": "2026-11-28T23:04:57.367744+00:00",
       "first_comment_id": "18140933716653783"
+    },
+    {
+      "id": "reel-w3-doubling-72",
+      "type": "reel",
+      "scheduled_utc": "2026-11-29T02:00:00",
+      "slot": "C",
+      "media_branch": "reel/w3-doubling-72",
+      "video": "w3-doubling-72.mp4",
+      "cover": "w3-doubling-72.jpg",
+      "master": "library",
+      "caption": "$10,000 at 8% a year. How long until it doubles?\n\nMost people divide: 8% of $10,000 is $800 a year, so they say 12.5 years. That's too slow. It's about 9.\n\nThe 8% isn't paid on the first $10,000 forever. It's paid on whatever's in the account that year, and that keeps growing. Year 1 adds $800. Year 2 adds $864, because the interest from year 1 earns interest too. So each year adds a bit more than the last.\n\nAfter 9 years: $10,000 x 1.08^9 = $19,990. Just under double.\n\nThe interview shortcut is the rule of 72: divide 72 by the rate. 72 / 8 = 9 years. It's an approximation, but it's close at normal rates and you can do it in your head.\n\n(Our example: 8% a year, paid once a year and reinvested, no tax. Not advice.)\n\nYour turn: at 6% a year, how long does it take to double? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Corporate by Eliveta (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #compoundinterest",
+      "first_comment": "Bonus: at 12% a year, how long until it doubles?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "eliveta-corporate-491206.mp3",
+        "credit": "Music: Corporate by Eliveta (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      }
     }
   ],
   "reel_slots_et": {

@@ -60,6 +60,23 @@ def probe(mp4):
                 dur=float(j["format"]["duration"]), mb=int(j["format"]["size"]) / 1e6)
 
 
+def library_master(slug):
+    """28 Nov (Pietro: "the music on instagram appears terrible - I want you to use for IG the music library as you used
+    for the youtube one"): the Instagram file is the library-music mix build/yt_short_from_reel.py makes
+    (<slug>-youtube.mp4: same picture, a Pixabay track from his library under the voice). Returns (path, report) or
+    exits when the mix is missing or failed its checks."""
+    work = OUT / slug
+    mp4, rep_f = work / f"{slug}-youtube.mp4", work / f"{slug}-youtube.json"
+    if not mp4.exists() or not rep_f.exists():
+        sys.exit(f"NOT QUEUED: no library-music mix; run python3 build/yt_short_from_reel.py {slug} --mood <mood> first")
+    rep = json.loads(rep_f.read_text())
+    ok = (rep.get("wer_music_vs_clean") == 0 and rep.get("clipped_samples", 1) == 0 and rep.get("true_peak", 0) <= -1.0
+          and rep.get("voice_over_music_db", 0) >= 2 and rep.get("credit"))
+    if not ok:
+        sys.exit(f"NOT QUEUED: the library-music mix failed its checks: {rep}")
+    return mp4, rep
+
+
 def pick_master(slug, want):
     work = OUT / slug
     clean = work / f"{slug}.mp4"
@@ -159,7 +176,7 @@ def main():
     ap.add_argument("slug")
     ap.add_argument("--slot", choices=["A", "B", "C"], required=True)
     ap.add_argument("--date", help="Eastern date, default today")
-    ap.add_argument("--master", choices=["scored", "clean"])
+    ap.add_argument("--master", choices=["library", "scored", "clean"], help="28 Nov default: library (the library-music mix)")
     ap.add_argument("--caption")
     ap.add_argument("--comment", default="")
     ap.add_argument("--cover", help="a ready 1080 x 1920 cover; default: build/reel_cover.py makes a grid-safe one")
@@ -172,10 +189,14 @@ def main():
     ap.add_argument("--no-music", action="store_true", help="only if Pietro asks for a Reel without music")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    if a.audio_id and a.master == "scored":
+    # 28 Nov (Pietro): Instagram gets the library-music file by default, no Instagram track on top
+    if a.master is None and not a.audio_id and not a.no_music:
+        a.master = "library"
+    if a.audio_id and a.master in ("scored", "library"):
         sys.exit("--audio-id with --master scored would play two pieces of music at once: use the clean master")
-    # 26 Nov (Pietro: "make sure to add the music"): every Reel carries a trending track
-    if not a.audio_id and not a.no_music:
+    # 26 Nov (Pietro: "make sure to add the music"): every Reel carries music; since 28 Nov the library track in the
+    # file (--master library, the default), else a trending track (--audio-id)
+    if not a.audio_id and not a.no_music and a.master != "library":
         sys.exit("NOT QUEUED: no --audio-id. Every Reel gets a trending track (dispatch the audio mode, pick from "
                  "docs/daily/trending-audio.json); --no-music only if Pietro asks for it")
     if a.audio_id:
@@ -187,11 +208,18 @@ def main():
     hh, mm = map(int, slots[a.slot].split(":"))
     when_utc = datetime.combine(day, time(hh, mm), ET).astimezone(ZoneInfo("UTC"))
 
-    master, kind = pick_master(a.slug, a.master)
+    lib = None
+    if a.master == "library":
+        master, lib = library_master(a.slug)
+        kind = "library"
+    else:
+        master, kind = pick_master(a.slug, a.master)
     p, problems = check_video(master)
     cap_path = pathlib.Path(a.caption) if a.caption else ROOT / "build" / "captions" / f"{a.slug}.txt"
     caption = cap_path.read_text().strip() if cap_path.exists() else ""
     problems += check_caption(caption)
+    if lib and lib["credit"] not in caption:
+        problems.append(f"caption lacks the music credit line '{lib['credit']}'")
     # 16 Nov (Pietro: the cover on the profile grid was cut and off centre): every queued Reel gets a cover designed
     # for the 3:4 grid tile (build/reel_cover.py), unless --cover names another file; a video frame is never used.
     if a.cover:
@@ -202,11 +230,14 @@ def main():
     print(f"cover: {cover} (grid tile preview: {cover.with_name('cover_grid_preview.jpg')})")
     if problems:
         sys.exit("NOT QUEUED: " + "; ".join(problems))
-    # 26 Nov (Pietro): one Reel a day; a second one on the same Eastern day would only be held by publish.py
-    same_day = [x["id"] for x in manifest["posts"] if x.get("type") == "reel" and not x.get("published_id")
+    # 26 Nov: one Reel a day. 27 and 28 Nov (Pietro: "I want you to post two reels and one carousel per day"): two
+    # Reels a day, publish.py's MAX_REELS_PER_EASTERN_DAY; refuse a third (publish.py would only hold it) and a taken slot
+    same_day = [x for x in manifest["posts"] if x.get("type") == "reel"
                 and datetime.fromisoformat(x["scheduled_utc"]).replace(tzinfo=ZoneInfo("UTC")).astimezone(ET).date() == day]
-    if same_day:
-        sys.exit(f"NOT QUEUED: {same_day[0]} is already queued for {day}; one Reel a day")
+    if len(same_day) >= 2:
+        sys.exit(f"NOT QUEUED: {', '.join(x['id'] for x in same_day)} already on {day}; two Reels a day")
+    if any(x.get("slot") == a.slot for x in same_day):
+        sys.exit(f"NOT QUEUED: slot {a.slot} on {day} is taken")
     pid = f"reel-{a.slug}"
     if any(x["id"] == pid for x in manifest["posts"]):
         sys.exit(f"{pid} is already in posts.json")
@@ -219,6 +250,8 @@ def main():
     if a.audio_id:
         entry["audio"] = dict(audio_id=a.audio_id, title=a.audio_title, audio_volume=a.music_volume, video_volume=100)
         entry["audio_backups"] = backup_tracks(a.audio_id, a.music_volume)
+    if lib:
+        entry["music"] = dict(track=lib["track"], credit=lib["credit"], source="Pietro's library (Pixabay), in the file")
     if a.trial:
         entry["trial"] = True
     if not cover:
@@ -236,8 +269,12 @@ def main():
     # tabs for youtube"): every queued Reel also gets its YouTube Short copy, made here so no run can forget it
     try:
         import yt_short_from_reel
+        if lib:                                    # already made: it is the Instagram file too
+            raise StopIteration
         out, text = yt_short_from_reel.main(a.slug)
         print(f"YouTube Short: {out} and {out.with_name('youtube.txt')}: deliver both with the Reel")
+    except StopIteration:
+        print(f"YouTube Short: {master} (the same library-music file) and youtube.txt: deliver both with the Reel")
     except Exception as error:                     # the Reel stays queued; say so loudly
         print(f"YOUTUBE SHORT NOT MADE ({type(error).__name__}: {error}); run python3 build/yt_short_from_reel.py {a.slug}")
 
