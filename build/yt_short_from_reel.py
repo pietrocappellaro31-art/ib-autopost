@@ -126,7 +126,7 @@ def main(slug, mood="curious", track_id=None, score=False):
     try:
         thumbs(slug)
         with open(work / "youtube.txt", "a") as f:
-            f.write("\nTHUMBNAILS\nthumbnail_a.jpg (spark yellow, art right) and thumbnail_b.jpg (spark yellow, art left) for Test & compare\n")
+            f.write("\nTHUMBNAILS\nthumbnail_short_a.jpg (vertical, spark yellow, hook on top) and thumbnail_short_b.jpg (hook below) for the Short\n")
     except Exception as error:                  # the file is still made; say so loudly
         print(f"THUMBNAILS NOT MADE ({type(error).__name__}: {error}); run yt_short_from_reel.thumbs({slug!r})")
     print(json.dumps({k: v for k, v in text.items() if k != "description"}, indent=1))
@@ -134,28 +134,58 @@ def main(slug, mood="curious", track_id=None, score=False):
 
 
 def thumbs(slug, big=None):
-    """28 Nov (Pietro: "give me the thumbnail for youtube reels with yellow"): two 1280 x 720 thumbnails on the spark
-    yellow ground (youtube.SPARK_LOOKS, A art right, B art left). The big line is the Reel's hook (the cover title in
-    posts.json, else the YouTube title), with its last word in red. The art is the Reel's own frame at the end of the
-    wrong-answer beat (the struck-out answer and WRONG: the question, never the payoff), labelled "Our animation"."""
-    import re
+    """28 Nov (Pietro: "give me the thumbnail for youtube reels with yellow"; then "the thumbnail is for short - not
+    long form"): two VERTICAL 1080 x 1920 Short thumbnails on the spark-yellow ground (youtube.SPARK). The hook in big
+    black type in the top half with its last word in red, the IB mark, a black strap, and below it the Reel's own frame
+    at the end of the wrong-answer beat (the struck-out answer and WRONG: the question, never the payoff), faded into
+    the yellow. A: text top, picture bottom; B: picture top, text bottom (for Test & compare). Everything important
+    stays clear of the right-hand 150 px and the bottom 380 px that the Shorts player covers."""
+    import html as HT
     import subprocess
+    from playwright.sync_api import sync_playwright
     import youtube as Y
     work = HERE / "out" / slug
     if big is None:
-        posts = json.loads((HERE.parent / "posts.json").read_text())["posts"]
-        hook = next((x.get("title") for x in posts if x["id"] == f"reel-{slug}" and x.get("title")), None)
-        hook = hook or json.loads((work / "youtube.json").read_text())["title"]
-        words = hook.split()
+        hook = json.loads((work / "youtube.json").read_text())["title"]
+        words = HT.escape(hook).split()
         big = " ".join(words[:-1]) + f" <span style='color:{Y.RED}'>{words[-1]}</span>"
     beats = json.loads((work / "cues.json").read_text())["beats"]
     t = max(.5, beats["shot_starts"][2] - .3) if len(beats["shot_starts"]) > 2 else beats["total"] * .25
     frame = work / "thumb-frame.png"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(work / f"{slug}.mp4"), "-frames:v", "1", str(frame)], check=True)
-    Y.film_still = lambda spec, w, name: spec["png"]
-    film_spec = dict(png=str(frame.resolve()), pos="50% 45%", label="Our animation")
-    Y.thumbnail(dict(thumb=dict(big=big, small="IB INTERVIEW QUESTION", size=104, size_a=100, film=film_spec)), work)
-    return work / "thumbnail_a.jpg", work / "thumbnail_b.jpg"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(work / f"{slug}.mp4"), "-frames:v", "1", "-vf", "crop=1080:1500:0:240", str(frame)], check=True)
+    uri = frame.resolve().as_uri()       # the crop drops the video's own IB mark
+    css = Y.CSS.replace("FONTS/", f"{Y.FONTS.resolve()}/") + "body{margin:0}.t{width:1080px;height:1920px;position:relative;overflow:hidden}"
+    mark = (f"<div style='position:absolute;left:70px;top:{{mt}}px;width:96px;height:96px;background:{Y.INK};display:flex;align-items:center;"
+            f"justify-content:center;font-family:Serif;font-weight:700;font-size:50px;color:#fff'>IB<span style='color:{Y.RED}'>.</span></div>")
+    strap = (f"<div class='strap' style='position:absolute;left:70px;top:{{st}}px;background:{Y.INK};color:{Y.SPARK};font-family:Sans;"
+             f"font-weight:600;font-size:46px;letter-spacing:.04em;padding:16px 28px;white-space:nowrap'>IB INTERVIEW QUESTION</div>")
+    def page(text_top):
+        if text_top:      # A: text 140 to 900, picture 860 to 1920 (its useful part above 1540)
+            pic = (f"<div style='position:absolute;left:0;right:0;top:820px;height:1100px;background:url({uri}) 50% 0%/cover no-repeat'>"
+                   f"<div style='position:absolute;inset:0;background:linear-gradient(180deg,{Y.SPARK} 0%,rgba(255,212,0,0) 16%)'></div></div>")
+            txt = f"<div class='big' style='position:absolute;left:70px;right:150px;top:250px;font-family:Serif;font-weight:700;font-size:138px;line-height:1.0;letter-spacing:-.02em;color:{Y.INK}' data-lim='760'>{big}</div>"
+            return pic + mark.format(mt=120) + txt + strap.format(st=860 - 100)
+        pic = (f"<div style='position:absolute;left:0;right:0;top:0;height:1080px;background:url({uri}) 50% 0%/cover no-repeat'>"
+               f"<div style='position:absolute;inset:0;background:linear-gradient(0deg,{Y.SPARK} 0%,rgba(255,212,0,0) 9%)'></div></div>")
+        txt = f"<div class='big' style='position:absolute;left:70px;right:150px;top:1090px;font-family:Serif;font-weight:700;font-size:130px;line-height:1.0;letter-spacing:-.02em;color:{Y.INK}' data-lim='1480'>{big}</div>"
+        return pic + mark.format(mt=60) + txt + strap.format(st=1500)
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        pg = br.new_page(viewport={"width": 1080, "height": 1920})
+        for name, top in (("thumbnail_short_a.jpg", True), ("thumbnail_short_b.jpg", False)):
+            (work / "thumb.html").write_text(f"<!doctype html><html><head><style>{css}</style></head><body><div class='t' style='background:{Y.SPARK}'>{page(top)}</div></body></html>")
+            pg.goto((work / "thumb.html").resolve().as_uri())
+            pg.evaluate("Promise.all([document.fonts.load(\"700 40px 'Serif'\"), document.fonts.load('600 40px Sans')])")
+            pg.wait_for_timeout(300)
+            fit = pg.evaluate("(() => { const b = document.querySelector('.big'); const lim = +b.dataset.lim; let f = parseFloat(b.style.fontSize);"
+                              " while (b.getBoundingClientRect().bottom > lim && f > 70) { f -= 4; b.style.fontSize = f + 'px'; }"
+                              " return [f, b.getBoundingClientRect().bottom <= lim]; })()")
+            if not fit[1]:
+                print(f"  {name}: hook still too long at {fit[0]} px; pass a shorter big=", flush=True)
+            pg.screenshot(path=str(work / name), type="jpeg", quality=92)
+        br.close()
+    print(f"  Short thumbnails: {work / 'thumbnail_short_a.jpg'}, {work / 'thumbnail_short_b.jpg'}", flush=True)
+    return work / "thumbnail_short_a.jpg", work / "thumbnail_short_b.jpg"
 
 
 def film(slug, mood="story"):
