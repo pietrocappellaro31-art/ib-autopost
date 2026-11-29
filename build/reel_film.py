@@ -425,6 +425,105 @@ def home_desk(seed=11, hero_x=800):
     return layers, anc
 
 
+def cafe(seed=13, hero_x=960, menu=(600, 170, 720, 440)):
+    """A coffee shop by day (29 Nov), laid out for a vertical frame like the other sets. Wall (z .3): warm tiles, a
+    tall window on an invented street with people passing, a shelf of mugs. Board (z .5): a chalkboard menu in a wood
+    frame (anchors["menu"]: x, y, w, h on the z .5 layer) the episode writes on in chalk, and two pendant lamps that
+    swing. Back counter (z .55): an espresso machine that steams, a grinder, bags of beans. Floor (z .6). The owner
+    stands behind the front counter at hero_x (actor layer z .8, ground 1060; the counter top at y 905 hides her legs).
+    Front counter (z .86): wood panels, a till with a small screen (anchors["till"]: x, y, w, h), a pastry dome, a
+    stack of cups. Returns (layers by name: (z, svg), anchors)."""
+    import random
+    rng = random.Random(seed)
+    wall = C.defs() + ('<defs><linearGradient id="cfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC9E0"/>'
+                       '<stop offset="1" stop-color="#DCEBF0"/></linearGradient>'
+                       '<radialGradient id="cfGlow"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".7"/>'
+                       '<stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient></defs>')
+    wall += '<rect x="-2600" y="-1600" width="7200" height="4200" fill="#E9DCC4"/>'
+    tiles = ""
+    for r in range(-4, 24):
+        for c in range(-10, 30):
+            x = c * 96 + (48 if r % 2 else 0)
+            tiles += f'<rect x="{x}" y="{r * 48}" width="92" height="44" rx="6" fill="#F2E8D6" stroke="#D8C8AC" stroke-width="2"/>'
+    wall += f'<g opacity=".9">{tiles}</g>'
+    # the window, left: a street of invented shopfronts, people passing (z .3 drift)
+    wx, wy, ww, wh = -420, 160, 720, 760
+    street = f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="url(#cfSky)"/>'
+    x = wx - 20
+    while x < wx + ww:
+        bw = rng.uniform(140, 220)
+        bh = rng.uniform(380, 620)
+        col = rng.choice(["#C9825A", "#8FA9A0", "#D9B36A", "#B56B5A"])
+        street += f'<rect x="{x:.0f}" y="{wy + wh - bh:.0f}" width="{bw:.0f}" height="{bh:.0f}" fill="{col}" stroke="{INK}" stroke-width="2"/>'
+        for r_ in range(int((bh - 140) // 90)):
+            for c_ in range(int(bw // 70)):
+                street += f'<rect x="{x + 18 + c_ * 70:.0f}" y="{wy + wh - bh + 24 + r_ * 90:.0f}" width="40" height="56" fill="#F4EFE6" stroke="{INK}" stroke-width="1.6" opacity=".85"/>'
+        x += bw + rng.uniform(6, 14)
+    street += f'<rect x="{wx}" y="{wy + wh - 70}" width="{ww}" height="70" fill="#9A958C"/>'
+    walkers = ""
+    for k in range(3):
+        col = [TEAL, RED, "#2E4A5A"][k]
+        walkers += (f'<g data-drift=\'[{[60, -45, 75][k]},0,{ww + 200}]\'><g transform="translate({wx + ww / 2 + [-200, 50, 240][k]},{wy + wh - 70})">'
+                    f'<rect x="-14" y="-110" width="28" height="70" rx="10" fill="{col}" stroke="{INK}" stroke-width="2.4"/>'
+                    f'<circle cx="0" cy="-126" r="15" fill="#E5B391" stroke="{INK}" stroke-width="2.4"/>'
+                    f'<path d="M-6,-40 L-8,0 M6,-40 L8,0" stroke="{INK}" stroke-width="7" stroke-linecap="round"/></g></g>')
+    street += f'<g clip-path="url(#cfClip)">{walkers}</g>'
+    wall += (f'<defs><clipPath id="cfClip"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}"/></clipPath></defs>' + street
+             + f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="none" stroke="#2E4A3E" stroke-width="22"/>'
+             + f'<path d="M{wx + ww / 2},{wy} L{wx + ww / 2},{wy + wh}" stroke="#2E4A3E" stroke-width="12"/>'
+             + f'<text x="{wx + ww / 2}" y="{wy + 120}" font-family="\'Serif\',serif" font-weight="700" font-size="64" text-anchor="middle" fill="#F7F5F2" opacity=".55">CORNER CUP</text>')
+    # a shelf of mugs, right of the board
+    shelf = _r(1400, 560, 420, 18, "#8A6446", sw=3)
+    for k in range(6):
+        mx = 1430 + k * 64
+        shelf += (_r(mx, 506, 44, 54, rng.choice([TEAL, RED, MUSTARD, "#F7F5F2"]), rx=8, sw=2.6)
+                  + f'<path d="M{mx + 44},{518} C{mx + 60},{518} {mx + 60},{546} {mx + 44},{546}" fill="none" stroke="{INK}" stroke-width="3"/>')
+    wall += shelf
+    # the chalkboard menu and the pendant lamps (z .5)
+    mx, my, mw, mh = menu
+    board = (_r(mx - 22, my - 22, mw + 44, mh + 44, "#7A5236", rx=10, sw=4)
+             + f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" fill="#243A31"/>'
+             + "".join(f'<path d="M{mx + rng.uniform(20, mw - 120):.0f},{my + rng.uniform(20, mh - 20):.0f} l{rng.uniform(40, 110):.0f},{rng.uniform(-8, 8):.0f}" '
+                       f'stroke="#F7F5F2" stroke-width="3" opacity=".06"/>' for _ in range(26)))
+    lamps = ""
+    for k, lx in enumerate((mx - 260, mx + mw + 250)):
+        lamps += (f'<g data-swing=\'[{1.8 + k * .5:.1f},{1.1 + k * .3:.1f},{k * 1.7:.1f},{lx},-200]\'>'
+                  f'<path d="M{lx},-200 L{lx},{90}" stroke="{INK}" stroke-width="5"/>'
+                  f'<ellipse cx="{lx}" cy="{175}" rx="180" ry="120" fill="url(#cfGlow)"/>'
+                  f'<path d="M{lx - 70},{150} L{lx + 70},{150} L{lx + 34},{90} L{lx - 34},{90} Z" fill="{MUSTARD}" stroke="{INK}" stroke-width="3.2"/>'
+                  f'<ellipse cx="{lx}" cy="{152}" rx="26" ry="9" fill="#FFF4D0"/></g>')
+    # the back counter: espresso machine with steam, grinder, bean bags (z .55)
+    back = (_r(-600, 760, 3000, 30, "#6B4A32", sw=3) + _r(-600, 790, 3000, 300, "#5A3E2A", sw=3)
+            + _r(1340, 600, 300, 160, "#B9BEC6", rx=16, sw=4) + _r(1360, 620, 260, 40, "#8E949E", rx=8, sw=2.6)
+            + _r(1400, 700, 30, 40, INK, rx=4, sw=0) + _r(1550, 700, 30, 40, INK, rx=4, sw=0)
+            + f'<g transform="translate(1490,600)" data-steam="1">'
+            + "".join(f'<path d="M{-30 + 20 * i},0 C{-40 + 20 * i},-30 {-10 + 20 * i},-50 {-24 + 20 * i},-80" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>' for i in range(4))
+            + '</g>'
+            + _r(1680, 640, 70, 120, INK, rx=10, sw=3) + f'<path d="M1690,640 L1715,580 L1740,640 Z" fill="#8A6446" stroke="{INK}" stroke-width="3"/>'
+            + "".join(_r(260 + k * 90, 680, 74, 80, rng.choice(["#C9A27E", "#B88A5E"]), rx=6, sw=2.6)
+                      + f'<text x="{297 + k * 90}" y="728" font-family="\'Sans\',sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="{INK}">BEANS</text>' for k in range(3)))
+    floor = ('<rect x="-2600" y="1040" width="7200" height="1600" fill="#B88A5E"/>'
+             + "".join(f'<rect x="{-1400 + (k % 40) * 120 + (60 if (k // 40) % 2 else 0)}" y="{1040 + (k // 40) * 60}" width="120" height="60" '
+                       f'fill="{"#C99A6A" if (k + k // 40) % 2 else "#A87B50"}"/>' for k in range(40 * 14)))
+    # the front counter (z .86)
+    hx = hero_x
+    tx, ty, tw, th = hx + 210, 760, 240, 120
+    front = (_r(hx - 700, 905, 1600, 30, "#E8E1D4", rx=6, sw=4)
+             + _r(hx - 690, 935, 1580, 400, "#8A6446", sw=4)
+             + "".join(f'<path d="M{hx - 690 + k * 79},{935} L{hx - 690 + k * 79},{1335}" stroke="#6B4A32" stroke-width="5"/>' for k in range(1, 20))
+             # the till: body, screen the episode writes on, cash drawer
+             + _r(tx - 20, ty + th, tw + 40, 905 - ty - th, "#3A4152", rx=10, sw=4)
+             + _r(tx - 16, ty - 16, tw + 32, th + 32, "#1E222B", rx=12, sw=4)
+             + f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="6" fill="#16302A"/>'
+             # a pastry dome and a stack of cups, left of her
+             + f'<g transform="translate({hx - 420},905)"><ellipse cx="0" cy="0" rx="120" ry="16" fill="#E8E1D4" stroke="{INK}" stroke-width="3"/>'
+             + "".join(f'<ellipse cx="{-60 + k * 40}" cy="-22" rx="24" ry="16" fill="{MUSTARD if k % 2 else "#C9825A"}" stroke="{INK}" stroke-width="2.4"/>' for k in range(4))
+             + f'<path d="M-110,-4 C-110,-150 110,-150 110,-4" fill="#FFFFFF" fill-opacity=".25" stroke="{INK}" stroke-width="3"/></g>'
+             + "".join(f'<g transform="translate({hx - 210},{905 - k * 26})">{L.cup()}</g>' for k in range(1)))
+    layers = dict(wall=(.3, wall), board=(.5, board + lamps), back=(.55, back), floor=(.6, floor), counter=(.86, front))
+    return layers, dict(hero_x=hx, ground=1060, menu=menu, till=(tx, ty, tw, th), counter_y=905)
+
+
 def marker_text(tid, x, y, text, size, color, t0, t1, anchor="start", weight=700, family="Sans"):
     """Text written onto a board or a sheet as if by a marker: inked left to right between t0 and t1 (shot s)."""
     n = len(text)

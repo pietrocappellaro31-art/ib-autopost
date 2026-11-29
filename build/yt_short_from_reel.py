@@ -81,8 +81,9 @@ def youtube_text(caption, music_line=MUSIC):
         else:
             out.append(l)
     desc = "\n".join(out).rstrip()
-    desc = desc.replace("Narration: AI-generated voice; script is our original work.",
-                        music_line + "\nNarration: AI-generated voice; script is our original work.")
+    if music_line not in desc:          # 29 Nov: Reel captions carry the credit since 28 Nov; do not write it twice
+        desc = desc.replace("Narration: AI-generated voice; script is our original work.",
+                            music_line + "\nNarration: AI-generated voice; script is our original work.")
     if music_line not in desc:
         desc += "\n\n" + music_line
     desc += "\nEducational only, not financial advice."

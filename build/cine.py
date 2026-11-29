@@ -374,6 +374,9 @@ LOOKS = {
     "worker_1907": dict(coat="#5B6B5A", coat2="#47554A", vest="#C9A27A", legs="#4A3B30", stock="#4A3B30", shoe="#2A1E18", skin="#D59E7B", hair="#3A2A20", hat="cap", style="suit", cuff="#D8CFC0", tie="#7A3B22", era="1907"),
     "lady_1907": dict(coat="#5A3F5E", coat2="#452F49", vest="#F7F5F2", legs="#5A3F5E", stock="#5A3F5E", shoe="#2A1E18", skin="#F1CBAA", hair="#5A3A28", hat="wide", style="dress", cuff="#F7F5F2", era="1907"),
     "lady_1907b": dict(coat="#2E5670", coat2="#22435A", vest="#F7F5F2", legs="#2E5670", stock="#2E5670", shoe="#2A1E18", skin="#B97A55", hair="#1E1410", hat="wide", style="dress", cuff="#F7F5F2", era="1907"),
+    # 29 Nov (quality log 28 Nov: the seated dress read as a gown): modern women in trouser suits, bob, open collar
+    "modern_suit_f": dict(coat="#2E4A5A", coat2="#223845", vest="#F7F5F2", legs="#2E4A5A", stock="#2E4A5A", shoe=INK, skin="#E9BE9C", hair="#3A2A20", hat="", style="suit", cuff="#F7F5F2", tie="", cut="bob"),
+    "modern_suit_f2": dict(coat="#5E2D39", coat2="#47222B", vest="#F7F5F2", legs="#2B2F3A", stock="#2B2F3A", shoe=INK, skin="#9A6444", hair="#14100D", hat="", style="suit", cuff="#F7F5F2", tie="", cut="bob", blouse="#F2E6D8"),
     "modern_grey": dict(coat="#4A4D52", coat2="#36383C", vest="#F7F5F2", legs="#4A4D52", stock="#4A4D52", shoe=INK, skin="#8A5638", hair="#14100D", hat="", style="suit", cuff="#F7F5F2", tie=TEAL),
     # 14 Nov, YouTube #8 (1960 to 1973): generic period suits in browns, tans and grey-blues with wide ties, a 1970s
     # dress, a cardigan for home. Nobody's likeness; used by build/cine_1971.py.
@@ -448,6 +451,9 @@ def _head(L):
         back_hair = _p("M-20,-50 C-34,-40 -32,-12 -20,-6 C-14,-14 -12,-30 -6,-44 Z", hair)
         top_hair = (_p("M-30,-46 C-28,-72 16,-78 30,-54 C24,-50 -6,-52 -24,-38 Z", "#F7F5F2")
                     + f'<path d="M-26,-44 C-10,-58 14,-60 28,-52" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="3 5"/>')
+    elif L.get("cut") == "bob":                                       # 29 Nov: modern women, a jaw-length bob (no hat)
+        back_hair = _p("M-22,-52 C-40,-44 -40,-6 -30,14 C-22,20 -12,16 -8,8 C-10,-12 -8,-30 -2,-44 Z", hair)
+        top_hair = _p("M-26,-38 C-28,-66 12,-74 28,-54 C30,-46 26,-40 22,-40 C12,-50 -4,-50 -16,-40 C-20,-30 -22,-20 -24,-14 Z", hair)
     elif L["style"] == "suit":
         top_hair = _p("M-24,-40 C-24,-64 10,-70 26,-52 C22,-48 10,-50 -2,-46 C-8,-44 -14,-36 -18,-30 Z", hair)
     else:
@@ -510,9 +516,13 @@ def _torso(L, holdF="", holdB=""):
     else:                                                     # suit
         body = _p("M-28,-150 C-36,-110 -34,-60 -30,-8 C-20,6 22,6 30,-8 C34,-60 34,-110 28,-150 Q0,-160 -28,-150 Z", coat)
         tail = '<g class="tail"></g>'
-        front = (_p("M8,-152 L22,-152 L18,-100 L12,-104 Z", "#F7F5F2")
-                 + _p("M15,-146 L19,-146 L20,-112 L16,-106 L13,-112 Z", L.get("tie", RED))
-                 + f'<path d="M24,-148 L12,-104 L26,-60" fill="none" stroke="{INK}" stroke-width="2.4"/>')
+        if L.get("tie", RED) == "":                         # 29 Nov: a trouser suit over an open-collar blouse, no tie
+            front = (_p("M6,-152 L24,-152 L18,-112 L12,-114 Z", L.get("blouse", "#F7F5F2"))
+                     + f'<path d="M24,-148 L13,-112 L26,-60" fill="none" stroke="{INK}" stroke-width="2.4"/>')
+        else:
+            front = (_p("M8,-152 L22,-152 L18,-100 L12,-104 Z", "#F7F5F2")
+                     + _p("M15,-146 L19,-146 L20,-112 L16,-106 L13,-112 Z", L.get("tie", RED))
+                     + f'<path d="M24,-148 L12,-104 L26,-60" fill="none" stroke="{INK}" stroke-width="2.4"/>')
         cuffbits = ""
     return (f'<g class="torso">{_arm(L, True, holdB)}{tail}<g class="breath">{body}{front}{cuffbits}</g>'
             f'{_head(L)}{_arm(L, False, holdF)}</g>')
