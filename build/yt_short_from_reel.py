@@ -123,8 +123,39 @@ def main(slug, mood="curious", track_id=None, score=False):
     text["checks"] = {k: rep.get(k) for k in ("lufs", "true_peak", "clipped_samples", wer_key, "voice_over_music_db") if k in rep}
     (work / "youtube.json").write_text(json.dumps(text, indent=1))
     (work / "youtube.txt").write_text(f"TITLE\n{text['title']}\n\nDESCRIPTION\n{text['description']}\n\nTAGS\n{', '.join(text['tags'])}\n")
+    try:
+        thumbs(slug)
+        with open(work / "youtube.txt", "a") as f:
+            f.write("\nTHUMBNAILS\nthumbnail_a.jpg (spark yellow, art right) and thumbnail_b.jpg (spark yellow, art left) for Test & compare\n")
+    except Exception as error:                  # the file is still made; say so loudly
+        print(f"THUMBNAILS NOT MADE ({type(error).__name__}: {error}); run yt_short_from_reel.thumbs({slug!r})")
     print(json.dumps({k: v for k, v in text.items() if k != "description"}, indent=1))
     return out, text
+
+
+def thumbs(slug, big=None):
+    """28 Nov (Pietro: "give me the thumbnail for youtube reels with yellow"): two 1280 x 720 thumbnails on the spark
+    yellow ground (youtube.SPARK_LOOKS, A art right, B art left). The big line is the Reel's hook (the cover title in
+    posts.json, else the YouTube title), with its last word in red. The art is the Reel's own frame at the end of the
+    wrong-answer beat (the struck-out answer and WRONG: the question, never the payoff), labelled "Our animation"."""
+    import re
+    import subprocess
+    import youtube as Y
+    work = HERE / "out" / slug
+    if big is None:
+        posts = json.loads((HERE.parent / "posts.json").read_text())["posts"]
+        hook = next((x.get("title") for x in posts if x["id"] == f"reel-{slug}" and x.get("title")), None)
+        hook = hook or json.loads((work / "youtube.json").read_text())["title"]
+        words = hook.split()
+        big = " ".join(words[:-1]) + f" <span style='color:{Y.RED}'>{words[-1]}</span>"
+    beats = json.loads((work / "cues.json").read_text())["beats"]
+    t = max(.5, beats["shot_starts"][2] - .3) if len(beats["shot_starts"]) > 2 else beats["total"] * .25
+    frame = work / "thumb-frame.png"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(work / f"{slug}.mp4"), "-frames:v", "1", str(frame)], check=True)
+    Y.film_still = lambda spec, w, name: spec["png"]
+    film_spec = dict(png=str(frame.resolve()), pos="50% 45%", label="Our animation")
+    Y.thumbnail(dict(thumb=dict(big=big, small="IB INTERVIEW QUESTION", size=104, size_a=100, film=film_spec)), work)
+    return work / "thumbnail_a.jpg", work / "thumbnail_b.jpg"
 
 
 def film(slug, mood="story"):
