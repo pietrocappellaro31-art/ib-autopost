@@ -77,6 +77,8 @@ number with no source is cut.
 | 2026-11-27 | Reel (story, full frame) | Depreciation +$10 and cash: pre-tax profit -10, tax -2.50 at 25%, net income -7.50, add back +10, cash +2.50; close: interest +10 (cash -7.50, not answered); comment bonus at 40% tax (+4) |
 | 2026-11-28 | Reel (story, full frame) | Down 50% then up 50%: $100 to $50 to $75 (the gain is 50% of $50); back to $100 needs +100%; close: -20% then +20% ($96, not answered); comment bonus +50% then -50% ($75) |
 | 2026-11-28 | Reel (story, full frame) | Doubling time and the rule of 72: $10,000 at 8%, not 12.5 years (simple $800 a year) but about 9 (1.08^9 = 19,990.05; 72 / 8 = 9; exact 9.006); close: 6% (12 years, not answered); comment bonus 12% (6) |
+| 2026-11-29 | Reel (story, full frame) | Real return after tax and inflation: $10,000 at 4%, tax 25% on the interest ($100), keep $300; prices +3% ($10,300); richer by $0; wrong answer 4 - 3 = 1% (pre-tax); close: inflation 4% (poorer); bonus: tax-free account (about 1% richer) |
+| 2026-11-29 | Reel (story, full frame) | Price up 10%, customers down 10%: 100 coffees at $5 = $500; 90 at $5.50 = $495 (-$5); cost $2 a cup: profit 100 x $3 = $300 to 90 x $3.50 = $315 (+$15); close: lose 20% (80 x 3.50 = $280, down); bonus: can lose up to 14 of 100 |
 
 ## Ideas (YouTube long and Shorts)
 
