@@ -1,5 +1,12 @@
 # Reel standard from 27 Nov 2026: fully animated Reels, two a day from 28 Nov
 
+## Pietro, 28 Nov (wins over everything below)
+
+"the music on instagram appears terrible - I want you to use for IG the music library as you used for the youtube one. ... I want you to post two reels and one carousel per day."
+
+- **Music in the file, from his library**: after the render run `python3 build/yt_short_from_reel.py <slug> --mood <mood>` (load the track it names with the ib-music-access skill), add its credit line ("Music: <title> by <artist> (Pixabay)") to the caption above the narration line, and queue with `reel_queue.py <slug> --slot A|B ...` and NO `--audio-id` (the library mix is the default master). The same file is the YouTube Short. Pick a different track for each of the day's two Reels.
+- **Two Reels every day** (A 12:30, B 18:00 ET) and one carousel (08:00 ET). The "Sound and music" section's trending-track route below is history.
+
 ## Pietro, 27 Nov (wins over the rest of this file where they differ)
 
 "We want to start using that voice again [the 12 Nov 'Can shareholders' equity be negative?' Reel] ... for the next
