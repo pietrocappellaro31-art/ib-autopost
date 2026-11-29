@@ -7,6 +7,10 @@ description: "Make and queue ONE fully animated Instagram Reel a day for @invest
 
 ## FIRST: Pietro, 27 Nov, then the 27 Nov standard
 
+28 Nov (newest): the Instagram file carries a track from Pietro's music library (`build/yt_short_from_reel.py` mix, credit
+line in the caption, no `--audio-id`; `reel_queue.py` default), and TWO Reels every day plus one carousel. See the top of
+`docs/production/reel-film-standard.md`.
+
 27 Nov (newest): TWO Reels a day from 28 Nov (slots A 12:30 and B 18:00 ET); the EMMA voice (Kokoro bf_emma, 0.97) on
 every Reel and video from 27 Nov to 4 Dec (`voice_clone.narrator()`), HEART again from 5 Dec unless he extends it; NO
 subtitles; the follow ask said in the last line AND shown (`reel_film.follow_ask`). Details at the top of

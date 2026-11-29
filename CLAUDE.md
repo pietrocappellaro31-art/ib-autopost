@@ -21,6 +21,9 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 - **27 Nov to 4 Dec (Pietro, 27 Nov): EMMA (Kokoro `bf_emma`, speed 0.97, the 12 Nov voice) on EVERY video: Reels,
   long films and Shorts.** `voice_clone.narrator()` / `youtube_voice()` return it; this overrides any scheduled-task
   prompt step that still says HEART. HEART again from 5 Dec unless Pietro extends it.
+- **Reels from 28 Nov (Pietro, 28 Nov): the Instagram file carries a track from his music library (the library-music mix of
+  `build/yt_short_from_reel.py`, credited in the caption), NO Instagram trending track; `reel_queue.py` queues it by
+  default. Every day: TWO Reels (12:30 and 18:00 ET) and ONE carousel (08:00 ET).** Overrides the 26 Nov trending-music route.
 - **Reels from 28 Nov (Pietro, 27 Nov): TWO a day, 12:30 ET (slot A) and 18:00 ET (slot B); NO subtitles; the follow
   ask spoken in the last line AND shown on screen (`reel_film.follow_ask`).** This overrides "ONE Reel a day" below.
 - **YouTube music from 27 Nov (Pietro): every YouTube video carries a track from his library (the private artifact

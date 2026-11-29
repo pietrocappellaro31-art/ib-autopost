@@ -2,6 +2,21 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 28 Nov 2026: Instagram Reels carry the library music in the file; two Reels and one carousel every day
+
+Pietro, 28 Nov evening, after the 18:00 Reel (w3-down-up, posted with Instagram's "LoFi Monday"): "the music on
+instagram appears terrible - I want you to use for IG the music library as you used for the youtube one. ... you only
+posted one reel today - I want you to post two reels and one carousel per day." Read as standing rules from 28 Nov:
+- The Instagram file is the library-music mix (build/yt_short_from_reel.py: the clean master plus a track from his
+  Pixabay library, ducked, voice about 3 dB over the music, word check 0, credited "Music: <title> by <artist>
+  (Pixabay)" in the caption). No Instagram trending track (no --audio-id). This replaces the 26 Nov trending-music route
+  for Reels. The Reel's YouTube Short is the same file.
+- Two Reels a day, slots A 12:30 and B 18:00 ET, plus one carousel (08:00 ET) and the Story. On 28 Nov the second Reel
+  (w3-doubling-72) went out at 21:00 ET (slot C) because 12:30 had passed.
+Done: build/reel_queue.py queues the library mix by default (--master library), refuses a caption without the credit
+line, allows two Reels per Eastern day (one per slot). The 18:00 Reel of 28 Nov stays live with its Instagram track (a
+live post is not changed without Pietro).
+
 ## 27 Nov 2026: Pixabay music library in every video
 
 Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.json`, audio in the "IB Music Library" artifact, skill ib-music-access) for all Reels, YouTube films and Shorts, the best-suited track per video, cut to fit, credited in the description ("Music: <title> by <artist> (Pixabay)"). The 8 commercial reference songs are removed and never used.
