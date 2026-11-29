@@ -1756,8 +1756,8 @@
         "story-2026-11-29.jpg"
       ],
       "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+      "published_id": "18666029941020305",
+      "published_at_utc": "2026-11-29T23:05:25.809354+00:00"
     },
     {
       "id": "reel-w2-margin-markup",
@@ -2141,13 +2141,15 @@
       "caption": "Price up 10%. Customers down 10%. Did she lose money?\n\nMost people say it cancels out. It doesn't, and the surprise is which way it goes.\n\nShe sold 100 coffees a day at $5, so $500 a day. She raises the price to $5.50 and 10 people stop coming. 90 x $5.50 is $495. Sales are down $5.\n\nBut each coffee costs her $2 to make. At $5 she kept $3 a cup. At $5.50 she keeps $3.50.\n\nProfit on the coffee: 100 x $3 = $300 a day before. 90 x $3.50 = $315 now. She's up $15 a day while selling fewer cups.\n\nHere's the idea behind it: the customers you lose don't take $5 each with them. Each one only took $3 of profit, and the 90 who stay each pay 50 cents more.\n\n(Our example: an invented shop, $2 a cup to make, no other costs change. Not advice.)\n\nYour turn: she loses 20% of her customers instead. Is her profit up or down? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Motivation by AtlasAudio (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #pricing",
       "first_comment": "Bonus: out of her 100 customers, how many can she lose before her profit falls?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18121359575278978",
       "music": {
         "track": "atlasaudio-motivation-631931.mp3",
         "credit": "Music: Motivation by AtlasAudio (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "trial": true
+      "trial": true,
+      "published_at_utc": "2026-11-29T23:05:16.989167+00:00",
+      "first_comment_id": "18124353745959892"
     }
   ],
   "reel_slots_et": {
