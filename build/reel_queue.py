@@ -185,10 +185,15 @@ def main():
                     "Instagram attaches the licensed track at posting, so the clean master (voice and effects) is used")
     ap.add_argument("--audio-title", default="", help="the track's title and artist, for the logs")
     ap.add_argument("--music-volume", type=int, default=15, help="0-100, one level for the whole Reel (no ducking)")
+    ap.add_argument("--trending-ok", action="store_true", help="28 Nov: allow --audio-id (only if Pietro asks)")
     ap.add_argument("--trial", action="store_true", help="26 Nov: post as a Trial Reel (non-followers first)")
     ap.add_argument("--no-music", action="store_true", help="only if Pietro asks for a Reel without music")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    # 28 Nov (Pietro: "the music on instagram appears terrible"): no Instagram trending track unless he asks again
+    if a.audio_id and not a.trending_ok:
+        sys.exit("NOT QUEUED: --audio-id is off since 28 Nov (Pietro: use his music library in the Instagram file). Drop "
+                 "--audio-id: the library-music mix is the default master. --trending-ok only if Pietro asks for a trending track")
     # 28 Nov (Pietro): Instagram gets the library-music file by default, no Instagram track on top
     if a.master is None and not a.audio_id and not a.no_music:
         a.master = "library"
