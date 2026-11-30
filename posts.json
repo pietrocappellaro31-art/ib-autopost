@@ -2150,6 +2150,25 @@
       "trial": true,
       "published_at_utc": "2026-11-29T23:05:16.989167+00:00",
       "first_comment_id": "18124353745959892"
+    },
+    {
+      "id": "reel-w3-stacked-discount",
+      "type": "reel",
+      "scheduled_utc": "2026-11-30T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w3-stacked-discount",
+      "video": "w3-stacked-discount.mp4",
+      "cover": "w3-stacked-discount.jpg",
+      "master": "library",
+      "caption": "$200 coat. 50% off. Extra 20% off at checkout. What do you pay?\n\nMost people add the two together, call it 70% off and expect to pay $60. You'd pay $80.\n\nThe 50% comes off first, so $200 drops to $100. The extra 20% is taken off that $100, not the original $200. That's $20 off, which leaves $80.\n\nSo the real discount is $120 on a $200 coat. 60%, not 70%.\n\nEvery discount after the first only cuts what's left. That's why two of them always come to a bit less than the sum.\n\n(Our example: an invented coat and invented prices, no shop named. Not advice.)\n\nYour turn: 30% off, then another 30% off. Is that 60% off? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Business Promotion by MickeysCat (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #cybermonday",
+      "first_comment": "Bonus: what if the extra 20% came off first, then half off? Do you pay more, less or the same?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "mickeyscat-business-promotion-background-music-n.mp3",
+        "credit": "Music: Business Promotion by MickeysCat (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      }
     }
   ],
   "reel_slots_et": {

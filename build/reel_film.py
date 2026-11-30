@@ -524,6 +524,62 @@ def cafe(seed=13, hero_x=960, menu=(600, 170, 720, 440)):
     return layers, dict(hero_x=hx, ground=1060, menu=menu, till=(tx, ty, tw, th), counter_y=905)
 
 
+def deal_room(seed=17, hero_x=1000, screen=(560, 170, 800, 470)):
+    """A bank's deal room at night (30 Nov), laid out for a vertical frame like the other sets. Back wall (z .3): floor
+    to ceiling glass on an invented skyline whose windows flicker, a crane light blinking, mullions. Wall screen (z .5):
+    a big presentation screen in a dark bezel (anchors["screen"]: x, y, w, h on the z .5 layer) the episode draws on,
+    a warm glow over the table. Chairs (z .62): the backs of three empty chairs along the far side.
+    Floor (z .6). The banker stands behind the table at hero_x (actor layer z .8, ground 1060; the table top at y 905
+    hides the legs). Table (z .86): a long dark table with laptops, a stack of bound books ("pitch books", no names),
+    water glasses, a phone that lights up. Returns (layers by name: (z, svg), anchors)."""
+    import random
+    rng = random.Random(seed)
+    wall = C.defs() + ('<defs><linearGradient id="drSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1530"/>'
+                       '<stop offset="1" stop-color="#34345A"/></linearGradient>'
+                       '<radialGradient id="drGlow"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".55"/>'
+                       '<stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient></defs>')
+    wall += '<rect x="-2600" y="-1600" width="7200" height="4200" fill="url(#drSky)"/>'
+    x = -2600
+    while x < 4600:
+        bw, bh = rng.uniform(110, 260), rng.uniform(380, 1000)
+        top = 1040 - bh
+        wall += f'<rect x="{x:.0f}" y="{top:.0f}" width="{bw:.0f}" height="{bh:.0f}" fill="{rng.choice(["#1B2140", "#232A4C", "#2A3156"])}"/>'
+        for r in range(int(bh // 40)):
+            for c in range(int(bw // 30)):
+                if rng.random() < .22:
+                    op = rng.uniform(.45, .9)
+                    wall += (f'<rect x="{x + 10 + c * 30:.0f}" y="{top + 16 + r * 40:.0f}" width="12" height="18" fill="{MUSTARD}" '
+                             f'opacity="{op:.2f}" data-flick=\'[{op:.2f},0.06,{rng.randint(0, 9)}]\'/>')
+        x += bw + rng.uniform(10, 40)
+    # a crane on the skyline with a blinking light
+    wall += (f'<path d="M-160,240 L-160,700 M-160,260 L260,260 M-160,300 L-60,260" stroke="#D9B36A" stroke-width="8" fill="none"/>'
+             f'<circle cx="260" cy="256" r="12" fill="{RED}" data-flick=\'[0.9,0.5,3]\'/>')
+    # the glass: mullions and a faint reflection band
+    wall += "".join(f'<rect x="{-2600 + k * 380}" y="-1600" width="22" height="4200" fill="#141826"/>' for k in range(20))
+    wall += '<rect x="-2600" y="-1600" width="7200" height="40" fill="#141826" transform="translate(0,1660)"/>'
+    wall += '<path d="M-2600,980 L4600,420" stroke="#FFFFFF" stroke-width="120" opacity=".035"/>'
+    sx, sy, sw_, sh_ = screen
+    board = (_r(sx - 26, sy - 26, sw_ + 52, sh_ + 52, "#0C0F16", rx=14, sw=4)
+             + f'<rect x="{sx}" y="{sy}" width="{sw_}" height="{sh_}" fill="#F4EFE6"/>'
+             + _r(sx + sw_ / 2 - 14, sy + sh_ + 26, 28, 120, "#2A2F3A", sw=2.4))
+    light = f'<ellipse cx="{hero_x}" cy="860" rx="760" ry="160" fill="url(#drGlow)"/>'
+    chairs = "".join(_r(hero_x - 700 + k * 520, 760, 150, 180, "#1E222B", rx=26, sw=3) for k in range(4) if abs(hero_x - 700 + k * 520 + 75 - hero_x) > 200)
+    floor = ('<rect x="-2600" y="1040" width="7200" height="1600" fill="#3B3F4C"/>'
+             + "".join(f'<path d="M{-2600 + k * 260},1040 L{-2600 + k * 260 - 360},2660" stroke="#2E323D" stroke-width="3"/>' for k in range(30)))
+    hx = hero_x
+    table = (_r(hx - 900, 905, 1900, 34, "#3A2A22", rx=8, sw=4) + _r(hx - 880, 939, 1860, 420, "#2C201A", sw=4)
+             # a laptop facing her, left; a stack of bound books and two glasses, right; a phone that lights up
+             + f'<path d="M{hx - 520},905 L{hx - 500},820 L{hx - 330},820 L{hx - 350},905 Z" fill="#9AA1AD" stroke="{INK}" stroke-width="3"/>'
+             + _r(hx - 560, 898, 260, 10, "#B9BEC6", rx=4, sw=2.4)
+             + "".join(_r(hx + 260 + k * 6, 905 - 24 * (k + 1), 190, 22, [TEAL, "#E8E1D4", RED][k], rx=3, sw=2.4) for k in range(3))
+             + "".join(f'<path d="M{hx + 520 + k * 70},905 L{hx + 514 + k * 70},845 L{hx + 556 + k * 70},845 L{hx + 550 + k * 70},905 Z" '
+                       f'fill="#DDEFF2" fill-opacity=".7" stroke="{INK}" stroke-width="2.4"/>' for k in range(2))
+             + _r(hx - 230, 893, 90, 12, INK, rx=4, sw=0)
+             + f'<rect x="{hx - 226}" y="895" width="82" height="8" rx="3" fill="#7FD6C2" data-flick=\'[0.9,0.4,6]\'/>')
+    layers = dict(wall=(.3, wall), board=(.5, board + light), chairs=(.62, chairs), floor=(.6, floor), table=(.86, table))
+    return layers, dict(hero_x=hx, ground=1060, screen=screen, table_y=905)
+
+
 def marker_text(tid, x, y, text, size, color, t0, t1, anchor="start", weight=700, family="Sans"):
     """Text written onto a board or a sheet as if by a marker: inked left to right between t0 and t1 (shot s)."""
     n = len(text)

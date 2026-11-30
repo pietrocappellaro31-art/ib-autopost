@@ -1,0 +1,20 @@
+$200 coat. 50% off. Extra 20% off at checkout. What do you pay?
+
+Most people add the two together, call it 70% off and expect to pay $60. You'd pay $80.
+
+The 50% comes off first, so $200 drops to $100. The extra 20% is taken off that $100, not the original $200. That's $20 off, which leaves $80.
+
+So the real discount is $120 on a $200 coat. 60%, not 70%.
+
+Every discount after the first only cuts what's left. That's why two of them always come to a bit less than the sum.
+
+(Our example: an invented coat and invented prices, no shop named. Not advice.)
+
+Your turn: 30% off, then another 30% off. Is that 60% off? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Business Promotion by MickeysCat (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #finance #cybermonday
