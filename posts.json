@@ -958,6 +958,22 @@
       ]
     },
     {
+      "id": "reel-w2-debt-paydown",
+      "type": "reel",
+      "scheduled_utc": "2026-11-19T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w2-debt-paydown",
+      "video": "w2-debt-paydown.mp4",
+      "cover": "w2-debt-paydown.jpg",
+      "master": "scored",
+      "caption": "Bought for $100. Sold five years later for $100. The owners still doubled their money, and nobody grew anything.\n\nHere's how. They put in $40 of their own and borrowed the other $60, and the loan sits on the company, not on them.\n\nEach year the company's cash pays down $8 of that debt, so after five years the $60 is down to $20.\n\nThen they sell for $100. Same price.\n\nThe lender takes its $20 back and $80 is left for the owners. $40 in, $80 out, so that's 2x, or about 15% a year with zero growth.\n\nThat's debt paydown. It's one of the three classic buyout levers you'll hear about in PE interviews, next to growth and a higher exit multiple.\n\nYour turn: same deal, but it sells for $120. What's the multiple on their money? Drop it in the comments.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #privateequity #lbo #ibinterview",
+      "first_comment": "Bonus: same $100 sale, but the company never repaid a dollar of the $60 loan. What's the owners' multiple now?",
+      "ai_label": true,
+      "published_id": "18081193106733871",
+      "published_at_utc": "2026-11-19T17:36:17.093065+00:00",
+      "first_comment_id": "18342933247279421"
+    },
+    {
       "id": "n2-03-weakness",
       "series": "Recruiting Playbook",
       "scheduled_utc": "2026-11-19T22:30:00",
@@ -986,6 +1002,22 @@
       "caption": "",
       "published_id": "18115338197272136",
       "published_at_utc": "2026-11-19T23:06:20.769951+00:00"
+    },
+    {
+      "id": "reel-w2-buyback-eps",
+      "type": "reel",
+      "scheduled_utc": "2026-11-19T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w2-buyback-eps",
+      "video": "w2-buyback-eps.mp4",
+      "cover": "w2-buyback-eps.jpg",
+      "master": "scored",
+      "caption": "Buy back 10% of your shares and EPS goes up 10%. Nope.\n\nSay a company earns $100 on 100 shares, so EPS is $1, and at 20x earnings each share costs you $20.\n\nIt spends $200 of cash to buy back 10 shares. Now it's $100 over 90 shares, about $1.11, which is up 11% and not 10%, because you're dividing by a smaller number.\n\nThen there's the catch you'll get asked about. That cash was earning 5%, which is $10 a year, and after a 25% tax you've lost $7.50 of earnings. So it's really $92.50 over 90 shares. About $1.03.\n\nUp about 3%. That's it.\n\nWhy does it still work? At 20x a share earns 5% of its price, and the cash only earned 3.75% after tax, so buying back wins.\n\nNow the shares trade at 40x. Does the same buyback lift EPS or cut it? Tell me in the comments.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #financeinterview #valuation",
+      "first_comment": "Bonus: still at 20x, the company spends $300 instead. How many shares does it buy back, and what's EPS if the cash earned nothing?",
+      "ai_label": true,
+      "published_id": "18128539012910466",
+      "published_at_utc": "2026-11-19T23:06:00.643010+00:00",
+      "first_comment_id": "18177642790393295"
     },
     {
       "id": "n2-04-tsm",
@@ -1024,6 +1056,22 @@
       ]
     },
     {
+      "id": "reel-w2-capex-oven",
+      "type": "reel",
+      "scheduled_utc": "2026-11-20T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w2-capex-oven",
+      "video": "w2-capex-oven.mp4",
+      "cover": "w2-capex-oven.jpg",
+      "master": "scored",
+      "caption": "She spends $100 on an oven. Does her profit fall by $100? No, and you'd be surprised how often this one comes up in accounting interviews.\n\nHer bakery sells $150 of bread a year. Flour, wages and rent cost $100, so a normal year makes her $50.\n\nIf you count the whole oven in year 1, profit looks like -$50. But she'll use that oven for five years, so it goes on the balance sheet and you spread it out: $20 a year of depreciation. Year 1 profit is $30.\n\nCash is a different story. The $100 left her account on day one, so her cash is down $50 this year.\n\nAdd up all five years and both come to $150. Same money, different timing. That's why you'll always want the income statement and the cash flow statement side by side.\n\nYour turn: same oven, but it lasts 10 years. What's her profit in year 1? Tell me in the comments.\n\nRound numbers, before tax, straight line, no scrap value.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #accounting #ibinterview #finance",
+      "first_comment": "Bonus level: after two years of $20 depreciation, what is the oven worth on her balance sheet?",
+      "ai_label": true,
+      "published_id": "18383293978241454",
+      "published_at_utc": "2026-11-20T17:36:08.771369+00:00",
+      "first_comment_id": "18155247721552081"
+    },
+    {
       "id": "n2-06-roic-growth",
       "series": "Technical of the Day",
       "scheduled_utc": "2026-11-20T22:30:00",
@@ -1052,6 +1100,22 @@
       "caption": "",
       "published_id": "17991572018920959",
       "published_at_utc": "2026-11-20T23:06:00.073356+00:00"
+    },
+    {
+      "id": "reel-w2-bond-rates",
+      "type": "reel",
+      "scheduled_utc": "2026-11-20T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w2-bond-rates",
+      "video": "w2-bond-rates.mp4",
+      "cover": "w2-bond-rates.jpg",
+      "master": "scored",
+      "caption": "A $100 bond pays 5%. Rates rise to 10%. What's it worth now? Not $100.\n\nSay it has one year left. It'll pay you $105 at the end, and that number is fixed no matter what rates do.\n\nBut a new bond now pays 10%, so $100 buys you $110. Nobody pays $100 for your $105 when they can get $110.\n\nSo your price falls until it earns 10% too: $105 / 1.1 = $95.45.\n\nWith ten years left the same jump hits harder. $5 a year for ten years plus the $100, discounted at 10%, is worth about $69. Longer bond, bigger fall.\n\nThat's the whole rule in one line: rates up, prices down. The payments never change, only what they're worth today.\n\nYour turn: rates fall to 2% instead. What's the one-year bond worth? Answer in the comments.\n\nRound numbers, annual coupon, before tax and fees.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #bonds #ibinterview #finance",
+      "first_comment": "Bonus level: same 5% bond, but two years left and rates at 10%. It pays $5 next year, then $105. What's it worth today?",
+      "ai_label": true,
+      "published_id": "18132970633829286",
+      "published_at_utc": "2026-11-20T23:05:49.784476+00:00",
+      "first_comment_id": "18008552648794687"
     },
     {
       "id": "n2-07-deferred-revenue",
@@ -1138,42 +1202,20 @@
       ]
     },
     {
-      "id": "n2-11-cost-of-debt",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-11-30T13:00:00",
-      "caption": "What's the cost of debt in WACC? If you said the coupon, that's usually wrong.\n\nThe coupon was set when the bond was issued. WACC needs what lenders want today.\n\nA 5% bond trading at 90 has a current yield of 5.6%, and its yield to maturity is higher still, because it's repaid at 100.\n\nThen take tax off. Interest is deductible, so a 6% pre-tax cost at 25% tax is 4.5%.\n\nNo traded bonds? Use yields on debt with a similar credit rating, or add a spread to the risk-free rate.\n\nAnd skip interest expense over book debt. That's history, not the market.\n\nSave it for your WACC questions.\n\n#investmentbanking #wacc #valuation #ibinterview",
-      "published_id": "18109181429344527",
-      "published_at_utc": "2026-11-30T13:05:52.723588+00:00",
-      "images": [
-        "n2-11-cost-of-debt-01.jpg",
-        "n2-11-cost-of-debt-02.jpg",
-        "n2-11-cost-of-debt-03.jpg",
-        "n2-11-cost-of-debt-04.jpg",
-        "n2-11-cost-of-debt-05.jpg",
-        "n2-11-cost-of-debt-06.jpg",
-        "n2-11-cost-of-debt-07.jpg",
-        "n2-11-cost-of-debt-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-22T17:30:00"
-    },
-    {
-      "id": "n2-12-deal-discussion",
-      "series": "Recruiting Playbook",
-      "scheduled_utc": "2026-12-01T13:00:00",
-      "caption": "\"Tell me about a deal you've followed.\" Most candidates recite the headline. Interviewers want your view.\n\nPick 1 deal you can talk about for 10 minutes, ideally in the group you're interviewing for.\n\nKnow the buyer, the target, the price and how it was paid, from the announcement or the filing.\n\nExplain why the buyer wanted it, why the seller sold, and why now. Most people only cover the buyer.\n\nHave the multiple paid and how it compares with peers.\n\nThen say whether it's a good deal and name the biggest risk.\n\nWhich deal would you use?\n\n#investmentbanking #ibrecruiting #mergersandacquisitions #superday",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n2-12-deal-discussion-01.jpg",
-        "n2-12-deal-discussion-02.jpg",
-        "n2-12-deal-discussion-03.jpg",
-        "n2-12-deal-discussion-04.jpg",
-        "n2-12-deal-discussion-05.jpg",
-        "n2-12-deal-discussion-06.jpg",
-        "n2-12-deal-discussion-07.jpg",
-        "n2-12-deal-discussion-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-22T22:30:00"
+      "id": "reel-w2-minority-interest",
+      "type": "reel",
+      "scheduled_utc": "2026-11-22T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w2-minority-interest",
+      "video": "w2-minority-interest.mp4",
+      "cover": "w2-minority-interest.jpg",
+      "master": "scored",
+      "caption": "You own 80% of a company. So why is all of its EBITDA sitting in your numbers?\n\nBecause once you own more than half, you control it, and control means you report the whole thing. Your own business makes $40 of EBITDA, the subsidiary makes $10, so you show $50. Not $48.\n\nHere's the catch. Your share price only pays for your 80%. The other 20%, worth $20 in this example, belongs to outside owners. That's minority interest (you'll also hear noncontrolling interest).\n\nSo the bridge goes: $300 of equity, plus $100 of debt, minus $20 of cash, plus $20 of minority interest. Enterprise value is $400, and $400 / $50 is 8x.\n\nForget the minority piece and you'd get 7.6x. The company would look cheaper than it really is, because your EBITDA covers owners your EV left out.\n\nYour turn: you own 30% of another company, no control. Do you add that stake to EV or take it away? Answer in the comments.\n\nRound numbers, our own example.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #valuation #ibinterview #finance",
+      "first_comment": "Bonus: same company, plus a 30% stake worth $15 in another company. What's enterprise value now?",
+      "ai_label": true,
+      "published_id": "18107393057368018",
+      "published_at_utc": "2026-11-22T17:34:57.480055+00:00",
+      "first_comment_id": "17972505720193649"
     },
     {
       "id": "story-2026-11-22",
@@ -1186,6 +1228,38 @@
       "caption": "",
       "published_id": "18134945452765979",
       "published_at_utc": "2026-11-22T23:06:51.345011+00:00"
+    },
+    {
+      "id": "reel-w2-stock-split",
+      "type": "reel",
+      "scheduled_utc": "2026-11-22T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w2-stock-split",
+      "video": "w2-stock-split.mp4",
+      "cover": "w2-stock-split.jpg",
+      "master": "scored",
+      "caption": "A 2-for-1 split doubles your shares. So are you any richer? Nope.\n\nSay you own 100 shares at $50. That's $5,000. After the split you hold 200 shares, but each one is now half as much of the company, so the price drops to $25. 200 x $25 is still $5,000.\n\nNothing about the business changed. Same profit, same cash. Earnings per share go from $2.50 to $1.25, so the stock still trades at 20x.\n\nThink of it like a pizza cut into 16 slices instead of 8. You've got more slices, but your piece is exactly the same size. Even the dividend follows: $1 a share becomes 50 cents, on twice the shares.\n\nYour turn: a 1-for-5 reverse split. You hold 100 shares at $4. How many shares do you have after, and at what price? Tell me in the comments.\n\nRound numbers, before tax and trading costs.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #stocks #ibinterview #finance",
+      "first_comment": "Bonus: a 3-for-2 split on 100 shares at $60. How many shares do you hold after, and at what price?",
+      "ai_label": true,
+      "published_id": "18117497612169197",
+      "published_at_utc": "2026-11-22T23:06:31.384978+00:00",
+      "first_comment_id": "18131091652880365"
+    },
+    {
+      "id": "reel-w2-margin-markup",
+      "type": "reel",
+      "scheduled_utc": "2026-11-23T02:00:00",
+      "slot": "C",
+      "media_branch": "reel/w2-margin-markup",
+      "video": "w2-margin-markup.mp4",
+      "cover": "w2-margin-markup.jpg",
+      "master": "scored",
+      "caption": "You buy it for $75 and sell it for $100. Is your margin 25% or 33%? Both numbers are real. Only one is margin.\n\nThe profit is $25 either way. What changes is what you divide it by.\n\nMargin divides by the price: $25 / $100 = 25%. It's the share of every sale you get to keep.\n\nMarkup divides by the cost: $25 / $75 = 33%. Same deal, bigger number.\n\nThat's where people get caught. A 50% markup on $100 of cost gets you a $150 price, and $50 / $150 is only a 33% margin. If you want to keep half of every sale, you need a 100% markup.\n\nIn a model, gross margin, EBITDA margin and net margin are all over revenue. Markup is over cost, so it always looks bigger.\n\nYour turn: it's a 25% markup. What's the margin? Tell me in the comments.\n\nRound numbers, our own example.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #accounting #ibinterview #finance",
+      "first_comment": "Bonus: your cost is $60 and you want a 40% margin. What price do you charge?",
+      "ai_label": true,
+      "published_id": "18095232401210439",
+      "published_at_utc": "2026-11-23T02:05:14.615829+00:00",
+      "first_comment_id": "18103815806183053"
     },
     {
       "id": "n2-13-goodwill-impairment",
@@ -1206,576 +1280,6 @@
       ]
     },
     {
-      "id": "n2-14-sotp",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-02T13:00:00",
-      "caption": "How do you value a company with 2 very different businesses? You don't use 1 multiple.\n\nYou do a sum of the parts, valuing each division against its own peers.\n\nDivision A: EBITDA of 50 at 8 times is 400. Division B: EBITDA of 30 at 12 times is 360. That's an enterprise value of 760.\n\nDebt and cash usually sit at group level, so you take net debt of 200 off once, at the end. Equity value: 560.\n\nHead office costs don't belong to either division. Value them and subtract them.\n\nIf the market values the group below the sum, that's the conglomerate discount, and it's why spin-offs happen.\n\nSave it for your valuation prep.\n\n#investmentbanking #valuation #ibinterview #mergersandacquisitions",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n2-14-sotp-01.jpg",
-        "n2-14-sotp-02.jpg",
-        "n2-14-sotp-03.jpg",
-        "n2-14-sotp-04.jpg",
-        "n2-14-sotp-05.jpg",
-        "n2-14-sotp-06.jpg",
-        "n2-14-sotp-07.jpg",
-        "n2-14-sotp-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-23T17:30:00"
-    },
-    {
-      "id": "n2-15-bank-valuation",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-03T13:00:00",
-      "caption": "Why can't you value a bank on EV / EBITDA? Because for a bank, debt isn't financing. It's inventory.\n\nDeposits and borrowing are what it lends out, and interest is its cost of sales. You can't split operations from financing, so EV and EBITDA stop meaning anything.\n\nUse equity multiples.\n\nP/E, price to book, price to tangible book. If you want the intrinsic version, it's a dividend discount model.\n\nP/B comes down to ROE against the cost of equity: P/B = (ROE - g) / (COE - g). Plug in an ROE of 12%, a cost of equity of 10% and 4% growth and you get about 1.33.\n\nROE equal to COE? P/B is 1.0.\n\nSave it if FIG is on your list.\n\n#investmentbanking #fig #banking #valuation",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n2-15-bank-valuation-01.jpg",
-        "n2-15-bank-valuation-02.jpg",
-        "n2-15-bank-valuation-03.jpg",
-        "n2-15-bank-valuation-04.jpg",
-        "n2-15-bank-valuation-05.jpg",
-        "n2-15-bank-valuation-06.jpg",
-        "n2-15-bank-valuation-07.jpg",
-        "n2-15-bank-valuation-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-23T22:30:00"
-    },
-    {
-      "id": "story-2026-11-23",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-23T23:00:00",
-      "images": [
-        "story-2026-11-23.jpg"
-      ],
-      "caption": "",
-      "published_id": "18145982566624349",
-      "published_at_utc": "2026-11-23T23:05:36.991091+00:00"
-    },
-    {
-      "id": "n2-16-equity-investments",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-11-24T13:00:00",
-      "caption": "A company owns 30% of another. Do you add that stake in the EV bridge or subtract it?\n\nSubtract it.\n\nUnder the equity method, the company books its 30% share of profit as 1 line below operating profit. If the associate earns 100, that's 30 of equity income, and none of it's in EBITDA, which means your EV has to leave the stake out too or the multiple won't line up.\n\nEquity value 1,000. Plus debt 300, less cash 100, less the stake worth 150. EV: 1,050.\n\nIt's the mirror of minority interest. Own 80% and consolidate 100%? Add NCI. Own 30% and consolidate 0%? Subtract the stake.\n\nSave it with your EV bridge notes.\n\n#investmentbanking #ibinterview #valuation #enterprisevalue",
-      "published_id": "17891895261478905",
-      "published_at_utc": "2026-11-24T13:06:24.044510+00:00",
-      "images": [
-        "n2-16-equity-investments-01.jpg",
-        "n2-16-equity-investments-02.jpg",
-        "n2-16-equity-investments-03.jpg",
-        "n2-16-equity-investments-04.jpg",
-        "n2-16-equity-investments-05.jpg",
-        "n2-16-equity-investments-06.jpg",
-        "n2-16-equity-investments-07.jpg",
-        "n2-16-equity-investments-08.jpg"
-      ]
-    },
-    {
-      "id": "n2-17-nols",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-04T13:00:00",
-      "caption": "Why would a buyer pay for a target's past losses? Because they can cut future tax.\n\nNet operating losses offset taxable income later. 100 of NOLs at a 25% rate is worth up to 25 of tax saved.\n\nUp to. The company has to earn taxable income to use them, so value them year by year and discount what's saved.\n\nIn the US, federal losses from 2018 on don't expire, but each year they can offset at most 80% of taxable income.\n\nAfter an acquisition, Section 382 caps how much can be used each year: the old company's value times a long-term tax-exempt rate.\n\nSave it for your M&A prep.\n\n#investmentbanking #mergersandacquisitions #tax #ibinterview",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n2-17-nols-01.jpg",
-        "n2-17-nols-02.jpg",
-        "n2-17-nols-03.jpg",
-        "n2-17-nols-04.jpg",
-        "n2-17-nols-05.jpg",
-        "n2-17-nols-06.jpg",
-        "n2-17-nols-07.jpg",
-        "n2-17-nols-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-24T17:30:00"
-    },
-    {
-      "id": "n2-18-cold-email",
-      "series": "Recruiting Playbook",
-      "scheduled_utc": "2026-12-05T13:00:00",
-      "caption": "Bankers read cold emails on their phones between calls. Write for that.\n\nSubject line: a real connection plus the ask. Your shared university gets it opened. \"Quick question\" doesn't.\n\nBody: 4 sentences. Who you are, why them specifically, 1 ask for a 15 minute call, and when you're free.\n\nKeep the ask small. A short call is an easy yes. A referral comes later, after a real conversation.\n\nNo reply in a week? 1 short nudge in the same thread. Then move on.\n\nWhat's the subject line you'd use?\n\n#investmentbanking #ibrecruiting #networking #finance",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n2-18-cold-email-01.jpg",
-        "n2-18-cold-email-02.jpg",
-        "n2-18-cold-email-03.jpg",
-        "n2-18-cold-email-04.jpg",
-        "n2-18-cold-email-05.jpg",
-        "n2-18-cold-email-06.jpg",
-        "n2-18-cold-email-07.jpg",
-        "n2-18-cold-email-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-24T22:30:00"
-    },
-    {
-      "id": "story-2026-11-24",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-24T23:00:00",
-      "images": [
-        "story-2026-11-24.jpg"
-      ],
-      "caption": "",
-      "published_id": "18002314895825382",
-      "published_at_utc": "2026-11-24T23:05:54.511235+00:00"
-    },
-    {
-      "id": "n2-19-merger-model",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-11-25T13:00:00",
-      "caption": "\"Walk me through a merger model.\" 5 steps, in order, and the follow-ups get easier.\n\n1. Price: the target's share price plus a premium, times its diluted shares.\n2. Funding: cash, new debt or new stock. Each has a cost: interest you give up, interest you pay, or more shares.\n3. Combine: buyer net income plus target net income, plus synergies, less funding costs and new D&A from write-ups. All after tax.\n4. New share count.\n5. Pro forma EPS against the buyer's standalone EPS. Up is accretive, down is dilutive.\n\nThen say what it means for value, not just EPS.\n\nSave it for the M&A round.\n\n#investmentbanking #mergersandacquisitions #ibinterview #mergermodel",
-      "published_id": "18578362507079865",
-      "published_at_utc": "2026-11-25T13:06:22.350051+00:00",
-      "images": [
-        "n2-19-merger-model-01.jpg",
-        "n2-19-merger-model-02.jpg",
-        "n2-19-merger-model-03.jpg",
-        "n2-19-merger-model-04.jpg",
-        "n2-19-merger-model-05.jpg",
-        "n2-19-merger-model-06.jpg",
-        "n2-19-merger-model-07.jpg",
-        "n2-19-merger-model-08.jpg"
-      ]
-    },
-    {
-      "id": "n2-20-covenants",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-06T13:00:00",
-      "caption": "Maintenance or incurrence covenant? It's about when the test runs.\n\nMaintenance covenants get tested every period, often every 3 months. Say the limit is 4 times debt / EBITDA, with 350 of debt. EBITDA falls from 100 to 75, use goes from 3.5 to about 4.7 times, and you've breached it without doing a thing. You'll see these in bank loans.\n\nIncurrence covenants only run when you want to act, like raising more debt or paying a dividend. They're common in high-yield bonds.\n\nA breach usually ends in a waiver or an amendment, for a fee or a higher rate. Not bankruptcy.\n\nCovenant-lite loans drop the maintenance tests and keep the incurrence ones.\n\nSave it for LevFin interviews.\n\n#investmentbanking #leveragedfinance #credit #ibinterview",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n2-20-covenants-01.jpg",
-        "n2-20-covenants-02.jpg",
-        "n2-20-covenants-03.jpg",
-        "n2-20-covenants-04.jpg",
-        "n2-20-covenants-05.jpg",
-        "n2-20-covenants-06.jpg",
-        "n2-20-covenants-07.jpg",
-        "n2-20-covenants-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-25T17:30:00"
-    },
-    {
-      "id": "n2-21-thank-you",
-      "series": "Recruiting Playbook",
-      "scheduled_utc": "2026-12-07T13:00:00",
-      "caption": "Your interview thank-you note is the last thing they read from you. Most are generic.\n\nSend it the same day, within 24 hours, by email.\n\n1 note per interviewer. A group email reads like a template.\n\n3 sentences: thanks for their time, 1 specific thing you discussed, and why it confirmed your interest. Leave the full pitch out.\n\nThen check the name and the bank twice. A wrong bank name from your last template undoes a good interview.\n\nSave it for after your next superday.\n\n#investmentbanking #ibrecruiting #superday #interviewtips",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n2-21-thank-you-01.jpg",
-        "n2-21-thank-you-02.jpg",
-        "n2-21-thank-you-03.jpg",
-        "n2-21-thank-you-04.jpg",
-        "n2-21-thank-you-05.jpg",
-        "n2-21-thank-you-06.jpg",
-        "n2-21-thank-you-07.jpg",
-        "n2-21-thank-you-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-25T22:30:00"
-    },
-    {
-      "id": "story-2026-11-25",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-25T23:00:00",
-      "images": [
-        "story-2026-11-25.jpg"
-      ],
-      "caption": "",
-      "published_id": "18351830263254582",
-      "published_at_utc": "2026-11-25T23:05:48.981074+00:00"
-    },
-    {
-      "id": "n3-01-writedown",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-11-26T13:00:00",
-      "caption": "Inventory gets written down by $10. It walks exactly like depreciation, right up until they ask about tax.\n\nAssume it's deductible. Pre-tax income falls $10, tax falls $2.50 at a 25% rate, and net income falls $7.50. On the cash flow statement you add the 10 back. No cash left. Cash is up $2.50.\n\nBalance sheet: inventory -10, cash +2.5, retained earnings -7.5. Done.\n\nHere's the follow-up that catches people, though: what if the tax rules only let you take the deduction later, when the stock is actually sold?\n\nThen you haven't saved any tax yet. Cash doesn't move at all, and that $2.50 sits in a deferred tax asset.\n\nSave it next to your depreciation walk.\n\n#investmentbanking #ibinterview #accounting #threestatements",
-      "published_id": "18105611471386006",
-      "published_at_utc": "2026-11-26T13:05:32.977015+00:00",
-      "images": [
-        "n3-01-writedown-01.jpg",
-        "n3-01-writedown-02.jpg",
-        "n3-01-writedown-03.jpg",
-        "n3-01-writedown-04.jpg",
-        "n3-01-writedown-05.jpg",
-        "n3-01-writedown-06.jpg",
-        "n3-01-writedown-07.jpg",
-        "n3-01-writedown-08.jpg"
-      ]
-    },
-    {
-      "id": "n3-02-asset-sale",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-08T13:00:00",
-      "caption": "You sell equipment with a book value of $50 for $60. The trap here is counting the cash twice.\n\nThe $10 gain is profit. At 25% tax, net income rises $7.50.\n\nOn the cash flow statement you take the gain back out of operations, because it isn't operating cash. Operations ends at -2.5, which is just the tax you paid. The full $60 goes into investing. Cash is up $57.50.\n\nBalance sheet: cash +57.5, PP&E -50 (book value, not the price), retained earnings +7.5. Balances.\n\nSave it for your accounting round.\n\n#investmentbanking #ibinterview #accounting #cashflow",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-02-asset-sale-01.jpg",
-        "n3-02-asset-sale-02.jpg",
-        "n3-02-asset-sale-03.jpg",
-        "n3-02-asset-sale-04.jpg",
-        "n3-02-asset-sale-05.jpg",
-        "n3-02-asset-sale-06.jpg",
-        "n3-02-asset-sale-07.jpg",
-        "n3-02-asset-sale-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-26T17:30:00"
-    },
-    {
-      "id": "n3-03-teamwork",
-      "series": "Recruiting Playbook",
-      "scheduled_utc": "2026-12-09T13:00:00",
-      "caption": "\"Tell me about a time you worked in a team.\" Say \"we\" the whole way through and they learn nothing about you.\n\nPick a team with real stakes. A deadline that could actually be missed, a client or a professor who'd notice.\n\nThen it's \"I\" for your part. The goal, your role, what you did. Keep \"we\" for the outcome.\n\nPut the friction in.\n\nA missed handoff, a disagreement on the approach, someone falling 2 days behind, and how you dealt with it without turning anyone into the villain. Finish on what happened and 1 thing you'd repeat.\n\nDeal teams are small. They're picturing you on theirs.\n\n#investmentbanking #ibrecruiting #superday #behavioralinterview",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-03-teamwork-01.jpg",
-        "n3-03-teamwork-02.jpg",
-        "n3-03-teamwork-03.jpg",
-        "n3-03-teamwork-04.jpg",
-        "n3-03-teamwork-05.jpg",
-        "n3-03-teamwork-06.jpg",
-        "n3-03-teamwork-07.jpg",
-        "n3-03-teamwork-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-26T22:30:00"
-    },
-    {
-      "id": "n3-04-capitalise",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-11-27T13:00:00",
-      "caption": "You spend $100. Capitalise it or expense it? Same cash out the door, very different-looking numbers.\n\nTake it pre-tax, year 1, with a 5-year life.\n\nExpense it and EBITDA drops 100. So does operating cash flow.\n\nCapitalise it and EBITDA doesn't move. You book 20 of depreciation, add it back, and operating cash flow ends at 0, while the $100 shows up in investing as capex.\n\nThat's why analysts always check the policy. It flatters EBITDA.\n\nFree cash flow (CFO - capex) is -100 either way. If 2 companies treat it differently, you'd compare FCF, not EBITDA.\n\n#investmentbanking #ibinterview #accounting #EBITDA",
-      "published_id": "18032547035919310",
-      "published_at_utc": "2026-11-27T13:05:58.948265+00:00",
-      "images": [
-        "n3-04-capitalise-01.jpg",
-        "n3-04-capitalise-02.jpg",
-        "n3-04-capitalise-03.jpg",
-        "n3-04-capitalise-04.jpg",
-        "n3-04-capitalise-05.jpg",
-        "n3-04-capitalise-06.jpg",
-        "n3-04-capitalise-07.jpg",
-        "n3-04-capitalise-08.jpg"
-      ]
-    },
-    {
-      "id": "n3-05-convertible",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-10T13:00:00",
-      "caption": "A $100 convertible bond converts into 5 shares. Is it debt or equity?\n\nEither one. Never both.\n\nConversion price: $100 / 5 = $20. Share at $25? It's in the money, so add the 5 shares to the diluted count and take the bond out of debt. Share at $15? Nobody converts, so it stays as $100 of debt in the EV bridge.\n\nFor diluted EPS it's the if-converted method. Add the shares, and add back the after-tax interest too, because a converted bond stops paying it.\n\nCounting it as shares and as debt is the mistake they're listening for.\n\n#investmentbanking #ibinterview #valuation #convertiblebonds",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-05-convertible-01.jpg",
-        "n3-05-convertible-02.jpg",
-        "n3-05-convertible-03.jpg",
-        "n3-05-convertible-04.jpg",
-        "n3-05-convertible-05.jpg",
-        "n3-05-convertible-06.jpg",
-        "n3-05-convertible-07.jpg",
-        "n3-05-convertible-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-27T17:30:00"
-    },
-    {
-      "id": "n3-06-five-years",
-      "series": "Recruiting Playbook",
-      "scheduled_utc": "2026-12-11T13:00:00",
-      "caption": "\"Where do you see yourself in 5 years?\" Say \"private equity\" and they hear that you're leaving in 2.\n\nThey're checking 1 thing.\n\nWill you stay long enough, and work hard enough, to be worth the time it takes to train you? So start with the analyst years: learning the modelling, getting on live deals, being trusted with a bit more each quarter.\n\nThen talk skills, not titles. Judgement on deals beats \"MD by 30.\"\n\nKeep it to 3 sentences. It's a quick check, not a life plan.\n\nWhat would you say if they asked you tomorrow?\n\n#investmentbanking #ibrecruiting #superday #interviewprep",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-06-five-years-01.jpg",
-        "n3-06-five-years-02.jpg",
-        "n3-06-five-years-03.jpg",
-        "n3-06-five-years-04.jpg",
-        "n3-06-five-years-05.jpg",
-        "n3-06-five-years-06.jpg",
-        "n3-06-five-years-07.jpg",
-        "n3-06-five-years-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-27T22:30:00"
-    },
-    {
-      "id": "n3-07-no-profit",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-11-28T13:00:00",
-      "caption": "How do you value a company that loses money? P/E is a price divided by a loss. It means nothing.\n\nSo you move up the income statement: EV/EBITDA if EBITDA's positive, EV/Revenue if it isn't.\n\nIf it's expected to turn a profit in 2 or 3 years, use forward numbers.\n\nStretch the DCF too.\n\nA 5-year forecast that ends while the company's still losing money won't tell you much, so you keep forecasting until margins settle and only then do the terminal value.\n\nAnd check the funding. If it's burning cash it may need to raise more, which dilutes today's owners.\n\n#investmentbanking #ibinterview #valuation #DCF",
-      "published_id": "18477815803138763",
-      "published_at_utc": "2026-11-28T13:04:50.708297+00:00",
-      "images": [
-        "n3-07-no-profit-01.jpg",
-        "n3-07-no-profit-02.jpg",
-        "n3-07-no-profit-03.jpg",
-        "n3-07-no-profit-04.jpg",
-        "n3-07-no-profit-05.jpg",
-        "n3-07-no-profit-06.jpg",
-        "n3-07-no-profit-07.jpg",
-        "n3-07-no-profit-08.jpg"
-      ]
-    },
-    {
-      "id": "n3-08-lbo-candidate",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-12T13:00:00",
-      "caption": "What makes a good LBO candidate? Every answer comes back to 1 thing: can it pay down the debt?\n\nStable, predictable cash flow. Lenders lend against cash they can count on, so a cyclical business with lumpy years is a risk.\n\nLow capex. Picture 2 companies with $100 of EBITDA, one spending $10 on capex and one spending $60. The first has $90 to put towards the debt. The second has $40.\n\nThen room to improve, because hoping the exit multiple goes up isn't a plan: costs to cut, assets to sell, margins to raise.\n\nAnd a clear way out. A strategic buyer, another sponsor, an IPO. You don't have a return until you've sold it.\n\n#investmentbanking #ibinterview #LBO #privateequity",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-08-lbo-candidate-01.jpg",
-        "n3-08-lbo-candidate-02.jpg",
-        "n3-08-lbo-candidate-03.jpg",
-        "n3-08-lbo-candidate-04.jpg",
-        "n3-08-lbo-candidate-05.jpg",
-        "n3-08-lbo-candidate-06.jpg",
-        "n3-08-lbo-candidate-07.jpg",
-        "n3-08-lbo-candidate-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-28T17:30:00"
-    },
-    {
-      "id": "n3-09-why-hire",
-      "series": "Recruiting Playbook",
-      "scheduled_utc": "2026-12-13T13:00:00",
-      "caption": "\"Why should we hire you?\" Everyone dreads it, but it's the easiest question to prepare.\n\n\"Hard-working and detail-oriented\" is what every candidate says. Evidence is what they remember.\n\nPick 3 traits the analyst job actually needs: work ethic for the hours, accuracy for models that have to be right, curiosity to learn fast. Back each with 1 short example from your own experience.\n\nMore than 3 and none of them stick.\n\nClose with 1 line on why this team, right now.\n\nWhich 3 would you pick?\n\n#investmentbanking #ibrecruiting #superday #financecareers",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-09-why-hire-01.jpg",
-        "n3-09-why-hire-02.jpg",
-        "n3-09-why-hire-03.jpg",
-        "n3-09-why-hire-04.jpg",
-        "n3-09-why-hire-05.jpg",
-        "n3-09-why-hire-06.jpg",
-        "n3-09-why-hire-07.jpg",
-        "n3-09-why-hire-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-28T22:30:00"
-    },
-    {
-      "id": "n3-10-asset-stock",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-11-29T13:00:00",
-      "caption": "Asset deal or stock deal. Same company, same price, very different tax bill.\n\nIn a stock deal you're buying the whole entity, and every liability comes with it. Lawsuits too. The tax basis just carries over.\n\nIn an asset deal you pick what you take, and the tax basis steps up to the price you paid. Pay $500 for assets with a $200 tax basis and you've got $300 more to depreciate for tax, so you pay less cash tax for years.\n\nSo buyers usually want assets. At a 25% tax rate, that extra $300 of deductions is worth up to $75 in tax saved over the years it's written off.\n\nSellers usually want stock. In the US, a C-corp that sells its assets can get taxed twice: once on the gain, again when the cash goes out to shareholders.\n\nSave it for your M&A round.\n\n#investmentbanking #ibinterview #mergersandacquisitions #tax",
-      "published_id": "18114569714216517",
-      "published_at_utc": "2026-11-29T13:05:09.803709+00:00",
-      "images": [
-        "n3-10-asset-stock-01.jpg",
-        "n3-10-asset-stock-02.jpg",
-        "n3-10-asset-stock-03.jpg",
-        "n3-10-asset-stock-04.jpg",
-        "n3-10-asset-stock-05.jpg",
-        "n3-10-asset-stock-06.jpg",
-        "n3-10-asset-stock-07.jpg",
-        "n3-10-asset-stock-08.jpg"
-      ]
-    },
-    {
-      "id": "n3-11-cash-or-stock",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-14T13:00:00",
-      "caption": "Should the buyer pay in cash or stock? There's no single right answer. There's a right way to reason, and it takes about 4 steps.\n\n1. Cash makes sense when the buyer has it, or can borrow cheaply, and it's confident in the target. Its own shareholders keep all the upside.\n\n2. Stock makes sense when the buyer's shares look rich, the deal's too big for cash, or there's doubt about the target. The seller becomes an owner and shares the risk. You pay for that in dilution.\n\n3. Ask what the seller wants. Cash is certain. Stock is a slice of what comes next.\n\n4. Weigh the cost first, then who should carry the risk.\n\n#investmentbanking #ibinterview #mergersandacquisitions #dealstructure",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-11-cash-or-stock-01.jpg",
-        "n3-11-cash-or-stock-02.jpg",
-        "n3-11-cash-or-stock-03.jpg",
-        "n3-11-cash-or-stock-04.jpg",
-        "n3-11-cash-or-stock-05.jpg",
-        "n3-11-cash-or-stock-06.jpg",
-        "n3-11-cash-or-stock-07.jpg",
-        "n3-11-cash-or-stock-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-29T17:30:00"
-    },
-    {
-      "id": "n3-12-earnout",
-      "series": "Technical of the Day",
-      "scheduled_utc": "2026-12-15T13:00:00",
-      "caption": "What's an earn-out? Part of the price, paid later, only if the business hits its targets.\n\nIt exists because the 2 sides disagree. The seller believes the forecast. The buyer doubts it. The earn-out pays only if it comes true.\n\nYou tie it to 1 clear metric, like revenue or EBITDA over 2 or 3 years. Vague targets end in disputes.\n\nUnder ASC 805 and IFRS 3 it's contingent consideration, booked at fair value at closing and usually remeasured through profit and loss.\n\nHere's the catch. The seller doesn't run the business anymore, but gets paid on its results, so an earn-out often just delays the argument.\n\n#investmentbanking #ibinterview #mergersandacquisitions #dealstructure",
-      "published_id": null,
-      "published_at_utc": null,
-      "images": [
-        "n3-12-earnout-01.jpg",
-        "n3-12-earnout-02.jpg",
-        "n3-12-earnout-03.jpg",
-        "n3-12-earnout-04.jpg",
-        "n3-12-earnout-05.jpg",
-        "n3-12-earnout-06.jpg",
-        "n3-12-earnout-07.jpg",
-        "n3-12-earnout-08.jpg"
-      ],
-      "moved_from_utc": "2026-11-29T22:30:00"
-    },
-    {
-      "id": "reel-w2-buyback-eps",
-      "type": "reel",
-      "scheduled_utc": "2026-11-19T23:00:00",
-      "slot": "B",
-      "media_branch": "reel/w2-buyback-eps",
-      "video": "w2-buyback-eps.mp4",
-      "cover": "w2-buyback-eps.jpg",
-      "master": "scored",
-      "caption": "Buy back 10% of your shares and EPS goes up 10%. Nope.\n\nSay a company earns $100 on 100 shares, so EPS is $1, and at 20x earnings each share costs you $20.\n\nIt spends $200 of cash to buy back 10 shares. Now it's $100 over 90 shares, about $1.11, which is up 11% and not 10%, because you're dividing by a smaller number.\n\nThen there's the catch you'll get asked about. That cash was earning 5%, which is $10 a year, and after a 25% tax you've lost $7.50 of earnings. So it's really $92.50 over 90 shares. About $1.03.\n\nUp about 3%. That's it.\n\nWhy does it still work? At 20x a share earns 5% of its price, and the cash only earned 3.75% after tax, so buying back wins.\n\nNow the shares trade at 40x. Does the same buyback lift EPS or cut it? Tell me in the comments.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #financeinterview #valuation",
-      "first_comment": "Bonus: still at 20x, the company spends $300 instead. How many shares does it buy back, and what's EPS if the cash earned nothing?",
-      "ai_label": true,
-      "published_id": "18128539012910466",
-      "published_at_utc": "2026-11-19T23:06:00.643010+00:00",
-      "first_comment_id": "18177642790393295"
-    },
-    {
-      "id": "reel-w2-debt-paydown",
-      "type": "reel",
-      "scheduled_utc": "2026-11-19T17:30:00",
-      "slot": "A",
-      "media_branch": "reel/w2-debt-paydown",
-      "video": "w2-debt-paydown.mp4",
-      "cover": "w2-debt-paydown.jpg",
-      "master": "scored",
-      "caption": "Bought for $100. Sold five years later for $100. The owners still doubled their money, and nobody grew anything.\n\nHere's how. They put in $40 of their own and borrowed the other $60, and the loan sits on the company, not on them.\n\nEach year the company's cash pays down $8 of that debt, so after five years the $60 is down to $20.\n\nThen they sell for $100. Same price.\n\nThe lender takes its $20 back and $80 is left for the owners. $40 in, $80 out, so that's 2x, or about 15% a year with zero growth.\n\nThat's debt paydown. It's one of the three classic buyout levers you'll hear about in PE interviews, next to growth and a higher exit multiple.\n\nYour turn: same deal, but it sells for $120. What's the multiple on their money? Drop it in the comments.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #privateequity #lbo #ibinterview",
-      "first_comment": "Bonus: same $100 sale, but the company never repaid a dollar of the $60 loan. What's the owners' multiple now?",
-      "ai_label": true,
-      "published_id": "18081193106733871",
-      "published_at_utc": "2026-11-19T17:36:17.093065+00:00",
-      "first_comment_id": "18342933247279421"
-    },
-    {
-      "id": "reel-w2-bond-rates",
-      "type": "reel",
-      "scheduled_utc": "2026-11-20T23:00:00",
-      "slot": "B",
-      "media_branch": "reel/w2-bond-rates",
-      "video": "w2-bond-rates.mp4",
-      "cover": "w2-bond-rates.jpg",
-      "master": "scored",
-      "caption": "A $100 bond pays 5%. Rates rise to 10%. What's it worth now? Not $100.\n\nSay it has one year left. It'll pay you $105 at the end, and that number is fixed no matter what rates do.\n\nBut a new bond now pays 10%, so $100 buys you $110. Nobody pays $100 for your $105 when they can get $110.\n\nSo your price falls until it earns 10% too: $105 / 1.1 = $95.45.\n\nWith ten years left the same jump hits harder. $5 a year for ten years plus the $100, discounted at 10%, is worth about $69. Longer bond, bigger fall.\n\nThat's the whole rule in one line: rates up, prices down. The payments never change, only what they're worth today.\n\nYour turn: rates fall to 2% instead. What's the one-year bond worth? Answer in the comments.\n\nRound numbers, annual coupon, before tax and fees.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #bonds #ibinterview #finance",
-      "first_comment": "Bonus level: same 5% bond, but two years left and rates at 10%. It pays $5 next year, then $105. What's it worth today?",
-      "ai_label": true,
-      "published_id": "18132970633829286",
-      "published_at_utc": "2026-11-20T23:05:49.784476+00:00",
-      "first_comment_id": "18008552648794687"
-    },
-    {
-      "id": "reel-w2-capex-oven",
-      "type": "reel",
-      "scheduled_utc": "2026-11-20T17:30:00",
-      "slot": "A",
-      "media_branch": "reel/w2-capex-oven",
-      "video": "w2-capex-oven.mp4",
-      "cover": "w2-capex-oven.jpg",
-      "master": "scored",
-      "caption": "She spends $100 on an oven. Does her profit fall by $100? No, and you'd be surprised how often this one comes up in accounting interviews.\n\nHer bakery sells $150 of bread a year. Flour, wages and rent cost $100, so a normal year makes her $50.\n\nIf you count the whole oven in year 1, profit looks like -$50. But she'll use that oven for five years, so it goes on the balance sheet and you spread it out: $20 a year of depreciation. Year 1 profit is $30.\n\nCash is a different story. The $100 left her account on day one, so her cash is down $50 this year.\n\nAdd up all five years and both come to $150. Same money, different timing. That's why you'll always want the income statement and the cash flow statement side by side.\n\nYour turn: same oven, but it lasts 10 years. What's her profit in year 1? Tell me in the comments.\n\nRound numbers, before tax, straight line, no scrap value.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #accounting #ibinterview #finance",
-      "first_comment": "Bonus level: after two years of $20 depreciation, what is the oven worth on her balance sheet?",
-      "ai_label": true,
-      "published_id": "18383293978241454",
-      "published_at_utc": "2026-11-20T17:36:08.771369+00:00",
-      "first_comment_id": "18155247721552081"
-    },
-    {
-      "id": "reel-w2-minority-interest",
-      "type": "reel",
-      "scheduled_utc": "2026-11-22T17:30:00",
-      "slot": "A",
-      "media_branch": "reel/w2-minority-interest",
-      "video": "w2-minority-interest.mp4",
-      "cover": "w2-minority-interest.jpg",
-      "master": "scored",
-      "caption": "You own 80% of a company. So why is all of its EBITDA sitting in your numbers?\n\nBecause once you own more than half, you control it, and control means you report the whole thing. Your own business makes $40 of EBITDA, the subsidiary makes $10, so you show $50. Not $48.\n\nHere's the catch. Your share price only pays for your 80%. The other 20%, worth $20 in this example, belongs to outside owners. That's minority interest (you'll also hear noncontrolling interest).\n\nSo the bridge goes: $300 of equity, plus $100 of debt, minus $20 of cash, plus $20 of minority interest. Enterprise value is $400, and $400 / $50 is 8x.\n\nForget the minority piece and you'd get 7.6x. The company would look cheaper than it really is, because your EBITDA covers owners your EV left out.\n\nYour turn: you own 30% of another company, no control. Do you add that stake to EV or take it away? Answer in the comments.\n\nRound numbers, our own example.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #valuation #ibinterview #finance",
-      "first_comment": "Bonus: same company, plus a 30% stake worth $15 in another company. What's enterprise value now?",
-      "ai_label": true,
-      "published_id": "18107393057368018",
-      "published_at_utc": "2026-11-22T17:34:57.480055+00:00",
-      "first_comment_id": "17972505720193649"
-    },
-    {
-      "id": "reel-w2-stock-split",
-      "type": "reel",
-      "scheduled_utc": "2026-11-22T23:00:00",
-      "slot": "B",
-      "media_branch": "reel/w2-stock-split",
-      "video": "w2-stock-split.mp4",
-      "cover": "w2-stock-split.jpg",
-      "master": "scored",
-      "caption": "A 2-for-1 split doubles your shares. So are you any richer? Nope.\n\nSay you own 100 shares at $50. That's $5,000. After the split you hold 200 shares, but each one is now half as much of the company, so the price drops to $25. 200 x $25 is still $5,000.\n\nNothing about the business changed. Same profit, same cash. Earnings per share go from $2.50 to $1.25, so the stock still trades at 20x.\n\nThink of it like a pizza cut into 16 slices instead of 8. You've got more slices, but your piece is exactly the same size. Even the dividend follows: $1 a share becomes 50 cents, on twice the shares.\n\nYour turn: a 1-for-5 reverse split. You hold 100 shares at $4. How many shares do you have after, and at what price? Tell me in the comments.\n\nRound numbers, before tax and trading costs.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #stocks #ibinterview #finance",
-      "first_comment": "Bonus: a 3-for-2 split on 100 shares at $60. How many shares do you hold after, and at what price?",
-      "ai_label": true,
-      "published_id": "18117497612169197",
-      "published_at_utc": "2026-11-22T23:06:31.384978+00:00",
-      "first_comment_id": "18131091652880365"
-    },
-    {
-      "id": "story-2026-11-26",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-26T23:00:00",
-      "images": [
-        "story-2026-11-26.jpg"
-      ],
-      "caption": "",
-      "published_id": "17875241394648076",
-      "published_at_utc": "2026-11-26T23:05:27.902368+00:00"
-    },
-    {
-      "id": "story-2026-11-27",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-27T23:00:00",
-      "images": [
-        "story-2026-11-27.jpg"
-      ],
-      "caption": "",
-      "published_id": "18112863650182934",
-      "published_at_utc": "2026-11-27T23:05:52.396980+00:00"
-    },
-    {
-      "id": "story-2026-11-28",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-28T23:00:00",
-      "images": [
-        "story-2026-11-28.jpg"
-      ],
-      "caption": "",
-      "published_id": "18118816460034299",
-      "published_at_utc": "2026-11-28T23:05:15.295249+00:00"
-    },
-    {
-      "id": "story-2026-11-29",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-29T23:00:00",
-      "images": [
-        "story-2026-11-29.jpg"
-      ],
-      "caption": "",
-      "published_id": "18666029941020305",
-      "published_at_utc": "2026-11-29T23:05:25.809354+00:00"
-    },
-    {
-      "id": "reel-w2-margin-markup",
-      "type": "reel",
-      "scheduled_utc": "2026-11-23T02:00:00",
-      "slot": "C",
-      "media_branch": "reel/w2-margin-markup",
-      "video": "w2-margin-markup.mp4",
-      "cover": "w2-margin-markup.jpg",
-      "master": "scored",
-      "caption": "You buy it for $75 and sell it for $100. Is your margin 25% or 33%? Both numbers are real. Only one is margin.\n\nThe profit is $25 either way. What changes is what you divide it by.\n\nMargin divides by the price: $25 / $100 = 25%. It's the share of every sale you get to keep.\n\nMarkup divides by the cost: $25 / $75 = 33%. Same deal, bigger number.\n\nThat's where people get caught. A 50% markup on $100 of cost gets you a $150 price, and $50 / $150 is only a 33% margin. If you want to keep half of every sale, you need a 100% markup.\n\nIn a model, gross margin, EBITDA margin and net margin are all over revenue. Markup is over cost, so it always looks bigger.\n\nYour turn: it's a 25% markup. What's the margin? Tell me in the comments.\n\nRound numbers, our own example.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #accounting #ibinterview #finance",
-      "first_comment": "Bonus: your cost is $60 and you want a 40% margin. What price do you charge?",
-      "ai_label": true,
-      "published_id": "18095232401210439",
-      "published_at_utc": "2026-11-23T02:05:14.615829+00:00",
-      "first_comment_id": "18103815806183053"
-    },
-    {
       "id": "reel-w2-npv-120",
       "type": "reel",
       "scheduled_utc": "2026-11-23T17:30:00",
@@ -1790,6 +1294,18 @@
       "published_id": "17978033676174228",
       "published_at_utc": "2026-11-23T17:35:54.308160+00:00",
       "first_comment_id": "18084688352354014"
+    },
+    {
+      "id": "story-2026-11-23",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-23T23:00:00",
+      "images": [
+        "story-2026-11-23.jpg"
+      ],
+      "caption": "",
+      "published_id": "18145982566624349",
+      "published_at_utc": "2026-11-23T23:05:36.991091+00:00"
     },
     {
       "id": "reel-w2-profit-cash-follow",
@@ -1824,52 +1340,22 @@
       "first_comment_id": "18084288239358902"
     },
     {
-      "id": "story-2026-11-30",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-11-30T23:00:00",
+      "id": "n2-16-equity-investments",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-11-24T13:00:00",
+      "caption": "A company owns 30% of another. Do you add that stake in the EV bridge or subtract it?\n\nSubtract it.\n\nUnder the equity method, the company books its 30% share of profit as 1 line below operating profit. If the associate earns 100, that's 30 of equity income, and none of it's in EBITDA, which means your EV has to leave the stake out too or the multiple won't line up.\n\nEquity value 1,000. Plus debt 300, less cash 100, less the stake worth 150. EV: 1,050.\n\nIt's the mirror of minority interest. Own 80% and consolidate 100%? Add NCI. Own 30% and consolidate 0%? Subtract the stake.\n\nSave it with your EV bridge notes.\n\n#investmentbanking #ibinterview #valuation #enterprisevalue",
+      "published_id": "17891895261478905",
+      "published_at_utc": "2026-11-24T13:06:24.044510+00:00",
       "images": [
-        "story-2026-11-30.jpg"
-      ],
-      "caption": "",
-      "published_id": null,
-      "published_at_utc": null
-    },
-    {
-      "id": "story-2026-12-01",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-12-01T23:00:00",
-      "images": [
-        "story-2026-12-01.jpg"
-      ],
-      "caption": "",
-      "published_id": null,
-      "published_at_utc": null
-    },
-    {
-      "id": "story-2026-12-02",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-12-02T23:00:00",
-      "images": [
-        "story-2026-12-02.jpg"
-      ],
-      "caption": "",
-      "published_id": null,
-      "published_at_utc": null
-    },
-    {
-      "id": "story-2026-12-03",
-      "type": "story",
-      "series": "Question of the day",
-      "scheduled_utc": "2026-12-03T23:00:00",
-      "images": [
-        "story-2026-12-03.jpg"
-      ],
-      "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+        "n2-16-equity-investments-01.jpg",
+        "n2-16-equity-investments-02.jpg",
+        "n2-16-equity-investments-03.jpg",
+        "n2-16-equity-investments-04.jpg",
+        "n2-16-equity-investments-05.jpg",
+        "n2-16-equity-investments-06.jpg",
+        "n2-16-equity-investments-07.jpg",
+        "n2-16-equity-investments-08.jpg"
+      ]
     },
     {
       "id": "reel-w2-zero-coupon",
@@ -1888,20 +1374,16 @@
       "first_comment_id": "17902504155394268"
     },
     {
-      "id": "reel-w2-multiple-expansion",
-      "type": "reel",
-      "scheduled_utc": "2026-11-25T02:00:00",
-      "slot": "C",
-      "media_branch": "reel/w2-multiple-expansion",
-      "video": "w2-multiple-expansion.mp4",
-      "cover": "w2-multiple-expansion.jpg",
-      "master": "scored",
-      "caption": "The company sold for 25% more than they paid. The owners made 50%. How, when EBITDA never moved?\n\nA buyer pays 8x EBITDA of $10, so $80. They borrow $40 and put in $40 of their own.\n\nFive years go by. EBITDA's still $10 and they haven't paid back a cent of the debt, but the next buyer is willing to pay 10x, so it sells for $100.\n\nThe lender gets its $40. The owners get the other $60.\n\nYou put in $40 and walk away with $60, up 50%, because the whole $20 rise lands with you and the debt doesn't grow.\n\nThat's multiple expansion. With half the price in debt, your gain is twice the company's.\n\nYour turn: same deal, but it sells at 7x. What did the owners make? Tell me in the comments.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nRound numbers, our own example. No fees, no tax.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #privateequity #lbo #ibinterview",
-      "first_comment": "Bonus: same 8x buy and 10x sale, but no debt at all. What do the owners make?",
-      "ai_label": true,
-      "published_id": "18129953098907861",
-      "published_at_utc": "2026-11-25T02:05:23.511779+00:00",
-      "first_comment_id": "18118783016158249"
+      "id": "story-2026-11-24",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-24T23:00:00",
+      "images": [
+        "story-2026-11-24.jpg"
+      ],
+      "caption": "",
+      "published_id": "18002314895825382",
+      "published_at_utc": "2026-11-24T23:05:54.511235+00:00"
     },
     {
       "id": "reel-w2-beta-myth",
@@ -1920,6 +1402,40 @@
       "first_comment_id": "18502796092109783"
     },
     {
+      "id": "reel-w2-multiple-expansion",
+      "type": "reel",
+      "scheduled_utc": "2026-11-25T02:00:00",
+      "slot": "C",
+      "media_branch": "reel/w2-multiple-expansion",
+      "video": "w2-multiple-expansion.mp4",
+      "cover": "w2-multiple-expansion.jpg",
+      "master": "scored",
+      "caption": "The company sold for 25% more than they paid. The owners made 50%. How, when EBITDA never moved?\n\nA buyer pays 8x EBITDA of $10, so $80. They borrow $40 and put in $40 of their own.\n\nFive years go by. EBITDA's still $10 and they haven't paid back a cent of the debt, but the next buyer is willing to pay 10x, so it sells for $100.\n\nThe lender gets its $40. The owners get the other $60.\n\nYou put in $40 and walk away with $60, up 50%, because the whole $20 rise lands with you and the debt doesn't grow.\n\nThat's multiple expansion. With half the price in debt, your gain is twice the company's.\n\nYour turn: same deal, but it sells at 7x. What did the owners make? Tell me in the comments.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nRound numbers, our own example. No fees, no tax.\n\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #privateequity #lbo #ibinterview",
+      "first_comment": "Bonus: same 8x buy and 10x sale, but no debt at all. What do the owners make?",
+      "ai_label": true,
+      "published_id": "18129953098907861",
+      "published_at_utc": "2026-11-25T02:05:23.511779+00:00",
+      "first_comment_id": "18118783016158249"
+    },
+    {
+      "id": "n2-19-merger-model",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-11-25T13:00:00",
+      "caption": "\"Walk me through a merger model.\" 5 steps, in order, and the follow-ups get easier.\n\n1. Price: the target's share price plus a premium, times its diluted shares.\n2. Funding: cash, new debt or new stock. Each has a cost: interest you give up, interest you pay, or more shares.\n3. Combine: buyer net income plus target net income, plus synergies, less funding costs and new D&A from write-ups. All after tax.\n4. New share count.\n5. Pro forma EPS against the buyer's standalone EPS. Up is accretive, down is dilutive.\n\nThen say what it means for value, not just EPS.\n\nSave it for the M&A round.\n\n#investmentbanking #mergersandacquisitions #ibinterview #mergermodel",
+      "published_id": "18578362507079865",
+      "published_at_utc": "2026-11-25T13:06:22.350051+00:00",
+      "images": [
+        "n2-19-merger-model-01.jpg",
+        "n2-19-merger-model-02.jpg",
+        "n2-19-merger-model-03.jpg",
+        "n2-19-merger-model-04.jpg",
+        "n2-19-merger-model-05.jpg",
+        "n2-19-merger-model-06.jpg",
+        "n2-19-merger-model-07.jpg",
+        "n2-19-merger-model-08.jpg"
+      ]
+    },
+    {
       "id": "reel-w2-monthly-rate",
       "type": "reel",
       "scheduled_utc": "2026-11-25T17:30:00",
@@ -1934,6 +1450,18 @@
       "published_id": "17892209358688725",
       "published_at_utc": "2026-11-25T17:35:12.708244+00:00",
       "first_comment_id": "18432074698147247"
+    },
+    {
+      "id": "story-2026-11-25",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-25T23:00:00",
+      "images": [
+        "story-2026-11-25.jpg"
+      ],
+      "caption": "",
+      "published_id": "18351830263254582",
+      "published_at_utc": "2026-11-25T23:05:48.981074+00:00"
     },
     {
       "id": "reel-w2-dividend-myth",
@@ -1968,6 +1496,24 @@
       "first_comment_id": "18027414116922989"
     },
     {
+      "id": "n3-01-writedown",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-11-26T13:00:00",
+      "caption": "Inventory gets written down by $10. It walks exactly like depreciation, right up until they ask about tax.\n\nAssume it's deductible. Pre-tax income falls $10, tax falls $2.50 at a 25% rate, and net income falls $7.50. On the cash flow statement you add the 10 back. No cash left. Cash is up $2.50.\n\nBalance sheet: inventory -10, cash +2.5, retained earnings -7.5. Done.\n\nHere's the follow-up that catches people, though: what if the tax rules only let you take the deduction later, when the stock is actually sold?\n\nThen you haven't saved any tax yet. Cash doesn't move at all, and that $2.50 sits in a deferred tax asset.\n\nSave it next to your depreciation walk.\n\n#investmentbanking #ibinterview #accounting #threestatements",
+      "published_id": "18105611471386006",
+      "published_at_utc": "2026-11-26T13:05:32.977015+00:00",
+      "images": [
+        "n3-01-writedown-01.jpg",
+        "n3-01-writedown-02.jpg",
+        "n3-01-writedown-03.jpg",
+        "n3-01-writedown-04.jpg",
+        "n3-01-writedown-05.jpg",
+        "n3-01-writedown-06.jpg",
+        "n3-01-writedown-07.jpg",
+        "n3-01-writedown-08.jpg"
+      ]
+    },
+    {
       "id": "reel-w2-deferred-revenue",
       "type": "reel",
       "scheduled_utc": "2026-11-26T17:30:00",
@@ -1982,6 +1528,18 @@
       "published_id": "17916173661575136",
       "published_at_utc": "2026-11-26T17:35:49.684245+00:00",
       "first_comment_id": "18116127755129020"
+    },
+    {
+      "id": "story-2026-11-26",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-26T23:00:00",
+      "images": [
+        "story-2026-11-26.jpg"
+      ],
+      "caption": "",
+      "published_id": "17875241394648076",
+      "published_at_utc": "2026-11-26T23:05:27.902368+00:00"
     },
     {
       "id": "reel-w2-new-shares-myth",
@@ -2014,6 +1572,36 @@
       "published_id": "18345994471279239",
       "published_at_utc": "2026-11-27T02:05:50.556809+00:00",
       "first_comment_id": "17966955876253837"
+    },
+    {
+      "id": "n3-04-capitalise",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-11-27T13:00:00",
+      "caption": "You spend $100. Capitalise it or expense it? Same cash out the door, very different-looking numbers.\n\nTake it pre-tax, year 1, with a 5-year life.\n\nExpense it and EBITDA drops 100. So does operating cash flow.\n\nCapitalise it and EBITDA doesn't move. You book 20 of depreciation, add it back, and operating cash flow ends at 0, while the $100 shows up in investing as capex.\n\nThat's why analysts always check the policy. It flatters EBITDA.\n\nFree cash flow (CFO - capex) is -100 either way. If 2 companies treat it differently, you'd compare FCF, not EBITDA.\n\n#investmentbanking #ibinterview #accounting #EBITDA",
+      "published_id": "18032547035919310",
+      "published_at_utc": "2026-11-27T13:05:58.948265+00:00",
+      "images": [
+        "n3-04-capitalise-01.jpg",
+        "n3-04-capitalise-02.jpg",
+        "n3-04-capitalise-03.jpg",
+        "n3-04-capitalise-04.jpg",
+        "n3-04-capitalise-05.jpg",
+        "n3-04-capitalise-06.jpg",
+        "n3-04-capitalise-07.jpg",
+        "n3-04-capitalise-08.jpg"
+      ]
+    },
+    {
+      "id": "story-2026-11-27",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-27T23:00:00",
+      "images": [
+        "story-2026-11-27.jpg"
+      ],
+      "caption": "",
+      "published_id": "18112863650182934",
+      "published_at_utc": "2026-11-27T23:05:52.396980+00:00"
     },
     {
       "id": "reel-w3-depreciation-cash",
@@ -2050,6 +1638,36 @@
       ],
       "published_at_utc": "2026-11-27T23:05:34.555517+00:00",
       "first_comment_id": "18087322895334552"
+    },
+    {
+      "id": "n3-07-no-profit",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-11-28T13:00:00",
+      "caption": "How do you value a company that loses money? P/E is a price divided by a loss. It means nothing.\n\nSo you move up the income statement: EV/EBITDA if EBITDA's positive, EV/Revenue if it isn't.\n\nIf it's expected to turn a profit in 2 or 3 years, use forward numbers.\n\nStretch the DCF too.\n\nA 5-year forecast that ends while the company's still losing money won't tell you much, so you keep forecasting until margins settle and only then do the terminal value.\n\nAnd check the funding. If it's burning cash it may need to raise more, which dilutes today's owners.\n\n#investmentbanking #ibinterview #valuation #DCF",
+      "published_id": "18477815803138763",
+      "published_at_utc": "2026-11-28T13:04:50.708297+00:00",
+      "images": [
+        "n3-07-no-profit-01.jpg",
+        "n3-07-no-profit-02.jpg",
+        "n3-07-no-profit-03.jpg",
+        "n3-07-no-profit-04.jpg",
+        "n3-07-no-profit-05.jpg",
+        "n3-07-no-profit-06.jpg",
+        "n3-07-no-profit-07.jpg",
+        "n3-07-no-profit-08.jpg"
+      ]
+    },
+    {
+      "id": "story-2026-11-28",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-28T23:00:00",
+      "images": [
+        "story-2026-11-28.jpg"
+      ],
+      "caption": "",
+      "published_id": "18118816460034299",
+      "published_at_utc": "2026-11-28T23:05:15.295249+00:00"
     },
     {
       "id": "reel-w3-down-up",
@@ -2109,6 +1727,24 @@
       "first_comment_id": "17920841865261910"
     },
     {
+      "id": "n3-10-asset-stock",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-11-29T13:00:00",
+      "caption": "Asset deal or stock deal. Same company, same price, very different tax bill.\n\nIn a stock deal you're buying the whole entity, and every liability comes with it. Lawsuits too. The tax basis just carries over.\n\nIn an asset deal you pick what you take, and the tax basis steps up to the price you paid. Pay $500 for assets with a $200 tax basis and you've got $300 more to depreciate for tax, so you pay less cash tax for years.\n\nSo buyers usually want assets. At a 25% tax rate, that extra $300 of deductions is worth up to $75 in tax saved over the years it's written off.\n\nSellers usually want stock. In the US, a C-corp that sells its assets can get taxed twice: once on the gain, again when the cash goes out to shareholders.\n\nSave it for your M&A round.\n\n#investmentbanking #ibinterview #mergersandacquisitions #tax",
+      "published_id": "18114569714216517",
+      "published_at_utc": "2026-11-29T13:05:09.803709+00:00",
+      "images": [
+        "n3-10-asset-stock-01.jpg",
+        "n3-10-asset-stock-02.jpg",
+        "n3-10-asset-stock-03.jpg",
+        "n3-10-asset-stock-04.jpg",
+        "n3-10-asset-stock-05.jpg",
+        "n3-10-asset-stock-06.jpg",
+        "n3-10-asset-stock-07.jpg",
+        "n3-10-asset-stock-08.jpg"
+      ]
+    },
+    {
       "id": "reel-w3-real-return",
       "type": "reel",
       "scheduled_utc": "2026-11-29T17:30:00",
@@ -2128,6 +1764,18 @@
       },
       "published_at_utc": "2026-11-29T17:35:12.544233+00:00",
       "first_comment_id": "17914634640304462"
+    },
+    {
+      "id": "story-2026-11-29",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-29T23:00:00",
+      "images": [
+        "story-2026-11-29.jpg"
+      ],
+      "caption": "",
+      "published_id": "18666029941020305",
+      "published_at_utc": "2026-11-29T23:05:25.809354+00:00"
     },
     {
       "id": "reel-w3-price-up",
@@ -2152,6 +1800,25 @@
       "first_comment_id": "18124353745959892"
     },
     {
+      "id": "n2-11-cost-of-debt",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-11-30T13:00:00",
+      "caption": "What's the cost of debt in WACC? If you said the coupon, that's usually wrong.\n\nThe coupon was set when the bond was issued. WACC needs what lenders want today.\n\nA 5% bond trading at 90 has a current yield of 5.6%, and its yield to maturity is higher still, because it's repaid at 100.\n\nThen take tax off. Interest is deductible, so a 6% pre-tax cost at 25% tax is 4.5%.\n\nNo traded bonds? Use yields on debt with a similar credit rating, or add a spread to the risk-free rate.\n\nAnd skip interest expense over book debt. That's history, not the market.\n\nSave it for your WACC questions.\n\n#investmentbanking #wacc #valuation #ibinterview",
+      "published_id": "18109181429344527",
+      "published_at_utc": "2026-11-30T13:05:52.723588+00:00",
+      "images": [
+        "n2-11-cost-of-debt-01.jpg",
+        "n2-11-cost-of-debt-02.jpg",
+        "n2-11-cost-of-debt-03.jpg",
+        "n2-11-cost-of-debt-04.jpg",
+        "n2-11-cost-of-debt-05.jpg",
+        "n2-11-cost-of-debt-06.jpg",
+        "n2-11-cost-of-debt-07.jpg",
+        "n2-11-cost-of-debt-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-22T17:30:00"
+    },
+    {
       "id": "reel-w3-stacked-discount",
       "type": "reel",
       "scheduled_utc": "2026-11-30T17:30:00",
@@ -2173,6 +1840,18 @@
       "first_comment_id": "17956969587292365"
     },
     {
+      "id": "story-2026-11-30",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-11-30T23:00:00",
+      "images": [
+        "story-2026-11-30.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
       "id": "reel-w3-ipo-pop",
       "type": "reel",
       "scheduled_utc": "2026-11-30T23:00:00",
@@ -2190,6 +1869,411 @@
         "credit": "Music: Paper Wealth by ChestnutMusicStudios (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       }
+    },
+    {
+      "id": "n2-12-deal-discussion",
+      "series": "Recruiting Playbook",
+      "scheduled_utc": "2026-12-01T13:00:00",
+      "caption": "\"Tell me about a deal you've followed.\" Most candidates recite the headline. Interviewers want your view.\n\nPick 1 deal you can talk about for 10 minutes, ideally in the group you're interviewing for.\n\nKnow the buyer, the target, the price and how it was paid, from the announcement or the filing.\n\nExplain why the buyer wanted it, why the seller sold, and why now. Most people only cover the buyer.\n\nHave the multiple paid and how it compares with peers.\n\nThen say whether it's a good deal and name the biggest risk.\n\nWhich deal would you use?\n\n#investmentbanking #ibrecruiting #mergersandacquisitions #superday",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n2-12-deal-discussion-01.jpg",
+        "n2-12-deal-discussion-02.jpg",
+        "n2-12-deal-discussion-03.jpg",
+        "n2-12-deal-discussion-04.jpg",
+        "n2-12-deal-discussion-05.jpg",
+        "n2-12-deal-discussion-06.jpg",
+        "n2-12-deal-discussion-07.jpg",
+        "n2-12-deal-discussion-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-22T22:30:00"
+    },
+    {
+      "id": "story-2026-12-01",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-01T23:00:00",
+      "images": [
+        "story-2026-12-01.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n2-14-sotp",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-02T13:00:00",
+      "caption": "How do you value a company with 2 very different businesses? You don't use 1 multiple.\n\nYou do a sum of the parts, valuing each division against its own peers.\n\nDivision A: EBITDA of 50 at 8 times is 400. Division B: EBITDA of 30 at 12 times is 360. That's an enterprise value of 760.\n\nDebt and cash usually sit at group level, so you take net debt of 200 off once, at the end. Equity value: 560.\n\nHead office costs don't belong to either division. Value them and subtract them.\n\nIf the market values the group below the sum, that's the conglomerate discount, and it's why spin-offs happen.\n\nSave it for your valuation prep.\n\n#investmentbanking #valuation #ibinterview #mergersandacquisitions",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n2-14-sotp-01.jpg",
+        "n2-14-sotp-02.jpg",
+        "n2-14-sotp-03.jpg",
+        "n2-14-sotp-04.jpg",
+        "n2-14-sotp-05.jpg",
+        "n2-14-sotp-06.jpg",
+        "n2-14-sotp-07.jpg",
+        "n2-14-sotp-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-23T17:30:00"
+    },
+    {
+      "id": "story-2026-12-02",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-02T23:00:00",
+      "images": [
+        "story-2026-12-02.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n2-15-bank-valuation",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-03T13:00:00",
+      "caption": "Why can't you value a bank on EV / EBITDA? Because for a bank, debt isn't financing. It's inventory.\n\nDeposits and borrowing are what it lends out, and interest is its cost of sales. You can't split operations from financing, so EV and EBITDA stop meaning anything.\n\nUse equity multiples.\n\nP/E, price to book, price to tangible book. If you want the intrinsic version, it's a dividend discount model.\n\nP/B comes down to ROE against the cost of equity: P/B = (ROE - g) / (COE - g). Plug in an ROE of 12%, a cost of equity of 10% and 4% growth and you get about 1.33.\n\nROE equal to COE? P/B is 1.0.\n\nSave it if FIG is on your list.\n\n#investmentbanking #fig #banking #valuation",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n2-15-bank-valuation-01.jpg",
+        "n2-15-bank-valuation-02.jpg",
+        "n2-15-bank-valuation-03.jpg",
+        "n2-15-bank-valuation-04.jpg",
+        "n2-15-bank-valuation-05.jpg",
+        "n2-15-bank-valuation-06.jpg",
+        "n2-15-bank-valuation-07.jpg",
+        "n2-15-bank-valuation-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-23T22:30:00"
+    },
+    {
+      "id": "story-2026-12-03",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-03T23:00:00",
+      "images": [
+        "story-2026-12-03.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n2-17-nols",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-04T13:00:00",
+      "caption": "Why would a buyer pay for a target's past losses? Because they can cut future tax.\n\nNet operating losses offset taxable income later. 100 of NOLs at a 25% rate is worth up to 25 of tax saved.\n\nUp to. The company has to earn taxable income to use them, so value them year by year and discount what's saved.\n\nIn the US, federal losses from 2018 on don't expire, but each year they can offset at most 80% of taxable income.\n\nAfter an acquisition, Section 382 caps how much can be used each year: the old company's value times a long-term tax-exempt rate.\n\nSave it for your M&A prep.\n\n#investmentbanking #mergersandacquisitions #tax #ibinterview",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n2-17-nols-01.jpg",
+        "n2-17-nols-02.jpg",
+        "n2-17-nols-03.jpg",
+        "n2-17-nols-04.jpg",
+        "n2-17-nols-05.jpg",
+        "n2-17-nols-06.jpg",
+        "n2-17-nols-07.jpg",
+        "n2-17-nols-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-24T17:30:00"
+    },
+    {
+      "id": "story-2026-12-04",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-04T23:00:00",
+      "images": [
+        "story-2026-12-04.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n2-18-cold-email",
+      "series": "Recruiting Playbook",
+      "scheduled_utc": "2026-12-05T13:00:00",
+      "caption": "Bankers read cold emails on their phones between calls. Write for that.\n\nSubject line: a real connection plus the ask. Your shared university gets it opened. \"Quick question\" doesn't.\n\nBody: 4 sentences. Who you are, why them specifically, 1 ask for a 15 minute call, and when you're free.\n\nKeep the ask small. A short call is an easy yes. A referral comes later, after a real conversation.\n\nNo reply in a week? 1 short nudge in the same thread. Then move on.\n\nWhat's the subject line you'd use?\n\n#investmentbanking #ibrecruiting #networking #finance",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n2-18-cold-email-01.jpg",
+        "n2-18-cold-email-02.jpg",
+        "n2-18-cold-email-03.jpg",
+        "n2-18-cold-email-04.jpg",
+        "n2-18-cold-email-05.jpg",
+        "n2-18-cold-email-06.jpg",
+        "n2-18-cold-email-07.jpg",
+        "n2-18-cold-email-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-24T22:30:00"
+    },
+    {
+      "id": "story-2026-12-05",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-05T23:00:00",
+      "images": [
+        "story-2026-12-05.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n2-20-covenants",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-06T13:00:00",
+      "caption": "Maintenance or incurrence covenant? It's about when the test runs.\n\nMaintenance covenants get tested every period, often every 3 months. Say the limit is 4 times debt / EBITDA, with 350 of debt. EBITDA falls from 100 to 75, use goes from 3.5 to about 4.7 times, and you've breached it without doing a thing. You'll see these in bank loans.\n\nIncurrence covenants only run when you want to act, like raising more debt or paying a dividend. They're common in high-yield bonds.\n\nA breach usually ends in a waiver or an amendment, for a fee or a higher rate. Not bankruptcy.\n\nCovenant-lite loans drop the maintenance tests and keep the incurrence ones.\n\nSave it for LevFin interviews.\n\n#investmentbanking #leveragedfinance #credit #ibinterview",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n2-20-covenants-01.jpg",
+        "n2-20-covenants-02.jpg",
+        "n2-20-covenants-03.jpg",
+        "n2-20-covenants-04.jpg",
+        "n2-20-covenants-05.jpg",
+        "n2-20-covenants-06.jpg",
+        "n2-20-covenants-07.jpg",
+        "n2-20-covenants-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-25T17:30:00"
+    },
+    {
+      "id": "story-2026-12-06",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-06T23:00:00",
+      "images": [
+        "story-2026-12-06.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n2-21-thank-you",
+      "series": "Recruiting Playbook",
+      "scheduled_utc": "2026-12-07T13:00:00",
+      "caption": "Your interview thank-you note is the last thing they read from you. Most are generic.\n\nSend it the same day, within 24 hours, by email.\n\n1 note per interviewer. A group email reads like a template.\n\n3 sentences: thanks for their time, 1 specific thing you discussed, and why it confirmed your interest. Leave the full pitch out.\n\nThen check the name and the bank twice. A wrong bank name from your last template undoes a good interview.\n\nSave it for after your next superday.\n\n#investmentbanking #ibrecruiting #superday #interviewtips",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n2-21-thank-you-01.jpg",
+        "n2-21-thank-you-02.jpg",
+        "n2-21-thank-you-03.jpg",
+        "n2-21-thank-you-04.jpg",
+        "n2-21-thank-you-05.jpg",
+        "n2-21-thank-you-06.jpg",
+        "n2-21-thank-you-07.jpg",
+        "n2-21-thank-you-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-25T22:30:00"
+    },
+    {
+      "id": "story-2026-12-07",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-07T23:00:00",
+      "images": [
+        "story-2026-12-07.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n3-02-asset-sale",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-08T13:00:00",
+      "caption": "You sell equipment with a book value of $50 for $60. The trap here is counting the cash twice.\n\nThe $10 gain is profit. At 25% tax, net income rises $7.50.\n\nOn the cash flow statement you take the gain back out of operations, because it isn't operating cash. Operations ends at -2.5, which is just the tax you paid. The full $60 goes into investing. Cash is up $57.50.\n\nBalance sheet: cash +57.5, PP&E -50 (book value, not the price), retained earnings +7.5. Balances.\n\nSave it for your accounting round.\n\n#investmentbanking #ibinterview #accounting #cashflow",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-02-asset-sale-01.jpg",
+        "n3-02-asset-sale-02.jpg",
+        "n3-02-asset-sale-03.jpg",
+        "n3-02-asset-sale-04.jpg",
+        "n3-02-asset-sale-05.jpg",
+        "n3-02-asset-sale-06.jpg",
+        "n3-02-asset-sale-07.jpg",
+        "n3-02-asset-sale-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-26T17:30:00"
+    },
+    {
+      "id": "story-2026-12-08",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-08T23:00:00",
+      "images": [
+        "story-2026-12-08.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n3-03-teamwork",
+      "series": "Recruiting Playbook",
+      "scheduled_utc": "2026-12-09T13:00:00",
+      "caption": "\"Tell me about a time you worked in a team.\" Say \"we\" the whole way through and they learn nothing about you.\n\nPick a team with real stakes. A deadline that could actually be missed, a client or a professor who'd notice.\n\nThen it's \"I\" for your part. The goal, your role, what you did. Keep \"we\" for the outcome.\n\nPut the friction in.\n\nA missed handoff, a disagreement on the approach, someone falling 2 days behind, and how you dealt with it without turning anyone into the villain. Finish on what happened and 1 thing you'd repeat.\n\nDeal teams are small. They're picturing you on theirs.\n\n#investmentbanking #ibrecruiting #superday #behavioralinterview",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-03-teamwork-01.jpg",
+        "n3-03-teamwork-02.jpg",
+        "n3-03-teamwork-03.jpg",
+        "n3-03-teamwork-04.jpg",
+        "n3-03-teamwork-05.jpg",
+        "n3-03-teamwork-06.jpg",
+        "n3-03-teamwork-07.jpg",
+        "n3-03-teamwork-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-26T22:30:00"
+    },
+    {
+      "id": "story-2026-12-09",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-09T23:00:00",
+      "images": [
+        "story-2026-12-09.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n3-05-convertible",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-10T13:00:00",
+      "caption": "A $100 convertible bond converts into 5 shares. Is it debt or equity?\n\nEither one. Never both.\n\nConversion price: $100 / 5 = $20. Share at $25? It's in the money, so add the 5 shares to the diluted count and take the bond out of debt. Share at $15? Nobody converts, so it stays as $100 of debt in the EV bridge.\n\nFor diluted EPS it's the if-converted method. Add the shares, and add back the after-tax interest too, because a converted bond stops paying it.\n\nCounting it as shares and as debt is the mistake they're listening for.\n\n#investmentbanking #ibinterview #valuation #convertiblebonds",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-05-convertible-01.jpg",
+        "n3-05-convertible-02.jpg",
+        "n3-05-convertible-03.jpg",
+        "n3-05-convertible-04.jpg",
+        "n3-05-convertible-05.jpg",
+        "n3-05-convertible-06.jpg",
+        "n3-05-convertible-07.jpg",
+        "n3-05-convertible-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-27T17:30:00"
+    },
+    {
+      "id": "story-2026-12-10",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-10T23:00:00",
+      "images": [
+        "story-2026-12-10.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "n3-06-five-years",
+      "series": "Recruiting Playbook",
+      "scheduled_utc": "2026-12-11T13:00:00",
+      "caption": "\"Where do you see yourself in 5 years?\" Say \"private equity\" and they hear that you're leaving in 2.\n\nThey're checking 1 thing.\n\nWill you stay long enough, and work hard enough, to be worth the time it takes to train you? So start with the analyst years: learning the modelling, getting on live deals, being trusted with a bit more each quarter.\n\nThen talk skills, not titles. Judgement on deals beats \"MD by 30.\"\n\nKeep it to 3 sentences. It's a quick check, not a life plan.\n\nWhat would you say if they asked you tomorrow?\n\n#investmentbanking #ibrecruiting #superday #interviewprep",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-06-five-years-01.jpg",
+        "n3-06-five-years-02.jpg",
+        "n3-06-five-years-03.jpg",
+        "n3-06-five-years-04.jpg",
+        "n3-06-five-years-05.jpg",
+        "n3-06-five-years-06.jpg",
+        "n3-06-five-years-07.jpg",
+        "n3-06-five-years-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-27T22:30:00"
+    },
+    {
+      "id": "n3-08-lbo-candidate",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-12T13:00:00",
+      "caption": "What makes a good LBO candidate? Every answer comes back to 1 thing: can it pay down the debt?\n\nStable, predictable cash flow. Lenders lend against cash they can count on, so a cyclical business with lumpy years is a risk.\n\nLow capex. Picture 2 companies with $100 of EBITDA, one spending $10 on capex and one spending $60. The first has $90 to put towards the debt. The second has $40.\n\nThen room to improve, because hoping the exit multiple goes up isn't a plan: costs to cut, assets to sell, margins to raise.\n\nAnd a clear way out. A strategic buyer, another sponsor, an IPO. You don't have a return until you've sold it.\n\n#investmentbanking #ibinterview #LBO #privateequity",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-08-lbo-candidate-01.jpg",
+        "n3-08-lbo-candidate-02.jpg",
+        "n3-08-lbo-candidate-03.jpg",
+        "n3-08-lbo-candidate-04.jpg",
+        "n3-08-lbo-candidate-05.jpg",
+        "n3-08-lbo-candidate-06.jpg",
+        "n3-08-lbo-candidate-07.jpg",
+        "n3-08-lbo-candidate-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-28T17:30:00"
+    },
+    {
+      "id": "n3-09-why-hire",
+      "series": "Recruiting Playbook",
+      "scheduled_utc": "2026-12-13T13:00:00",
+      "caption": "\"Why should we hire you?\" Everyone dreads it, but it's the easiest question to prepare.\n\n\"Hard-working and detail-oriented\" is what every candidate says. Evidence is what they remember.\n\nPick 3 traits the analyst job actually needs: work ethic for the hours, accuracy for models that have to be right, curiosity to learn fast. Back each with 1 short example from your own experience.\n\nMore than 3 and none of them stick.\n\nClose with 1 line on why this team, right now.\n\nWhich 3 would you pick?\n\n#investmentbanking #ibrecruiting #superday #financecareers",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-09-why-hire-01.jpg",
+        "n3-09-why-hire-02.jpg",
+        "n3-09-why-hire-03.jpg",
+        "n3-09-why-hire-04.jpg",
+        "n3-09-why-hire-05.jpg",
+        "n3-09-why-hire-06.jpg",
+        "n3-09-why-hire-07.jpg",
+        "n3-09-why-hire-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-28T22:30:00"
+    },
+    {
+      "id": "n3-11-cash-or-stock",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-14T13:00:00",
+      "caption": "Should the buyer pay in cash or stock? There's no single right answer. There's a right way to reason, and it takes about 4 steps.\n\n1. Cash makes sense when the buyer has it, or can borrow cheaply, and it's confident in the target. Its own shareholders keep all the upside.\n\n2. Stock makes sense when the buyer's shares look rich, the deal's too big for cash, or there's doubt about the target. The seller becomes an owner and shares the risk. You pay for that in dilution.\n\n3. Ask what the seller wants. Cash is certain. Stock is a slice of what comes next.\n\n4. Weigh the cost first, then who should carry the risk.\n\n#investmentbanking #ibinterview #mergersandacquisitions #dealstructure",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-11-cash-or-stock-01.jpg",
+        "n3-11-cash-or-stock-02.jpg",
+        "n3-11-cash-or-stock-03.jpg",
+        "n3-11-cash-or-stock-04.jpg",
+        "n3-11-cash-or-stock-05.jpg",
+        "n3-11-cash-or-stock-06.jpg",
+        "n3-11-cash-or-stock-07.jpg",
+        "n3-11-cash-or-stock-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-29T17:30:00"
+    },
+    {
+      "id": "n3-12-earnout",
+      "series": "Technical of the Day",
+      "scheduled_utc": "2026-12-15T13:00:00",
+      "caption": "What's an earn-out? Part of the price, paid later, only if the business hits its targets.\n\nIt exists because the 2 sides disagree. The seller believes the forecast. The buyer doubts it. The earn-out pays only if it comes true.\n\nYou tie it to 1 clear metric, like revenue or EBITDA over 2 or 3 years. Vague targets end in disputes.\n\nUnder ASC 805 and IFRS 3 it's contingent consideration, booked at fair value at closing and usually remeasured through profit and loss.\n\nHere's the catch. The seller doesn't run the business anymore, but gets paid on its results, so an earn-out often just delays the argument.\n\n#investmentbanking #ibinterview #mergersandacquisitions #dealstructure",
+      "published_id": null,
+      "published_at_utc": null,
+      "images": [
+        "n3-12-earnout-01.jpg",
+        "n3-12-earnout-02.jpg",
+        "n3-12-earnout-03.jpg",
+        "n3-12-earnout-04.jpg",
+        "n3-12-earnout-05.jpg",
+        "n3-12-earnout-06.jpg",
+        "n3-12-earnout-07.jpg",
+        "n3-12-earnout-08.jpg"
+      ],
+      "moved_from_utc": "2026-11-29T22:30:00"
     }
   ],
   "reel_slots_et": {
