@@ -61,6 +61,7 @@ def words(text):
     # 23 Nov (YouTube #16, Enron): names said right that the recogniser spells another way; British -ised
     t = re.sub(r"\bchuco('s)?\b", r"chewco\1", t)
     t = re.sub(r"\bdynagy\b", "dynegy", t)
+    t = re.sub(r"\bsuper[ -]?day(s)?\b", r"superday\1", t)          # 30 Nov (IPO Reel): "superday" said right, written "Super Day"
     t = re.sub(r"\banderson('s)?\b", r"andersen\1", t)
     t = re.sub(r"\bfasto\b", "fastow", t)
     t = re.sub(r"\bunrealized\b", "unrealised", t)
