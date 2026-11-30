@@ -1142,8 +1142,8 @@
       "series": "Technical of the Day",
       "scheduled_utc": "2026-11-30T13:00:00",
       "caption": "What's the cost of debt in WACC? If you said the coupon, that's usually wrong.\n\nThe coupon was set when the bond was issued. WACC needs what lenders want today.\n\nA 5% bond trading at 90 has a current yield of 5.6%, and its yield to maturity is higher still, because it's repaid at 100.\n\nThen take tax off. Interest is deductible, so a 6% pre-tax cost at 25% tax is 4.5%.\n\nNo traded bonds? Use yields on debt with a similar credit rating, or add a spread to the risk-free rate.\n\nAnd skip interest expense over book debt. That's history, not the market.\n\nSave it for your WACC questions.\n\n#investmentbanking #wacc #valuation #ibinterview",
-      "published_id": null,
-      "published_at_utc": null,
+      "published_id": "18109181429344527",
+      "published_at_utc": "2026-11-30T13:05:52.723588+00:00",
       "images": [
         "n2-11-cost-of-debt-01.jpg",
         "n2-11-cost-of-debt-02.jpg",
