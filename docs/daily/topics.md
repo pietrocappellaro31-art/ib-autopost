@@ -80,6 +80,8 @@ number with no source is cut.
 | 2026-11-29 | Reel (story, full frame) | Real return after tax and inflation: $10,000 at 4%, tax 25% on the interest ($100), keep $300; prices +3% ($10,300); richer by $0; wrong answer 4 - 3 = 1% (pre-tax); close: inflation 4% (poorer); bonus: tax-free account (about 1% richer) |
 | 2026-11-29 | Reel (story, full frame) | Price up 10%, customers down 10%: 100 coffees at $5 = $500; 90 at $5.50 = $495 (-$5); cost $2 a cup: profit 100 x $3 = $300 to 90 x $3.50 = $315 (+$15); close: lose 20% (80 x 3.50 = $280, down); bonus: can lose up to 14 of 100 |
 | 2026-11-30 | YouTube long (what if) | What could you buy with $1 billion: $1 a second lasts 31.7 years (a million: 11.6 days; a trillion: 31,688 years); 2025 median household $87,460 = 11,434 years; 4,043 Ferrari Romas at $247,308 (29% of 13,752 shipped in 2024); about 1/6 of the Commanders' reported $6.05bn; 348 days of Stockton's $1.05bn budget (gone mid June); buy nothing: at an assumed 3/4/5% about $82K/$110K/$137K a day before tax and inflation |
+| 2026-11-30 | Reel (story, full frame) | Stacked discounts on Cyber Monday: $200 coat, 50% off then an extra 20% off: $100, then $20 off, pays $80 (60% off, not 70% and $60); two discounts take a + b - ab; close: 30% then 30% (51% off, not answered); comment bonus: the order does not matter ($80) |
+| 2026-11-30 | Reel (story, full frame) | IPO first-day pop: 10m shares at $20 = $200m to the company (before fees); closes at $30, same shares $300m; $100m ($10 a share) left on the table, to the first buyers; a big pop can mean the shares were priced too low; close: priced at $25 ($50m more, not answered); comment bonus: closes at $15 |
 
 ## Ideas (YouTube long and Shorts)
 
