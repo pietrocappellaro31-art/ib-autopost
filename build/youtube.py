@@ -374,9 +374,59 @@ def visual(show, t0, dur):
                 f'<div style="width:{lw};flex:none">{left}</div><div style="flex:1;display:flex;justify-content:center"><div>{right}</div></div></div>')
     if k == "scene":           # the drawing alone, big, with a heading above
         art = sketch.scene(show["art"], t0 + .1, max(dur * .8, 1.2), **show.get("opts", {}))
+        if SCENE_REACT and show.get("react", True) and show.get("_say"):
+            keys = show.get("key")
+            for key in (keys if isinstance(keys, (list, tuple)) else [keys]):     # a list: one re-act per key word
+                art = scene_react(art, show["_say"], key, t0, dur)
         return ((A(H.escape(show["label"]), "fade", t0, .4, cls="lbl", style="margin-bottom:10px;text-align:center") if show.get("label") else "")
                 + f'<div style="display:flex;justify-content:center;transform:scale(1.05)">{art}</div>')
     raise ValueError(k)
+
+
+# 30 Nov (YouTube #17, the 23 Nov next improvement): a drawn scene used to draw itself on and then only boil and sway
+# while the narration ran, so the quietest windows of #16 were scenes held under a sentence (0.64 to 0.69). Now a
+# scene re-acts on its sentence's key word (show["key"], or the last word with a digit in it, or else the sentence's
+# last long word): the drawing jumps, tilts and settles (a 0.85 s keyframed punch), a red ring bursts behind it, and a
+# tock is heard on the same frame. Off with SCENE_REACT = False or show["react"] = False.
+SCENE_REACT = True
+_STOP = set("there their these those which would could about after before every other never think""".split())
+
+
+def react_key(say, key=None):
+    """(word, character position) of the word a scene re-acts on."""
+    low = say.lower()
+    if key and low.find(key.lower()) >= 0:
+        return key, low.find(key.lower())
+    toks = [(m.group(0), m.start()) for m in re.finditer(r"[A-Za-z0-9$%',.]+", say)]
+    dig = [x for x in toks if re.search(r"[0-9]", x[0])]
+    if dig:
+        return dig[-1]
+    num = ("hundred", "thousand", "million", "billion", "percent")
+    spoken = [x for x in toks if any(n in x[0].lower() for n in num)]
+    if spoken:
+        return spoken[-1]
+    long_ = [x for x in toks if len(x[0].strip(".,'")) >= 5 and x[0].lower().strip(".,") not in _STOP]
+    return (long_ or toks or [("", 0)])[-1]
+
+
+def scene_react(art, say, key, t0, dur):
+    word, pos = react_key(say, key)
+    ta = t0 + dur * (pos / max(len(say), 1))
+    ta = round(min(max(ta, t0 + .8), t0 + max(dur - .3, .8)), 3)       # after the first strokes, before the line ends
+    REACTS.append(ta)
+    # the punch stays inside the drawing's box (scale at most 1.035, lift 8 px) so the layout check stays at 0;
+    # most of the movement is the tilt and the settle
+    kf = [[0, 0, 0, 1, 1, 0], [ta, 0, 0, 1, 1, 0], [ta + .12, 0, -8, 1.035, 1, -2.2], [ta + .32, 0, 3, .975, 1, 1.6],
+          [ta + .55, 0, -3, 1.01, 1, -.6], [ta + .85, 0, 0, 1, 1, 0]]
+    ring = [[0, 0, 0, .5, 0], [ta, 0, 0, .5, 0], [ta + .06, 0, 0, .62, .55], [ta + .75, 0, 0, 1.45, 0]]
+    sketch.SOUND_LOG.append(dict(name="react", t0=t0, events=[("tock", ta + .1, None, {})]))
+    return (f'<div style="position:relative">'
+            f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(ring)}\' style="position:absolute;left:50%;top:50%;'
+            f'width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:10px solid {RED};opacity:0"></div>'
+            f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(kf)}\' style="transform-origin:50% 90%">{art}</div></div>')
+
+
+REACTS = []
 
 
 def synth(ep, voice_name, work=None):
@@ -467,6 +517,7 @@ def scenes(ep, items):
     global TEXT_LIFE
     TEXT_LIFE = ep.get("text_life", True)                 # 18 Nov: the HTML text visuals too (idle)
     IDLE_N[0] = 0
+    REACTS.clear()
     sc, t, chapters, sounds = [], 0.0, [], []
     n_ch = len(ep["chapters"])
     for kind, c, b, a, segs in items:
@@ -518,7 +569,7 @@ def scenes(ep, items):
             action = ep.get("fx", "action") == "action"
             mark = len(sketch.SOUND_LOG)
             if len(shows) == 1:
-                vis = camera(visual(shows[0], .25, dur), cam_for(shows[0]), 0, dur + .75)
+                vis = camera(visual(dict(shows[0], _say=beat["say"]), .25, dur), cam_for(shows[0]), 0, dur + .75)
                 if action:
                     sounds += [(e[0], t + e[1], e[2], e[3]) for d in sketch.SOUND_LOG[mark:] for e in d["events"] if e[1] < dur + .75]
             else:                                   # one visual per sentence, each replacing the last
@@ -528,7 +579,7 @@ def scenes(ep, items):
                     a0 = (s0 + .25) if j else 0.0
                     end = (segs[j + 1][1] + .25) if j + 1 < len(segs) else dur + 2
                     m0 = len(sketch.SOUND_LOG)
-                    inner = camera(visual(shw, .25 + s0 if j else .25, max(s1 - s0, .8)), cam_for(shw), round(a0, 3), round(end - a0, 3))
+                    inner = camera(visual(dict(shw, _say=segs[j][0]), .25 + s0 if j else .25, max(s1 - s0, .8)), cam_for(shw), round(a0, 3), round(end - a0, 3))
                     if action:                      # only what happens while this visual is on screen
                         sounds += [(e[0], t + e[1], e[2], e[3]) for d in sketch.SOUND_LOG[m0:] for e in d["events"]
                                    if a0 - .05 <= e[1] < min(end, dur + .75)]
