@@ -85,6 +85,20 @@ STORIES = {
                    "It's the cash available to lenders and shareholders together, before interest, so it matches WACC, which prices both."),
     "2026-12-03": ("A $100 bond pays a 6% coupon. How much interest does it pay each year?",
                    "$6. The coupon is a percentage of face value: 6% x $100."),
+    "2026-12-04": ("Net income is $40m and there are 20m shares. What's EPS?",
+                   "$2. Earnings per share is net income divided by shares: $40m / 20m."),
+    "2026-12-05": ("Why does an acquisition create goodwill?",
+                   "The buyer pays more than the fair value of the target's identifiable net assets. The excess is booked as goodwill."),
+    "2026-12-06": ("Equity value is $500, debt is $200 and cash is $50. What's enterprise value?",
+                   "$650. Equity value plus debt minus cash: $500 + $200 - $50."),
+    "2026-12-07": ("What's the difference between EBIT and EBITDA?",
+                   "EBITDA adds back depreciation and amortisation. EBIT is after them, so EBIT is lower whenever a company has D&A."),
+    "2026-12-08": ("EBIT is $100 and the tax rate is 25%. What's NOPAT?",
+                   "$75. NOPAT is EBIT times 1 minus the tax rate: $100 x 75%."),
+    "2026-12-09": ("Accounts payable goes up by $15. What happens to cash?",
+                   "Cash from operations rises by $15. The cost was booked, but the supplier hasn't been paid yet."),
+    "2026-12-10": ("What does it mean when a deal is 'accretive'?",
+                   "The buyer's earnings per share go up after the acquisition. If EPS goes down, the deal is dilutive."),
 }
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>{css}
