@@ -1,0 +1,22 @@
+$2.5M today, or $100K a year forever?
+
+Superday question. Most people take forever, because it never stops paying, so it has to be worth more. Nope.
+
+Say your money earns 5% a year. Put the $2.5 million in at 5% and it pays you $125,000 every year, and you never touch the $2.5 million.
+
+That's forever too, and it's $25,000 a year more than the other offer.
+
+Here's the part that surprises people: $100,000 a year forever has a price. It's the payment divided by the rate. $100,000 / 5% = $2 million. So the lump sum wins by $500,000.
+
+Same formula sits inside every terminal value in a DCF, which is why it comes up in interviews.
+
+(Our example: a safe 5% a year forever, paid at the end of each year, no tax or inflation. Not advice.)
+
+Your turn: at 3%, which one wins? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Inspiring Minimal by PenguinMusic (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #finance #dcf
