@@ -82,13 +82,14 @@ number with no source is cut.
 | 2026-11-30 | YouTube long (what if) | What could you buy with $1 billion: $1 a second lasts 31.7 years (a million: 11.6 days; a trillion: 31,688 years); 2025 median household $87,460 = 11,434 years; 4,043 Ferrari Romas at $247,308 (29% of 13,752 shipped in 2024); about 1/6 of the Commanders' reported $6.05bn; 348 days of Stockton's $1.05bn budget (gone mid June); buy nothing: at an assumed 3/4/5% about $82K/$110K/$137K a day before tax and inflation |
 | 2026-11-30 | Reel (story, full frame) | Stacked discounts on Cyber Monday: $200 coat, 50% off then an extra 20% off: $100, then $20 off, pays $80 (60% off, not 70% and $60); two discounts take a + b - ab; close: 30% then 30% (51% off, not answered); comment bonus: the order does not matter ($80) |
 | 2026-11-30 | Reel (story, full frame) | IPO first-day pop: 10m shares at $20 = $200m to the company (before fees); closes at $30, same shares $300m; $100m ($10 a share) left on the table, to the first buyers; a big pop can mean the shares were priced too low; close: priced at $25 ($50m more, not answered); comment bonus: closes at $15 |
+| 2026-12-01 | YouTube long (documentary) | John Law and the Mississippi Bubble: share about 250L in 1718 to 10,000L in Jan 1720 (40x; Velde, Chicago Fed WP 2003-31), Banque Generale May 1716, Company of the West Aug 1717 (500L, paid in billets d'Etat at face value), Royal Bank Dec 1718, Compagnie des Indes 1719, 1.5bn livres of royal debt ordered repaid 31 Aug 1719 at 3%, new shares 550/1,000/5,000, rue Quincampoix 3,600 (26 Aug) and 5,350 (9 Sep 1719), Law minister Jan 1720, bank merged Feb 1720, fixed price 9,000 (5 Mar 1720), notes 2,359m livres (30 June 1720), money stock x2.6, 21 May decree rescinded 27 May, about 2,000 (Sep) and 1,000 (Dec 1720) (Mississippi History Now), about -90%, Law left early Dec 1720, died Venice 1729 poor (Britannica); Velde: overvalued 2 to 5 times at the peak |
 
 ## Ideas (YouTube long and Shorts)
 
 History of finance
 - Tulip mania: what the archives actually show
 - How the first stock exchange worked in Amsterdam
-- John Law and the Mississippi Bubble
+- John Law and the Mississippi Bubble (used: YouTube long #18, 1 Dec 2026)
 - The Medici bank: how a family invented modern banking
 - Why the dollar replaced gold (Bretton Woods to 1971)
 

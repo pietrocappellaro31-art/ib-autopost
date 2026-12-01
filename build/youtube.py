@@ -269,6 +269,8 @@ def visual(show, t0, dur):
         num = A("0", "count", t0 + .2, cd, cls="num", style=f"font-size:220px;line-height:1;color:{RED}",
                 **{"from": show.get("start", 0), "to": v, "dec": dec, "pre": show.get("pre", ""), "suf": show.get("suf", "")})
         lab = A(H.escape(show.get("label", "")), "rise", t0 + .5, .5, style="font-size:48px;font-weight:500;margin-top:24px;opacity:.85")
+        if NUMBER_REACT and show.get("react", True) and show.get("_say"):
+            return number_react(num, lab, show, t0, dur, t0 + .2 + cd)
         return idle(num, t0 + .2 + cd, amp=3.5, rot=.35) + idle(lab, t0 + 1.0, amp=2.0, rot=.1)
     if k == "list":
         n = len(show["items"])
@@ -427,6 +429,31 @@ def scene_react(art, say, key, t0, dur):
 
 
 REACTS = []
+
+
+# 1 Dec (YouTube #18, the 30 Nov next improvement): #17's quietest window (0.72 at 1:07) was a number card that
+# counted to its value in 1.6 s and then only drifted while the narration ran on. Now a number card re-acts on its
+# sentence's key word too (show["key"], else react_key's choice; never before the count lands): the figure re-settles
+# (a quick drop, squash and spring back), a red underline sweeps out under its label and a tock lands on the frame.
+# Off with NUMBER_REACT = False or show["react"] = False.
+NUMBER_REACT = True
+
+
+def number_react(num, lab, show, t0, dur, landed):
+    say = show["_say"]
+    word, pos = react_key(say, show.get("key"))
+    ta = t0 + dur * (pos / max(len(say), 1))
+    ta = round(min(max(ta, landed + .35), t0 + max(dur - .3, .8)), 3)      # after the count lands, before the line ends
+    if ta - landed < .35:                                                 # a sentence too short for a second movement
+        return idle(num, landed, amp=3.5, rot=.35) + idle(lab, t0 + 1.0, amp=2.0, rot=.1)
+    REACTS.append(ta)
+    kf = [[0, 0, 0, 1, 1, 0], [ta, 0, 0, 1, 1, 0], [ta + .1, 0, 6, .965, 1, -1.2], [ta + .28, 0, -7, 1.03, 1, .8],
+          [ta + .5, 0, 2, .995, 1, -.3], [ta + .8, 0, 0, 1, 1, 0]]
+    bar = A("", "growX", ta + .08, .45, style=f"height:9px;width:62%;margin:14px auto 0;border-radius:5px;background:{RED}")
+    sketch.SOUND_LOG.append(dict(name="react", t0=t0, events=[("tock", ta + .08, None, {})]))
+    fig = (f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(kf)}\' style="transform-origin:50% 80%">'
+           f'{idle(num, landed, amp=3.5, rot=.35)}</div>')
+    return fig + idle(lab + bar, t0 + 1.0, amp=2.0, rot=.1)
 
 
 def synth(ep, voice_name, work=None):

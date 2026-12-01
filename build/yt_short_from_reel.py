@@ -199,22 +199,21 @@ def film(slug, mood="story"):
     work = HERE / "out" / slug
     clean = work / f"{slug}-clean.mp4"
     total = float(subprocess_out(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clean)]))
-    first = choose_track(slug, mood)
-    chosen, cover = [first], first["duration_s"] - _secs(first.get("calm_start"))
     lib = ML.load()
     e, v = ML.MOODS[mood]
-    for t in sorted((t for t in lib["tracks"] if ML.mixable(t, "youtube") and t["id"] != first["id"]),
-                    key=lambda t: (t["energy"] - e) ** 2 + (t["valence"] - v) ** 2):
-        if cover >= total:
-            break
-        chosen.append(t)
-        cover += t["duration_s"] - _secs(t.get("calm_start")) - 2.5
+    best = min((t for t in lib["tracks"] if ML.mixable(t, "youtube")),       # a long first track: fewer seams
+               key=lambda t: (t["energy"] - e) ** 2 + (t["valence"] - v) ** 2 + (.3 if t["duration_s"] < .6 * total else 0))
+    first = choose_track(slug, mood, best["id"])
+    lib = ML.load()
+    pieces = film_plan(first, lib, mood, total)
+    chosen = [t for t, _ in pieces]
     missing = [t["file"] for t in chosen if not (AUDIO / t["file"]).exists()]
     if missing:
         raise SystemExit(f"LOAD THESE TRACKS FIRST from the IB Music Library artifact (ib-music-access skill): {missing}")
     lines = [credit_line(t) for t in chosen]
     out = work / f"{slug}-music.mp4"
-    rep = master.library_alternative(clean, [(AUDIO / t["file"], _secs(t.get("calm_start"))) for t in chosen], out=out,
+    print(f"  music plan: " + " then ".join(f"{t['title']} from {st:.0f} s" for t, st in pieces), flush=True)
+    rep = master.library_alternative(clean, [(AUDIO / t["file"], st) for t, st in pieces], out=out,
                                      lufs=-14.0, tp=-1.0, credit="; ".join(lines))
     desc = work / "description.txt"
     if desc.exists():
@@ -226,6 +225,42 @@ def film(slug, mood="story"):
     print(json.dumps(dict(file=str(out), tracks=[t["id"] for t in chosen], credits=lines,
                           checks={k: rep.get(k) for k in ("lufs", "true_peak", "clipped_samples", "wer_music_vs_clean", "voice_over_music_db")}), indent=1))
     return out, lines
+
+
+XF = 2.5      # master.library_alternative's crossfade
+
+
+def film_plan(first, lib, mood, total, most=.6):
+    """1 Dec (YouTube #18, the 30 Nov next improvement): #17 (4:06) chained four tracks from their calm_starts, a
+    crossfade about every 40 s, and was mixed by hand to two. Now: the first track runs from 0:00 when it covers most
+    of the film (at least `most` of it), else from its calm_start; a second track, the nearest in mood among those
+    that cover the rest, comes in with one crossfade. More than two only when no single track covers the rest, and
+    it says so. Returns [(track, start_s), ...]."""
+    import music_library as ML
+    e, v = ML.MOODS[mood]
+    calm = _secs(first.get("calm_start"))
+    start = calm if first["duration_s"] - calm >= total else 0.0     # the calm start only when it still covers it all
+    if first["duration_s"] < most * total:
+        print(f"  {first['title']} covers only {first['duration_s'] / total:.0%} of the film", flush=True)
+    pieces, cover = [(first, start)], first["duration_s"] - start
+    if cover >= total:
+        return pieces
+    rest = total - cover + XF
+    near = sorted((t for t in lib["tracks"] if ML.mixable(t, "youtube") and t["id"] != first["id"]),
+                  key=lambda t: (t["energy"] - e) ** 2 + (t["valence"] - v) ** 2)
+    for t in near:                       # one track that covers the rest: from its calm_start if that is enough, else 0:00
+        c = _secs(t.get("calm_start"))
+        if t["duration_s"] - c >= rest:
+            return pieces + [(t, c)]
+        if t["duration_s"] >= rest:
+            return pieces + [(t, 0.0)]
+    print("  no single track covers the rest of the film: chaining more than two", flush=True)
+    for t in near:
+        if cover >= total:
+            break
+        pieces.append((t, 0.0))
+        cover += t["duration_s"] - XF
+    return pieces
 
 
 def subprocess_out(cmd):
