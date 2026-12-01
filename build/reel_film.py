@@ -580,6 +580,71 @@ def deal_room(seed=17, hero_x=1000, screen=(560, 170, 800, 470)):
     return layers, dict(hero_x=hx, ground=1060, screen=screen, table_y=905)
 
 
+def vault(seed=19, hero_x=1000, screen=(560, 170, 800, 470)):
+    """A bank vault (1 Dec), laid out for a vertical frame like deal_room (same anchors, so an episode can swap sets).
+    Back wall (z .3): brushed steel lined with rows of safe deposit boxes (brass keyholes, a few glinting), and the huge
+    round vault door standing open on the left (bolts, a spoked wheel, the lit inside behind it). Ledger board (z .5):
+    a cream board in a brass frame on the wall (anchors["screen"]: x, y, w, h on the z .5 layer) the episode writes on,
+    two brass lamps glowing over it. Floor (z .6): polished stone tiles. The person stands behind the counting table
+    at hero_x - 330 (actor layer z .8, ground 1060; the table top at y 905 hides the legs). Table (z .86): a steel
+    counting table with a note counter whose display flickers, a stack of bound cash and a brass desk lamp; the episode
+    adds its own money on the table top (anchors["table_y"]). Returns (layers by name: (z, svg), anchors)."""
+    import random
+    rng = random.Random(seed)
+    wall = C.defs() + ('<defs><linearGradient id="vtWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5D6673"/>'
+                       '<stop offset=".5" stop-color="#77808C"/><stop offset="1" stop-color="#535B67"/></linearGradient>'
+                       '<radialGradient id="vtGlow"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".6"/>'
+                       '<stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>'
+                       '<radialGradient id="vtIn"><stop offset="0" stop-color="#FFE9B8"/><stop offset="1" stop-color="#B98A3E"/></radialGradient></defs>')
+    wall += '<rect x="-2600" y="-1600" width="7200" height="4200" fill="url(#vtWall)"/>'
+    # safe deposit boxes: a grid over the whole wall, a few glinting
+    for r in range(-2, 9):
+        for c in range(-14, 26):
+            x, y = c * 150, r * 110
+            wall += f'<rect x="{x + 4}" y="{y + 4}" width="142" height="102" rx="4" fill="#6B7480" stroke="#3E454F" stroke-width="3"/>'
+            wall += f'<circle cx="{x + 120}" cy="{y + 55}" r="7" fill="#C9A24E" stroke="#3E454F" stroke-width="2"/>'
+            if rng.random() < .05:
+                wall += (f'<rect x="{x + 14}" y="{y + 12}" width="40" height="8" rx="4" fill="#FFFFFF" opacity=".5" '
+                         f'data-flick=\'[0.5,0.35,{rng.randint(0, 9)}]\'/>')
+    # the round vault door, open on the left: the lit inside, the thick door edge, bolts and a wheel
+    dx, dy, R = -40, 560, 420
+    wall += f'<circle cx="{dx + 60}" cy="{dy}" r="{R - 30}" fill="url(#vtIn)" stroke="{INK}" stroke-width="6"/>'
+    wall += "".join(f'<rect x="{dx + 60 - 200 + k * 90}" y="{dy - 220 + j * 120}" width="70" height="90" rx="4" fill="#B6914A" stroke="#6A5122" stroke-width="3"/>'
+                    for k in range(5) for j in range(4))
+    wall += (f'<ellipse cx="{dx - 300}" cy="{dy}" rx="150" ry="{R}" fill="#8E97A3" stroke="{INK}" stroke-width="6"/>'
+             f'<ellipse cx="{dx - 290}" cy="{dy}" rx="110" ry="{R - 60}" fill="#A9B1BC" stroke="#4A515C" stroke-width="4"/>')
+    wall += "".join(f'<rect x="{dx - 190}" y="{dy - 330 + k * 66}" width="90" height="26" rx="12" fill="#C9CED6" stroke="{INK}" stroke-width="3"/>' for k in range(11))
+    wall += (f'<g><circle cx="{dx - 300}" cy="{dy}" r="70" fill="none" stroke="#C9A24E" stroke-width="12"/>'
+             + "".join(f'<path d="M{dx - 300},{dy} L{dx - 300 + 70 * np.cos(a):.0f},{dy + 70 * np.sin(a):.0f}" stroke="#C9A24E" stroke-width="10"/>'
+                       for a in np.linspace(0, 2 * np.pi, 6, endpoint=False)) + '</g>')
+    sx, sy, sw_, sh_ = screen
+    board = (_r(sx - 30, sy - 30, sw_ + 60, sh_ + 60, "#B8923E", rx=10, sw=5)
+             + _r(sx - 14, sy - 14, sw_ + 28, sh_ + 28, "#8A6A2A", rx=6, sw=3)
+             + f'<rect x="{sx}" y="{sy}" width="{sw_}" height="{sh_}" fill="#F4EFE6"/>')
+    for lx in (sx + 120, sx + sw_ - 120):
+        board += (f'<ellipse cx="{lx}" cy="{sy + 60}" rx="220" ry="140" fill="url(#vtGlow)" data-flick=\'[0.9,0.06,{rng.randint(0, 9)}]\'/>'
+                  f'<path d="M{lx},{sy - 30} L{lx},{sy - 70} M{lx - 50},{sy - 70} L{lx + 50},{sy - 70}" stroke="#8A6A2A" stroke-width="10" stroke-linecap="round"/>'
+                  f'<path d="M{lx - 46},{sy - 70} L{lx - 30},{sy - 40} L{lx + 30},{sy - 40} L{lx + 46},{sy - 70} Z" fill="#C9A24E" stroke="{INK}" stroke-width="3"/>')
+    floor = ('<rect x="-2600" y="1040" width="7200" height="1600" fill="#8B8478"/>'
+             + "".join(f'<path d="M{-2600 + k * 240},1040 L{-2600 + k * 240 - 340},2660" stroke="#6F695F" stroke-width="3"/>' for k in range(32))
+             + "".join(f'<path d="M-2600,{1040 + k * 90 + k * k * 6} L4600,{1040 + k * 90 + k * k * 6}" stroke="#6F695F" stroke-width="3"/>' for k in range(10))
+             + '<path d="M-2600,1150 L4600,1060" stroke="#FFFFFF" stroke-width="60" opacity=".05"/>')
+    hx = hero_x
+    table = (_r(hx - 900, 905, 1900, 30, "#9AA3AE", rx=6, sw=4) + _r(hx - 880, 935, 1860, 420, "#6E7782", sw=4)
+             + "".join(f'<path d="M{hx - 880 + k * 310},935 L{hx - 880 + k * 310},1355" stroke="#5A626C" stroke-width="3"/>' for k in range(7))
+             # a note counter with a flickering display, right
+             + _r(hx + 300, 800, 220, 105, "#2F343C", rx=12, sw=3) + _r(hx + 330, 770, 160, 40, "#454B55", rx=8, sw=3)
+             + _r(hx + 320, 818, 110, 40, "#10141C", rx=4, sw=2)
+             + f'<text x="{hx + 375}" y="848" font-family="\'Sans\',sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#7BE08F" '
+               f'data-flick=\'[0.95,0.15,4]\'>0100</text>'
+             # a brass desk lamp, far right
+             + f'<path d="M{hx + 640},905 L{hx + 640},800 L{hx + 700},760" stroke="#8A6A2A" stroke-width="10" fill="none" stroke-linecap="round"/>'
+             + f'<path d="M{hx + 670},740 L{hx + 760},760 L{hx + 720},800 Z" fill="#C9A24E" stroke="{INK}" stroke-width="3"/>'
+             + _r(hx + 600, 895, 90, 14, "#8A6A2A", rx=5, sw=2.4))
+    layers = dict(wall=(.3, wall), board=(.5, board), floor=(.6, floor), table=(.86, table))
+    return layers, dict(hero_x=hx, ground=1060, screen=screen, table_y=905, door=(dx - 300, dy))
+
+
 def marker_text(tid, x, y, text, size, color, t0, t1, anchor="start", weight=700, family="Sans"):
     """Text written onto a board or a sheet as if by a marker: inked left to right between t0 and t1 (shot s)."""
     n = len(text)
