@@ -65,6 +65,12 @@ def words(text):
     t = re.sub(r"\banderson('s)?\b", r"andersen\1", t)
     t = re.sub(r"\bfasto\b", "fastow", t)
     t = re.sub(r"\bunrealized\b", "unrealised", t)
+    # 1 Dec (YouTube #18, Mississippi Bubble): French and Belgian names said right, spelled another way by the recogniser
+    t = re.sub(r"\blivre\b", "livres", t)
+    t = re.sub(r"\b(velda|velder|veld)\b", "velde", t)
+    t = re.sub(r"\b(cancampois|cancompois|quincampois|cancampoix|kankampoix)\b", "quincampoix", t)
+    t = re.sub(r"\bfrançois\b", "francois", t)
+    t = re.sub(r"\blouis xiv\b", "louis the fourteenth", t)
     t = re.sub(r"\b(moick|moik|moike|moyk|moyick|moyic|moic|moek|moyek|moyak|moiak)\b", "moic", t)   # 14 Nov: MOIC said MOY-ick; never "mike"
     _o = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
     t = re.sub(r"\b(" + "|".join(_o) + r") point oh (" + "|".join(_o[:10]) + r")\b",    # 15 Nov: "two point oh four" is 2.04

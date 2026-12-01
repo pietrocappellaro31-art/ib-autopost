@@ -1003,6 +1003,13 @@
    "kind": "short",
    "id": "chestnutmusicstudios-04-paper-wealth-602981",
    "mood": "story"
+  },
+  {
+   "date": "2026-12-01",
+   "slug": "yt-018-mississippi-bubble",
+   "kind": "short",
+   "id": "paulyudin-finance-finance-music-632476",
+   "mood": "dramatic"
   }
  ],
  "originals": [
@@ -1557,6 +1564,19 @@
    "style": "orchestral",
    "rights": "ORIGINAL_GENERATED",
    "added": "2026-11-30",
+   "note": ""
+  },
+  {
+   "id": "score-yt-018-mississippi-bubble",
+   "title": "Original score for yt-018-mississippi-bubble",
+   "video": "yt-018-mississippi-bubble",
+   "engine": "score.py + GeneralUser GS v2.0.3 (TinySoundFont)",
+   "mood": "suspense",
+   "bpm": 61,
+   "key": "Bb",
+   "style": "noir_jazz",
+   "rights": "ORIGINAL_GENERATED",
+   "added": "2026-12-01",
    "note": ""
   }
  ]

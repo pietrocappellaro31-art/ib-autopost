@@ -28,6 +28,11 @@ DIR = os.environ.get("KOKORO_DIR", "")
 
 # Words outside misaki's dictionaries, with their phonemes written by hand.
 PHONEMES = {
+    # 1 Dec (YouTube #18, John Law and the Mississippi Bubble)
+    "livres": "lˈivɹə",
+    "quincampoix": "kˈæŋkɑmpwˌɑ",
+    "velde": "vˈɛldə",
+    "francois": "fɹɑnswˈɑ",
     # 30 Nov (YouTube #17, what if: $1 billion)
     "ferrari": "fəɹˈɑːɹi",
     "ferrari's": "fəɹˈɑːɹiz",

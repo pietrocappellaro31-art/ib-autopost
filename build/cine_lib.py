@@ -269,7 +269,7 @@ def _sign(x, y, lines, w=230, h=118, color=TEAL, seed=0):
 
 
 def street_1720(w=4400, x0=-1200, sign_a=("JONATHAN'S", "COFFEE HOUSE"), sign_b=("GARRAWAY'S", "COFFEE HOUSE"), seed=4,
-                sign_xa=560, sign_xb=1500, alley_x=180, board_x=1000):
+                sign_xa=560, sign_xb=1500, alley_x=180, board_x=1000, alley="EXCHANGE ALLEY"):
     """Layers for a London street of 1720 (Exchange Alley is the default dressing). Returns (layers, anchors).
     anchors: ground lines and key x positions per depth, for placing actors and aiming the camera."""
     rng = random.Random(seed)
@@ -333,7 +333,7 @@ def street_1720(w=4400, x0=-1200, sign_a=("JONATHAN'S", "COFFEE HOUSE"), sign_b=
     fronts += _sign(sign_xb - 140, 545, sign_b, color=RED, seed=2.4)
     anchors["signs"] = dict(a=sign_xa, b=sign_xb)
     fronts += (_r(alley_x - 75, 650, 150, 48, "#F4ECDD", rx=4, sw=2.4)
-               + _t(alley_x, 682, "EXCHANGE ALLEY", 15, weight=600, family="Sans", extra='letter-spacing="1"'))
+               + _t(alley_x, 682, alley, 15, weight=600, family="Sans", extra='letter-spacing="1"'))
     fronts += _r(board_x - 85, 700, 170, 130, "#6B4A32", rx=4)
     for j in range(4):
         bx, by = board_x - 73 + (j % 2) * 78, 712 + (j // 2) * 58
