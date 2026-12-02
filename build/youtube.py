@@ -132,15 +132,31 @@ def badge(name, size=360, color=INK, ring=RED, at=0.0):
              + icon(name, int(size * .58), color, at + .25) + "</div>", "pop", round(at, 3), .5)
 
 
-def words_kara(text, start, dur, hl=(), size=72, serif=True, hide=False, color=INK):
+def kara_times(text, dur):
+    """When each word of a words_kara line lights up (seconds after its start): [(word, t), ...]."""
+    ws = text.split()
+    lens = [max(len(re.sub(r"\W", "", w)), 1) + 1 for w in ws]
+    out, acc = [], 0
+    for w, n in zip(ws, lens):
+        out.append((w, round(dur * acc / sum(lens), 3)))
+        acc += n
+    return out
+
+
+def words_kara(text, start, dur, hl=(), size=72, serif=True, hide=False, color=INK, mark=None):
+    """mark=(word index, at): that word gets a red underline that sweeps out at scene time `at` (statement_react)."""
     ws = text.split()
     lens = [max(len(re.sub(r"\W", "", w)), 1) + 1 for w in ws]
     acc, spans = 0, []
     hlw = {re.sub(r"\W", "", x).lower() for p in hl for x in p.split()}
-    for w, n in zip(ws, lens):
+    for i, (w, n) in enumerate(zip(ws, lens)):
         t = round(dur * acc / sum(lens), 3)
         acc += n
         c = RED if re.sub(r"\W", "", w).lower() in hlw else ""
+        if mark and i == mark[0]:
+            ul = A("", "growX", round(mark[1], 3), .4, style=f"position:absolute;left:2%;right:6%;bottom:-.06em;height:.09em;border-radius:6px;background:{RED}")
+            spans.append(f'<span class="w" data-t="{t}"' + (f' data-c="{c}"' if c else "") + f' style="display:inline-block;position:relative">{H.escape(H.unescape(w))}{ul}</span>')
+            continue
         spans.append(f'<span class="w" data-t="{t}"' + (f' data-c="{c}"' if c else "") + f' style="display:inline-block">{H.escape(H.unescape(w))}</span>')
     fam = "font-family:'Serif',serif;font-weight:700;letter-spacing:-.02em" if serif else "font-weight:600"
     return A(" ".join(spans), "kara", round(start, 3), dur, style=f"{fam};font-size:{size}px;line-height:1.12;color:{color}",
@@ -259,6 +275,8 @@ def visual(show, t0, dur):
     elif k == "split":
         _snd(("softpop", t0 + .3), ("hit", t0 + dur * .4 + .2), ("softpop", t0 + dur * .45 + .3))
     if k == "statement":
+        if STATEMENT_REACT and show.get("react", True) and show.get("_say") and show.get("hl"):
+            return statement_react(show, t0, dur)
         return idle(words_kara(show["text"], t0, dur * .9, show.get("hl", ()), size=show.get("size", 112)), t0 + min(dur * .9, 2.5), amp=2.2, rot=.12)
     if k == "number":
         v = show["value"]
@@ -456,6 +474,46 @@ def number_react(num, lab, show, t0, dur, landed):
     return fig + idle(lab + bar, t0 + 1.0, amp=2.0, rot=.1)
 
 
+# 2 Dec (YouTube #19, the 1 Dec next improvement): #18's quietest windows were statements held under the narration
+# (a line of big words that lit up and then only bobbed). Now a statement with a highlighted word re-acts on it: when
+# the narration says that word (its place in the sentence; never before the word has lit up on screen), the line
+# re-settles (a drop, squash and spring back, 0.8 s keyframes), a red underline sweeps out under the word, and a tock
+# lands on the frame. If the sentence never says the word, the re-act comes 0.5 s after the line has finished
+# writing, when there is time left for it. Off with STATEMENT_REACT = False or show["react"] = False.
+STATEMENT_REACT = True
+
+
+def statement_react(show, t0, dur):
+    text, say, hl = show["text"], show["_say"], show.get("hl", ())
+    # the line writes itself over 60% of its sentence (not 90%), so a highlighted last word lights up before it is
+    # said and there is room left for the re-act (#19's first render: 0 of 4 statements had room at 90%)
+    size, kd = show.get("size", 112), max(min(dur * .9, 1.0), dur * .6)
+    times = kara_times(text, kd)
+    norm = lambda w: re.sub(r"\W", "", w).lower()
+    hlw = [norm(x) for p in hl for x in p.split()]
+    idx = next((i for i, (w, _) in enumerate(times) if norm(w) in hlw), None)
+    plain = idle(words_kara(text, t0, kd, hl, size=size), t0 + min(kd, 2.5), amp=2.2, rot=.12)
+    if idx is None:
+        return plain
+    lit = t0 + times[idx][1]
+    pos = say.lower().find(norm(times[idx][0]))
+    ta = t0 + dur * (pos / max(len(say), 1)) if pos >= 0 else t0 + kd + .5
+    ta = round(min(max(ta, lit + .45), t0 + max(dur - .3, .8)), 3)      # said, never before it lit, before the line ends
+    if ta - lit < .45:                                           # no room left in the line for a second movement
+        return plain
+    REACTS.append(ta)
+    STATEMENT_REACTS.append(ta)
+    kf = [[0, 0, 0, 1, 1, 0], [ta, 0, 0, 1, 1, 0], [ta + .1, 0, 7, .97, 1, -.9], [ta + .28, 0, -8, 1.025, 1, .6],
+          [ta + .5, 0, 2, .995, 1, -.2], [ta + .8, 0, 0, 1, 1, 0]]
+    sketch.SOUND_LOG.append(dict(name="react", t0=t0, events=[("tock", ta + .08, None, {})]))
+    line = words_kara(text, t0, kd, hl, size=size, mark=(idx, ta + .06))
+    return (f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(kf)}\' style="transform-origin:50% 80%">'
+            f'{idle(line, t0 + min(kd, 2.5), amp=2.2, rot=.12)}</div>')
+
+
+STATEMENT_REACTS = []
+
+
 def synth(ep, voice_name, work=None):
     """11 Nov: every line is cached in work/synth.pkl, keyed on the voice, the speed and the words, so a
     re-render after a visual fix, a timing check before the render, or a one-line script edit only
@@ -545,6 +603,7 @@ def scenes(ep, items):
     TEXT_LIFE = ep.get("text_life", True)                 # 18 Nov: the HTML text visuals too (idle)
     IDLE_N[0] = 0
     REACTS.clear()
+    STATEMENT_REACTS.clear()
     sc, t, chapters, sounds = [], 0.0, [], []
     n_ch = len(ep["chapters"])
     for kind, c, b, a, segs in items:
