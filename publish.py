@@ -38,7 +38,7 @@ DEFAULT_SLOTS_ET = (clock(8, 0), clock(12, 30), clock(17, 30))
 # daily cap and never take a carousel's place. Their video files are not in main's history: each Reel waits on
 # a temporary branch reel/<slug> (the session cannot create releases) and the branch is deleted once posted.
 # 22 Nov 2026 (Pietro): three Reels a day for the week of 22 to 29 Nov (slots A, B, C in posts.json reel_slots_et).
-MAX_REELS_PER_EASTERN_DAY = 2   # 27 Nov (Pietro): "posting only two reels a day", slots A 12:30 and B 18:00 ET
+MAX_REELS_PER_EASTERN_DAY = 1   # 1 Dec (Pietro): "one reel a day with this standard" (the launch-film style), slot B 18:00 ET
 ONE_REEL_FROM = "2026-11-27"     # before this Eastern day the earlier cap of 3 applies (26 Nov's slot C posts)
 # (26 Nov to 27 Nov the cap was 1; from 28 Nov it is 2. A day never posts more than 2.)
 PROBE_HOURS = 6                      # while Meta blocks the app, try once every 6 hours, never more
@@ -460,6 +460,8 @@ def find_due_posts(manifest, now):
     for post in manifest["posts"]:
         if post.get("published_id"):
             continue
+        if manifest.get("carousels_paused") and not is_reel(post) and not post["id"].startswith("story-"):
+            continue                                 # 1 Dec (Pietro): carousels paused for the trial; they stay queued
         if post.get("attempts", 0) >= 3:            # 16 Nov: a post that failed 3 times waits for a person
             print(f"Skipping {post['id']}: failed {post['attempts']} times ({post.get('last_error', '')[:120]})")
             continue
