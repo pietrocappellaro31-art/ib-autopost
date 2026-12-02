@@ -90,3 +90,27 @@ A company's own marketing image (the Apple Tap to Pay screen was left out on 1 D
 
 One Reel a day (publish.py MAX_REELS_PER_EASTERN_DAY = 1, reel_queue.py refuses a second), 18:00 ET. Carousels paused
 for the trial (posts.json "carousels_paused": the queued decks stay, publish.py skips them; Stories continue).
+
+## Retention rules (2 Dec 2026, after the 2 Dec Reel skipped 85% more than usual)
+
+Reference Reel: `build/reell_dcf.py` (3 Dec, DCF in 30 seconds; Pietro: "this one is good"). Every Reel from 4 Dec
+starts from it and must beat it ("the day after tomorrow we want even more quality").
+
+1. Frame 0 is moving footage at full brightness with the hook text already on screen. Never black, never a fade in
+   (start the first clip at -0.05 s; a "life" element is invisible at its own start time). Voice from 0.05 s.
+2. The hook is a challenge or a question with stakes for an IB candidate, said in under 2.5 s, and it opens a loop that
+   only closes at the end (a ticking clock, a counter, an unanswered question, a number to beat).
+3. The music's drop lands on the hook's last word; the track is energetic from frame 0 (no calm intro).
+4. A new shot about every 1.3 s (never more than 2 s), each cut with a different sound (palette 2) and transition.
+5. One drawn graphic that SHOWS the idea (the shrinking bars on 3 Dec); words alone are not an explanation.
+6. 25 to 35 s. Grade light (plate dim 0.1 to 0.3, never the 0.5 of 2 Dec), slams on the spoken word.
+7. Voice HEART (Pietro, 2 Dec). Voice about 6 dB over the music, number-blind word check 0.
+
+### Next improvements to try (in order; log the result in docs/daily/quality-log.md)
+
+- 4 Dec (enterprise value vs equity value, "the house and the mortgage"): open on the SOLD sign / keys footage with the
+  question on screen ("You buy a $500k house with a $400k mortgage. What did you pay?"); the graphic is one house bar
+  split into debt and equity; the loop closes on the answer.
+- Bigger kinetic captions: the spoken word centred and highlighted, not only the small bottom line.
+- A looping ending: the last frame flows back into frame 0 so replays start seamlessly.
+- A pattern interrupt every 3 s (zoom punch, speed ramp or a freeze frame with a sound).
