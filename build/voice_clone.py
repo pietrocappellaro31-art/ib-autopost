@@ -291,7 +291,8 @@ def window_voice(date=None):
 
 # 1 Dec (Pietro, launch-film standard): Reels use ONYX from 2 Dec ("Voice onyx is the best voice"); YouTube keeps the
 # NARRATOR_WINDOWS voice (EMMA to 4 Dec), then YOUTUBE_PICK.
-REEL_WINDOWS = [("2026-12-02", "2099-12-31", "ONYX")]
+# 2 Dec 13:25 (Pietro): today's Reel skipped far more than usual; "use the third last voice we used" -> HEART from 3 Dec
+REEL_WINDOWS = [("2026-12-02", "2026-12-02", "ONYX"), ("2026-12-03", "2099-12-31", "HEART")]
 
 
 def narrator(date=None):
