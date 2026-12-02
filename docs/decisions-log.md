@@ -37,6 +37,13 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Sound design: no repeated whoosh (2 Dec 08:45, Pietro).** On cut 3: "the sound effects are very annoying. It's also
+  the same choo choo, always the same sound. Make it even more entertaining: make a different transition, a different
+  sound". Standing: `cinefx.fx_track2` palette. Objects make their own sound on the word (shells clack, gold rings, notes
+  riffle, a pen scratches, a card swipes, a phone beeps, a register dings, glass pings), words land on soft thuds or
+  stamps, transitions get a different colour each (dark air, a reversed-cymbal swell), one riser into the turn, one boom
+  on the reveal; effects 2 dB lower than cut 3. He approved w4-money-forms with this sound for 11:00 ET on 2 Dec.
+
 - **Launch films are cinematic: footage, transitions on the sound effects, a louder voice (1 Dec 23:12, Pietro).** On
   cut 1 of w4-money-forms: "This is shit! Make it much more cinematic and much better transitions. Also the voice of
   the guy should be a little bit louder. Also, the transitions must align with the sounds effect! ... Build an improved
