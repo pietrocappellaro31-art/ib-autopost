@@ -832,5 +832,19 @@
   "source": "Kokoro am_liam (Apache 2.0), said directly; audition 10 Nov: DNSMOS and word check on 3 lines, speed set for about 2.8 words a second",
   "youtube_trial": 14,
   "rotation": false
+ },
+ "ONYX": {
+  "name": "ONYX: American male, deep and calm (launch-film Reels)",
+  "engine": "kokoro",
+  "kokoro_voice": "am_onyx",
+  "speed": 0.92,
+  "source": "Kokoro am_onyx (Apache 2.0), said directly; picked by Pietro on 1 Dec from four male samples (\"Voice onyx is the best voice\")"
+ },
+ "NICOLE": {
+  "name": "NICOLE: American female, soft and close (nearest stock voice to the 1 Dec reference)",
+  "engine": "kokoro",
+  "kokoro_voice": "af_nicole",
+  "speed": 0.95,
+  "source": "Kokoro af_nicole (Apache 2.0), said directly; ranked first of 15 female stock voices by speaker similarity to the reference narrator (0.877; next af_bella 0.746), 1 Dec"
  }
 }
