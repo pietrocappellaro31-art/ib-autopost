@@ -22,7 +22,7 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
   the museum close; 9:16, 45 to 60 s; small yellow captions; a calm male voice once Pietro picks it). Pictures come from
   Pietro each week (private "IB Picture Library" artifact). Carousels PAUSED for the trial (posts.json
   "carousels_paused"); Stories continue. Daily cycle: 20:38 ET picture request -> 05:49 ET build -> 18:00 ET post.
-  Voice ONYX (final). Topics always IB / finance interview prep, or big finance firms and their internship programmes.
+  Voice HEART from 3 Dec (Pietro, 2 Dec: the ONYX Reel skipped 85% more than usual). Topics always IB / finance interview prep, or big finance firms and their internship programmes.
   Reference Reel: build/reell_money_forms.py. This overrides every older Reel and carousel cadence line below.**
 
 - Narrator HEART: Kokoro v1.0 `af_heart`, speed 0.9, en-us, everywhere. Earlier voices and trials are history.

@@ -37,6 +37,11 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Reel voice HEART again, and a quality reset (2 Dec 13:25, Pietro).** "make sure that tomorrow video is higher
+  quality - today one is very bad and skip rate is 85% higher than our usual videos - also use the third last voice we
+  used." He confirmed the voice: HEART (Kokoro af_heart, 0.9). voice_clone.REEL_WINDOWS: ONYX only on 2 Dec, HEART
+  from 3 Dec. This overrides "ONYX (final)" in CLAUDE.md and the launch-film standard.
+
 - **Sound design: no repeated whoosh (2 Dec 08:45, Pietro).** On cut 3: "the sound effects are very annoying. It's also
   the same choo choo, always the same sound. Make it even more entertaining: make a different transition, a different
   sound". Standing: `cinefx.fx_track2` palette. Objects make their own sound on the word (shells clack, gold rings, notes
