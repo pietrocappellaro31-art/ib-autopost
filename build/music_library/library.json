@@ -1010,9 +1010,9 @@
    "kind": "short",
    "id": "paulyudin-finance-finance-music-632476",
    "mood": "dramatic"
-   },
-   {
-    "date": "2026-12-01",
+  },
+  {
+   "date": "2026-12-01",
    "slug": "w3-perpetuity",
    "kind": "short",
    "id": "penguinmusic-inspiring-minimal-434823",
@@ -1024,6 +1024,13 @@
    "kind": "short",
    "id": "alex-morgan-corporate-business-background-568143",
    "mood": "tense"
+  },
+  {
+   "date": "2026-12-01",
+   "slug": "w4-money-forms",
+   "kind": "short",
+   "id": "whvle-chain-reaction-cinematic-amp-inspiring-205",
+   "mood": "hopeful"
   }
  ],
  "originals": [

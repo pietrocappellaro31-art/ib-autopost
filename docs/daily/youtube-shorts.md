@@ -26,3 +26,4 @@
 | 2026-11-30 | w3-ipo-pop-youtube | IPO at $20. Closes at $30. Did the company win? (made from Reel w3-ipo-pop; library music Paper Wealth by ChestnutMusicStudios (Pixabay), voice 2.7 dB over the music, word check 0) | EMMA | 44.3 s | delivered to Pietro for hand upload |
 | 2026-12-01 | w3-deal-premium-youtube | Deal creates $20M. Buyer's shares fall. Why? (made from Reel w3-deal-premium; library music Corporate Business Background by Alex Morgan (Pixabay), voice 2.7 dB over the music, word check 0) | EMMA | 42.4 s | delivered to Pietro for hand upload |
 | 2026-12-01 | w3-perpetuity-youtube | $2.5M today, or $100K a year forever? (made from Reel w3-perpetuity; library music Inspiring Minimal by PenguinMusic (Pixabay), voice 2.7 dB over the music, word check 0) | EMMA | 43.3 s | delivered to Pietro for hand upload |
+| 2026-12-02 | w4-money-forms | made from the Reel (same file: Chain Reaction by Whvle under the voice) | ONYX | 39.7 s | Pietro uploads by hand |

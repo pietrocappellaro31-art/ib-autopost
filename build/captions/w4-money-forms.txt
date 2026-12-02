@@ -1,0 +1,18 @@
+Every finance interview starts with one idea.
+
+Shells. Gold. Paper. Cheques. Plastic. Phones. Money never stops changing shape, but one rule has held the whole time: a dollar today is worth more than a dollar tomorrow.
+
+Why? Put $100 away at 5% and a year later you have $105. Run it backwards and $105 next year is worth $100 today. That's discounting.
+
+You'll meet it again in every DCF. And in bond prices. And in most valuation questions a superday throws at you.
+
+(Our example: 5% a year, no tax or inflation. Not advice.)
+
+Your turn: at 10%, what is $110 next year worth today? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Chain Reaction by Whvle (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #finance #dcf
