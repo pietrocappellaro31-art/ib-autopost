@@ -446,7 +446,7 @@ PALETTE2 = dict(riffle=riffle, counter=counter, coin=coin, clack=clack, scratch=
 def fx_track2(events, total):
     """events: (kind, peak time, gain[, dict of synth options]). Palette 2 plus riser and shimmer."""
     out = np.zeros(int((total + 3) * SR), np.float32)
-    makers = dict(PALETTE2, riser=riser, shimmer=shimmer)
+    makers = dict(PALETTE2, riser=riser, shimmer=shimmer, tick=tick)
     for i, ev in enumerate(events):
         kind, t, g = ev[:3]
         opts = ev[3] if len(ev) > 3 else {}
