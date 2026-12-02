@@ -37,6 +37,17 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Daily picture cycle, IB relevance, firms and internships (1 Dec, Pietro).** "Make sure this is the standard from now on
+  and set a recurring task that each day at 9pm asks me for the pictures to build the reel the following day at 6am an
+  then autopost it. Update any current schedule and similars." And: "Make sure the content is relevant to the
+  investment Banking and finance Preparation. Potentially we could do videos were we speak about biggest finance
+  companies as well and their intenrhsips program but stay relevant to our nieche." Done: new scheduled task "IB Reel
+  pictures request" (20:38 ET daily); "IG Reel daily" moved to 05:49 ET and rewritten for the launch film; the carousel
+  weekly build, the 08:00 and 12:30 carousel dispatchers and the 21:00 Reel dispatcher switched off; the 18:03
+  dispatcher kept (Story and Reel). Private artifact "IB Picture Library" (slug b88aa1e8-c602-45cb-91dd-943a47c37985)
+  holds his 1 Dec batch (9 pictures, free stock sites per his answer; the Apple Tap to Pay screen left out as Apple's
+  own marketing). First launch-film Reel: build/reell_money_forms.py, queued for 2 Dec 18:00 ET.
+
 - **Reel voice for the launch films (1 Dec, Pietro).** From four male samples: "Voice onyx is the best voice", so
   voice_clone.REEL_WINDOWS sets ONYX (Kokoro am_onyx, 0.92) for Reels from 2 Dec; YouTube keeps EMMA to 4 Dec. He
   then asked to use the reference video's own (female) voice: not copied (a real person's voice); instead the 15 free

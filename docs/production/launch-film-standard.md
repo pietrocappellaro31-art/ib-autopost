@@ -49,18 +49,42 @@ hidden counts and the YouTube Short copy).
 - **Blur**: none on the shots. A soft glow behind the reveal is allowed (it is light, not a blurred background).
 - **Numbers**: every figure worked in the docstring; dates of historical pictures checked; never invent.
 
-## Pictures: the weekly request and the library
+## The daily cycle (Pietro, 1 Dec: "set a recurring task that each day at 9pm asks me for the pictures to build the
+## reel the following day at 6am and then autopost it")
 
-- At the start of each week Pietro is asked for the pictures (or clips) the week's Reels need: the week's topics, then
-  a short list grouped by topic. He sends them in the chat.
-- Allowed sources only: his own photos; free stock (Pexels, Unsplash, Pixabay; record the site or link);
+- **20:38 ET, "IB Reel pictures request"** (scheduled task): picks tomorrow's topic, sends Pietro the numbered picture
+  list, and when he replies in that session stores the pictures in the picture library and writes
+  docs/daily/reel-plan-<date>.md (topic, narration lines, the picture for each beat).
+- **05:49 ET, "IG Reel daily (launch film, 6 am)"**: reads the plan, loads the pictures from the library, builds the Reel
+  from build/reell_money_forms.py (the reference), mixes the library music, queues it for 18:00 ET and delivers it with
+  its YouTube Short copy. No plan or no pictures: it picks a topic and uses earlier library pictures and engine shots.
+- **18:03 ET**: the existing dispatcher posts the Story and the Reel. Carousel tasks are off for the trial.
+
+## Topics (Pietro, 1 Dec: "Make sure the content is relevant to the investment Banking and finance Preparation.
+## Potentially we could do videos where we speak about biggest finance companies as well and their internships program
+## but stay relevant to our niche")
+
+- Every Reel teaches something an IB or finance candidate needs: a technical idea (time value of money, DCF, EV and
+  equity value, leverage, accretion and dilution, the three statements, multiples, LBO returns), or a firm and its
+  internship programme (Goldman Sachs, JPMorgan, Morgan Stanley, Evercore, Lazard, Blackstone, KKR and similar).
+- Firm Reels: facts only from the firm's own careers pages, annual reports or filings opened in the run (programme names,
+  timing, locations, what interns do); no rankings, salaries or acceptance rates without a primary source; no logos
+  (name the firm in text; pictures of the city or a generic office). Never say or imply anyone at the page works there.
+
+## Pictures: the library
+- Allowed sources only: his own photos; free stock (Pexels, Unsplash, Pixabay; record the site or link), full-size downloads (at least 1080 px wide: the 1 Dec
+  batch had 365 to 540 px pictures that had to be enlarged 3 to 4 times);
   public-domain archives (Library of Congress, Wikimedia Commons public-domain items). Never screenshots of films,
   news sites, search results or other creators' videos. A picture with a recognisable private person is used only if
   it comes from a stock site with a model release or Pietro took it with consent.
-- Storage: the private artifact "IB Picture Library" (like the music library): files plus pictures.json (file, what
+- Storage: the private artifact "IB Picture Library" (slug b88aa1e8-c602-45cb-91dd-943a47c37985, like the music library): files plus pictures.json (file, what
   it shows, source, licence, orientation, tags, used dates). This repository is public: pictures never go in it.
   Daily runs read the library with read_file and save what they need under build/pictures/ (gitignored).
 - Rights record per Reel lists every picture with its source.
+
+## Never
+
+A company's own marketing image (the Apple Tap to Pay screen was left out on 1 Dec), a logo, a screenshot, a news photo.
 
 ## Cadence
 
