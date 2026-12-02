@@ -37,6 +37,19 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **The launch film is the Reel standard; one Reel a day; carousels paused; pictures from Pietro each week (1 Dec,
+  Pietro).** He sent two reference videos and said of the second (an Apple-style launch film): "This!!! This is gonna
+  be the standard - you are gonna ask me at the start of each week for pictures or stuff that you may need - and then
+  you will create one reel a day with this standard. We can stop carousels to save credits in this trial period", and
+  "This last one is the standard, not the previous one". Answers the same evening: vertical 9:16, 45 to 60 s; small
+  captions like the reference plus the big single words (this replaces "no subtitles" for Reels); he sends this week's
+  pictures now; try a calm male voice (4 samples sent: ONYX, MICHAEL, FENRIR, GEORGE). Done: publish.py one Reel a day
+  (18:00 ET) and carousels skipped while posts.json "carousels_paused" is true (Stories go on; the 14 queued decks stay);
+  reel_queue.py refuses a second Reel; docs/production/launch-film-standard.md; the picture list for 2 to 6 Dec sent
+  (topics: money's forms and the time value of money; the DCF spreadsheet; crashes and leverage; pits to cables and the
+  spread; compounding). Pending: his pictures (stored in a private "IB Picture Library" artifact, never in this public
+  repository), his voice pick, and the Monday picture-request task.
+
 - **Library music louder (27 Nov, Pietro, on the test Short at voice 19.6 dB over the music: "Too quiet - almost
   inaudible").** master.library_alternative now defaults to music_under_db 3, duck_db 6: the voice about 9 dB over the
   music while speaking (measured 8.8 dB, word check 0). The 18 dB voice-over-music gate no longer applies to library

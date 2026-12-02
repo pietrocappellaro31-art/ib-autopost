@@ -17,6 +17,12 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **Reels from 2 Dec (Pietro, 1 Dec): ONE Reel a day (18:00 ET) in the LAUNCH-FILM standard,
+  `docs/production/launch-film-standard.md` (montage of real pictures with one huge word each, the turn, the reveal,
+  the museum close; 9:16, 45 to 60 s; small yellow captions; a calm male voice once Pietro picks it). Pictures come from
+  Pietro each week (private "IB Picture Library" artifact). Carousels PAUSED for the trial (posts.json
+  "carousels_paused"); Stories continue. This overrides every older Reel and carousel cadence line below.**
+
 - Narrator HEART: Kokoro v1.0 `af_heart`, speed 0.9, en-us, everywhere. Earlier voices and trials are history.
 - **27 Nov to 4 Dec (Pietro, 27 Nov): EMMA (Kokoro `bf_emma`, speed 0.97, the 12 Nov voice) on EVERY video: Reels,
   long films and Shorts.** `voice_clone.narrator()` / `youtube_voice()` return it; this overrides any scheduled-task
