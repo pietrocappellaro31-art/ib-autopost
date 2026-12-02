@@ -2319,6 +2319,25 @@
       },
       "published_at_utc": "2026-12-01T23:06:01.536667+00:00",
       "first_comment_id": "18085816388715546"
+    },
+    {
+      "id": "reel-w4-money-forms",
+      "type": "reel",
+      "scheduled_utc": "2026-12-02T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w4-money-forms",
+      "video": "w4-money-forms.mp4",
+      "cover": "w4-money-forms.jpg",
+      "master": "library",
+      "caption": "Every finance interview starts with one idea.\n\nShells. Gold. Paper. Cheques. Plastic. Phones. Money never stops changing shape, but one rule has held the whole time: a dollar today is worth more than a dollar tomorrow.\n\nWhy? Put $100 away at 5% and a year later you have $105. Run it backwards and $105 next year is worth $100 today. That's discounting.\n\nYou'll meet it again in every DCF. And in bond prices. And in most valuation questions a superday throws at you.\n\n(Our example: 5% a year, no tax or inflation. Not advice.)\n\nYour turn: at 10%, what is $110 next year worth today? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Chain Reaction by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #dcf",
+      "first_comment": "Bonus: at 10%, what is $110 next year worth today?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "whvle-chain-reaction-cinematic-amp-inspiring-205.mp3",
+        "credit": "Music: Chain Reaction by Whvle (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      }
     }
   ],
   "reel_slots_et": {

@@ -116,7 +116,17 @@ def main(slug, mood="curious", track_id=None, score=False):
                              "(slug 331a2c60-239a-4b00-acd3-dffde353a56a) files.json, then the track's paths; join .pNN parts "
                              f"in order; check sha256 {t.get('sha256', '')[:12]}...; then run this again.")
         line = credit_line(t)
-        rep = master.library_alternative(clean, mp3, start_s=_secs(t.get("calm_start")), out=out, lufs=-14.0, credit=line)
+        # 2 Dec: Pietro's level (27 Nov, voice about 3 dB over the music) first; if a dense track hides a word, the music
+        # dips deeper only under speech (duck 8, then 10 dB) and keeps its level between lines
+        for duck in (4.0, 8.0, 10.0):
+            rep = master.library_alternative(clean, mp3, start_s=_secs(t.get("calm_start")), out=out, lufs=-14.0, credit=line,
+                                             duck_db=duck)
+            rep["duck_db"] = duck
+            if rep.get("wer_music_vs_clean") == 0:
+                break
+            print(f"  duck {duck} dB: a word was hidden ({rep.get('wer_music_vs_clean')}); dipping the music deeper under speech")
+        import json as _j
+        _j.dump(rep, open(out.with_suffix(".json"), "w"), indent=1)
         music = dict(kind="library", id=t["id"], title=t["title"], artist=t["artist"], mood=mood, start=t.get("calm_start"))
         wer_key = "wer_music_vs_clean"
     text = youtube_text(cap, line)

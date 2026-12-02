@@ -313,6 +313,30 @@ def scored_alternative(clean_mp4, moods=("explain", "resolve"), out=None, lufs=-
     return rep
 
 
+NUMBER_WORDS = set(("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                    "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand "
+                    "million billion trillion point percent dollar dollars cents").split())
+
+
+def words_for_check(text):
+    """2 Dec: the recogniser writes spoken numbers in different forms ("a hundred and five" or "105", "five percent" or
+    "5%"), which made every Reel with numbers fail the music word check. Compare words only: drop tokens with digits,
+    number words, and the "a"/"and" that sit next to them, on both sides; every other word still has to match."""
+    import re
+    text = re.sub(r"([a-z])([$0-9])", r"\1 \2", text.lower())
+    toks = [t for t in re.sub(r"[^a-z0-9$%' ]", " ", text).split()]
+    num = [bool(re.search(r"[0-9$%]", t)) or t in NUMBER_WORDS for t in toks]
+    keep = []
+    for i, t in enumerate(toks):
+        if num[i]:
+            continue
+        near = (i > 0 and num[i - 1]) or (i + 1 < len(toks) and num[i + 1])
+        if t in ("a", "and") and near:
+            continue
+        keep.append(t.strip("'"))
+    return " ".join(keep)
+
+
 def library_alternative(clean_mp4, track_mp3, start_s=0.0, out=None, lufs=-14.0, tp=-1.5, music_under_db=-1.0, duck_db=4.0,
                         fade_in=.6, fade_out=1.8, credit=""):
     """27 Nov (Pietro: "Use our library"): a finished CLEAN master with a licensed library track under it (the IB Music
@@ -372,7 +396,8 @@ def library_alternative(clean_mp4, track_mp3, start_s=0.0, out=None, lufs=-14.0,
             mono = tmp / f"{name}-mono.wav"
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-ac", "1", "-ar", "24000", str(mono)], check=True)
             heard[name] = transcribe(str(mono))
-        rep["wer_music_vs_clean"] = round(float(wer(heard["clean"], heard["music"])), 3)
+        rep["wer_music_vs_clean"] = round(float(wer(words_for_check(heard["clean"]), words_for_check(heard["music"]))), 3)
+        rep["wer_music_vs_clean_raw"] = round(float(wer(heard["clean"], heard["music"])), 3)
     except Exception as e:
         rep["wer_music_vs_clean"] = f"not measured ({type(e).__name__})"
     json.dump(rep, open(out.with_suffix(".json"), "w"), indent=1)
