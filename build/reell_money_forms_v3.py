@@ -125,6 +125,11 @@ def at(words, line, token, nth=1):
     raise KeyError((line, token))
 
 
+# 2 Dec (Pietro): no repeated whoosh; each montage object makes its own sound, on the word
+OBJECT_SOUND = {"Shells": lambda t: ("clack", t, .7), "Gold": lambda t: ("coin", t, .6), "Paper": lambda t: ("riffle", t, .7),
+                "Cheques": lambda t: ("scratch", t, .7), "Plastic": lambda t: ("swipe", t + .03, .6), "Phones": lambda t: ("beep", t + .05, .5)}
+
+
 def build():
     work = C.OUT / SLUG
     work.mkdir(parents=True, exist_ok=True)
@@ -149,8 +154,8 @@ def build():
     over.append(F.slam("or", at(Wd, 0, "or"), c1, 860, 70, weight=500, from_scale=1.2))
     over.append(F.slam("$105", at(Wd, 0, "hundred", 2) - .02, c1, 980, 240, color=YELLOW))
     over.append(F.slam("NEXT YEAR?", at(Wd, 0, "year"), c1, 1240, 110, color=YELLOW, spacing=".06em"))
-    fx += [("impact", at(Wd, 0, "hundred") - .02, .8), ("impact", at(Wd, 0, "today"), .55), ("whoosh", t_or, .8),
-           ("impact", at(Wd, 0, "hundred", 2) - .02, .8), ("impact", at(Wd, 0, "year"), .6)]
+    fx += [("riffle", at(Wd, 0, "hundred") - .02, .8), ("thud", at(Wd, 0, "today"), .45, dict(f=98.0)), ("swell", t_or, .6),
+           ("ding", at(Wd, 0, "hundred", 2) - .02, .55), ("boom", at(Wd, 0, "hundred", 2) - .02, .45)]
 
     # --- 1 every finance interview: Wall Street in steam, then the candidate on "interview"
     t_int = at(Wd, 1, "interview") - .04
@@ -161,14 +166,14 @@ def build():
     over.append(F.flash(t_int + .02, peak=.8))
     over.append(F.slam("EVERY", at(Wd, 1, "every"), c2, 1080, 150, spacing=".06em"))
     over.append(F.slam("INTERVIEW", t_int + .04, c2, 1250, 150, spacing=".04em", color=YELLOW))
-    fx += [("whoosh", c1, .9), ("impact", at(Wd, 1, "every"), .45), ("impact", t_int + .04, .8)]
+    fx += [("air", c1, .7), ("stamp", t_int + .04, .6, dict(f=120.0))]
 
     # --- 2 money keeps changing shape: a note counter riffling the stacks
     cut0 = S[M0] - .04
     over.append(F.clip(footage("bill_counter", c2, cut0, 2.0, .8, dim=.2), c2, cut0, "whipL", None, push=(1.2, 1.06, 1)))
     over.append(F.streaks(c2, 1))
     over.append(F.slam("CHANGING SHAPE", at(Wd, 2, "shape."), cut0, 880, 96, spacing=".06em"))
-    fx += [("whoosh", c2, .9), ("impact", at(Wd, 2, "shape."), .5)]
+    fx += [("counter", c2 + .02, .55)]
 
     # --- montage: one picture or clip per word, the word on the beat, cut and impact on the same frame
     shots = {"Paper": ("cash_hands", 4.0, 1.0), "Phones": ("phone_tap", 2.5, .9)}
@@ -184,7 +189,7 @@ def build():
         if tin in ("whipL", "whipR"):
             over.append(F.streaks(a, 1 if tin == "whipL" else -1))
         over.append(F.slam(word, S[M0 + k] + .02, z, 830, 220))
-        fx += [("whoosh", a, .8), ("impact", S[M0 + k] + .02, .75 if k < 5 else .95)]
+        fx += [OBJECT_SOUND[word](S[M0 + k] - .06)]
 
     # --- the turn: the sand keeps falling, through black, a riser into the reveal
     tb = S[TURN] - .3
@@ -193,7 +198,7 @@ def build():
                   + A("never moved.", "rise", S[TURN] - tb + .75, .5, style="display:block"), "life", round(tb, 3), round(R - tb, 3),
                   fi=.25, fo=.05, style="position:absolute;left:60px;right:60px;top:760px;text-align:center;font-family:Sans,sans-serif;"
                                        "font-weight:600;font-size:96px;line-height:1.1;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.8);z-index:8"))
-    fx += [("riser", R, .75)]
+    fx += [("riser", R, .6)]
 
     # --- the reveal on the drop: the city at night, a flash of light, the rule
     navy = f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(47,95,151,.25) 0%,rgba(11,27,46,.55) 60%,rgba(4,10,18,.85) 100%)"></div>'
@@ -203,7 +208,7 @@ def build():
     over.append(F.slam("$1 TODAY", R + .02, e5, 560, 150))
     over.append(F.slam("&gt;", at(Wd, REV, "more"), e5, 780, 150, color=YELLOW))
     over.append(F.slam("$1 TOMORROW", at(Wd, REV, "tomorrow."), e5, 980, 130))
-    fx += [("impact", R + .02, 1.0), ("shimmer", R + .05, .8), ("impact", at(Wd, REV, "more"), .5), ("impact", at(Wd, REV, "tomorrow."), .6)]
+    fx += [("boom", R + .02, .9), ("shimmer", R + .05, .7), ("thud", at(Wd, REV, "tomorrow."), .3, dict(f=82.0))]
 
     # --- $100 x 1.05 = $105: time beside something growing (a light sweep on the cut)
     a6, e6 = S[REV + 1] - .05, S[REV + 2] - .05
@@ -213,7 +218,7 @@ def build():
     over.append(F.slam("$100", t_h, e6, 520, 230))
     over.append(F.slam("× 1.05", t_f, e6, 790, 140, color=YELLOW))
     over.append(F.slam("$105", t_h2, e6, 1000, 230))
-    fx += [("whoosh", a6, .6), ("impact", t_h, .6), ("tick", t_f, .8), ("impact", t_h2, .7)]
+    fx += [("glass", a6 + .02, .55), ("thud", t_h, .35, dict(f=104.0)), ("ding", t_h2, .55, dict(f=2349.0))]
 
     # --- equal at 5%: discounting (Wall Street in the snow)
     a7, e7 = S[REV + 2] - .05, S[REV + 3] - .05
@@ -224,7 +229,7 @@ def build():
     over.append(F.slam('$105 <span style="font-weight:400;opacity:.8">next year</span>', a7 + .45, e7, 640, 120))
     over.append(F.slam("SAME VALUE", t_same, e7, 830, 112, color=YELLOW, spacing=".02em", from_scale=1.3))
     over.append(F.slam("DISCOUNTING", t_disc, e7, 1060, 118, spacing=".08em"))
-    fx += [("whoosh", a7, .6), ("impact", t_same, .7), ("impact", t_disc, 1.0)]
+    fx += [("air", a7, .6, dict(d=.7)), ("thud", t_same, .4, dict(f=92.0)), ("stamp", t_disc, .75, dict(f=100.0)), ("boom", t_disc, .35)]
 
     # --- where it lives: a cut on every word (market numbers, the street sign, the city from above)
     a8, end_navy = S[REV + 3] - .05, S[REV + 4] - .05
@@ -239,7 +244,7 @@ def build():
         over.append(F.clip(plates[k], bounds[k], bounds[k + 1], ins[k], ["zoom", "whipL", "zoom"][k],
                            push=(1.2, 1.07, 1), drift=((-1) ** k * 16, -16)))
         over.append(F.slam(lab, t, end_navy, 560 + 240 * k, 150 if k < 2 else 130, color="#fff" if k != 1 else YELLOW, spacing=".04em"))
-        fx += [("impact", t, .75)] + ([("whoosh", bounds[k], .6)] if k else [])
+        fx += [("stamp", t, .6, dict(f=(150.0, 125.0, 105.0)[k]))]
     over.append(F.flash(a8, peak=.6))
     over.append(F.streaks(bounds[2], 1))
 
@@ -256,7 +261,7 @@ def build():
     t_nev = at(Wd, REV + 4, "never")
     over.append(F.slam("PV = FV ÷ (1 + r)", t_nev, total + .2, 820, 92, weight=700, spacing="0",
                        extra="font-family:'Serif',serif"))
-    fx += [("whoosh", a9, .8), ("whoosh", t_this, .8), ("impact", t_nev, .9), ("shimmer", t_nev + .05, .6)]
+    fx += [("air", a9, .55, dict(d=.8)), ("swell", t_this, .45, dict(d=1.1)), ("boom", t_nev, .6), ("glass", t_nev + .03, .5, dict(f=2637.0))]
     over.append(A(follow_ask(at(Wd, REV + 5, "follow"), total + .2, top=1255), "life", round(S[REV + 5] - .1, 3), 99, fi=.15, fo=.01,
                   style="position:absolute;inset:0;z-index:8"))
     over.append(F.grain_and_vignette())
@@ -288,10 +293,10 @@ def sound(work, voice, S, fx, total):
         # the montage words lead the beat by 80 ms, so the consonant comes before the track's kick and the stressed
         # vowel lands on the cut (a recogniser heard "Phones" as "bones" when the kick sat on the "ph")
         st.voice_at(m["wav"], s - (.08 if M0 <= i < M0 + len(MONTAGE) else 0))
-    st.add("foley", F.fx_track(fx, total)[: st.n], gain=.8)
+    st.add("foley", F.fx_track2(fx, total)[: st.n], gain=.8)
     script = " ".join(m["text"] for m in voice)
     return dual(st, work / f"{SLUG}-silent.mp4", work, SLUG, lufs=-16.0, tp=-1.5, script=script, chain=MASTER,
-                scored=False, foley_level_db=-14.0)
+                scored=False, foley_level_db=-16.0)
 
 
 def mix_music(work, R):

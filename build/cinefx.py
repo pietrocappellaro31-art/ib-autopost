@@ -277,3 +277,182 @@ window.addEventListener('load', () => {
   };
 });
 </script>""" % (SEQ_FPS, SEQ_FPS)
+
+
+# ----------------------------------------------------------------------------------------------- sound palette 2
+# 2 Dec (Pietro on cut 3): "the sound effects are very annoying. It's also the same choo choo, always the same sound."
+# So: no repeated whoosh. Each moment gets the sound of what is on screen (shells clack, gold rings, notes riffle, a
+# pen scratches, a card swipes, a phone beeps, a register dings, glass pings), soft thuds and stamps for words, one
+# riser, one boom on the reveal, and only a few airy transitions, each a different colour.
+
+def _hp(x):
+    return np.diff(x, prepend=0.0)
+
+
+def _lp(x, a=.08):
+    y = np.zeros_like(x)
+    acc = 0.0
+    for i, v in enumerate(x):      # short signals only
+        acc += a * (v - acc)
+        y[i] = acc
+    return y
+
+
+def _norm(x, g):
+    return (x / (np.max(np.abs(x)) + 1e-9) * g).astype(np.float32)
+
+
+def riffle(seed=21, n_clicks=11, gap=.022):
+    """Banknotes riffled under a thumb: a run of short bright paper clicks, getting softer. Peak at its start."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros(int((n_clicks * gap + .1) * SR))
+    for k in range(n_clicks):
+        m = int(.012 * SR)
+        c = _hp(_hp(rng.standard_normal(m))) * np.exp(-np.arange(m) / SR * 420)
+        s = int((k * gap + rng.uniform(-.003, .003)) * SR)
+        s = max(0, s)
+        out[s:s + m] += c * (1 - k / (n_clicks + 2)) * rng.uniform(.7, 1)
+    return _norm(out, .5), 0.0
+
+
+def counter(seed=22):
+    """A note counter: a fast mechanical riffle over a low motor hum, half a second."""
+    r, _ = riffle(seed, n_clicks=26, gap=.017)
+    t = np.arange(len(r)) / SR
+    hum = np.sin(2 * math.pi * 95 * t) * .12 * np.minimum(1, t / .05) * np.exp(-t * 2)
+    return _norm(r + hum, .45), 0.0
+
+
+def coin(seed=23):
+    """Gold: a metallic ring, inharmonic partials with a short strike."""
+    n = int(1.3 * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    ring = sum(np.sin(2 * math.pi * f * (1 + rng.uniform(-.004, .004)) * t) * a * np.exp(-t * d)
+               for f, a, d in ((2380, .5, 4.5), (3910, .35, 6), (5620, .25, 8), (7310, .12, 11)))
+    strike = _hp(rng.standard_normal(n)) * np.exp(-t * 300) * .3
+    return _norm(ring + strike, .42), 0.0
+
+
+def clack(seed=24):
+    """Shells: two hollow, woody knocks 60 ms apart."""
+    n = int(.4 * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for k, (f, g) in enumerate(((1150, 1.0), (1480, .7))):
+        s = int(k * .06 * SR)
+        tt = t[:n - s]
+        out[s:] += (np.sin(2 * math.pi * f * tt) + .5 * np.sin(2 * math.pi * f * 2.3 * tt)) * np.exp(-tt * 38) * g
+    return _norm(out, .45), 0.0
+
+
+def scratch(seed=25, d=.3):
+    """A cheque being signed: a rough, bright pen scratch with a quick flourish."""
+    rng = np.random.default_rng(seed)
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = _hp(rng.standard_normal(n))
+    am = .55 + .45 * np.sin(2 * math.pi * 31 * t + np.cumsum(rng.standard_normal(n)) * .002)
+    env = np.minimum(1, t / .02) * np.minimum(1, (d - t) / .06)
+    return _norm(x * am * env, .28), 0.02
+
+
+def swipe(seed=26, d=.22):
+    """A card through a reader: a rising band of noise ending in a soft click (peak at the end)."""
+    n = int(d * SR)
+    x = _bandsweep(_noise(n, seed), 700, 4200)
+    t = np.arange(n) / n
+    env = np.sin(math.pi * np.clip(t, 0, 1)) ** .7
+    click = np.zeros(n)
+    m = int(.006 * SR)
+    click[-m:] = _hp(_noise(m, seed + 1)) * 2
+    return _norm(x * env + click, .35), d
+
+
+def beep(seed=27):
+    """A contactless payment: one clean electronic beep."""
+    n = int(.16 * SR)
+    t = np.arange(n) / SR
+    env = np.minimum(1, t / .004) * np.minimum(1, (0.12 - t).clip(0) / .01)
+    return _norm(np.sin(2 * math.pi * 1950 * t) * env + .25 * np.sin(2 * math.pi * 3900 * t) * env, .3), 0.0
+
+
+def ding(seed=28, f=2093.0):
+    """A cash register bell."""
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    bell = sum(np.sin(2 * math.pi * f * m * t) * a * np.exp(-t * d) for m, a, d in ((1, .6, 2.2), (2.76, .3, 4), (5.4, .15, 7), (8.9, .06, 10)))
+    return _norm(bell, .35), 0.0
+
+
+def glass(seed=29, f=3520.0):
+    """Glass: a soft high ping with a long tail (the hourglass)."""
+    n = int(1.8 * SR)
+    t = np.arange(n) / SR
+    g = (np.sin(2 * math.pi * f * t) * .6 + np.sin(2 * math.pi * f * 1.5 * t) * .25) * np.minimum(1, t / .003) * np.exp(-t * 2.6)
+    return _norm(g, .22), 0.0
+
+
+def boom(seed=30, weight=1.0):
+    """A deep, clean boom: no click, a long sub tail."""
+    n = int(2.2 * SR)
+    t = np.arange(n) / SR
+    f = 34 + 26 * np.exp(-t * 6)
+    sub = np.sin(2 * math.pi * np.cumsum(f) / SR) * np.minimum(1, t / .01) * np.exp(-t * 1.8)
+    body = _lp(_noise(int(.3 * SR), seed), .02)
+    body = np.pad(body * np.exp(-np.arange(len(body)) / SR * 14), (0, n - len(body)))
+    return _norm(sub + body * 2, .6 * weight), 0.0
+
+
+def thud(seed=31, f=110.0):
+    """A soft low tom for a word landing; pitch varies per word."""
+    n = int(.5 * SR)
+    t = np.arange(n) / SR
+    ff = f * (1 + .6 * np.exp(-t * 30))
+    x = np.sin(2 * math.pi * np.cumsum(ff) / SR) * np.exp(-t * 9)
+    return _norm(x, .4), 0.0
+
+
+def stamp(seed=32, f=140.0):
+    """A rubber stamp / typebar: a dull thud with a dry click on top."""
+    th, _ = thud(seed, f)
+    m = int(.01 * SR)
+    th = th.astype(float)
+    th[:m] += _hp(_noise(m, seed)) * np.exp(-np.arange(m) / SR * 500) * .8
+    return _norm(th, .45), 0.0
+
+
+def swell(seed=33, d=.9):
+    """A reversed cymbal: bright air swelling INTO the cut (peak at its end)."""
+    n = int(d * SR)
+    x = _hp(_noise(n, seed))
+    t = np.arange(n) / n
+    return _norm(x * t ** 3.5, .25), d
+
+
+def air(seed=34, d=.55):
+    """A soft, low pass of air (dark, not the bright whoosh); peak at 45%."""
+    n = int(d * SR)
+    x = _bandsweep(_noise(n, seed), 160, 700)
+    t = np.arange(n) / n
+    env = np.where(t < .45, (t / .45) ** 2, np.exp(-(t - .45) * 6))
+    return _norm(x * env, .3), .45 * d
+
+
+PALETTE2 = dict(riffle=riffle, counter=counter, coin=coin, clack=clack, scratch=scratch, swipe=swipe, beep=beep, ding=ding,
+                glass=glass, boom=boom, thud=thud, stamp=stamp, swell=swell, air=air)
+
+
+def fx_track2(events, total):
+    """events: (kind, peak time, gain[, dict of synth options]). Palette 2 plus riser and shimmer."""
+    out = np.zeros(int((total + 3) * SR), np.float32)
+    makers = dict(PALETTE2, riser=riser, shimmer=shimmer)
+    for i, ev in enumerate(events):
+        kind, t, g = ev[:3]
+        opts = ev[3] if len(ev) > 3 else {}
+        snd, peak = makers[kind](seed=i + 51, **opts)
+        s = int((t - peak) * SR)
+        a, b = max(0, s), min(len(out), s + len(snd))
+        if b > a:
+            out[a:b] += snd[a - s:b - s] * g
+    return np.stack([out, out], axis=1)

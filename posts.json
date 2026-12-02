@@ -2323,7 +2323,7 @@
     {
       "id": "reel-w4-money-forms",
       "type": "reel",
-      "scheduled_utc": "2026-12-02T23:00:00",
+      "scheduled_utc": "2026-12-02T16:00:00",
       "slot": "B",
       "media_branch": "reel/w4-money-forms",
       "video": "w4-money-forms.mp4",
@@ -2338,9 +2338,8 @@
         "credit": "Music: Chain Reaction by Whvle (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "hold": true,
-      "hold_note": "1 Dec 23:12 (Pietro): cut 1 'absolutely not approved for posting'. Cut 3 (his Pexels clips, transitions on the sound effects, louder voice, Chain Reaction's drop on the reveal) is on the media branch for his review on 2 Dec; posts only once he approves and the hold is removed.",
-      "source": "build/reell_money_forms_v3.py"
+      "source": "build/reell_money_forms_v3.py",
+      "approved": "2 Dec 08:45 ET (Pietro): 'I like this' after cut 3; sound effects redone (no repeated whoosh); 'go out today at 11 am ET with auto-posting'."
     }
   ],
   "reel_slots_et": {
