@@ -37,6 +37,9 @@ PHONEMES = {
     "ferrari": "fəɹˈɑːɹi",
     "ferrari's": "fəɹˈɑːɹiz",
     "nfl": "ˈɛn ˈɛf ˈɛl",
+    # 2 Dec (YouTube #19, what if: $20 million)
+    "irs": "ˈI ˈɑɹ ˈɛs",
+    "grandchildren": "ɡɹˈænʧˌɪldɹᵊn",
     "harris": "hˈɛɹɪs",
     # 29 Nov (Reel, real return)
     "poorer": "pˈʊɹəɹ",
