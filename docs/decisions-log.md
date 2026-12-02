@@ -37,6 +37,10 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **3 Dec Reel approved; keep raising the bar (2 Dec 16:01, Pietro).** "this one is good to be posted tomorrow, and then the
+  day after tomorrow, we want even more quality." w5-dcf-30s posts 18:00 ET on 3 Dec (hold lifted). From 4 Dec every
+  Reel starts from build/reell_dcf.py and the retention rules in launch-film-standard.md, and must improve on it.
+
 - **Reel voice HEART again, and a quality reset (2 Dec 13:25, Pietro).** "make sure that tomorrow video is higher
   quality - today one is very bad and skip rate is 85% higher than our usual videos - also use the third last voice we
   used." He confirmed the voice: HEART (Kokoro af_heart, 0.9). voice_clone.REEL_WINDOWS: ONYX only on 2 Dec, HEART
