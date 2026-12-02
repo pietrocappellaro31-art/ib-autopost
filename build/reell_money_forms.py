@@ -89,7 +89,7 @@ def glow_ground(color=NAVY):
                     f'{C.kv(opacity=[[0, .55], [3, .95], [6, .7]])}/>')
 
 
-def museum(d, follow_at=None):
+def museum(d, follow_at=None, plaque=""):
     """The close: a gallery at night, the montage's objects framed on pedestals under spot lights, the rule on the
     last plinth. Built in HTML (no picture of a real museum)."""
     def exhibit(name, x, y, w, h, label):
@@ -111,7 +111,8 @@ def museum(d, follow_at=None):
               f'<div style="height:180px;border-radius:10px;background:{NAVY};border:2px solid #3d6aa0;box-shadow:0 0 90px rgba(80,150,230,.5);'
               f'display:flex;align-items:center;justify-content:center;font-family:Serif,serif;font-weight:700;font-size:76px;color:#fff;white-space:nowrap">'
               f'PV = FV ÷ (1 + r)</div>'
-              f'<div style="height:150px;width:800px;margin-left:-20px;background:linear-gradient(#efece5,#bdb8ae);margin-top:22px"></div></div>')
+              f'<div style="height:150px;width:800px;margin-left:-20px;background:linear-gradient(#efece5,#bdb8ae);margin-top:22px;'
+              f'display:flex;align-items:center;justify-content:center;font-family:Serif,serif;font-size:40px;letter-spacing:6px;color:#3a362f">{plaque}</div></div>')
     scene = room + A(plinth, "rise", .4, .8)
     kf = json.dumps([[0, 0, 30, 1.0, 1], [d, 0, -30, 1.07, 1]])
     out = [A(scene, "kf", 0, d, kf=kf, style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:50% 45%")]

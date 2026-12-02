@@ -2329,7 +2329,7 @@
       "video": "w4-money-forms.mp4",
       "cover": "w4-money-forms.jpg",
       "master": "library",
-      "caption": "Every finance interview starts with one idea.\n\nShells. Gold. Paper. Cheques. Plastic. Phones. Money never stops changing shape, but one rule has held the whole time: a dollar today is worth more than a dollar tomorrow.\n\nWhy? Put $100 away at 5% and a year later you have $105. Run it backwards and $105 next year is worth $100 today. That's discounting.\n\nYou'll meet it again in every DCF. And in bond prices. And in most valuation questions a superday throws at you.\n\n(Our example: 5% a year, no tax or inflation. Not advice.)\n\nYour turn: at 10%, what is $110 next year worth today? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Chain Reaction by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #dcf",
+      "caption": "$100 today, or $105 next year? Every finance interview hides this question.\n\nShells. Gold. Paper. Cheques. Plastic. Phones. Money never stops changing shape, but one rule has held the whole time: a dollar today is worth more than a dollar tomorrow.\n\nWhy? Put $100 away at 5% and a year later you have $105. Run it backwards and $105 next year is worth $100 today. That's discounting.\n\nYou'll meet it again in every DCF. And in bond prices. And in most valuation questions a superday throws at you.\n\n(Our example: 5% a year, no tax or inflation. Not advice.)\n\nYour turn: at 10%, what is $110 next year worth today? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Chain Reaction by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #dcf",
       "first_comment": "Bonus: at 10%, what is $110 next year worth today?",
       "ai_label": true,
       "published_id": null,
@@ -2339,7 +2339,8 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "hold": true,
-      "hold_note": "1 Dec 23:12 (Pietro): 'The one you just made is absolutely not approved for posting.' Replaced by an improved cut for his review on the morning of 2 Dec; posts only once he approves and the hold is removed."
+      "hold_note": "1 Dec 23:12 (Pietro): cut 1 'absolutely not approved for posting'. Cut 3 (his Pexels clips, transitions on the sound effects, louder voice, Chain Reaction's drop on the reveal) is on the media branch for his review on 2 Dec; posts only once he approves and the hold is removed.",
+      "source": "build/reell_money_forms_v3.py"
     }
   ],
   "reel_slots_et": {
