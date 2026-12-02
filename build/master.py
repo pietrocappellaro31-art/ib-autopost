@@ -398,6 +398,7 @@ def library_alternative(clean_mp4, track_mp3, start_s=0.0, out=None, lufs=-14.0,
             heard[name] = transcribe(str(mono))
         rep["wer_music_vs_clean"] = round(float(wer(words_for_check(heard["clean"]), words_for_check(heard["music"]))), 3)
         rep["wer_music_vs_clean_raw"] = round(float(wer(heard["clean"], heard["music"])), 3)
+        rep["heard_clean"], rep["heard_music"] = heard["clean"], heard["music"]
     except Exception as e:
         rep["wer_music_vs_clean"] = f"not measured ({type(e).__name__})"
     json.dump(rep, open(out.with_suffix(".json"), "w"), indent=1)

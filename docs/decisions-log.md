@@ -37,6 +37,19 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Launch films are cinematic: footage, transitions on the sound effects, a louder voice (1 Dec 23:12, Pietro).** On
+  cut 1 of w4-money-forms: "This is shit! Make it much more cinematic and much better transitions. Also the voice of
+  the guy should be a little bit louder. Also, the transitions must align with the sounds effect! ... Build an improved
+  amazing one with an amazing hook". He then sent 12 Pexels clips and 6 Wall Street photos ("Now build"; "do not hold
+  back"; "For ig"). Standing from 2 Dec: one continuous timeline (`build/cinefx.py`): real footage in most beats
+  (cut, retimed and cropped into a frame sequence the page steps through, `prep_clip`/`video_html`), transitions
+  (zoom-through, whip with streaks, flash, light sweep, dip through black) with a whoosh peaking on the cut frame and
+  an impact on every slammed word; the hook is the interview question itself on screen in the first second; spoken
+  montage words on the track's beat (80 ms ahead of it) and the track started so its drop lands on the reveal; voice
+  about 6 dB over the library music (was about 3). Cut 3 (`build/reell_money_forms_v3.py`) is on hold for his review.
+  Note: the music word check now reports small differences on one-word lines ("Shells", "Cheques") that the
+  recogniser also mishears in the clean master; review by ear, not by that number alone.
+
 - **Daily picture cycle, IB relevance, firms and internships (1 Dec, Pietro).** "Make sure this is the standard from now on
   and set a recurring task that each day at 9pm asks me for the pictures to build the reel the following day at 6am an
   then autopost it. Update any current schedule and similars." And: "Make sure the content is relevant to the
