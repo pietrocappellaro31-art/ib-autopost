@@ -2326,5 +2326,7 @@
     "B": "18:00",
     "C": "21:00"
   },
-  "reel_slots_note": "27 Nov (Pietro): TWO Reels a day from 28 Nov, slot A (12:30 ET) and slot B (18:00 ET); publish.py caps Reels at 2 per Eastern day. Earlier: 26 Nov, one a day in slot B (it broke out, 800+ views, on 6 of the 7 days it ran). C stays defined for a deliberate test only."
+  "reel_slots_note": "1 Dec (Pietro): ONE Reel a day in the launch-film standard, slot B 18:00 ET. A stays defined for a deliberate test only.",
+  "carousels_paused": true,
+  "carousels_paused_note": "1 Dec (Pietro): 'We can stop carousels to save credits in this trial period.' The queued decks stay in posts.json and post again when this flag is removed (their dates will need moving)."
 }
