@@ -289,8 +289,20 @@ def window_voice(date=None):
     return None
 
 
+# 1 Dec (Pietro, launch-film standard): Reels use ONYX from 2 Dec ("Voice onyx is the best voice"); YouTube keeps the
+# NARRATOR_WINDOWS voice (EMMA to 4 Dec), then YOUTUBE_PICK.
+REEL_WINDOWS = [("2026-12-02", "2099-12-31", "ONYX")]
+
+
 def narrator(date=None):
-    """The narrator for any video made on this date: the window voice, else HEART (the channel narrator)."""
+    """The narrator for a Reel made on this date: the Reel window voice, else the window voice, else HEART."""
+    import datetime
+    d = date or _ny_today()
+    if isinstance(d, str):
+        d = datetime.date.fromisoformat(d)
+    for a, b, name in REEL_WINDOWS:
+        if datetime.date.fromisoformat(a) <= d <= datetime.date.fromisoformat(b):
+            return name
     return window_voice(date) or REEL_PICK or "HEART"
 
 

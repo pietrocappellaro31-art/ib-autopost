@@ -37,6 +37,12 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Reel voice for the launch films (1 Dec, Pietro).** From four male samples: "Voice onyx is the best voice", so
+  voice_clone.REEL_WINDOWS sets ONYX (Kokoro am_onyx, 0.92) for Reels from 2 Dec; YouTube keeps EMMA to 4 Dec. He
+  then asked to use the reference video's own (female) voice: not copied (a real person's voice); instead the 15 free
+  Kokoro female voices were ranked by speaker similarity to it: NICOLE (af_nicole) 0.877, then BELLA 0.746, LILY 0.743.
+  NICOLE is in voices.json; switching is one change in REEL_WINDOWS once he picks.
+
 - **The launch film is the Reel standard; one Reel a day; carousels paused; pictures from Pietro each week (1 Dec,
   Pietro).** He sent two reference videos and said of the second (an Apple-style launch film): "This!!! This is gonna
   be the standard - you are gonna ask me at the start of each week for pictures or stuff that you may need - and then
