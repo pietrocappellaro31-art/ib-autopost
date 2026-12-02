@@ -460,6 +460,8 @@ def find_due_posts(manifest, now):
     for post in manifest["posts"]:
         if post.get("published_id"):
             continue
+        if post.get("hold"):                         # 1 Dec: waits for Pietro's approval; never posts while held
+            continue
         if manifest.get("carousels_paused") and not is_reel(post) and not post["id"].startswith("story-"):
             continue                                 # 1 Dec (Pietro): carousels paused for the trial; they stay queued
         if post.get("attempts", 0) >= 3:            # 16 Nov: a post that failed 3 times waits for a person

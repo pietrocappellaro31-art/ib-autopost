@@ -48,6 +48,7 @@ P.wait_until_ready = lambda *a, **k: None
 # 1. two Reels a day (27 Nov, Pietro)
 check("cap is one Reel a day (1 Dec)", P.MAX_REELS_PER_EASTERN_DAY == 1)
 mc = {"carousels_paused": True, "posts": [dict(id="deck-1", scheduled_utc="2026-12-02T13:00:00"), dict(id="story-2026-12-02", scheduled_utc="2026-12-02T23:00:00")]}
+check("a held post never goes", P.find_due_posts({"posts": [dict(id="r", hold=True, scheduled_utc="2026-12-02T23:00:00")]}, datetime(2026, 12, 3, tzinfo=timezone.utc)) == [])
 check("carousels held while paused, Stories go", [x["id"] for x in P.find_due_posts(mc, datetime(2026, 12, 3, tzinfo=timezone.utc))] == ["story-2026-12-02"])
 
 # 2. music and trial are set on the container
