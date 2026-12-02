@@ -2342,6 +2342,27 @@
       "approved": "2 Dec 08:45 ET (Pietro): 'I like this' after cut 3; sound effects redone (no repeated whoosh); 'go out today at 11 am ET with auto-posting'.",
       "published_at_utc": "2026-12-02T16:23:23.452736+00:00",
       "first_comment_id": "18111583220628966"
+    },
+    {
+      "id": "reel-w5-dcf-30s",
+      "type": "reel",
+      "scheduled_utc": "2026-12-03T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w5-dcf-30s",
+      "video": "w5-dcf-30s.mp4",
+      "cover": "w5-dcf-30s.jpg",
+      "master": "library",
+      "caption": "Can you value a company in 30 seconds? Every banking interview expects you to.\n\nA company is a machine that makes cash: this year, next year, every year it runs. But a dollar tomorrow is worth less than a dollar today, so each year's cash is shrunk back to today. That's discounting. Add it all up and you have the company's value.\n\nThat's a DCF, a discounted cash flow. In the interview, say it in one breath: forecast the cash, discount it, add it up.\n\n(The bars in the video are an illustration, not real figures. Not advice.)\n\nYour turn: which step do you find hardest to explain? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Motivation by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #dcf #valuation",
+      "first_comment": "Bonus: why does a dollar tomorrow buy less than a dollar today? Two reasons, both interview-ready.",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "paulyudin-motivation-motivation-music-573993.mp3",
+        "credit": "Music: Motivation by Paul Yudin (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "hold": true,
+      "hold_note": "Built 2 Dec for Pietro's review (quality reset after the 2 Dec skip rate, HEART voice). Posts at 18:00 ET on 3 Dec only once he approves and the hold is removed."
     }
   ],
   "reel_slots_et": {
