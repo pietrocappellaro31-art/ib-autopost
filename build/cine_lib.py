@@ -269,7 +269,7 @@ def _sign(x, y, lines, w=230, h=118, color=TEAL, seed=0):
 
 
 def street_1720(w=4400, x0=-1200, sign_a=("JONATHAN'S", "COFFEE HOUSE"), sign_b=("GARRAWAY'S", "COFFEE HOUSE"), seed=4,
-                sign_xa=560, sign_xb=1500, alley_x=180, board_x=1000, alley="EXCHANGE ALLEY"):
+                sign_xa=560, sign_xb=1500, alley_x=180, board_x=1000, alley="EXCHANGE ALLEY", dome=True, notices="SUBSCRIPTION"):
     """Layers for a London street of 1720 (Exchange Alley is the default dressing). Returns (layers, anchors).
     anchors: ground lines and key x positions per depth, for placing actors and aiming the camera."""
     rng = random.Random(seed)
@@ -289,7 +289,8 @@ def street_1720(w=4400, x0=-1200, sign_a=("JONATHAN'S", "COFFEE HOUSE"), sign_b=
         far += f'<rect x="{xs:.0f}" y="{base - bh:.0f}" width="{bw:.0f}" height="{bh + 300:.0f}" fill="#CDB997"/>'
         xs += bw
     dome_x = 1250
-    far += (f'<rect x="{dome_x - 170}" y="{base - 220}" width="340" height="230" fill="#BFA982"/>'
+    # 3 Dec (#20): dome=False leaves St Paul's out (Amsterdam, 1602: spires only); notices= the board's small print
+    far += "" if not dome else (f'<rect x="{dome_x - 170}" y="{base - 220}" width="340" height="230" fill="#BFA982"/>'
             f'<rect x="{dome_x - 110}" y="{base - 300}" width="220" height="90" fill="#BFA982"/>'
             f'<path d="M{dome_x - 120},{base - 300} C{dome_x - 120},{base - 470} {dome_x + 120},{base - 470} {dome_x + 120},{base - 300} Z" fill="#B49D76"/>'
             f'<rect x="{dome_x - 18}" y="{base - 520}" width="36" height="70" fill="#B49D76"/>'
@@ -338,7 +339,7 @@ def street_1720(w=4400, x0=-1200, sign_a=("JONATHAN'S", "COFFEE HOUSE"), sign_b=
     for j in range(4):
         bx, by = board_x - 73 + (j % 2) * 78, 712 + (j // 2) * 58
         fronts += _r(bx, by, 68, 50, "#F4ECDD", sw=1.8) + _t(bx + 34, by + 20, "NEW", 11, weight=600, family="Sans") \
-            + _t(bx + 34, by + 36, "SUBSCRIPTION", 7.5, weight=600, family="Sans")
+            + _t(bx + 34, by + 36, notices, 7.5, weight=600, family="Sans")
     # late-afternoon light: the sun is low on the right; the lower storeys sit in shade, a band of sun crosses
     fronts += (f'<path d="M{x0 - 400},560 L{x0 + w + 400},300 L{x0 + w + 400},900 L{x0 - 400},900 Z" fill="#3A2416" opacity=".16"/>'
                f'<rect x="{x0 - 400}" y="840" width="{w + 800}" height="60" fill="#2A1A10" opacity=".14"/>')

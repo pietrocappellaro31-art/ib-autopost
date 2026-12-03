@@ -368,8 +368,15 @@ def visual(show, t0, dur):
                           f"border:12px solid {col};border-radius:20px;padding:6px 40px;letter-spacing:.06em;background:rgba(247,245,242,.85)")
                 + "</div>")
     if k == "quote":           # a sourced quote, attributed
+        # 3 Dec (#20): the quote's line re-acts on its highlighted word like a statement (quote_react)
+        qline = None
+        if QUOTE_REACT and show.get("react", True) and show.get("_say") and show.get("hl"):
+            qline = line_react(show["text"], show["_say"], show.get("hl", ()), t0 + .25, max(min(dur * .7, 1.0), dur * .55),
+                               show.get("size", 92), t0, dur, rot=.08, amp=2.0, log=QUOTE_REACTS)
+        if qline is None:
+            qline = idle(words_kara(show["text"], t0 + .25, dur * .7, show.get("hl", ()), size=show.get("size", 92)), t0 + .25 + min(dur * .7, 2.5), amp=2.0, rot=.08)
         return (idle(A("“", "pop", t0, .4, cls="num", style=f"font-size:340px;line-height:.6;color:{RED};height:150px"), t0 + .5, amp=4.0, rot=1.0)
-                + idle(words_kara(show["text"], t0 + .25, dur * .7, show.get("hl", ()), size=show.get("size", 92)), t0 + .25 + min(dur * .7, 2.5), amp=2.0, rot=.08)
+                + qline
                 + A(f'<span style="display:inline-block;width:70px;height:6px;background:{RED};vertical-align:middle;margin-right:24px"></span>'
                     + H.escape(show["who"]), "rise", t0 + dur * .55, .5, style="font-size:46px;font-weight:600;margin-top:44px"))
     if k == "split":           # two sides, each with an icon: before and after, legend and archive
@@ -514,6 +521,64 @@ def statement_react(show, t0, dur):
 STATEMENT_REACTS = []
 
 
+# 3 Dec (YouTube #20, the 2 Dec next improvement): #19's quietest window (0.83 at 3:24) was a quote card held under
+# its sentence: the quote wrote itself and then only bobbed. line_react is the statement re-act made general (the
+# line, where it starts writing, how long it writes, its size): a quote with a highlighted word now re-settles when
+# the narration says that word, with the red underline and the tock. Off with QUOTE_REACT = False or
+# show["react"] = False. And a chapter card's drawing used to draw itself on and then only push in (#19: 0.97 at
+# 2:33): now it re-acts as the title's last word is said, after its strokes (card_react). Off with CARD_REACT = False.
+QUOTE_REACT = True
+CARD_REACT = True
+QUOTE_REACTS, CARD_REACTS = [], []
+
+
+def line_react(text, say, hl, w0, kd, size, t0, dur, rot=.12, amp=2.2, log=None):
+    """A line of words that writes itself from w0 over kd s, then re-acts on its first highlighted word when the
+    sentence `say` (spoken from t0 for dur s) reaches it. None when there is no room for a second movement."""
+    times = kara_times(text, kd)
+    norm = lambda w: re.sub(r"\W", "", w).lower()
+    hlw = [norm(x) for p in hl for x in p.split()]
+    idx = next((i for i, (w, _) in enumerate(times) if norm(w) in hlw), None)
+    if idx is None:
+        return None
+    lit = w0 + times[idx][1]
+    pos = say.lower().find(norm(times[idx][0]))
+    ta = t0 + dur * (pos / max(len(say), 1)) if pos >= 0 else w0 + kd + .5
+    ta = round(min(max(ta, lit + .45), t0 + max(dur - .3, .8)), 3)
+    if ta - lit < .45:
+        return None
+    REACTS.append(ta)
+    if log is not None:
+        log.append(ta)
+    kf = [[0, 0, 0, 1, 1, 0], [ta, 0, 0, 1, 1, 0], [ta + .1, 0, 7, .97, 1, -.9], [ta + .28, 0, -8, 1.025, 1, .6],
+          [ta + .5, 0, 2, .995, 1, -.2], [ta + .8, 0, 0, 1, 1, 0]]
+    sketch.SOUND_LOG.append(dict(name="react", t0=t0, events=[("tock", ta + .08, None, {})]))
+    line = words_kara(text, w0, kd, hl, size=size, mark=(idx, ta + .06))
+    return (f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(kf)}\' style="transform-origin:50% 80%">'
+            f'{idle(line, w0 + min(kd, 2.5), amp=amp, rot=rot)}</div>')
+
+
+def react_at(art, ta):
+    """scene_react's punch, ring and tock at a given time (a chapter card's drawing)."""
+    REACTS.append(ta)
+    CARD_REACTS.append(ta)
+    kf = [[0, 0, 0, 1, 1, 0], [ta, 0, 0, 1, 1, 0], [ta + .12, 0, -8, 1.035, 1, -2.2], [ta + .32, 0, 3, .975, 1, 1.6],
+          [ta + .55, 0, -3, 1.01, 1, -.6], [ta + .85, 0, 0, 1, 1, 0]]
+    ring = [[0, 0, 0, .5, 0], [ta, 0, 0, .5, 0], [ta + .06, 0, 0, .62, .55], [ta + .75, 0, 0, 1.45, 0]]
+    sketch.SOUND_LOG.append(dict(name="react", t0=0, events=[("tock", ta + .1, None, {})]))
+    return (f'<div style="position:relative">'
+            f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(ring)}\' style="position:absolute;left:50%;top:50%;'
+            f'width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;border:10px solid {RED};opacity:0"></div>'
+            f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(kf)}\' style="transform-origin:50% 90%">{art}</div></div>')
+
+
+def card_react_time(dur, card_dur):
+    """The title's last word is said near the end of its audio (the card's voice starts at .35 s); the drawing draws
+    over max(dur, 1.4) s from .3 s. React once both have happened, and leave the 0.85 s movement room on the card."""
+    ta = max(.35 + dur * .85, .3 + max(dur, 1.4) * .75)
+    return round(min(ta, card_dur - .9), 3)
+
+
 def synth(ep, voice_name, work=None):
     """11 Nov: every line is cached in work/synth.pkl, keyed on the voice, the speed and the words, so a
     re-render after a visual fix, a timing check before the render, or a one-line script edit only
@@ -604,6 +669,8 @@ def scenes(ep, items):
     IDLE_N[0] = 0
     REACTS.clear()
     STATEMENT_REACTS.clear()
+    QUOTE_REACTS.clear()
+    CARD_REACTS.clear()
     sc, t, chapters, sounds = [], 0.0, [], []
     n_ch = len(ep["chapters"])
     for kind, c, b, a, segs in items:
@@ -617,9 +684,12 @@ def scenes(ep, items):
             _card_events = lambda: [e for d in sketch.SOUND_LOG[mark:] for e in d["events"]]
             if ch.get("art"):
                 name, opts = ch["art"]
+                card_art = sketch.scene(name, .3, max(dur, 1.4), **opts)
+                if CARD_REACT and ch.get("react", True):
+                    card_art = react_at(card_art, card_react_time(dur, max(dur + 1.1, ep.get("card_min", 2.8))))
                 html = (f'<div style="display:flex;align-items:center;gap:40px"><div style="flex:1">{html}</div>'
                         f'<div style="flex:none;transform:scale(.82);background:#F7F5F2;border-radius:48px;padding:30px 20px;box-shadow:0 40px 90px rgba(0,0,0,.25)">'
-                        f'{camera(sketch.scene(name, .3, max(dur, 1.4), **opts), "push", 0, dur + 1.1, full=False)}</div></div>')
+                        f'{camera(card_art, "push", 0, dur + 1.1, full=False)}</div></div>')
             # 12 Nov: every chapter card holds at least 2.8 s (a short title like "Germany's bill" flashed by in 2 s on #4)
             sc.append(dict(dur=max(dur + 1.1, ep.get("card_min", 2.8)), push=.03, enter="", ghost=str(c + 1), html=html, voice=(a, .35),
                            ci=c, nc=n_ch, bg=RED))
