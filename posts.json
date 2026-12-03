@@ -1962,8 +1962,8 @@
         "story-2026-12-03.jpg"
       ],
       "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+      "published_id": "18657936649007571",
+      "published_at_utc": "2026-12-03T23:05:38.146698+00:00"
     },
     {
       "id": "n2-17-nols",
@@ -2355,13 +2355,15 @@
       "caption": "Can you value a company in 30 seconds? Every banking interview expects you to.\n\nA company is a machine that makes cash: this year, next year, every year it runs. But a dollar tomorrow is worth less than a dollar today, so each year's cash is shrunk back to today. That's discounting. Add it all up and you have the company's value.\n\nThat's a DCF, a discounted cash flow. In the interview, say it in one breath: forecast the cash, discount it, add it up.\n\n(The bars in the video are an illustration, not real figures. Not advice.)\n\nYour turn: which step do you find hardest to explain? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Motivation by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #dcf #valuation",
       "first_comment": "Bonus: why does a dollar tomorrow buy less than a dollar today? Two reasons, both interview-ready.",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18125062789965430",
       "music": {
         "track": "paulyudin-motivation-motivation-music-573993.mp3",
         "credit": "Music: Motivation by Paul Yudin (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "approved": "2 Dec 16:01 ET (Pietro): 'this one is good to be posted tomorrow'."
+      "approved": "2 Dec 16:01 ET (Pietro): 'this one is good to be posted tomorrow'.",
+      "published_at_utc": "2026-12-03T23:05:19.184120+00:00",
+      "first_comment_id": "17898278715618593"
     }
   ],
   "reel_slots_et": {
