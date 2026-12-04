@@ -88,6 +88,8 @@ number with no source is cut.
 | 2026-12-01 | Reel (story, full frame) | Deal premium vs synergies: target worth $100m on the market, buyer pays $130m, the $30m premium goes to the target's owners; the deal creates $20m of value; buyer's owners 20 - 30 = -$10m (value to the buyer = synergies - premium); close: value $45m (+$15m, not answered); comment bonus: the most the buyer can pay without losing ($120m) |
 | 2026-12-01 | Reel (story, full frame) | Perpetuity, a superday choice: $2.5m today or $100,000 a year forever; at 5%, $2.5m pays $125,000 a year forever untouched ($25,000 more); forever is worth 100,000 / 5% = $2m; close: at 3% (forever $3.33m wins, not answered); comment bonus: the tie rate, 4% |
 | 2026-12-02 | Reel (launch film) | Time value of money through money's forms: $100 at 5% = $105; $105 next year = $100 today (discounting); close question: $110 next year at 10% |
+| 2026-12-04 | Reel (Superday in 40s #1, full frame, news hook) | Goldman Sachs 2027 Summer Analyst, applications open for select businesses (its page, 4 Dec), then a fixed exchange ratio in a stock deal: 0.5 x $40 = $20; buyer falls to $36 before closing: 0.5 x 36 = $18; shares fixed, not dollars (collars in the caption); close: buyer at $50 ($25); bonus: ratio for $20 at $36 (0.556) |
+| 2026-12-04 | Reel (Superday in 40s #2, full frame) | Net income above EBITDA: EBITDA $50M - D&A 10 - interest 10 = 30; + one-off $50M gain on a building (out of EBITDA, in net income) = 80 pre-tax; 25% tax 20; net income $60M; close: no sale ($22.5M); bonus: the gain for a tie ($36.67M) |
 
 ## Ideas (YouTube long and Shorts)
 
