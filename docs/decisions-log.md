@@ -37,6 +37,18 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Back to the animated Reels, two a day; launch films stopped (3 Dec 22:34, Pietro).** "Let's go back to the previous
+  format. This is terrible and it is not working. Two reels a day with the previous format thank you. Just make sure to
+  auto improve the content each day." His answers: the fully animated full-frame format (build/reel_film.py,
+  docs/production/reel-film-standard.md, the 27 Nov to 1 Dec Reels such as reelf_depreciation / reelf_perpetuity); voice
+  "Test both Emma and Heart and then you will see which one goes more viral and decide the right one in the next month"
+  (voice_clone.reel_voice: the two Reels of a day use different voices, slots swap daily, 4 Dec to 3 Jan; log in
+  docs/daily/voice-ab-test.md); carousels "What do you think is most effective?" (decided: back, one a day at 08:00 ET:
+  carousels earn saves and reach Reels do not, and 14 decks were already built; the unposted queue moved two days so it
+  starts 4 Dec); the 20:38 picture request turned off. From 4 Dec: Reels 12:30 ET (slot A) and 18:00 ET (slot B),
+  library music in the file, no subtitles, follow ask, one carousel, one Story. The launch-film standard and its retention
+  rules are history; what still applies from them: frame 0 never black, the hook on screen at once, sound palette 2.
+
 - **3 Dec Reel approved; keep raising the bar (2 Dec 16:01, Pietro).** "this one is good to be posted tomorrow, and then the
   day after tomorrow, we want even more quality." w5-dcf-30s posts 18:00 ET on 3 Dec (hold lifted). From 4 Dec every
   Reel starts from build/reell_dcf.py and the retention rules in launch-film-standard.md, and must improve on it.

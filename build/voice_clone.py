@@ -295,6 +295,25 @@ def window_voice(date=None):
 REEL_WINDOWS = [("2026-12-02", "2026-12-02", "ONYX"), ("2026-12-03", "2099-12-31", "HEART")]
 
 
+# 3 Dec 22:34 (Pietro): back to the animated Reels, two a day; "Test both Emma and Heart and then you will see which
+# one goes more viral and decide the right one in the next month." A/B from 4 Dec to 3 Jan: the two Reels of a day
+# use different voices, and the slots swap every day, so each voice gets both times. Results: docs/daily/voice-ab-test.md.
+AB_TEST = ("2026-12-04", "2027-01-03", ("EMMA", "HEART"))
+
+
+def reel_voice(date=None, slot="B"):
+    """The voice for the Reel in this slot (A 12:30, B 18:00 ET) on this date, under the EMMA/HEART test."""
+    import datetime
+    d = date or _ny_today()
+    if isinstance(d, str):
+        d = datetime.date.fromisoformat(d)
+    a, b, pair = AB_TEST
+    if datetime.date.fromisoformat(a) <= d <= datetime.date.fromisoformat(b):
+        k = (d - datetime.date.fromisoformat(a)).days % 2
+        return pair[k] if slot == "A" else pair[1 - k]
+    return narrator(d)
+
+
 def narrator(date=None):
     """The narrator for a Reel made on this date: the Reel window voice, else the window voice, else HEART."""
     import datetime
