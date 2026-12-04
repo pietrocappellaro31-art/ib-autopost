@@ -11,9 +11,10 @@ Pietro, 4 Dec: "From now on we will post on YouTube only shorts so that we can f
 - YouTube Shorts continue as the Reels: each Reel's library-music file (build/yt_short_from_reel.py) is also the Short,
   with the Reel's title, description and tags, uploaded by hand. No separate film is made for a Short. Pietro, 4 Dec:
   "Make sure there is a scheduled task for YT daily short": the "YouTube Short daily" task
-  (trig_01FjzT23zvvYe6cudn7gafpL) is back on at 07:23 ET with a new prompt: it takes the day's main Reels (slots A and
-  B), delivers each as a Short (the library-music file, vertical thumbnail, title, description, tags) and logs it in
-  docs/daily/youtube-shorts.md.
+  (trig_01FjzT23zvvYe6cudn7gafpL) is back on at 07:23 ET. He added: "We will use the same IG reel, just provide
+  thumbnails in a dedicated chat and description." Each run (its own chat) takes the day's main Reels (slots A and B)
+  and sends only two vertical spark-yellow thumbnails per Reel plus the title, description, tags and Studio settings;
+  no video is made or sent (Pietro uploads the same Reel file). Logged in docs/daily/youtube-shorts.md.
 - The effort saved goes to Instagram.
 
 ## 28 Nov 2026: Instagram Reels carry the library music in the file; two Reels and one carousel every day
