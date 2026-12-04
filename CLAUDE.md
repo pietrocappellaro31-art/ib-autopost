@@ -17,6 +17,8 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **YouTube from 4 Dec (Pietro): Shorts ONLY, and they are the Reels (the library-music file from
+  `build/yt_short_from_reel.py`). No long films: every long-film line below is history.** `docs/decisions-log.md` 4 Dec.
 - **Reels from 4 Dec (Pietro, 3 Dec): TWO fully animated full-frame Reels a day, 12:30 ET (slot A) and 18:00 ET (slot B),
   made with `build/reel_film.py` to `docs/production/reel-film-standard.md` (references: build/reelf_perpetuity.py,
   build/reelf_depreciation.py); library music in the file, no subtitles, follow ask said and shown. Voice A/B test EMMA vs

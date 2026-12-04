@@ -13,6 +13,11 @@ The companion files:
 - added the same day by the cinematic-upgrade directive: `animation-engine.md` (cine.py), `scene-library.md`
   (scene families A to L), `voice-decision.md` (HEART and the trial history), `short-form-standard.md`
 
+## STOPPED 4 Dec 2026 (Pietro): YouTube is Shorts only
+
+"From now on we will post on YouTube only shorts so that we can focus more on IG." No long films are made. This
+file is kept as history; the Shorts are the Reels (`docs/decisions-log.md`, 4 Dec).
+
 ## FIRST: YouTube from 27 Nov (Pietro) wins over everything below
 
 Pietro, 27 Nov: "For youtube please follow these guidelines moving forward: 1. Eliminate subtitles 2. 5 mins and not

@@ -2,6 +2,17 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 4 Dec 2026: YouTube is Shorts only; no more long films
+
+Pietro, 4 Dec: "From now on we will post on YouTube only shorts so that we can focus more on IG." Standing from 4 Dec:
+- No long-form YouTube films. #20 (yt-020-voc-money-back, delivered 3 Dec) is the last; nothing more is built for it.
+  The "YouTube long video daily" scheduled task (trig_01RHX15pqrKXHwMcgJsAYBa5) should be off. If it still fires, the
+  run reads this entry, does nothing, builds nothing and sends no message.
+- YouTube Shorts continue as the Reels: each Reel's library-music file (build/yt_short_from_reel.py) is also the Short,
+  with the Reel's title, description and tags, uploaded by hand. No separate Short is made (the "YouTube Short daily"
+  task stays off).
+- The effort saved goes to Instagram.
+
 ## 28 Nov 2026: Instagram Reels carry the library music in the file; two Reels and one carousel every day
 
 Pietro, 28 Nov evening, after the 18:00 Reel (w3-down-up, posted with Instagram's "LoFi Monday"): "the music on
