@@ -37,6 +37,13 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **A daily hook trial at 21:00 ET instead of a third full Reel (3 Dec 22:58, Pietro).** He asked about three Reels a day;
+  the data (22 Nov to 2 Dec) shows one Reel a day breaks out (1,100 to 1,500 reach) and the others stay near 130, so a
+  third full Reel would mostly compete with ours. He chose: "take the best-performing recent Reel and re-cut only its
+  first three seconds with a different hook, then post that as the trial ... We will go with this option." From 4 Dec:
+  slot C 21:00 ET is a Trial Reel made with build/recut_hook.py; reel_queue allows a third Reel only as a trial in
+  slot C; publish.py caps Reels at 3 a day (two main plus the trial); results in docs/daily/hook-trials.md.
+
 - **Growth: keyword funnel, trials, a numbered series, recruiting-news hooks (3 Dec 22:48, Pietro).** From my list he chose:
   1 (comment a keyword, get a free cheat sheet by DM; setup pending, see below), trials ("Use trials when you want"), 5 (a
   numbered series) and the recruiting-calendar idea ("you could also start like 'JP Morgan just open their summer program

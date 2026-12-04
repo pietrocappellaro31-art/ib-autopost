@@ -248,8 +248,13 @@ def main():
     # Reels a day, publish.py's MAX_REELS_PER_EASTERN_DAY; refuse a third (publish.py would only hold it) and a taken slot
     same_day = [x for x in manifest["posts"] if x.get("type") == "reel"
                 and datetime.fromisoformat(x["scheduled_utc"]).replace(tzinfo=ZoneInfo("UTC")).astimezone(ET).date() == day]
-    if len(same_day) >= 2:        # 3 Dec (Pietro): two Reels a day again (12:30 and 18:00 ET)
-        sys.exit(f"NOT QUEUED: {', '.join(x['id'] for x in same_day)} already on {day}; two Reels a day")
+    main_reels = [x for x in same_day if not x.get("trial")]
+    if not a.trial and len(main_reels) >= 2:        # 3 Dec (Pietro): two Reels a day again (12:30 and 18:00 ET)
+        sys.exit(f"NOT QUEUED: {', '.join(x['id'] for x in main_reels)} already on {day}; two Reels a day")
+    if a.slot == "C" and not a.trial:               # 3 Dec (Pietro): slot C (21:00 ET) is only for the daily hook trial
+        sys.exit("NOT QUEUED: slot C is the daily hook trial; pass --trial")
+    if len(same_day) >= 3:
+        sys.exit(f"NOT QUEUED: three Reels already on {day} (two main and one trial)")
     if any(x.get("slot") == a.slot for x in same_day):
         sys.exit(f"NOT QUEUED: slot {a.slot} on {day} is taken")
     pid = f"reel-{a.slug}"
