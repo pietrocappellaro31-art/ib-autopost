@@ -4,7 +4,7 @@ Pietro chose idea 1: a Reel ends with "Comment <KEYWORD> and I'll DM you the one
 (his choice), connected to @investmentbankinginterviews. Freebies: free Payhip products that ask for an email (his
 choice), so the funnel also grows the email list.
 
-STATUS: NOT LIVE. Daily runs must not add a keyword ask to captions until this line says LIVE.
+STATUS: PARKED (Pietro, 3 Dec: "We will wait to implement this"; on docs/todo.md). NOT LIVE. Daily runs must not add a keyword ask to captions until this line says LIVE.
 
 Setup (Pietro does the sign-ins; Claude prepares the rest):
 1. Pietro: create a free ManyChat account and connect the Instagram professional account (Settings > Channels).
