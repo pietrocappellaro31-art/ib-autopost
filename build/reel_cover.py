@@ -51,8 +51,8 @@ def episode_for(slug):
     return None
 
 
-def page(title, kicker, chips, theme, hl, lead=""):
-    ground, fg, sub = (INK, "#FFFFFF", "rgba(255,255,255,.72)") if theme == "black" else (PAPER, INK, "rgba(10,10,10,.68)")
+def page(title, kicker, chips, theme, hl, lead="", art=None):
+    ground, fg, sub = (INK, "#FFFFFF", "rgba(255,255,255,.72)") if theme == "black" or art else (PAPER, INK, "rgba(10,10,10,.68)")
     t = H.escape(title)
     for w in hl or []:                                   # the key words in red, as on the Reel
         t = t.replace(H.escape(w), f'<span style="color:{RED}">{H.escape(w)}</span>', 1)
@@ -65,11 +65,14 @@ def page(title, kicker, chips, theme, hl, lead=""):
 @font-face{{font-family:'Sans';src:url('{(FONTS / "sans500.woff2").as_uri()}') format('woff2');font-weight:500}}
 @font-face{{font-family:'Sans';src:url('{(FONTS / "sans600.woff2").as_uri()}') format('woff2');font-weight:600}}
 html,body{{margin:0;width:1080px;height:1920px;background:{ground};overflow:hidden}}
+.art{{position:absolute;inset:0;background:url('{art or ""}') center/cover;filter:saturate(1.15) contrast(1.05)}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 12%,rgba(0,0,0,.05) 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.85) 88%)}}
+.q{{text-shadow:0 6px 30px rgba(0,0,0,.55)}}
 .band{{position:absolute;left:{MARGIN}px;right:{MARGIN}px;top:{BAND[0] + 60}px;bottom:{1920 - BAND[1] + 60}px;
   display:flex;flex-direction:column;justify-content:space-between;font-family:'Sans',sans-serif;color:{fg}}}
 .top{{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600;letter-spacing:.14em}}
 .mark{{font-family:'Serif',serif;font-weight:700;font-size:46px;letter-spacing:0;margin-right:22px}}
-.mid{{display:flex;flex-direction:column;align-items:center;text-align:center;gap:44px}}
+.mid{{display:flex;flex-direction:column;align-items:center;text-align:center;gap:44px;{'margin-top:auto;margin-bottom:40px' if art else ''}}}
 .q{{font-family:'Serif',serif;font-weight:700;font-size:{size}px;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}}
 .chips{{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}}
 .chip{{background:#FFFFFF;color:{INK};border-radius:14px;padding:12px 26px;font-size:34px;font-weight:600;
@@ -77,7 +80,7 @@ html,body{{margin:0;width:1080px;height:1920px;background:{ground};overflow:hidd
 .lead{{font-size:40px;color:{sub};font-weight:500}}
 .bottom{{display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:600}}
 .watch{{color:{RED}}}
-</style></head><body><div class="band">
+</style></head><body>{'<div class="art"></div><div class="shade"></div>' if art else ''}<div class="band">
 <div class="top"><span><span class="mark">IB<span style="color:{RED}">.</span></span><span class="k">{H.escape(kicker)}</span></span></div>
 <div class="mid"><div class="q">{t}</div><div class="chips">{chip_html}</div>
 {f'<div class="lead">{H.escape(lead)}</div>' if lead else ''}</div>
@@ -108,7 +111,19 @@ def render(html_text, out_jpg):
     return boxes, bad
 
 
-def make(slug, title=None, kicker=None, theme=None, chips=None):
+def scene_still(slug):
+    """3 Dec (Pietro): "we want the covers to be much more engaging and better. Use animations and pictures there as
+    well. When someone lands in our profile must want to hit that follow button." A full-frame Reel's cover is a clean
+    frame of its own animated world (the character in the set, at the story's most dramatic moment) under the hook,
+    not a flat card. The episode renders it WITHOUT captions or on-screen words (they clash with the cover's title):
+    build/out/<slug>/cover_art.png, 1080 x 1920, e.g. C.stills() of the film page built with caps=None and no word
+    overlays, at the shot named by the episode's COVER_AT. Without that file the flat card is used (a random frame
+    with words in it reads worse than the card)."""
+    png = OUT / slug / "cover_art.png"
+    return png if png.exists() else None
+
+
+def make(slug, title=None, kicker=None, theme=None, chips=None, art="auto"):
     ep = episode_for(slug) or {}
     hook = ep.get("hook", {})
     if title is None and hook.get("say"):
@@ -125,7 +140,10 @@ def make(slug, title=None, kicker=None, theme=None, chips=None):
     out = OUT / slug
     out.mkdir(parents=True, exist_ok=True)
     jpg = out / "cover_grid.jpg"
-    boxes, bad = render(page(title, kicker, chips, theme, hl, lead), jpg)
+    if art == "auto":
+        art = scene_still(slug)
+    art_uri = pathlib.Path(art).resolve().as_uri() if art else None
+    boxes, bad = render(page(title, kicker, chips, theme, hl, lead, art=art_uri), jpg)
     if bad:
         raise SystemExit(f"cover text outside the grid band: {json.dumps(bad)[:400]}")
     return jpg

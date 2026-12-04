@@ -37,6 +37,17 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Visuals improve daily; drawings in carousels; engaging covers (3 Dec 22:40, Pietro).** "make sure also the visuals are
+  improved daily"; "After these 14 will be posted we need to start adding more drawings to carousels - as in the reels";
+  "we want the covers to be much more engaging and better. Use animations and pictures there as well. When someone lands
+  in our profile must want to hit that follow button." So: every Reel run makes one visual improvement a day (a new set,
+  prop, character pose or expression, camera move, lighting, drawn diagram) besides any other improvement, and logs it;
+  Reel covers are a clean frame of the Reel's own animation (reel_film.cover_art: the character in the set, no captions or
+  overlays, ideally the moment with the face and a thought bubble or the key number) under the hook (reel_cover.make
+  picks up build/out/<slug>/cover_art.png), with the title placed so it never covers the face; carousels queued after the
+  14 decks already built (from about 18 Dec) carry drawings from the Reels' world: a drawn scene on the cover (the
+  same characters and sets) and drawn diagrams or scenes on at least half of the slides.
+
 - **Back to the animated Reels, two a day; launch films stopped (3 Dec 22:34, Pietro).** "Let's go back to the previous
   format. This is terrible and it is not working. Two reels a day with the previous format thank you. Just make sure to
   auto improve the content each day." His answers: the fully animated full-frame format (build/reel_film.py,
