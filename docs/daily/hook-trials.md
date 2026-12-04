@@ -11,3 +11,4 @@ original twice goes into the main Reels' hooks (write it in the quality log).
 
 | Date | Source Reel | Original hook | Trial hook | Orig reach | Trial reach | Orig avg watch (s) | Trial avg watch (s) | Verdict |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | w3-perpetuity (1 Dec 18:05 ET; reach 1,418, avg watch 18.5 s) | Superday question. $2.5M today, or $100K a year, forever? | Most people pick wrong. $2.5M today, or $100K a year, forever? (wrong-answer bait; trial slug w3-perpetuity-hk1, 21:00 ET) | 1418 | | 18.5 | | |
