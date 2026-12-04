@@ -7,6 +7,9 @@ motion (the films' own measure, yt_preview.motion_stats: the mean grey-level cha
 6 s window that starts inside it.
 
     python3 build/react_ab.py youtube_ep020        writes build/out/<slug>/react_ab.json
+    python3 build/react_ab.py youtube_ep021 --compare-sketch
+        (4 Dec, #21) the same for the compare re-act and the sketch re-act (youtube.COMPARE_REACT / SKETCH_REACT): the
+        spans are each compare card's and each sketch's own sentence; writes react_ab_compare_sketch.json
 """
 
 import importlib
@@ -25,16 +28,36 @@ import youtube as Y          # noqa: E402
 FPS = 6
 
 
+MODE = ["quote_card"]
+
+
 def build(ep, items, quote, card):
-    Y.QUOTE_REACT, Y.CARD_REACT = quote, card
+    if MODE[0] == "compare_sketch":
+        Y.COMPARE_REACT, Y.SKETCH_REACT = quote, card
+        Y.QUOTE_REACT = Y.CARD_REACT = True
+    else:
+        Y.QUOTE_REACT, Y.CARD_REACT = quote, card
     Y.PACING.clear(); Y.CINE.clear(); Y.BEATS.clear(); Y.CAM_USE.clear()
     sc, chapters, sounds, total = Y.scenes(ep, items)
     beats = list(Y.BEATS)
     html, total = Y.page(sc)
+    if MODE[0] == "compare_sketch":
+        return html, sc, beats, total, (len(Y.COMPARE_REACTS), len(Y.SKETCH_REACTS))
     return html, sc, beats, total, (len(Y.QUOTE_REACTS), len(Y.CARD_REACTS))
 
 
 def spans(ep, sc, beats):
+    if MODE[0] == "compare_sketch":
+        out = []
+        for b in beats:
+            beat = ep["chapters"][b["chapter"]]["beats"][b["b"]]
+            shows = beat.get("shows") or [beat.get("show")]
+            for j, sh in enumerate(shows):
+                if sh and sh.get("kind") in ("compare", "sketch"):
+                    _, s0, s1 = b["segs"][j] if len(b["segs"]) > j else (None, b["t"], b["t"] + b["dur"])
+                    lab = sh["kind"] + " " + (sh.get("right", ("", ""))[0] if sh["kind"] == "compare" else sh.get("art", ""))
+                    out.append((lab[:40], s0, s1))
+        return out
     out, t = [], 0.0
     for s in sc:                                          # chapter cards: the red-ground scenes
         if s.get("bg") == Y.RED:
@@ -68,7 +91,8 @@ def main(mod):
     on = build(ep, items, True, True)
     off = build(ep, items, False, False)
     sp = spans(ep, on[1], on[2])
-    print(f"  re-acts with the change: {on[4][0]} quotes, {on[4][1]} chapter cards (without: {off[4][0]}, {off[4][1]})", flush=True)
+    names = ("compares", "sketches") if MODE[0] == "compare_sketch" else ("quotes", "chapter cards")
+    print(f"  re-acts with the change: {on[4][0]} {names[0]}, {on[4][1]} {names[1]} (without: {off[4][0]}, {off[4][1]})", flush=True)
     res = []
     with sync_playwright() as p:
         br = p.chromium.launch()
@@ -93,9 +117,13 @@ def main(mod):
             print(f"  {name:44s} mean {row['off']['mean']:.2f} -> {row['on']['mean']:.2f} ({row['mean_gain']}), "
                   f"lowest 6 s {row['off']['lowest_6s']:.2f} -> {row['on']['lowest_6s']:.2f}", flush=True)
         br.close()
-    json.dump(dict(reacts_quote=on[4][0], reacts_card=on[4][1], spans=res), open(work / "react_ab.json", "w"), indent=1)
+    out = "react_ab_compare_sketch.json" if MODE[0] == "compare_sketch" else "react_ab.json"
+    json.dump(dict(mode=MODE[0], reacts=on[4], spans=res), open(work / out, "w"), indent=1)
     return res
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "youtube_ep020")
+    if "--compare-sketch" in sys.argv:
+        MODE[0] = "compare_sketch"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else "youtube_ep020")
