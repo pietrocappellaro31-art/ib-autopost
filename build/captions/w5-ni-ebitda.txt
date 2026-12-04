@@ -1,0 +1,22 @@
+Superday in 40s #2: EBITDA is $50M. Net income is $60M. How?
+
+Most people say that's impossible. Net income comes after depreciation, interest and tax, so it has to be smaller. Not always.
+
+Start at EBITDA, $50M. Take off $10M of depreciation and $10M of interest. $30M left.
+
+This year the company also sold an old building at a $50M gain. A one-off gain like that is left out of EBITDA, but it still counts in net income.
+
+Profit before tax: $30M + $50M = $80M. Tax at 25% is $20M. Net income: $60M, which is $10M more than EBITDA.
+
+So when a company's net income jumps, check what's under it before you put a multiple on it. Bankers strip one-offs out.
+
+(Our example: an invented company, one 25% tax rate on everything. Not advice.)
+
+Your turn: with no building sale, what's net income? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Corporate by Eliveta (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #finance #accounting
