@@ -2364,6 +2364,46 @@
       "approved": "2 Dec 16:01 ET (Pietro): 'this one is good to be posted tomorrow'.",
       "published_at_utc": "2026-12-03T23:05:19.184120+00:00",
       "first_comment_id": "17898278715618593"
+    },
+    {
+      "id": "reel-w5-exchange-ratio",
+      "type": "reel",
+      "scheduled_utc": "2026-12-04T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w5-exchange-ratio",
+      "video": "w5-exchange-ratio.mp4",
+      "cover": "w5-exchange-ratio.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #1: Goldman Sachs 2027 Summer Analyst applications are open for select businesses. Practice this deal question.\n\nGoldman's program page says it plainly: \"Applications for select businesses are now open.\" It's a nine to ten week summer internship for undergraduate students, Summer 2027. Page: goldmansachs.com/careers/students/programs-and-internships/americas/2027-summer-analyst-program\n\nNow the question. A buyer offers half a share of its stock for every target share. Its stock is at $40, so the offer is worth $20. Is the $20 locked in?\n\nMost people say yes. The price is agreed, right? Nope.\n\nA fixed exchange ratio fixes the number of shares you get, not the dollars they're worth on the day the deal finally closes. Here it's 0.5.\n\nIf the buyer's stock falls to $36 before the deal closes, the target's owners get 0.5 x $36 = $18 a share. Nobody changed the deal. If you owned target shares, you just got paid less. That risk is why some stock deals come with a collar.\n\n(Our example: an invented buyer and target, not a real deal and not advice. It's a question to practise, not one from Goldman's page.)\n\nYour turn: if the buyer's stock rose to $50, what would the target's owners get? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Inspiring Corporate by YourTunes (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #goldmansachs #summerinternship #ibinterview",
+      "first_comment": "Bonus: with the buyer at $36, what exchange ratio would keep the target at $20 a share?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "yourtunes-background-inspiring-corporate-129486.mp3",
+        "credit": "Music: Inspiring Corporate by YourTunes (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 1
+    },
+    {
+      "id": "reel-w5-ni-ebitda",
+      "type": "reel",
+      "scheduled_utc": "2026-12-04T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w5-ni-ebitda",
+      "video": "w5-ni-ebitda.mp4",
+      "cover": "w5-ni-ebitda.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #2: EBITDA is $50M. Net income is $60M. How?\n\nMost people say that's impossible. Net income comes after depreciation, interest and tax, so it has to be smaller. Not always.\n\nStart at EBITDA, $50M. Take off $10M of depreciation and $10M of interest. $30M left.\n\nThis year the company also sold an old building at a $50M gain. A one-off gain like that is left out of EBITDA, but it still counts in net income.\n\nProfit before tax: $30M + $50M = $80M. Tax at 25% is $20M. Net income: $60M, which is $10M more than EBITDA.\n\nSo when a company's net income jumps, check what's under it before you put a multiple on it. Bankers strip one-offs out.\n\n(Our example: an invented company, one 25% tax rate on everything. Not advice.)\n\nYour turn: with no building sale, what's net income? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Corporate by Eliveta (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #accounting",
+      "first_comment": "Bonus: how big would the gain need to be for net income to equal EBITDA exactly?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "eliveta-corporate-491206.mp3",
+        "credit": "Music: Corporate by Eliveta (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 2
     }
   ],
   "reel_slots_et": {

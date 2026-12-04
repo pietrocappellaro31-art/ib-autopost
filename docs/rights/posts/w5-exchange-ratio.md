@@ -1,0 +1,15 @@
+# w5-exchange-ratio (Instagram Reel, Superday in 40s #1, full-frame animated, trading floor set)
+
+- Platform: Instagram Reel, posted automatically by publish.py on 4 Dec 2026 at 12:30 ET (slot A), normal Reel (not a trial), with the AI label and the first comment. The same file is the YouTube Short (uploaded by Pietro by hand).
+- News hook: Goldman Sachs, "2027 Summer Analyst Program" (Americas), opened in this run on 4 Dec 2026: https://www.goldmansachs.com/careers/students/programs-and-internships/americas/2027-summer-analyst-program. Quoted words: "Applications for select businesses are now open."; "Date: Summer 2027"; "an nine to ten week summer internship for undergraduate students". The page shows no deadline and nothing about interviews: the Reel claims neither and never says "just opened". The firm is named in plain type as news; no Goldman logo, colours, typeface or page design anywhere (the APPLY screen is a plain generic panel).
+- Concept: a fixed exchange ratio. Buyer offers 0.5 of its shares per target share; at $40 that is $20. Wrong answer struck: "the price is agreed, so $20 is locked in". The ratio fixes shares, not dollars: buyer falls to $36 before closing, the target gets 0.5 x 36 = $18 (both down 10%). Close (asked, not answered): buyer at $50 gives $25. Comment bonus: the ratio that keeps $20 at $36 is 20 / 36 = 0.556. The caption says some stock deals add a collar (a general, true market practice; no deal named). Invented buyer and target; no real deal, statistic or quote other than the page words above.
+- Our arithmetic: episode docstring and _check() in build/reelf_exchange_ratio.py (asserted at build time).
+- Script: ours. Character invented (a trader at a desk, look modern_suit_f); the trading floor and tickers are invented.
+- Voice: EMMA, synthetic (Kokoro bf_emma, Apache 2.0, speed 0.97), slot A of the EMMA vs HEART test (Pietro, 3 Dec). Imitates nobody.
+- Master: one clean master, voice, room tone and effects (-16.0 LUFS, -1.8 dBTP, word error 0; quality-log 4 Dec).
+- Music: in the file, Pietro's library: "Inspiring Corporate" by YourTunes, Pixabay Content License (LICENSED_FOR_ALL_REQUIRED_PLATFORMS), ducked under the voice, credited in the caption. Different track from slot B and the trial. The audio is never committed.
+- Sound effects: synthesised in build/sfx.py. Visuals and fonts: ours (reel_film.py, cine.py; Source Serif 4, IBM Plex Sans, SIL OFL). No photos, no real person's likeness.
+- Educational only; no advice. Disclosure line in the caption; Instagram's AI label recommended ON (realistic synthetic narrator, fully generated picture).
+- Approval: automatic posting per Pietro's 16 Nov decision.
+
+Release checklist: original value PASS (exchange ratios not a Reel topic in the last 60 days); facts PASS (page words quoted exactly, opened in the run); rights PASS (no firm branding); music PASS; voice PASS (test voice); reconstructions N/A; AI label recommended ON PASS; title, cover, caption, hashtags accurate PASS; caption ig-human 81.3 PASS; Pietro's approval: standing (16 Nov).

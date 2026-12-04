@@ -230,7 +230,7 @@ def main():
     # (posts.json "reel_series"), on the cover kicker and in the entry; the episode shows the same "#N" in its hook.
     series = manifest.get("reel_series")
     series_no = series_kicker = None
-    if series:
+    if series and not a.trial:                     # 4 Dec: a hook trial re-cuts an older Reel, it takes no new number
         used = [x.get("series_no") or 0 for x in manifest["posts"] if x.get("type") == "reel"]
         series_no = a.series_no or max([series.get("start", 1) - 1] + used) + 1
         series_kicker = f"{series['name'].upper()} #{series_no}"

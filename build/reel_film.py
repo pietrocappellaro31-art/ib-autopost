@@ -48,7 +48,7 @@ import cine_lib as L        # noqa: E402
 W, H = 1080, 1920
 BIG, LX, LY = 10000, -3200, -1400
 GAP = .22                     # seconds of air between narrated lines
-LEAD = .35                    # the first line starts this far in (frame 0 is already moving)
+LEAD = 0.0                    # 4 Dec: the hook is SAID from frame 0 (was .35 s; Kokoro starts sounding about 0.04 s into a line)
 INK, RED, TEAL, PAPER, MUSTARD = C.INK, C.RED, C.TEAL, C.PAPER, C.MUSTARD
 GREEN = "#2F8F4E"
 
@@ -112,10 +112,12 @@ CSS = """<style>
 </style>"""
 
 
-def hook(lines, at=0.0, d=2.8, top=300, size=104):
+def hook(lines, at=0.0, d=2.8, top=300, size=104, kicker=""):
     """The promise, on screen from frame 0: lines is a list of (text, yellow?) pieces per line, each line pops in
     on its own. It sits in the top band, clear of the captions and of the action.
-    3 Dec (hook trials): build/recut_hook.py sets IB_HOOK_SCREEN (JSON, same shape) to test another hook."""
+    3 Dec (hook trials): build/recut_hook.py sets IB_HOOK_SCREEN (JSON, same shape) to test another hook.
+    4 Dec (series, Pietro 3 Dec): kicker="#7" puts a small series tag ("SUPERDAY IN 40s  #7") just above the first
+    line, on screen from frame 0 with the hook (a red tag, white type)."""
     from motion import A
     import os
     if os.environ.get("IB_HOOK_SCREEN"):
@@ -123,8 +125,15 @@ def hook(lines, at=0.0, d=2.8, top=300, size=104):
     out = ""
     for i, line in enumerate(lines):
         html = "".join(f'<span class="y">{t}</span>' if yel else t for t, yel in line)
-        out += A(A(html, "pop", round(at + i * .18, 3), .35), "life", 0, at + d, style=f"position:absolute;left:0;top:{i * size * 1.04:.0f}px",
+        # 4 Dec: the first line has finished popping by frame 0 (the hook is readable in the first frame, never
+        # faded in); the next lines follow .18 s apart
+        out += A(A(html, "pop", round(at - .35 + i * .18, 3), .35), "life", round(at - .1, 3), d + .1, style=f"position:absolute;left:0;top:{i * size * 1.04:.0f}px",
                  fi=.01, fo=.3)
+    if kicker:
+        tag = (f'<span style="display:inline-block;background:{RED};color:#fff;font-family:\'Sans\',sans-serif;font-weight:800;'
+               f'font-size:40px;letter-spacing:.08em;padding:6px 18px 4px;border-radius:10px;text-shadow:none">'
+               f'SUPERDAY IN 40s&#160;&#160;{kicker}</span>')
+        out += A(tag, "life", round(at - .1, 3), d + .1, style="position:absolute;left:0;top:-86px", fi=.01, fo=.3)
     return f'<div class="hk" style="top:{top}px;font-size:{size}px">{out}</div>'
 
 
@@ -664,6 +673,55 @@ def marker_text(tid, x, y, text, size, color, t0, t1, anchor="start", weight=700
     n = len(text)
     return (f'<text id="{tid}" x="{x}" y="{y}" font-family="\'{family}\',sans-serif" font-weight="{weight}" font-size="{size}" '
             f'text-anchor="{anchor}" fill="{color}" data-type=\'[[0,0],[{t0:.3f},0],[{t1:.3f},{n}]]\'>{text}</text>')
+
+
+def waterfall(x0, base, px, steps, bar_w=84, gap=26, size=34, ref=None, ref_label_at=None):
+    """4 Dec (the daily visual improvement): a drawn waterfall chart, the bridge every banker draws from one number to
+    another, built bar by bar as the narrator says each step. Every bar grows in the direction the money moves (a total
+    rises from the base line, a deduction drops down from the running level, a gain climbs up from it), a dashed
+    connector carries the level to the next bar, and the bar's value is inked on it as it lands.
+    steps: [(label, value, kind, t)] in shot seconds, kind "total" | "down" | "up"; value in the chart's units, px
+    screen units per unit, base the y of the zero line. ref=(value, label, t): a dashed reference level (for example
+    EBITDA) drawn across the chart at t, so a later bar is seen to end above or below it; ref_label_at=(x, y) puts
+    its label as a legend there (right-aligned, a dashed swatch before it) instead of at the line's end. Returns svg."""
+    out, level = "", 0.0
+    colours = dict(total=TEAL, down=RED, up=MUSTARD)
+    xs = []
+    for i, (label, v, kind, t) in enumerate(steps):
+        x = x0 + i * (bar_w + gap)
+        xs.append(x)
+        if kind == "total":
+            lo, hi, level, d = 0, v, v, "up"
+        elif kind == "down":
+            lo, hi, level, d = level - v, level, level - v, "down"
+        else:
+            lo, hi, level, d = level, level + v, level + v, "up"
+        y, h = base - hi * px, max(4, (hi - lo) * px)
+        clip0 = [0, 100, 0, 0, 0] if d == "up" else [0, 0, 0, 100, 0]
+        bar = _r(x, y, bar_w, h, colours[kind], rx=4, sw=3)
+        out += (f'<g {C.kv(clip=[[0, *clip0[1:]], [t, *clip0[1:]], [t + .45, 0, 0, 0, 0, "out"]])}>{bar}</g>')
+        sign = "" if kind == "total" else ("-" if kind == "down" else "+")
+        vy = y - 14 if kind != "down" else y + h + size + 4
+        out += (f'<text x="{x + bar_w / 2}" y="{vy}" font-family="\'Serif\',serif" font-weight="700" font-size="{size}" '
+                f'text-anchor="middle" fill="{colours[kind] if kind != "up" else INK}" {C.kv(opacity=[[0, 0], [t + .3, 0], [t + .5, 1]])}>{sign}{v:g}</text>')
+        out += (f'<text x="{x + bar_w / 2}" y="{base + 40}" font-family="\'Sans\',sans-serif" font-weight="700" font-size="22" '
+                f'text-anchor="middle" fill="{INK}" letter-spacing="1" {C.kv(opacity=[[0, 0], [t, 0], [t + .25, 1]])}>{label}</text>')
+        if i + 1 < len(steps):
+            nt = steps[i + 1][3]
+            out += (f'<path d="M{x + bar_w},{base - level * px} L{x + bar_w + gap},{base - level * px}" stroke="{INK}" stroke-width="3" '
+                    f'stroke-dasharray="6 5" {C.kv(opacity=[[0, 0], [nt - .1, 0], [nt + .1, 1]])}/>')
+    out = f'<path d="M{x0 - 16},{base} L{xs[-1] + bar_w + 16},{base}" stroke="{INK}" stroke-width="4"/>' + out
+    if ref:
+        rv, rl, rt = ref
+        out += (f'<g {C.kv(opacity=[[0, 0], [rt, 0], [rt + .3, 1]])}><path d="M{x0 - 16},{base - rv * px} L{xs[-1] + bar_w + 16},{base - rv * px}" '
+                f'stroke="{TEAL}" stroke-width="4" stroke-dasharray="14 9"/>'
+                + (f'<text x="{xs[-1] + bar_w + 14}" y="{base - rv * px - 12}" font-family="\'Sans\',sans-serif" font-weight="700" '
+                   f'font-size="24" text-anchor="end" fill="{TEAL}" letter-spacing="1">{rl}</text>' if not ref_label_at else
+                   f'<text x="{ref_label_at[0]}" y="{ref_label_at[1]}" font-family="\'Sans\',sans-serif" font-weight="700" '
+                   f'font-size="28" text-anchor="end" fill="{TEAL}" letter-spacing="1">{rl}</text>'
+                   f'<path d="M{ref_label_at[0] - 14 - 17 * len(rl)},{ref_label_at[1] - 10} l-60,0" stroke="{TEAL}" stroke-width="4" stroke-dasharray="14 9"/>')
+                + '</g>')
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ film and checks

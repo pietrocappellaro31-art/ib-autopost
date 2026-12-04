@@ -59,6 +59,8 @@ def page(title, kicker, chips, theme, hl, lead="", art=None):
     chip_html = "".join(f'<span class="chip">{H.escape(c)}</span>' for c in chips)
     n = len(title)
     size = 132 if n <= 40 else 116 if n <= 56 else 100 if n <= 74 else 88
+    if art:                                              # 4 Dec: the title sits in the top panel, a little smaller
+        size = round(size * .82)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:'Serif';src:url('{(FONTS / "serif700.woff2").as_uri()}') format('woff2');font-weight:700}}
 @font-face{{font-family:'Sans';src:url('{(FONTS / "sans400.woff2").as_uri()}') format('woff2');font-weight:400}}
@@ -66,13 +68,14 @@ def page(title, kicker, chips, theme, hl, lead="", art=None):
 @font-face{{font-family:'Sans';src:url('{(FONTS / "sans600.woff2").as_uri()}') format('woff2');font-weight:600}}
 html,body{{margin:0;width:1080px;height:1920px;background:{ground};overflow:hidden}}
 .art{{position:absolute;inset:0;background:url('{art or ""}') center/cover;filter:saturate(1.15) contrast(1.05)}}
-.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 12%,rgba(0,0,0,.05) 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.85) 88%)}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.94) 12%,rgba(10,10,10,.86) 36%,rgba(10,10,10,0) 50%,rgba(0,0,0,0) 80%,rgba(0,0,0,.6) 90%)}}
+.k{{{'background:' + RED + ';color:#fff;padding:6px 16px 4px;border-radius:10px;letter-spacing:.1em' if art else ''}}}
 .q{{text-shadow:0 6px 30px rgba(0,0,0,.55)}}
 .band{{position:absolute;left:{MARGIN}px;right:{MARGIN}px;top:{BAND[0] + 60}px;bottom:{1920 - BAND[1] + 60}px;
   display:flex;flex-direction:column;justify-content:space-between;font-family:'Sans',sans-serif;color:{fg}}}
 .top{{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600;letter-spacing:.14em}}
 .mark{{font-family:'Serif',serif;font-weight:700;font-size:46px;letter-spacing:0;margin-right:22px}}
-.mid{{display:flex;flex-direction:column;align-items:center;text-align:center;gap:44px;{'margin-top:auto;margin-bottom:40px' if art else ''}}}
+.mid{{display:flex;flex-direction:column;align-items:center;text-align:center;gap:44px;{'margin-top:36px;margin-bottom:auto' if art else ''}}}
 .q{{font-family:'Serif',serif;font-weight:700;font-size:{size}px;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}}
 .chips{{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}}
 .chip{{background:#FFFFFF;color:{INK};border-radius:14px;padding:12px 26px;font-size:34px;font-weight:600;
@@ -118,7 +121,10 @@ def scene_still(slug):
     not a flat card. The episode renders it WITHOUT captions or on-screen words (they clash with the cover's title):
     build/out/<slug>/cover_art.png, 1080 x 1920, e.g. C.stills() of the film page built with caps=None and no word
     overlays, at the shot named by the episode's COVER_AT. Without that file the flat card is used (a random frame
-    with words in it reads worse than the card)."""
+    with words in it reads worse than the card).
+    4 Dec (the first two art covers put the centred title over the face and the key number): with art, the title sits in
+    a dark top panel (the top ~45% of the grid tile, the kicker as a red tag) and the art shows clear below it, so
+    cover_art should be a moment with the face and the number in the lower half of the frame."""
     png = OUT / slug / "cover_art.png"
     return png if png.exists() else None
 

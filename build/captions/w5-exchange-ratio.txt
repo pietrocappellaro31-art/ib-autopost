@@ -1,0 +1,22 @@
+Superday in 40s #1: Goldman Sachs 2027 Summer Analyst applications are open for select businesses. Practice this deal question.
+
+Goldman's program page says it plainly: "Applications for select businesses are now open." It's a nine to ten week summer internship for undergraduate students, Summer 2027. Page: goldmansachs.com/careers/students/programs-and-internships/americas/2027-summer-analyst-program
+
+Now the question. A buyer offers half a share of its stock for every target share. Its stock is at $40, so the offer is worth $20. Is the $20 locked in?
+
+Most people say yes. The price is agreed, right? Nope.
+
+A fixed exchange ratio fixes the number of shares you get, not the dollars they're worth on the day the deal finally closes. Here it's 0.5.
+
+If the buyer's stock falls to $36 before the deal closes, the target's owners get 0.5 x $36 = $18 a share. Nobody changed the deal. If you owned target shares, you just got paid less. That risk is why some stock deals come with a collar.
+
+(Our example: an invented buyer and target, not a real deal and not advice. It's a question to practise, not one from Goldman's page.)
+
+Your turn: if the buyer's stock rose to $50, what would the target's owners get? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Inspiring Corporate by YourTunes (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #goldmansachs #summerinternship #ibinterview
