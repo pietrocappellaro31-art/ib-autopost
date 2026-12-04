@@ -37,6 +37,19 @@ Pietro: use the music library (27 Pixabay tracks, `build/music_library/library.j
 
 ## Settled
 
+- **Growth: keyword funnel, trials, a numbered series, recruiting-news hooks (3 Dec 22:48, Pietro).** From my list he chose:
+  1 (comment a keyword, get a free cheat sheet by DM; setup pending, see below), trials ("Use trials when you want"), 5 (a
+  numbered series) and the recruiting-calendar idea ("you could also start like 'JP Morgan just open their summer program
+  - here is how to prepare'"). Standing from 4 Dec:
+  * Series "Superday in 40s #N" (posts.json reel_series; reel_queue numbers each Reel, the cover kicker shows it, the
+    hook shows a small "#N", the caption's first line starts with it).
+  * Trial Reels at the run's judgement, at most one a day, to test a new hook style or topic family on non-followers;
+    the result goes in the quality log.
+  * Recruiting-news hooks: when a big firm's own careers page shows a programme open (or a deadline, or a superday
+    season), one slot that day leads with it ("JPMorgan's summer analyst applications are open. Here's how to prepare."),
+    with the opening date or deadline exactly as the firm's page states it, opened in the run and linked in the caption;
+    never "just opened" unless the page shows it; then the Reel teaches one thing that programme's interviews test.
+
 - **Visuals improve daily; drawings in carousels; engaging covers (3 Dec 22:40, Pietro).** "make sure also the visuals are
   improved daily"; "After these 14 will be posted we need to start adding more drawings to carousels - as in the reels";
   "we want the covers to be much more engaging and better. Use animations and pictures there as well. When someone lands
