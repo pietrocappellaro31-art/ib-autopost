@@ -2373,5 +2373,10 @@
   },
   "reel_slots_note": "1 Dec (Pietro): ONE Reel a day in the launch-film standard, slot B 18:00 ET. A stays defined for a deliberate test only.",
   "carousels_paused": false,
-  "carousels_paused_note": "1 Dec (Pietro): 'We can stop carousels to save credits in this trial period.' The queued decks stay in posts.json and post again when this flag is removed (their dates will need moving)."
+  "carousels_paused_note": "1 Dec (Pietro): 'We can stop carousels to save credits in this trial period.' The queued decks stay in posts.json and post again when this flag is removed (their dates will need moving).",
+  "reel_series": {
+    "name": "Superday in 40s",
+    "start": 1,
+    "note": "3 Dec (Pietro): numbered series; the number is on the cover kicker, in the hook (small '#N' above the question) and in the caption's first line"
+  }
 }

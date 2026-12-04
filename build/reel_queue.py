@@ -187,6 +187,7 @@ def main():
     ap.add_argument("--music-volume", type=int, default=15, help="0-100, one level for the whole Reel (no ducking)")
     ap.add_argument("--trending-ok", action="store_true", help="28 Nov: allow --audio-id (only if Pietro asks)")
     ap.add_argument("--trial", action="store_true", help="26 Nov: post as a Trial Reel (non-followers first)")
+    ap.add_argument("--series-no", type=int, help="the Reel's number in posts.json reel_series (default: next free)")
     ap.add_argument("--no-music", action="store_true", help="only if Pietro asks for a Reel without music")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -225,13 +226,21 @@ def main():
     problems += check_caption(caption)
     if lib and lib["credit"] not in caption:
         problems.append(f"caption lacks the music credit line '{lib['credit']}'")
+    # 3 Dec (Pietro chose idea 5, "a numbered series"): every Reel from 4 Dec carries the series name and its number
+    # (posts.json "reel_series"), on the cover kicker and in the entry; the episode shows the same "#N" in its hook.
+    series = manifest.get("reel_series")
+    series_no = series_kicker = None
+    if series:
+        used = [x.get("series_no") or 0 for x in manifest["posts"] if x.get("type") == "reel"]
+        series_no = a.series_no or max([series.get("start", 1) - 1] + used) + 1
+        series_kicker = f"{series['name'].upper()} #{series_no}"
     # 16 Nov (Pietro: the cover on the profile grid was cut and off centre): every queued Reel gets a cover designed
     # for the 3:4 grid tile (build/reel_cover.py), unless --cover names another file; a video frame is never used.
     if a.cover:
         cover = pathlib.Path(a.cover)
     else:
         import reel_cover
-        cover = reel_cover.make(a.slug, title=a.title)
+        cover = reel_cover.make(a.slug, title=a.title, kicker=series_kicker)
     print(f"cover: {cover} (grid tile preview: {cover.with_name('cover_grid_preview.jpg')})")
     if problems:
         sys.exit("NOT QUEUED: " + "; ".join(problems))
@@ -259,6 +268,8 @@ def main():
         entry["music"] = dict(track=lib["track"], credit=lib["credit"], source="Pietro's library (Pixabay), in the file")
     if a.trial:
         entry["trial"] = True
+    if series_no:
+        entry["series_no"] = series_no
     if not cover:
         entry.pop("cover")
         entry["thumb_offset_ms"] = 1500
