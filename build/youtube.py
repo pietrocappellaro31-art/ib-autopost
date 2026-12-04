@@ -259,7 +259,7 @@ def visual(show, t0, dur):
     elif k == "list":
         _snd(*[("softpop", pace(i, n_, t0 + .1, dur) + .25) for i in range(n_)])
     elif k == "compare":
-        _snd(("hit", t0 + .45), ("hit", t0 + dur * .45 + .25, {}))
+        _snd(("hit", t0 + .45), ("hit", t0 + compare_times(show, dur)[0] + .25, {}))     # the re-acts add their own tocks
     elif k == "term":
         _snd(("hit", t0 + .35))
     elif k == "icon":
@@ -301,11 +301,37 @@ def visual(show, t0, dur):
         return (A(H.escape(show.get("title", "")), "fade", t0, .4, cls="lbl", style="margin-bottom:18px") if show.get("title") else "") + out
     if k == "compare":
         (l1, v1), (l2, v2) = show["left"], show["right"]
-        col = lambda lab, val, c, d: idle(A(f'<div class="lbl">{H.escape(lab)}</div><div class="num" style="font-size:150px;line-height:1.05;color:{c}">{H.escape(val)}</div>',
-                                            "pop", t0 + d, .5, style="background:#fff;border-radius:28px;padding:48px 56px;box-shadow:0 24px 60px rgba(10,10,10,.1)"),
-                                          t0 + d + .55, amp=4.0, rot=.4, style="flex:1")
-        return (f'<div style="display:flex;gap:56px">{col(l1, v1, INK, .2)}{col(l2, v2, TEAL, dur * .45)}</div>'
-                + (A(H.escape(show.get("note", "")), "rise", t0 + dur * .6, .5, style="font-size:52px;font-weight:500;margin-top:40px;opacity:.85")
+        r_at, r_react = compare_times(show, dur)
+        bar = lambda d: (A("", "growX", t0 + d + .08, .45, style=f"height:9px;width:70%;margin:10px 0 0;border-radius:5px;background:{RED}")
+                         if d is not None else "")
+        l_react = compare_left_react(r_at)
+        col = lambda lab, val, c, d, rd=None: idle(A(f'<div class="lbl">{H.escape(lab)}</div><div class="num" style="font-size:150px;line-height:1.05;color:{c}">{H.escape(val)}</div>'
+                                                     + bar(rd),
+                                                     "pop", t0 + d, .5, style="background:#fff;border-radius:28px;padding:48px 56px;box-shadow:0 24px 60px rgba(10,10,10,.1)"),
+                                                   t0 + d + .55, amp=4.0, rot=.4, style="flex:1")
+        right = col(l2, v2, TEAL, r_at, r_react)
+        if r_react is not None:                     # 4 Dec (#21): the right value's second movement, on its word
+            ta = round(t0 + r_react, 3)
+            REACTS.append(ta)
+            COMPARE_REACTS.append(ta)
+            kf = [[0, 0, 0, 1, 1, 0], [ta, 0, 0, 1, 1, 0], [ta + .1, 0, 7, .97, 1, -1.0], [ta + .28, 0, -9, 1.03, 1, .7],
+                  [ta + .5, 0, 2, .995, 1, -.25], [ta + .8, 0, 0, 1, 1, 0]]
+            sketch.SOUND_LOG.append(dict(name="react", t0=t0, events=[("tock", ta + .08, None, {})]))
+            right = (f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(kf)}\' style="flex:1;transform-origin:50% 80%;display:flex">'
+                     f'{right}</div>')
+        left = col(l1, v1, INK, .2, l_react)
+        if l_react is not None:                     # 4 Dec (#21): the left value re-acts while the right one waits
+            ta = round(t0 + l_react, 3)
+            REACTS.append(ta)
+            COMPARE_REACTS.append(ta)
+            kf = [[0, 0, 0, 1, 1, 0], [ta, 0, 0, 1, 1, 0], [ta + .1, 0, 7, .97, 1, 1.0], [ta + .28, 0, -9, 1.03, 1, -.7],
+                  [ta + .5, 0, 2, .995, 1, .25], [ta + .8, 0, 0, 1, 1, 0]]
+            sketch.SOUND_LOG.append(dict(name="react", t0=t0, events=[("tock", ta + .08, None, {})]))
+            left = (f'<div class="a" data-fx="kf" data-at="0" data-d="1" data-kf=\'{json.dumps(kf)}\' style="flex:1;transform-origin:50% 80%;display:flex">'
+                    f'{left}</div>')
+        return (f'<div style="display:flex;gap:56px">{left}{right}</div>'
+                + (A(H.escape(show.get("note", "")), "rise", t0 + max(dur * .6, min(r_at + .6, dur - .6)), .5,
+                     style="font-size:52px;font-weight:500;margin-top:40px;opacity:.85")
                    if show.get("note") else ""))
     if k == "term":
         return (idle(A(H.escape(show["term"]), "pop", t0 + .1, .5, cls="num", style=f"font-size:200px;line-height:1;color:{RED}"), t0 + .7, amp=3.5, rot=.35)
@@ -389,6 +415,10 @@ def visual(show, t0, dur):
         return f'<div style="display:flex;gap:40px;align-items:flex-start">{side(i1, l1, s1, INK, t0, "rgba(10,10,10,.12)")}{mid}{side(i2, l2, s2, TEAL, t0 + dur * .45, TEAL)}</div>'
     if k == "sketch":          # a hand-drawn scene that draws itself on, beside the line it illustrates
         art = sketch.scene(show["art"], t0 + .1, max(dur * .8, 1.2), seed=hash(show.get("text", "")) % 97, **show.get("opts", {}))
+        if SKETCH_REACT and show.get("react", True) and show.get("_say"):      # 4 Dec (#21): re-acts like a scene
+            key = show.get("key") or (re.sub(r"[^\w$%' ]", "", show["hl"][0]).strip() if show.get("hl") else None)
+            art = scene_react(art, show["_say"], key, t0, dur)
+            SKETCH_REACTS.append(REACTS[-1])
         txt = (A(H.escape(show["label"]), "fade", t0, .4, cls="lbl", style="margin-bottom:22px") if show.get("label") else "")
         txt += words_kara(show.get("text", ""), t0 + .25, dur * .8, show.get("hl", ()), size=show.get("size", 92)) if show.get("text") else ""
         if show.get("parallax", True):                  # 13 Nov: the drawing drifts 12 px, the words 4 px the other way
@@ -579,6 +609,109 @@ def card_react_time(dur, card_dur):
     return round(min(ta, card_dur - .9), 3)
 
 
+# 4 Dec (YouTube #21, the 3 Dec next improvement): #20's quietest window (0.94 at 1:49) was the puzzle beat: a sketch
+# that drew itself and then only boiled, and a compare card whose right value popped at a fixed 45% of its sentence and
+# then only bobbed. Now (COMPARE_REACT) the right value pops when the narration says it (show["key"], else
+# react_key's choice: the sentence's last number) and, 0.55 s later, re-settles with a red underline under it and a
+# tock; and (SKETCH_REACT) a sketch's drawing re-acts like a scene on its highlighted word (show["key"], else its
+# first hl word), with the punch, the red ring and the tock. Off with COMPARE_REACT / SKETCH_REACT = False or
+# show["react"] = False.
+COMPARE_REACT = True
+SKETCH_REACT = True
+COMPARE_REACTS, SKETCH_REACTS = [], []
+
+
+def compare_left_react(r_at):
+    """4 Dec (#21's motion check): when the right value waits more than 1.8 s after the left one has landed (0.7 s),
+    the left value re-acts halfway, so the card never holds still for that long (#21's first render: 3 static seconds
+    at 2:55 on a compare whose right value came on the sentence's last words)."""
+    if not COMPARE_REACT or r_at - .7 < 1.8:
+        return None
+    return round((.7 + r_at) / 2, 3)
+
+
+def compare_times(show, dur):
+    """(when the right value pops, when it re-acts or None), in seconds from the visual's start."""
+    if not (COMPARE_REACT and show.get("react", True) and show.get("_say")):
+        return dur * .45, None
+    say = show["_say"]
+    word, pos = react_key(say, show.get("key"))
+    tw = dur * (pos / max(len(say), 1))
+    r_at = round(min(max(tw - .1, .9), max(dur - 1.0, .9)), 3)      # after the left value, with room to be read
+    r_re = r_at + .55
+    return r_at, (round(r_re, 3) if dur - r_re >= .45 else None)
+
+
+# 4 Dec (YouTube #21, the 3 Dec next improvement, second half): #20's opening minute had two static seconds that were
+# found only after the full render and cost a patch. opening_check renders the drawn page's first 60 s at 6 frames a
+# second on a 160 x 90 grey copy (the films' motion measure) before the full render, and the filmed beats that start
+# in it at 6 fps (_cine_motion; added after #21's first render, whose one static second was inside a filmed beat),
+# and stops the build on any static second
+# (ep["opening_check"] = False or --skip-opening to go on). About 2 minutes instead of a render and a patch.
+def _cine_motion(items, work, secs, fps):
+    """4 Dec (#21): the filmed beats that start in the opening minute, rendered at 6 fps (seconds, not minutes) and
+    measured the same way: {film second: mean motion}. The first version skipped them, and #21's first render had a
+    static second at 0:14 inside a filmed beat."""
+    import cine
+    out = {}
+    cdir = work / "cine"
+    cdir.mkdir(exist_ok=True)
+    for k, it in enumerate(items):
+        if it["t"] >= secs:
+            continue
+        built = it["show"]["shot"](W, Hh, it["dur"], dict(say=it["say"], segs=it["segs"], chapter=it["chapter"]))
+        h_, dur = cine.film_html(built["shots"], W, Hh)
+        mp4, _ = cine.render(h_, dur, cdir, f"oc{k}", W, Hh, fps=fps)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vf", "scale=160:90,format=gray", "-f", "rawvideo", "-"],
+                           capture_output=True, check=True)
+        f = np.frombuffer(r.stdout, np.uint8).reshape(-1, 90, 160).astype(np.float32)
+        d = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2))
+        for i in range(len(d)):                                  # frame step i ends at it["t"] + (i + 1) / fps
+            s_ = int(it["t"] + (i + 1) / fps - 1e-6)
+            out.setdefault(s_, []).append(float(d[i]))
+    return {s_: float(np.mean(v)) for s_, v in out.items() if len(v) >= fps // 2}
+
+
+def opening_check(html, work, cine_spans, secs=60, fps=6, still=.5, cine_items=()):
+    import io
+    from PIL import Image
+    src = work / "opening.html"
+    src.write_text(html)
+    frames = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": W, "height": Hh})
+        pg.goto(src.resolve().as_uri())
+        pg.evaluate("Promise.all([400,500,600].map(w => document.fonts.load(w + ' 40px Sans')).concat([document.fonts.load(\"700 40px 'Serif'\")]))")
+        pg.evaluate("fitSketches()")
+        for f in range(secs * fps + 1):
+            pg.evaluate(f"seek({f / fps})")
+            im = Image.open(io.BytesIO(pg.screenshot(type="jpeg", quality=80))).convert("L").resize((160, 90))
+            frames.append(np.asarray(im, np.float32))
+        b.close()
+    d = np.abs(np.diff(np.stack(frames), axis=0)).mean(axis=(1, 2))
+    per = [float(d[i:i + fps].mean()) for i in range(0, len(d) - fps + 1, fps)]
+    filmed = lambda s: sum(max(0, min(s + 1, b_) - max(s, a_)) for a_, b_ in cine_spans) >= .5
+    cm = _cine_motion(cine_items, work, secs, fps) if cine_items else {}
+    static = [s for s, v in enumerate(per) if v < still and not filmed(s)]
+    # the 6 fps render of a filmed beat reads higher than the final file sampled at 6 fps (frame phase, encoding):
+    # #21's static second read 0.55 here and 0.46 in the film, so filmed seconds get a 30% margin (under 0.65)
+    static_filmed = [s for s, v in sorted(cm.items()) if s < secs and filmed(s) and v < still * 1.3]
+    static = sorted(static + static_filmed)
+    drawn = [v for s, v in enumerate(per) if not filmed(s)]
+    rep = dict(seconds=len(per), drawn_seconds=len(drawn), static_s=static, filmed_static_s=static_filmed,
+               filmed_lowest=round(min(v for s, v in cm.items() if s < secs and filmed(s)), 2) if cm else None,
+               lowest=round(min(drawn), 2) if drawn else None,
+               lowest_at=next((s for s, v in enumerate(per) if not filmed(s) and v == min(drawn)), None) if drawn else None,
+               per_second=[None if filmed(s) else round(v, 2) for s, v in enumerate(per)],
+               filmed_per_second={s: round(v, 2) for s, v in sorted(cm.items()) if s < secs})
+    json.dump(rep, open(work / "opening_check.json", "w"), indent=1)
+    print(f"  opening check (page and filmed beats, before the render): {len(drawn)} drawn seconds in the first {secs} s, "
+          f"{len(static)} static {static} (filmed {static_filmed}), lowest drawn {rep['lowest']} at {rep['lowest_at']} s, "
+          f"lowest filmed {rep['filmed_lowest']}", flush=True)
+    return rep
+
+
 def synth(ep, voice_name, work=None):
     """11 Nov: every line is cached in work/synth.pkl, keyed on the voice, the speed and the words, so a
     re-render after a visual fix, a timing check before the render, or a one-line script edit only
@@ -671,6 +804,8 @@ def scenes(ep, items):
     STATEMENT_REACTS.clear()
     QUOTE_REACTS.clear()
     CARD_REACTS.clear()
+    COMPARE_REACTS.clear()
+    SKETCH_REACTS.clear()
     sc, t, chapters, sounds = [], 0.0, [], []
     n_ch = len(ep["chapters"])
     for kind, c, b, a, segs in items:
@@ -1509,7 +1644,15 @@ def make(ep, voice_name=YOUTUBE_VOICE):
     # 17 Nov (#11): the drawn render is kept as <slug>-drawn.mp4 before the filmed beats go over it, so a crash after
     # it (a filmed document refused a highlight on #11, an hour into the run) costs only the steps after it:
     # ep["reuse_render"] = True (or python3 build/youtube_epNNN.py --reuse) skips the drawn render when that file exists.
+    print(f"  re-acts: {len(REACTS)} ({len(STATEMENT_REACTS)} statements, {len(QUOTE_REACTS)} quotes, {len(CARD_REACTS)} cards, "
+          f"{len(COMPARE_REACTS)} compares, {len(SKETCH_REACTS)} sketches)", flush=True)
     drawn = work / f"{ep['slug']}-drawn.mp4"
+    argv = __import__("sys").argv
+    if ep.get("opening_check", True) and "--skip-opening" not in argv and "--reuse" not in argv and not ep.get("reuse_render"):
+        oc = opening_check(html, work, [(c["t"], c["t"] + c["dur"]) for c in CINE], cine_items=CINE)
+        if oc["static_s"]:
+            raise SystemExit(f"OPENING MINUTE: static seconds {oc['static_s']} on the page (opening_check.json). Fix the beats "
+                             "there and run again (or --skip-opening)")
     if (ep.get("reuse_render") or "--reuse" in __import__("sys").argv) and drawn.exists():
         silent = work / f"{ep['slug']}-silent.mp4"
         silent.write_bytes(drawn.read_bytes())

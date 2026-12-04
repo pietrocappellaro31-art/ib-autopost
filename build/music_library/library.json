@@ -1066,6 +1066,13 @@
    "kind": "short",
    "id": "the-mountain-finance-background-449885",
    "mood": "hopeful"
+  },
+  {
+   "date": "2026-12-04",
+   "slug": "yt-021-what-if-10-a-day",
+   "kind": "short",
+   "id": "yourtunes-background-inspiring-corporate-129486",
+   "mood": "hopeful"
   }
  ],
  "originals": [
@@ -1646,6 +1653,19 @@
    "style": "warm",
    "rights": "ORIGINAL_GENERATED",
    "added": "2026-12-02",
+   "note": ""
+  },
+  {
+   "id": "score-yt-021-what-if-10-a-day",
+   "title": "Original score for yt-021-what-if-10-a-day",
+   "video": "yt-021-what-if-10-a-day",
+   "engine": "score.py + GeneralUser GS v2.0.3 (TinySoundFont)",
+   "mood": "light",
+   "bpm": 76,
+   "key": "Eb",
+   "style": "harp",
+   "rights": "ORIGINAL_GENERATED",
+   "added": "2026-12-04",
    "note": ""
   }
  ]
