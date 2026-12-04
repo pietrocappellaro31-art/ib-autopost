@@ -114,8 +114,12 @@ CSS = """<style>
 
 def hook(lines, at=0.0, d=2.8, top=300, size=104):
     """The promise, on screen from frame 0: lines is a list of (text, yellow?) pieces per line, each line pops in
-    on its own. It sits in the top band, clear of the captions and of the action."""
+    on its own. It sits in the top band, clear of the captions and of the action.
+    3 Dec (hook trials): build/recut_hook.py sets IB_HOOK_SCREEN (JSON, same shape) to test another hook."""
     from motion import A
+    import os
+    if os.environ.get("IB_HOOK_SCREEN"):
+        lines = json.loads(os.environ["IB_HOOK_SCREEN"])
     out = ""
     for i, line in enumerate(lines):
         html = "".join(f'<span class="y">{t}</span>' if yel else t for t, yel in line)
@@ -151,7 +155,10 @@ def narration(lines, work, voice_name=None):
     import wave
     if not asks_follow(lines[-1]):
         raise SystemExit(f"REEL RULES: the last spoken line must ask for the follow (e.g. {FOLLOW_LINE!r}); it is {lines[-1]!r}")
-    name = voice_name or narrator()
+    import os
+    if os.environ.get("IB_HOOK_LINE"):            # 3 Dec hook trials (build/recut_hook.py): the first line replaced
+        lines = [os.environ["IB_HOOK_LINE"]] + list(lines[1:])
+    name = os.environ.get("IB_VOICE") or voice_name or narrator()
     cache = pathlib.Path(work) / "lines"
     cache.mkdir(parents=True, exist_ok=True)
     v, out = None, []
@@ -204,6 +211,13 @@ def at_word(b, line, token, shot=None, end=False, nth=1):
                 continue
             t = z if end else a
             return round(t - (b["shot_starts"][shot] if shot is not None else 0), 3)
+    import os
+    if line == 0 and os.environ.get("IB_HOOK_LINE") and b["words"][0]:
+        # 3 Dec hook trials: the original's anchor word may not be in the new first line; land the beat at the same
+        # relative place in the new line (the original line's word order is not known here, so the middle)
+        ws = b["words"][0]
+        w, a, z = ws[len(ws) // 2]
+        return round((z if end else a) - (b["shot_starts"][shot] if shot is not None else 0), 3)
     raise KeyError(f"{token!r} not in line {line}")
 
 
