@@ -723,3 +723,20 @@ def sound(work, slug, voice, b, events, room=True, lufs=-16.0):
     script = " ".join(m["text"] for m in voice)
     return dual(st, work / f"{slug}-silent.mp4", work, slug, lufs=lufs, tp=-1.5, script=script, chain=MASTER,
                 scored=False, foley_level_db=-20.0)
+
+
+def cover_art(shots, t, work):
+    """3 Dec (Pietro): engaging covers from the animation itself. A clean 1080 x 1920 frame of the film at time t (the
+    most dramatic moment: the character's face and the set), with no captions and no overlays (words, numbers, follow
+    ask), written to work/cover_art.png, where reel_cover.make() puts it under the hook."""
+    import copy
+    import shutil
+    bare = []
+    for s in shots:
+        s2 = copy.copy(s)
+        s2["over"] = []
+        bare.append(s2)
+    html, _ = C.film_html(bare, W, H, caps="", mark=False)
+    png = C.stills(html, [round(t, 2)], work, "coverart", W, H)[0]
+    shutil.copy(png, pathlib.Path(work) / "cover_art.png")
+    return pathlib.Path(work) / "cover_art.png"
