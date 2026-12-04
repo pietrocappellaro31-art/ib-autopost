@@ -239,8 +239,8 @@ def main():
     # Reels a day, publish.py's MAX_REELS_PER_EASTERN_DAY; refuse a third (publish.py would only hold it) and a taken slot
     same_day = [x for x in manifest["posts"] if x.get("type") == "reel"
                 and datetime.fromisoformat(x["scheduled_utc"]).replace(tzinfo=ZoneInfo("UTC")).astimezone(ET).date() == day]
-    if len(same_day) >= 1:        # 1 Dec (Pietro): one Reel a day in the launch-film standard
-        sys.exit(f"NOT QUEUED: {', '.join(x['id'] for x in same_day)} already on {day}; one Reel a day")
+    if len(same_day) >= 2:        # 3 Dec (Pietro): two Reels a day again (12:30 and 18:00 ET)
+        sys.exit(f"NOT QUEUED: {', '.join(x['id'] for x in same_day)} already on {day}; two Reels a day")
     if any(x.get("slot") == a.slot for x in same_day):
         sys.exit(f"NOT QUEUED: slot {a.slot} on {day} is taken")
     pid = f"reel-{a.slug}"

@@ -1,0 +1,13 @@
+# Reel voice test: EMMA vs HEART (4 Dec 2026 to 3 Jan 2027)
+
+Pietro, 3 Dec: "Test both Emma and Heart and then you will see which one goes more viral and decide the right one in the
+next month." Two Reels a day; `build/voice_clone.reel_voice(date, slot)` gives them different voices and swaps the slots
+every day (4 Dec: A 12:30 EMMA, B 18:00 HEART; 5 Dec the reverse; and so on), so each voice gets both times equally.
+
+Each run adds a row once the Reel has been up 48 hours (Graph API insights: plays/views, reach, avg watch time, likes,
+comments, saves, shares, follows if available). Compare on reach and average watch time per voice, by slot, at the end
+of the month, and tell Pietro which voice won and by how much (never call it before 3 Jan unless the gap is very large and
+he asks).
+
+| Date | Slot | Slug | Voice | Views | Reach | Avg watch (s) | Saves | Shares | Follows |
+|---|---|---|---|---|---|---|---|---|---|
