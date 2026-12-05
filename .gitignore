@@ -6,3 +6,4 @@ __pycache__/
 # Music library audio: commercial recordings, used as references only, never committed (12 Nov)
 build/music_library/audio/
 build/pictures/
+site/dist/
