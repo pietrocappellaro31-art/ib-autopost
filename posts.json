@@ -2024,8 +2024,8 @@
         "story-2026-12-05.jpg"
       ],
       "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+      "published_id": "18014747972771652",
+      "published_at_utc": "2026-12-05T23:05:03.317686+00:00"
     },
     {
       "id": "n2-20-covenants",
@@ -2465,13 +2465,15 @@
       "caption": "Superday in 40s #4: Sell for $600M in 5 years. You want 3x your money. What can you pay today?\n\nMost people say $600M / 3 = $200M. That's the answer with no debt. A buyout fund borrows.\n\nThe fund borrows $300M of the price. Over five years the company's own cash pays back half of it.\n\nAt the sale, $150M of debt is left, so the fund keeps $600M - $150M = $450M.\n\n3x its money means it puts in $450M / 3 = $150M.\n\nAdd the $300M it borrowed: it can pay $450M today. More than twice the no-debt answer. That's why buyout funds use debt, and it's the paper LBO private equity interviewers love.\n\n(Our example: an invented fund and company; no fees, the $150M repaid is cash left after interest, no dividends before the sale. Not advice.)\n\nYour turn: if the fund wants 2x instead, what can it pay? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Corporate Business Background by Alex Morgan (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #privateequity #lbo #ibinterview",
       "first_comment": "Bonus: with no debt at all, what could the fund pay for a 3x? Reply with your number.",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18233010529336687",
       "music": {
         "track": "alex-morgan-corporate-business-background-568143.mp3",
         "credit": "Music: Corporate Business Background by Alex Morgan (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 4
+      "series_no": 4,
+      "published_at_utc": "2026-12-05T23:04:42.722347+00:00",
+      "first_comment_id": "17872972353662379"
     },
     {
       "id": "reel-w3-ipo-pop-hk1",
