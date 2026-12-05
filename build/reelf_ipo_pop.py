@@ -188,7 +188,7 @@ def s0(b, d):
            + T(MX + MW / 2 - 150, MY + MH - 60, "IPO DAY", 44, "#8C97B8", anchor="middle", extra='letter-spacing="8"') + '</g>')
     layers = set_layers(sc, bk)
     cam = [[0, cam_x(HX - 240, .8), cam_y(760, .8), 1.6], [hook_end - .4, cam_x(HX - 230, .8), cam_y(745, .8), 1.5, "sine"],   # 30 Nov stills: his face below the hook band
-           [hook_end + .5, *screen_cam(.9, 0, 40), "inout"], [d, *screen_cam(.98, 0, 30), "sine"]]
+           [hook_end + .5, *screen_cam(.9, 0, 40), "inout"], [d, *screen_cam(1.08, 0, 20), "sine"]]   # 5 Dec: the trial's longer first line read static at 8 s
     over = [hook([[("IPO at ", False), ("$20.", True)], [("Closes at ", False), ("$30.", True)], [("Did the company win?", False)]],
                  at=0, d=hook_end, top=230, size=104)]
     fx = [("tap", .15, .3, 0, dict()), ("hit", t_ten, .3, 0, dict(pitch=196)), ("marker", max(t_close - .2, hook_end + .2), .4, 0, dict(sec=1.0)),

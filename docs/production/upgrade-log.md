@@ -215,3 +215,15 @@ runs:
   `hand_phone`, `laptop`, `notice_screen`, `prints_chart` (sourced prints on a true time axis, dashed where nothing
   is sourced); 2021 looks; a scene across two beats with the second opening on the first's end state (`_fold`).
   `sfx.city_ambience`, `tap`, `buzz`. Filmed render 0.21 to 0.40 s a frame with 2 workers.
+
+## 5 Dec 2026 (Reels)
+
+- `reel_film.factory()`: a factory floor for the full-frame Reels, same anchors as `deal_room` and `vault` (screen,
+  table_y 905, hero_x - 330) so episodes can swap sets. The first set whose background works all the time: conveyor
+  boxes travelling seamlessly (`data-drift`, period 300), 80 turning rollers, a turning flywheel, a two-joint robot arm,
+  a swaying crane hook, dust motes in four light shafts, blinking press lights. `reel_film.factory_load()` lowers any
+  prop on the crane (used for "capex": a new machine lands as the word is said). Measured on its first Reel
+  (w6-capex-value) with yt_preview --clip: mean motion 5.6 (4 Dec Reels 4.63 and 4.07; the same day's vault Reel
+  4.12), lowest 6 s window 1.62 (4 Dec: 1.10 and 1.28), no window under 1.2.
+- `yt_short_from_reel.youtube_text`: the series number ("#3") is no longer read as a hashtag or a tag, and the title
+  tag is built from the hook without the series name.
