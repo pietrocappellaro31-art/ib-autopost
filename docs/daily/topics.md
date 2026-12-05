@@ -91,6 +91,8 @@ number with no source is cut.
 | 2026-12-02 | Reel (launch film) | Time value of money through money's forms: $100 at 5% = $105; $105 next year = $100 today (discounting); close question: $110 next year at 10% |
 | 2026-12-04 | Reel (Superday in 40s #1, full frame, news hook) | Goldman Sachs 2027 Summer Analyst, applications open for select businesses (its page, 4 Dec), then a fixed exchange ratio in a stock deal: 0.5 x $40 = $20; buyer falls to $36 before closing: 0.5 x 36 = $18; shares fixed, not dollars (collars in the caption); close: buyer at $50 ($25); bonus: ratio for $20 at $36 (0.556) |
 | 2026-12-04 | Reel (Superday in 40s #2, full frame) | Net income above EBITDA: EBITDA $50M - D&A 10 - interest 10 = 30; + one-off $50M gain on a building (out of EBITDA, in net income) = 80 pre-tax; 25% tax 20; net income $60M; close: no sale ($22.5M); bonus: the gain for a tie ($36.67M) |
+| 2026-12-05 | Reel (Superday in 40s #3, full frame, factory set) | Same EBITDA, different value (capex): both $100M EBITDA; capex $10M leaves $90M, capex $55M leaves $45M; same risk and growth, half the cash, half the value: $1B (10x) vs $500M (5x); JPMorgan IB summer analyst page facts in the caption (nine weeks, five days of orientation, training in accounting, modeling, valuation, Excel); close: capex $30M ($777.8M); bonus: B's multiple (5x) |
+| 2026-12-05 | Reel (Superday in 40s #4, full frame, vault) | Paper LBO price backsolve: sale $600M in 5 years, fund wants 3x; borrows $300M, half repaid, $150M left; fund keeps $450M; puts in $150M; pays 150 + 300 = $450M, not 600 / 3 = $200M; close: 2x ($525M); bonus: no debt ($200M) |
 
 ## Ideas (YouTube long and Shorts)
 

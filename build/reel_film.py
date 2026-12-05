@@ -668,6 +668,113 @@ def vault(seed=19, hero_x=1000, screen=(560, 170, 800, 470)):
     return layers, dict(hero_x=hx, ground=1060, screen=screen, table_y=905, door=(dx - 300, dy))
 
 
+def factory(seed=23, hero_x=1000, screen=(560, 170, 800, 470)):
+    """A factory floor (5 Dec, the daily visual improvement: the first set where the background WORKS while the story
+    is told), laid out for a vertical frame like deal_room and vault (same anchors, so an episode can swap sets).
+    Back wall (z .3): corrugated steel under a row of high windows, roof trusses, warm light shafts falling through
+    the dust (motes), a big flywheel turning on the wall. Ops board (z .5): a cream whiteboard on a steel frame with a
+    hazard-striped header (anchors["screen"]), and a gantry crane beam across the top whose hook sways (an episode
+    can hang its own load on it with factory_load()). Line (z .58): a press with blinking status lights on the left,
+    a robot arm that swings on the right, and a conveyor belt across the whole set whose boxes travel all the time
+    (data-drift, seamless) on turning rollers. Floor (z .6): concrete with yellow and black safety lines. Bench (z .86):
+    a steel workbench (top at y 905) with a yellow hard hat, a clipboard and a wrench. The person stands behind it at
+    hero_x - 330 (actor layer z .8, ground 1060). Returns (layers by name: (z, svg), anchors); layer order for an
+    episode: wall, board, floor, line, actor, bench."""
+    import random
+    rng = random.Random(seed)
+    wall = C.defs() + ('<defs><linearGradient id="fcWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4250"/>'
+                       '<stop offset="1" stop-color="#596372"/></linearGradient>'
+                       '<linearGradient id="fcWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B8"/>'
+                       '<stop offset="1" stop-color="#F2B866"/></linearGradient>'
+                       '<pattern id="fcHaz" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+                       f'<rect width="56" height="56" fill="{MUSTARD}"/><rect width="28" height="56" fill="#1E222B"/></pattern></defs>')
+    wall += '<rect x="-2600" y="-1600" width="7200" height="4200" fill="url(#fcWall)"/>'
+    wall += "".join(f'<path d="M{-2600 + k * 46},-300 L{-2600 + k * 46},1040" stroke="#2F3641" stroke-width="5" opacity=".55"/>' for k in range(160))
+    # high windows, lit, and the trusses above them
+    for k in range(-6, 14):
+        x = k * 300
+        wall += (_r(x + 20, -200, 240, 230, "url(#fcWin)", sw=5)
+                 + f'<path d="M{x + 140},-200 L{x + 140},30 M{x + 20},-85 L{x + 260},-85" stroke="#2A2F3A" stroke-width="8"/>')
+    wall += '<rect x="-2600" y="-330" width="7200" height="40" fill="#22272F"/>'
+    wall += "".join(f'<path d="M{-2600 + k * 150},-290 L{-2525 + k * 150},-420 L{-2450 + k * 150},-290" stroke="#22272F" stroke-width="10" fill="none"/>' for k in range(48))
+    # light shafts through the windows, with dust in them
+    for x in (-340, 260, 1460, 2060):
+        wall += C.shaft(x, 30, 260, 1100, angle=-18, op=.22)
+    wall += C.motes(-400, 0, 2900, 1000, n=70, op=.55, spd=8, seed=seed)
+    # a big flywheel on the wall, right of the board, turning
+    fx_, fy_ = 1580, 520
+    wall += (f'<circle cx="{fx_}" cy="{fy_}" r="150" fill="#3B424D" stroke="{INK}" stroke-width="6"/>'
+             f'<g transform="translate({fx_},{fy_})"><g data-spin="[0.12]">'
+             f'<circle r="120" fill="none" stroke="#8A929E" stroke-width="22"/>'
+             + "".join(f'<path d="M0,0 L{120 * np.cos(a):.0f},{120 * np.sin(a):.0f}" stroke="#8A929E" stroke-width="14"/>'
+                       for a in np.linspace(0, 2 * np.pi, 6, endpoint=False))
+             + f'<circle r="26" fill="{MUSTARD}" stroke="{INK}" stroke-width="4"/></g></g>')
+    sx, sy, sw_, sh_ = screen
+    board = (_r(sx - 28, sy - 92, sw_ + 56, sh_ + 120, "#5E6672", rx=8, sw=5)
+             + f'<rect x="{sx - 28}" y="{sy - 92}" width="{sw_ + 56}" height="52" fill="url(#fcHaz)" stroke="{INK}" stroke-width="4"/>'
+             + f'<rect x="{sx}" y="{sy}" width="{sw_}" height="{sh_}" fill="#F4EFE6"/>'
+             + _r(sx + 60, sy + sh_ + 28, 26, 260, "#4A515C", sw=3) + _r(sx + sw_ - 86, sy + sh_ + 28, 26, 260, "#4A515C", sw=3))
+    # the gantry crane: a yellow I-beam across the top, a trolley, a swaying hook
+    crane = (_r(-1600, -40, 4800, 54, MUSTARD, sw=4) + f'<path d="M-1600,-13 L3200,-13" stroke="#B88A2A" stroke-width="6"/>'
+             + _r(250, 14, 120, 44, "#2A2F3A", rx=6, sw=3)
+             + f'<g data-swing="[2.2, 0.9, 0.4, 310, 58]"><path d="M310,58 L310,250" stroke="{INK}" stroke-width="5"/>'
+             f'<path d="M310,250 C330,250 334,290 310,296 C292,300 284,284 290,276" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round"/></g>')
+    # the production line: a press, a robot arm, the conveyor with travelling boxes
+    line = (_r(-260, 520, 360, 520, "#4F5866", rx=10, sw=5) + _r(-220, 560, 280, 160, "#2A2F3A", rx=6, sw=3)
+            + _r(-200, 760, 240, 60, "#8A929E", sw=3)
+            + "".join(f'<circle cx="{-180 + k * 50}" cy="600" r="13" fill="{c}" stroke="{INK}" stroke-width="2.4" data-flick=\'[0.75,0.25,{k + 2}]\'/>'
+                      for k, c in enumerate(("#7BE08F", MUSTARD, RED, "#7BE08F", "#7BE08F")))
+            + f'<rect x="-206" y="640" width="250" height="40" fill="#10141C"/>'
+            + f'<text x="-80" y="670" font-family="\'Sans\',sans-serif" font-weight="700" font-size="26" text-anchor="middle" fill="#7BE08F" data-flick=\'[0.95,0.1,7]\'>RUN 98%</text>')
+    ax, ay = 1700, 1040
+    line += (_r(ax - 70, ay - 70, 140, 70, "#2A2F3A", rx=8, sw=3)
+             + f'<g data-swing="[14, 0.8, 1.3, {ax}, {ay - 70}]">'
+             + f'<path d="M{ax},{ay - 70} L{ax - 40},{ay - 330}" stroke="{MUSTARD}" stroke-width="46" stroke-linecap="round"/>'
+             + f'<path d="M{ax},{ay - 70} L{ax - 40},{ay - 330}" stroke="{INK}" stroke-width="4" fill="none" opacity=".5"/>'
+             + f'<circle cx="{ax}" cy="{ay - 70}" r="30" fill="#2A2F3A" stroke="{INK}" stroke-width="4"/>'
+             + f'<g data-swing="[22, 1.1, 0.2, {ax - 40}, {ay - 330}]"><path d="M{ax - 40},{ay - 330} L{ax - 260},{ay - 380}" stroke="{MUSTARD}" stroke-width="36" stroke-linecap="round"/>'
+             + f'<circle cx="{ax - 40}" cy="{ay - 330}" r="24" fill="#2A2F3A" stroke="{INK}" stroke-width="4"/>'
+             + f'<path d="M{ax - 260},{ay - 400} L{ax - 300},{ay - 420} M{ax - 260},{ay - 360} L{ax - 300},{ay - 340}" stroke="{INK}" stroke-width="10" stroke-linecap="round"/></g></g>')
+    cy_ = 830
+    line += (_r(-2600, cy_, 7200, 26, "#2A2F3A", sw=3) + _r(-2600, cy_ + 26, 7200, 14, "#14171D", sw=0)
+             + "".join(f'<g transform="translate({-2600 + k * 90},{cy_ + 13})"><g data-spin="[0.9]"><circle r="11" fill="#8A929E" stroke="{INK}" stroke-width="2"/>'
+                       f'<path d="M-9,0 L9,0" stroke="{INK}" stroke-width="2"/></g></g>' for k in range(80))
+             + _r(-2600, cy_ + 40, 7200, 200, "#3A414C", sw=3))
+    boxes = "".join(_r(-1800 + k * 300, cy_ - 70 - (k % 3) * 8, 110 + (k % 2) * 20, 70 + (k % 3) * 8, rng.choice(["#C9A27A", "#B98E62", "#D7B48A"]), rx=3, sw=3)
+                    + f'<path d="M{-1800 + k * 300 + 18},{cy_ - 40 - (k % 3) * 8} l40,0" stroke="{INK}" stroke-width="3" opacity=".5"/>'
+                    for k in range(16))
+    line += f'<g data-drift="[60, 0, 300]">{boxes}</g>'
+    floor = ('<rect x="-2600" y="1040" width="7200" height="1600" fill="#77736C"/>'
+             + "".join(f'<path d="M{-2600 + k * 260},1040 L{-2600 + k * 260 - 380},2660" stroke="#66625C" stroke-width="3"/>' for k in range(30))
+             + '<rect x="-2600" y="1068" width="7200" height="22" fill="url(#fcHaz)"/>'
+             + '<path d="M-2600,1180 L4600,1110" stroke="#FFFFFF" stroke-width="70" opacity=".05"/>')
+    hx = hero_x
+    bench = (_r(hx - 900, 905, 1900, 30, "#9AA3AE", rx=4, sw=4)
+             + f'<rect x="{hx - 900}" y="935" width="1900" height="18" fill="url(#fcHaz)" stroke="{INK}" stroke-width="3"/>'
+             + _r(hx - 880, 953, 1860, 420, "#4F5866", sw=4)
+             + "".join(_r(hx - 840 + k * 310, 985, 270, 90, "#5E6672", rx=4, sw=3) + _r(hx - 735 + k * 310, 1022, 60, 14, "#8A929E", rx=6, sw=2)
+                       for k in range(6))
+             # a yellow hard hat, a clipboard, a wrench
+             + f'<path d="M{hx + 300},905 C{hx + 300},835 {hx + 440},835 {hx + 440},905 Z" fill="{MUSTARD}" stroke="{INK}" stroke-width="4"/>'
+             + f'<path d="M{hx + 285},905 L{hx + 460},905" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+             + f'<path d="M{hx + 370},842 L{hx + 370},905" stroke="#B88A2A" stroke-width="6"/>'
+             + f'<g transform="rotate(-6 {hx + 560} 890)">' + _r(hx + 500, 878, 150, 24, "#C9A27A", rx=3, sw=3)
+             + _r(hx + 540, 870, 60, 14, "#8A929E", rx=4, sw=2) + '</g>'
+             + f'<path d="M{hx + 700},898 L{hx + 820},884" stroke="#8A929E" stroke-width="14" stroke-linecap="round"/>'
+             + f'<circle cx="{hx + 828}" cy="883" r="16" fill="none" stroke="#8A929E" stroke-width="10"/>')
+    layers = dict(wall=(.3, wall), board=(.5, board + crane), floor=(.6, floor), line=(.58, line), bench=(.86, bench))
+    return layers, dict(hero_x=hx, ground=1060, screen=screen, table_y=905, hook=(310, 296), conveyor_y=cy_)
+
+
+def factory_load(t_drop, t_land, svg, x=310, y_top=-300, y_land=760):
+    """Something the crane brings in (5 Dec): svg drawn with its top-centre at (0, 0) hangs from the hook on a cable,
+    comes down from y_top between t_drop and t_land (shot seconds) and lands at y_land; for the board layer (z .5)."""
+    mv = C.kv(translate=[[0, x, y_top], [t_drop, x, y_top], [t_land, x, y_land, "out"]],
+              opacity=[[0, 0], [t_drop - .05, 0], [t_drop, 1]])
+    return (f'<g {mv}><path d="M0,{-y_land - 40} L0,0" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M-40,0 L0,-46 L40,0" fill="none" stroke="{INK}" stroke-width="5"/>{svg}</g>')
+
+
 def marker_text(tid, x, y, text, size, color, t0, t1, anchor="start", weight=700, family="Sans"):
     """Text written onto a board or a sheet as if by a marker: inked left to right between t0 and t1 (shot s)."""
     n = len(text)

@@ -1,0 +1,25 @@
+Superday in 40s #3: Same $100M EBITDA. One company is worth $1B, the other $500M. Why?
+
+Most people say same EBITDA, same value. I'd push back on that, and so will your interviewer.
+
+Here's the catch: EBITDA is counted before the cash a company spends on machines and buildings. That spending is capex, and you can't skip it.
+
+Company 1 spends $10M a year on capex. $90M of cash is left.
+Company 2 wears out its machines and spends $55M. Just $45M is left.
+
+Half the cash. At the same risk and growth, half the value: $500M, not $1B. That's 5x EBITDA against 10x.
+
+So when you see an EBITDA multiple, ask what the business has to spend to keep earning it. It's the question that tells you if a cheap multiple is really cheap.
+
+This is the valuation thinking JPMorgan's investment banking summer analysts train on. Its program page says the nine-week program starts with five days of orientation, with classroom training in accounting fundamentals, financial modeling, valuation and Excel: jpmorganchase.com/careers/explore-opportunities/programs/investment-banking-summer-analyst
+
+(Our example: invented companies; cash here is EBITDA minus capex, before tax and working capital. Not advice.)
+
+Your turn: if company 2 spent $30M, what's it worth? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Chain Reaction by Whvle (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #valuation #finance

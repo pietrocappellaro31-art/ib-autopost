@@ -1,0 +1,22 @@
+Superday in 40s #4: Sell for $600M in 5 years. You want 3x your money. What can you pay today?
+
+Most people say $600M / 3 = $200M. That's the answer with no debt. A buyout fund borrows.
+
+The fund borrows $300M of the price. Over five years the company's own cash pays back half of it.
+
+At the sale, $150M of debt is left, so the fund keeps $600M - $150M = $450M.
+
+3x its money means it puts in $450M / 3 = $150M.
+
+Add the $300M it borrowed: it can pay $450M today. More than twice the no-debt answer. That's why buyout funds use debt, and it's the paper LBO private equity interviewers love.
+
+(Our example: an invented fund and company; no fees, the $150M repaid is cash left after interest, no dividends before the sale. Not advice.)
+
+Your turn: if the fund wants 2x instead, what can it pay? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Corporate Business Background by Alex Morgan (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #privateequity #lbo #ibinterview

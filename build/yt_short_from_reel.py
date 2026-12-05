@@ -72,7 +72,7 @@ def youtube_text(caption, music_line=MUSIC):
     title = lines[0].strip()
     if len(title) > 100:
         title = title[:97].rsplit(" ", 1)[0] + "..."
-    tags_ig = re.findall(r"#(\w+)", caption)
+    tags_ig = re.findall(r"#([A-Za-z]\w*)", caption)   # 5 Dec: the series "#3" is not a hashtag
     body = [l for l in lines if not re.fullmatch(r"\s*(#\w+\s*)+", l)]
     out = []
     for l in body:
@@ -89,7 +89,7 @@ def youtube_text(caption, music_line=MUSIC):
     desc += "\nEducational only, not financial advice."
     hashtags = ["#Shorts"] + [f"#{t}" for t in tags_ig[:2]]
     desc += "\n\n" + " ".join(hashtags)
-    words = re.sub(r"[^A-Za-z0-9 ]", " ", title).lower().split()
+    words = re.sub(r"[^A-Za-z0-9 ]", " ", re.sub(r"^Superday in 40s #\d+:\s*", "", title)).lower().split()   # 5 Dec: the hook, not the series name
     tags = list(dict.fromkeys(tags_ig + ["investment banking interview", "ib interview questions", "finance interview",
                                          "accounting interview questions", " ".join(words[:6])]))
     return dict(title=title, description=desc, tags=[t for t in tags if t][:15])
