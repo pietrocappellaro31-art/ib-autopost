@@ -93,6 +93,8 @@ number with no source is cut.
 | 2026-12-04 | Reel (Superday in 40s #2, full frame) | Net income above EBITDA: EBITDA $50M - D&A 10 - interest 10 = 30; + one-off $50M gain on a building (out of EBITDA, in net income) = 80 pre-tax; 25% tax 20; net income $60M; close: no sale ($22.5M); bonus: the gain for a tie ($36.67M) |
 | 2026-12-05 | Reel (Superday in 40s #3, full frame, factory set) | Same EBITDA, different value (capex): both $100M EBITDA; capex $10M leaves $90M, capex $55M leaves $45M; same risk and growth, half the cash, half the value: $1B (10x) vs $500M (5x); JPMorgan IB summer analyst page facts in the caption (nine weeks, five days of orientation, training in accounting, modeling, valuation, Excel); close: capex $30M ($777.8M); bonus: B's multiple (5x) |
 | 2026-12-05 | Reel (Superday in 40s #4, full frame, vault) | Paper LBO price backsolve: sale $600M in 5 years, fund wants 3x; borrows $300M, half repaid, $150M left; fund keeps $450M; puts in $150M; pays 150 + 300 = $450M, not 600 / 3 = $200M; close: 2x ($525M); bonus: no debt ($200M) |
+| 2026-12-06 | Reel (Superday in 40s #5, full frame, deal room) | Comps vs precedent transactions, the control premium: EBITDA $50M; peers at 10x = $500M (one share, a minority slice, no say); past deals at 13x = $650M (control: set the plan, cut costs, take the cash); gap $150M = 30%; close: deals at 12x (20%); bonus: a 40% premium = $700M = 14x |
+| 2026-12-06 | Reel (Superday in 40s #6, full frame, vault) | Enterprise value after a share issue: equity $400M + debt $150M - cash $50M = $500M; new shares for $100M: $500M + $150M - $150M = $500M, not $600M; close: the $100M repays debt (still $500M); bonus: a $40M buyback (still $500M) |
 
 ## Ideas (YouTube long and Shorts)
 
