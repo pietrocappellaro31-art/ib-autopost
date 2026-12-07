@@ -2086,8 +2086,8 @@
         "story-2026-12-07.jpg"
       ],
       "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+      "published_id": "18136705234780717",
+      "published_at_utc": "2026-12-07T23:05:04.110153+00:00"
     },
     {
       "id": "n3-02-asset-sale",
@@ -2618,13 +2618,15 @@
       "caption": "Superday in 40s #8: EBITDA drops 20%, the debt stays put. Why is the bank calling?\n\nMost people say leverage goes from 5x to 6x, still inside a 6x limit. It goes further than that.\n\nThe loan has a rule (a covenant): debt can't be more than 6 times EBITDA.\n\nToday: $500M of debt / $100M of EBITDA = 5.0x. Fine.\n\nEBITDA drops 20%, to $80M. The debt doesn't move.\n\nLeverage is debt divided by EBITDA, so EBITDA is the bottom of the fraction. Shrink the bottom and the ratio jumps by more than 20%.\n\n$500M / $80M = 6.25x. Over the limit. The covenant is broken, and the lenders get a say: they can ask for a fee, a higher rate or some debt paid down before they waive it.\n\nThat's why bankers watch the bottom of a ratio as closely as the top.\n\n(Our example: an invented company and loan; the 6x limit is this loan's rule, not a market figure. Not advice.)\n\nYour turn: how much debt must it repay to get back to 6x? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Finance Vision by JoyInSound (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #leveragedfinance #ibinterview #finance",
       "first_comment": "Bonus: at what EBITDA does $500M of debt hit exactly 6x? Reply with your number.",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "17961773676270829",
       "music": {
         "track": "joyinsound-finance-vision-386026.mp3",
         "credit": "Music: Finance Vision by JoyInSound (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 8
+      "series_no": 8,
+      "published_at_utc": "2026-12-07T23:04:45.383058+00:00",
+      "first_comment_id": "18003638922042796"
     },
     {
       "id": "story-2026-12-11",
