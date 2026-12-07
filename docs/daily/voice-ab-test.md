@@ -11,3 +11,5 @@ he asks).
 
 | Date | Slot | Slug | Voice | Views | Reach | Avg watch (s) | Saves | Shares | Follows |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | A (12:30) | w5-exchange-ratio | EMMA | 174 | 139 | 4.4 | 1 | 0 | not available (API: follows not supported for Reels) |
+| 2026-12-04 | B (18:00) | w5-ni-ebitda | HEART | 1670 | 1394 | 16.4 | 13 | 4 | not available (API: follows not supported for Reels) |
