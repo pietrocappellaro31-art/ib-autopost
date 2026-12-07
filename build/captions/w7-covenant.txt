@@ -1,0 +1,26 @@
+Superday in 40s #8: EBITDA drops 20%, the debt stays put. Why is the bank calling?
+
+Most people say leverage goes from 5x to 6x, still inside a 6x limit. It goes further than that.
+
+The loan has a rule (a covenant): debt can't be more than 6 times EBITDA.
+
+Today: $500M of debt / $100M of EBITDA = 5.0x. Fine.
+
+EBITDA drops 20%, to $80M. The debt doesn't move.
+
+Leverage is debt divided by EBITDA, so EBITDA is the bottom of the fraction. Shrink the bottom and the ratio jumps by more than 20%.
+
+$500M / $80M = 6.25x. Over the limit. The covenant is broken, and the lenders get a say: they can ask for a fee, a higher rate or some debt paid down before they waive it.
+
+That's why bankers watch the bottom of a ratio as closely as the top.
+
+(Our example: an invented company and loan; the 6x limit is this loan's rule, not a market figure. Not advice.)
+
+Your turn: how much debt must it repay to get back to 6x? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Finance Vision by JoyInSound (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #leveragedfinance #ibinterview #finance
