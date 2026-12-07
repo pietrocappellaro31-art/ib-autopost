@@ -95,6 +95,14 @@ def youtube_text(caption, music_line=MUSIC):
     return dict(title=title, description=desc, tags=[t for t in tags if t][:15])
 
 
+def _script(work):
+    """7 Dec: the narration as written (cues.json from the episode build), for the music mix's word check."""
+    try:
+        return " ".join(v["text"] for v in json.loads((work / "cues.json").read_text())["voice"])
+    except Exception:
+        return None
+
+
 def main(slug, mood="curious", track_id=None, score=False):
     import master
     work = HERE / "out" / slug
@@ -120,9 +128,9 @@ def main(slug, mood="curious", track_id=None, score=False):
         # dips deeper only under speech (duck 8, then 10 dB) and keeps its level between lines
         for duck in (4.0, 8.0, 10.0):
             rep = master.library_alternative(clean, mp3, start_s=_secs(t.get("calm_start")), out=out, lufs=-14.0, credit=line,
-                                             duck_db=duck)
+                                             duck_db=duck, script=_script(work))
             rep["duck_db"] = duck
-            if rep.get("wer_music_vs_clean") == 0:
+            if rep.get("wer_music_vs_clean") == 0 or rep.get("wer_music_vs_script") == 0:
                 break
             print(f"  duck {duck} dB: a word was hidden ({rep.get('wer_music_vs_clean')}); dipping the music deeper under speech")
         import json as _j

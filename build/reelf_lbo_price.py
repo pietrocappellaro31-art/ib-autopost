@@ -272,7 +272,8 @@ def s4(b, d):
     fund = stack(LOAN_X - 230, 3, "#7DBF8A", "FUND", t=t_just)
     layers = set_layers(sc, wm, table_extra=stack(LOAN_X, 3, "#C98A7A", "LOAN") + fund)
     cam = [[0, *board_cam(1.1, 60, 10)], [d, *board_cam(1.0, -20, 40), "lin"]]
-    fx = [("marker", t_three, .45, 0, dict(sec=.6)), ("hit", t_just + .1, .4, 0, dict(pitch=262)), ("clink", t_just + .3, .45, 0, dict(glass=False))]
+    fx = [("marker", t_three + .5, .45, 0, dict(sec=.6)),   # 7 Dec trial: the marker on "three" masked it (master heard "Things")
+           ("hit", t_just + .1, .4, 0, dict(pitch=262)), ("clink", t_just + .3, .45, 0, dict(glass=False))]
     return shot(d, layers, [wm], cam, [], shake=.15), fx
 
 

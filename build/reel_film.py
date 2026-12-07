@@ -812,6 +812,26 @@ def factory_load(t_drop, t_land, svg, x=310, y_top=-300, y_land=760):
             f'<path d="M-40,0 L0,-46 L40,0" fill="none" stroke="{INK}" stroke-width="5"/>{svg}</g>')
 
 
+PRESENTER_Z = .95             # 7 Dec: the presenter layer in board shots, in front of the table
+
+
+def presenter(aid, look, x, pose_keys, seed=8, scale=1.5, ground=1420, d=None):
+    """7 Dec (daily visual improvement; quality log 5 and 6 Dec: people in board shots were under a fifth of the frame
+    and the table hid them below the chest). In board shots the person stands IN FRONT of the table on its own layer
+    (PRESENTER_Z), full figure, 1.5 times the set scale, like a presenter beside the screen: about 500 px tall on
+    screen with board_presenter_cam(), the face just under the board, the feet on the floor below the table.
+    Returns (actor, layer svg): put the layer last in the shot's layers (after the table) and the actor in actors."""
+    a = C.actor(aid, look, pos=[[0, x, ground]], pose_keys=pose_keys, dir=1, walk=False, seed=seed, scale=scale)
+    shadow = f'<ellipse cx="{x}" cy="{ground + 4}" rx="{70 * scale:.0f}" ry="{12 * scale:.0f}" fill="#000" opacity=".28"/>'
+    return a, lay(PRESENTER_Z, shadow + a["svg"])
+
+
+def board_presenter_cam(screen, zoom=.45, dx=0, dy=0):
+    """The board shot for presenter(): the board across the top two thirds, the presenter below its left half."""
+    mx, my, mw, mh = screen
+    return cam_x(mx + mw / 2 - 10 + dx, .5), cam_y(my + mh / 2 + 200 + dy, .5), round(zoom, 3)   # 7 Dec: -10 (was +20) keeps the board header in frame
+
+
 def marker_text(tid, x, y, text, size, color, t0, t1, anchor="start", weight=700, family="Sans"):
     """Text written onto a board or a sheet as if by a marker: inked left to right between t0 and t1 (shot s)."""
     n = len(text)

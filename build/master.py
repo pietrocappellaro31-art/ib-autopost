@@ -338,7 +338,7 @@ def words_for_check(text):
 
 
 def library_alternative(clean_mp4, track_mp3, start_s=0.0, out=None, lufs=-14.0, tp=-1.5, music_under_db=-1.0, duck_db=4.0,
-                        fade_in=.6, fade_out=1.8, credit=""):
+                        fade_in=.6, fade_out=1.8, credit="", script=None):
     """27 Nov (Pietro: "Use our library"): a finished CLEAN master with a licensed library track under it (the IB Music
     Library, Pixabay tracks of class LICENSED_FOR_ALL_REQUIRED_PLATFORMS). The track is cut from start_s (its
     calm_start under narration, or full_start for a hook) to the video's length, faded in and out, set by RMS under the
@@ -399,6 +399,11 @@ def library_alternative(clean_mp4, track_mp3, start_s=0.0, out=None, lufs=-14.0,
         rep["wer_music_vs_clean"] = round(float(wer(words_for_check(heard["clean"]), words_for_check(heard["music"]))), 3)
         rep["wer_music_vs_clean_raw"] = round(float(wer(heard["clean"], heard["music"])), 3)
         rep["heard_clean"], rep["heard_music"] = heard["clean"], heard["music"]
+        if script:
+            # 7 Dec: the recogniser can miss a word on the clean file that it hears in the music mix (w6-lbo-price-hk1:
+            # clean "Things its money", music "3 times its money"; the render's own master check heard it right). The
+            # check is that the music hides no word, so a music mix heard word for word as the script also passes.
+            rep["wer_music_vs_script"] = round(float(wer(words_for_check(script), words_for_check(heard["music"]))), 3)
     except Exception as e:
         rep["wer_music_vs_clean"] = f"not measured ({type(e).__name__})"
     json.dump(rep, open(out.with_suffix(".json"), "w"), indent=1)

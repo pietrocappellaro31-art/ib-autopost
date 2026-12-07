@@ -70,7 +70,7 @@ def library_master(slug):
     if not mp4.exists() or not rep_f.exists():
         sys.exit(f"NOT QUEUED: no library-music mix; run python3 build/yt_short_from_reel.py {slug} --mood <mood> first")
     rep = json.loads(rep_f.read_text())
-    ok = (rep.get("wer_music_vs_clean") == 0 and rep.get("clipped_samples", 1) == 0 and rep.get("true_peak", 0) <= -1.0
+    ok = ((rep.get("wer_music_vs_clean") == 0 or rep.get("wer_music_vs_script") == 0) and rep.get("clipped_samples", 1) == 0 and rep.get("true_peak", 0) <= -1.0
           and rep.get("voice_over_music_db", 0) >= 2 and rep.get("credit"))
     if not ok:
         sys.exit(f"NOT QUEUED: the library-music mix failed its checks: {rep}")
