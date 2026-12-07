@@ -239,3 +239,20 @@ runs:
   window 1.54, none under 1.2; before/after still build/out/w6-ev-raise/visual-before-after.jpg.
 - The set-dressing ticker "JNPR" (a real company's ticker) renamed "JNTO".
 - publish.py `REEL_CAP_OVERRIDE` (per Eastern day): added for 6 Dec's late posting, left empty (not needed).
+
+## 7 Dec 2026 (Reels #7 and #8, hook trial w6-lbo-price-hk1)
+
+- `reel_film.presenter()` and `reel_film.board_presenter_cam()` (the daily VISUAL improvement, the 5 and 6 Dec open
+  item "people in board shots under a fifth of the frame"): in board shots the person stands in front of the table on
+  their own layer (z .95, 1.5x scale, a floor shadow), framed with the board across the top and the presenter below it.
+  Measured on stills: about 630 px tall, full figure, against about 220 px of head and shoulders over the table in the
+  5 Dec board shots (build/out/w7-pre-post/visual-before-after.jpg). Episodes clamp the pan (dx between -60 and 0) so
+  the presenter and the board header stay in frame, and light the deal room's table front (full_frame_check read a
+  dark band at side_dark .54 otherwise).
+- New drawn diagram in build/reelf_covenant.py: a leverage gauge (dial 0x to 8x, red zone past the limit, keyed needle
+  via the translate+rotate key, the ratio counting on its face with data-count).
+- Music word check (master.library_alternative `script=`, yt_short_from_reel, reel_queue): the recogniser heard
+  "Things its money" in the CLEAN file of w6-lbo-price-hk1 but "3 times its money" in the music mix, so the mix failed
+  wer_music_vs_clean at every duck level although no word was hidden. A mix heard word for word as the script
+  (wer_music_vs_script 0) now passes too.
+- w6-lbo-price: the marker effect on "three" in line 5 moved 0.5 s later (it masked the word in the master).

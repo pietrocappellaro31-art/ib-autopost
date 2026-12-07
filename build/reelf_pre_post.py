@@ -249,7 +249,7 @@ def s2(b, d):
     sc += axis(t_100) + column(POSTX, "AFTER", t_100, founders=t_100, inv=t_100 + .2)
     sc += write("d2", POSTX + CW / 2, BASE - 100 * PXM - 66, "POST-MONEY", 30, RED, t_after, t_after + .5, anchor="middle", family="Sans")
     layers = pres_layers(sc, pl)
-    cam = [[0, *pcam(.42, -20, 40)], [t_after, *pcam(.45, 0, 20), "inout"], [d, *pcam(.48, 10, 10), "sine"]]
+    cam = [[0, *pcam(.38, -50, 60)], [t_after, *pcam(.46, -20, 30), "inout"], [d, *pcam(.52, 0, 10), "lin"]]   # 7 Dec yt_preview: second 12 read static
     fx = [("marker", t_div - .2, .5, 0, dict(sec=.7)), ("hit", t_100, .4, 0, dict(pitch=196)), ("marker", t_after, .4, 0, dict(sec=.5))]
     return shot(d, layers, [a], cam, [], shake=.15), fx
 
@@ -266,7 +266,7 @@ def s3(b, d):
            f'{fade(t_own, .3)}/>')
     sc += f'<g {fade(t_own + .3)}>' + T(POSTX - 24, y20 + 20 * PXM / 2 + 12, "their cash", 34, RED, anchor="end", family="Serif") + '</g>'
     layers = pres_layers(sc, pl, table_extra=cash(4, t_bank - .2))
-    cam = [[0, *pcam(.46, 20, 30)], [t_bank, *pcam(.42, 120, 120), "inout"], [d, *pcam(.43, 140, 110), "lin"]]
+    cam = [[0, *pcam(.42, -40, 40)], [t_bank, *pcam(.50, -20, 120), "inout"], [d, *pcam(.54, 0, 130), "lin"]]
     fx = [("marker", t_own, .4, 0, dict(sec=.5)), ("clink", t_bank - .2, .45, 0, dict(glass=False)), ("tap", t_bank + .3, .3, 0, dict())]
     return shot(d, layers, [a], cam, [], shake=.15), fx
 
@@ -281,7 +281,7 @@ def s4(b, d):
     sc += column(PREX, "BEFORE", t_80 - .6, founders=t_80 - .5)
     sc += write("p80", PREX + CW / 2, BASE - 80 * PXM - 18, "$80M", 50, GREEN, t_80, t_80 + .5, anchor="middle")
     layers = pres_layers(sc, pl, table_extra=cash(4))
-    cam = [[0, *pcam(.44, 40, 20)], [t_80, *pcam(.47, -30, 10), "inout"], [d, *pcam(.50, -40, 0), "lin"]]
+    cam = [[0, *pcam(.40, 0, 40)], [t_80, *pcam(.48, -30, 10), "inout"], [d, *pcam(.53, -50, 0), "lin"]]
     fx = [("paper", t_out - .1, .5, 0, dict(sec=.6, crisp=.6)), ("clink", t_out + .5, .4, 0, dict(glass=False)), ("hit", t_80, .45, 0, dict(pitch=196))]
     return shot(d, layers, [a], cam, [], shake=.15), fx
 
@@ -300,7 +300,8 @@ def s5(b, d):
     sc += write("q1", POSTX + CW / 2, BASE - 100 * PXM - 66, "POST-MONEY", 30, RED, t_post - .2, t_post + .3, anchor="middle", family="Sans")
     sc += write("q2", POSTX + CW / 2, BASE - 100 * PXM - 18, "$100M", 50, INK, t_post, t_post + .4, anchor="middle")
     layers = pres_layers(sc, pl, table_extra=cash(4))
-    cam = [[0, *pcam(.44, 0, 0)], [t_post + .2, *pcam(.47, -20, 20), "lin"], [d, *board_presenter_cam(ANC["screen"], .72, -200, 60), "inout"]]
+    cam = [[0, *pcam(.38, 0, -20)], [t_post + .2, *pcam(.48, -20, 30), "lin"],   # 7 Dec yt_preview: 32 to 33 static
+           [d, *board_presenter_cam(ANC["screen"], .72, -200, 60), "inout"]]
     fx = [("marker", t_pre - .1, .4, 0, dict(sec=.5)), ("marker", t_post - .2, .4, 0, dict(sec=.5)), ("hit", t_same, .55, 0, dict(pitch=196)),
           ("stamp", t_same + .5, .35, 0)]
     return shot(d, layers, [a], cam, []), fx
@@ -314,7 +315,7 @@ def s6(b, d):
     sc += write("y0", MX + 60, MY + 180, "$30M buys 25%", 70, INK, t_30 - .2, t_30 + .8)
     sc += write("y1", MX + 60, MY + 320, "Pre-money = ?", 80, RED, t_pre - .3, t_pre + .4)
     layers = pres_layers(sc, pl, table_extra=cash(4))
-    cam = [[0, *pcam(.40, 0, 60)], [d, *pcam(.46, 20, 40), "lin"]]
+    cam = [[0, *pcam(.34, -50, 90)], [d, *pcam(.50, 0, 20), "lin"]]   # 7 Dec yt_preview: 37 to 39 static
     t_fol = at_word(b, 6, "follow", 6)
     fx = [("marker", t_30 - .2, .6, 0, dict(sec=.9)), ("marker", t_pre - .3, .5, 0, dict(sec=.7)), ("tap", t_fol + .9, .45, .2, dict())]
     return shot(d, layers, [a], cam, [follow_ask(t_fol, d)]), fx

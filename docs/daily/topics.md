@@ -95,6 +95,8 @@ number with no source is cut.
 | 2026-12-05 | Reel (Superday in 40s #4, full frame, vault) | Paper LBO price backsolve: sale $600M in 5 years, fund wants 3x; borrows $300M, half repaid, $150M left; fund keeps $450M; puts in $150M; pays 150 + 300 = $450M, not 600 / 3 = $200M; close: 2x ($525M); bonus: no debt ($200M) |
 | 2026-12-06 | Reel (Superday in 40s #5, full frame, deal room) | Comps vs precedent transactions, the control premium: EBITDA $50M; peers at 10x = $500M (one share, a minority slice, no say); past deals at 13x = $650M (control: set the plan, cut costs, take the cash); gap $150M = 30%; close: deals at 12x (20%); bonus: a 40% premium = $700M = 14x |
 | 2026-12-06 | Reel (Superday in 40s #6, full frame, vault) | Enterprise value after a share issue: equity $400M + debt $150M - cash $50M = $500M; new shares for $100M: $500M + $150M - $150M = $500M, not $600M; close: the $100M repays debt (still $500M); bonus: a $40M buyback (still $500M) |
+| 2026-12-07 | Reel (Superday in 40s #7, full frame, deal room) | Pre-money vs post-money: $20M for 20%; post-money 20 / 20% = $100M (includes the investor's $20M of new cash); pre-money 100 - 20 = $80M; check 20 / 100 = 20%, 80 / 100 = 80%; 8M founder shares at $10, 2M new; close: $30M for 25% (post $120M, pre $90M); bonus: $25M at $100M pre-money = 20% |
+| 2026-12-07 | Reel (Superday in 40s #8, full frame, factory) | Leverage covenant: debt $500M / EBITDA $100M = 5.0x, limit 6x (this example loan's rule); EBITDA -20% to $80M: 500 / 80 = 6.25x, broken (not 5 x 1.2 = 6x; the ratio rises 25%); close: repay $20M to get back to 6x (6 x 80 = 480); bonus: 500 / 6 = $83.3M of EBITDA |
 
 ## Ideas (YouTube long and Shorts)
 
