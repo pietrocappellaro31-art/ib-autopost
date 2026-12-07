@@ -2625,6 +2625,90 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 8
+    },
+    {
+      "id": "story-2026-12-11",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-11T23:00:00",
+      "images": [
+        "story-2026-12-11.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "story-2026-12-12",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-12T23:00:00",
+      "images": [
+        "story-2026-12-12.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "story-2026-12-13",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-13T23:00:00",
+      "images": [
+        "story-2026-12-13.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "story-2026-12-14",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-14T23:00:00",
+      "images": [
+        "story-2026-12-14.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "story-2026-12-15",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-15T23:00:00",
+      "images": [
+        "story-2026-12-15.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "story-2026-12-16",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-16T23:00:00",
+      "images": [
+        "story-2026-12-16.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
+    },
+    {
+      "id": "story-2026-12-17",
+      "type": "story",
+      "series": "Question of the day",
+      "scheduled_utc": "2026-12-17T23:00:00",
+      "images": [
+        "story-2026-12-17.jpg"
+      ],
+      "caption": "",
+      "published_id": null,
+      "published_at_utc": null
     }
   ],
   "reel_slots_et": {

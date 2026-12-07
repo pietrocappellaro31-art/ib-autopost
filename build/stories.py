@@ -99,6 +99,20 @@ STORIES = {
                    "Cash from operations rises by $15. The cost was booked, but the supplier hasn't been paid yet."),
     "2026-12-10": ("What does it mean when a deal is 'accretive'?",
                    "The buyer's earnings per share go up after the acquisition. If EPS goes down, the deal is dilutive."),
+    "2026-12-11": ("Cash from operations is $80 and capex is $30. What's free cash flow?",
+                   "$50. Free cash flow is cash from operations minus capex: $80 - $30."),
+    "2026-12-12": ("Revenue is $500 and EBITDA is $100. What's the EBITDA margin?",
+                   "20%. EBITDA margin is EBITDA divided by revenue: $100 / $500."),
+    "2026-12-13": ("What's the difference between a strategic buyer and a financial buyer?",
+                   "A strategic buyer is a company in a related business and can often pay more for synergies. A financial buyer, like a private equity fund, buys to sell later and uses debt to lift its return."),
+    "2026-12-14": ("Revenue grows from $100 to $125. What's the growth rate?",
+                   "25%. Growth is the change divided by the starting value: $25 / $100."),
+    "2026-12-15": ("Why does a DCF discount future cash flows?",
+                   "A dollar today is worth more than a dollar later: it can be invested now, and the later dollar is less certain. Discounting turns future cash into today's value."),
+    "2026-12-16": ("A share trades at $30 and EPS is $2. What's the P/E?",
+                   "15x. P/E is the share price divided by earnings per share: $30 / $2."),
+    "2026-12-17": ("What is working capital?",
+                   "Current assets minus current liabilities. In a model it's usually receivables and inventory less payables: the cash tied up in running the business day to day."),
 }
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>{css}
