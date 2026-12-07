@@ -2540,6 +2540,26 @@
       "series_no": 6,
       "published_at_utc": "2026-12-07T04:43:18.028485+00:00",
       "first_comment_id": "18115062464460130"
+    },
+    {
+      "id": "reel-w6-comps-deals",
+      "type": "reel",
+      "scheduled_utc": "2026-12-06T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w6-comps-deals",
+      "video": "w6-comps-deals.mp4",
+      "cover": "w6-comps-deals.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #5: The market says $500M. Past deals say $650M. Same company. Why?\n\nMost people say the buyer just overpaid. That misses it.\n\nTrading comps: EBITDA is $50M and listed peers trade at 10x, so $500M. That's the price of one share, a small slice with no say in how the company is run.\n\nPrecedent transactions: buyers of whole companies paid 13x, so $650M. Buy the whole company and you get control: you set the plan, cut costs and decide what happens to the cash.\n\nThe $150M gap is the control premium: 150 / 500 = 30%. It's why precedents usually sit above comps on a valuation football field.\n\n(Our example: an invented company, peers and deals. Real premiums vary deal by deal. Not advice.)\n\nYour turn: if deals paid 12x, what's the premium? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Finance by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #valuation",
+      "first_comment": "Bonus: a buyer pays a 40% premium over $500M of comps. What EV / EBITDA multiple is that? Reply with your number.",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "paulyudin-finance-finance-music-632476.mp3",
+        "credit": "Music: Finance by Paul Yudin (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 5
     }
   ],
   "reel_slots_et": {
