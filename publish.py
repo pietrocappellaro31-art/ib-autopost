@@ -38,6 +38,10 @@ DEFAULT_SLOTS_ET = (clock(8, 0), clock(12, 30), clock(17, 30))
 # daily cap and never take a carousel's place. Their video files are not in main's history: each Reel waits on
 # a temporary branch reel/<slug> (the session cannot create releases) and the branch is deleted once posted.
 # 22 Nov 2026 (Pietro): three Reels a day for the week of 22 to 29 Nov (slots A, B, C in posts.json reel_slots_et).
+# 6 Dec 23:30 ET (Pietro, live: "We are late. Post one today and two tonight and then make sure to restart as
+# determined by our skills tomorrow"; he chose "Tonight's, plus 7 Dec as normal"): the 6 Dec run hit the usage limit, so
+# 6 Dec's Reels post overnight and 7 Dec keeps its normal slots. One Eastern day only.
+REEL_CAP_OVERRIDE = {"2026-12-07": 5}
 MAX_REELS_PER_EASTERN_DAY = 3   # 3 Dec (Pietro): two main Reels (12:30, 18:00 ET) plus one hook trial at 21:00 ET (reel_queue enforces it)
 ONE_REEL_FROM = "2026-11-27"     # before this Eastern day the earlier cap of 3 applies (26 Nov's slot C posts)
 # (26 Nov to 27 Nov the cap was 1; from 28 Nov it is 2. A day never posts more than 2.)
@@ -517,6 +521,7 @@ def apply_daily_cap(manifest, due, now):
         and _utc(post["published_at_utc"]).astimezone(EASTERN).date() == today
     )
     cap = MAX_REELS_PER_EASTERN_DAY if today.isoformat() >= ONE_REEL_FROM else 3
+    cap = REEL_CAP_OVERRIDE.get(today.isoformat(), cap)
     reel_allowance = max(cap - reels_today, 0)
     if len(reels) > reel_allowance:
         print(f"Reel cap: {reels_today} Reel(s) published today (ET). Holding: "

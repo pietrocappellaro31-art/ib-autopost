@@ -306,7 +306,7 @@ def interview_room(seed=4):
 
 
 TICKERS = ["ALDR +1.2%", "BKRN -0.8%", "CVLT +0.4%", "DMSN -2.1%", "ERGO +3.0%", "FNWK -0.5%", "GLTR +0.9%",
-           "HSPN -1.4%", "IVRY +0.2%", "JNPR -0.3%"]      # invented tickers for set dressing, no real company
+           "HSPN -1.4%", "IVRY +0.2%", "JNTO -0.3%"]      # invented tickers for set dressing, no real company
 
 
 def trading_floor(seed=7, hero_x=800, t_scroll=40.0):
@@ -547,6 +547,27 @@ def cafe(seed=13, hero_x=960, menu=(600, 170, 720, 440)):
     return layers, dict(hero_x=hx, ground=1060, menu=menu, till=(tx, ty, tw, th), counter_y=905)
 
 
+def ticker_strip(x, y, w, seed=0, h=44, speed=-70):
+    """6 Dec: a dark strip with invented market tickers scrolling left forever (data-drift, seamless), clipped to the
+    strip; for the deal room screen and any wall."""
+    import random
+    rng = random.Random(seed)
+    items = TICKERS[:]
+    rng.shuffle(items)
+    row, cx = "", 0
+    for it in items * 2:
+        col = GREEN if "+" in it else RED
+        row += (f'<text x="{cx}" y="{h * .7:.0f}" font-family="\'Sans\',sans-serif" font-weight="700" font-size="{h * .55:.0f}" '
+                f'fill="{"#8FE3A4" if col == GREEN else "#FF9A8A"}">{it}</text>')
+        cx += len(it) * h * .36 + 50
+    span = cx / 2
+    cid = f"tk{seed}{int(x)}{int(y)}"
+    return (f'<defs><clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath></defs>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#0C0F16" stroke="{INK}" stroke-width="3"/>'
+            f'<g clip-path="url(#{cid})"><g transform="translate({x},{y})"><g data-drift="[{speed}, 0, {span:.0f}]">'
+            f'<g transform="translate({-span / 2:.0f},0)">{row}</g></g></g></g>')
+
+
 def deal_room(seed=17, hero_x=1000, screen=(560, 170, 800, 470)):
     """A bank's deal room at night (30 Nov), laid out for a vertical frame like the other sets. Back wall (z .3): floor
     to ceiling glass on an invented skyline whose windows flicker, a crane light blinking, mullions. Wall screen (z .5):
@@ -586,6 +607,14 @@ def deal_room(seed=17, hero_x=1000, screen=(560, 170, 800, 470)):
              + f'<rect x="{sx}" y="{sy}" width="{sw_}" height="{sh_}" fill="#F4EFE6"/>'
              + _r(sx + sw_ / 2 - 14, sy + sh_ + 26, 28, 120, "#2A2F3A", sw=2.4))
     light = f'<ellipse cx="{hero_x}" cy="860" rx="760" ry="160" fill="url(#drGlow)"/>'
+    # 6 Dec (daily visual improvement, quality log 5 Dec item 4: the deal room hook shots read static): ambient motion
+    # that never stops. A market ticker scrolling under the wall screen, a plane's lights crossing the night sky, dust
+    # drifting in the warm light over the table.
+    board += ticker_strip(sx - 26, sy + sh_ + 30, sw_ + 52, seed=seed)
+    wall += (f'<g data-drift="[55, -4, 3600]"><g transform="translate(0,150)"><path d="M-30,0 L30,0 M-6,-10 L6,10" stroke="#C9CED6" '
+             f'stroke-width="4"/><circle cx="30" cy="0" r="6" fill="{RED}" data-flick=\'[0.5,0.5,2]\'/>'
+             f'<circle cx="-30" cy="0" r="5" fill="#FFFFFF" data-flick=\'[0.6,0.4,5]\'/></g></g>')
+    light += C.motes(hero_x - 700, 620, 1400, 300, n=36, op=.55, spd=9, seed=seed)
     chairs = "".join(_r(hero_x - 700 + k * 520, 760, 150, 180, "#1E222B", rx=26, sw=3) for k in range(4) if abs(hero_x - 700 + k * 520 + 75 - hero_x) > 200)
     floor = ('<rect x="-2600" y="1040" width="7200" height="1600" fill="#3B3F4C"/>'
              + "".join(f'<path d="M{-2600 + k * 260},1040 L{-2600 + k * 260 - 360},2660" stroke="#2E323D" stroke-width="3"/>' for k in range(30)))
@@ -648,6 +677,14 @@ def vault(seed=19, hero_x=1000, screen=(560, 170, 800, 470)):
         board += (f'<ellipse cx="{lx}" cy="{sy + 60}" rx="220" ry="140" fill="url(#vtGlow)" data-flick=\'[0.9,0.06,{rng.randint(0, 9)}]\'/>'
                   f'<path d="M{lx},{sy - 30} L{lx},{sy - 70} M{lx - 50},{sy - 70} L{lx + 50},{sy - 70}" stroke="#8A6A2A" stroke-width="10" stroke-linecap="round"/>'
                   f'<path d="M{lx - 46},{sy - 70} L{lx - 30},{sy - 40} L{lx + 30},{sy - 40} L{lx + 46},{sy - 70} Z" fill="#C9A24E" stroke="{INK}" stroke-width="3"/>')
+    # 6 Dec (daily visual improvement, quality log 5 Dec item 4: the vault hook read static): dust turning in the two
+    # lamps' light, and a security camera high on the wall that pans slowly, its red light blinking
+    board += C.motes(sx - 40, sy - 120, sw_ + 80, 420, n=40, op=.6, spd=8, color="#FFF1C8", seed=seed)
+    cxm, cym = sx + sw_ + 150, sy - 40
+    wall += (f'<path d="M{cxm},{cym - 60} L{cxm},{cym}" stroke="#3E454F" stroke-width="10"/>'
+             f'<g data-swing="[18, 0.45, 0.6, {cxm}, {cym}]"><rect x="{cxm - 95}" y="{cym - 4}" width="110" height="46" rx="8" fill="#D6DAE0" stroke="{INK}" stroke-width="3"/>'
+             f'<rect x="{cxm - 115}" y="{cym + 6}" width="24" height="26" rx="4" fill="#2F343C"/>'
+             f'<circle cx="{cxm - 20}" cy="{cym + 19}" r="6" fill="{RED}" data-flick=\'[0.5,0.5,8]\'/></g>')
     floor = ('<rect x="-2600" y="1040" width="7200" height="1600" fill="#8B8478"/>'
              + "".join(f'<path d="M{-2600 + k * 240},1040 L{-2600 + k * 240 - 340},2660" stroke="#6F695F" stroke-width="3"/>' for k in range(32))
              + "".join(f'<path d="M-2600,{1040 + k * 90 + k * k * 6} L4600,{1040 + k * 90 + k * k * 6}" stroke="#6F695F" stroke-width="3"/>' for k in range(10))
