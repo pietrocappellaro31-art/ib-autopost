@@ -2,6 +2,14 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 6 Dec 2026: a late day posted the same night
+
+The 05:49 ET Reel run of 6 Dec stopped at the usage limit and resumed at 23:16 ET with no Reel posted that day. Pietro,
+live at 23:17 ET: "We are late. Post one today and two tonight and then make sure to restart as determined by our skills
+tomorrow." Asked how to place them (the publisher counts Reels per Eastern day), he chose "Tonight's, plus 7 Dec as
+normal". What happened: the hook trial w5-ni-ebitda-hk1 posted 23:28 ET, #6 w6-ev-raise 23:45, #5 w6-comps-deals 23:51,
+all on 6 Dec and inside its cap of 3, so 7 Dec runs on its normal slots with no cap change.
+
 ## 4 Dec 2026: YouTube is Shorts only; no more long films
 
 Pietro, 4 Dec: "From now on we will post on YouTube only shorts so that we can focus more on IG." Standing from 4 Dec:

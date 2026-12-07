@@ -227,3 +227,15 @@ runs:
   4.12), lowest 6 s window 1.62 (4 Dec: 1.10 and 1.28), no window under 1.2.
 - `yt_short_from_reel.youtube_text`: the series number ("#3") is no longer read as a hashtag or a tag, and the title
   tag is built from the hook without the series name.
+
+## 6 Dec 2026: ambient motion in the deal room and the vault (Reel run)
+
+- `reel_film.ticker_strip(x, y, w)`: a dark strip of invented market tickers scrolling left forever (data-drift,
+  seamless, clipped). The deal room draws one under its wall screen; it also gets a plane's lights crossing the night
+  sky and dust motes in the warm table light.
+- `reel_film.vault`: dust motes turning in the two lamps' light over the ledger board, and a security camera high on the
+  wall that pans (data-swing) with a blinking red light.
+- Measured with yt_preview --clip: the vault Reel w6-ev-raise mean motion 4.38 (5 Dec vault Reel 4.12), lowest 6 s
+  window 1.54, none under 1.2; before/after still build/out/w6-ev-raise/visual-before-after.jpg.
+- The set-dressing ticker "JNPR" (a real company's ticker) renamed "JNTO".
+- publish.py `REEL_CAP_OVERRIDE` (per Eastern day): added for 6 Dec's late posting, left empty (not needed).
