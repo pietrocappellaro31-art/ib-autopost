@@ -6,7 +6,7 @@
 - Script: ours. Character invented (look modern_navy); the deal room, board drawing and cash bundles are invented drawings; tickers on the deal room strip are invented.
 - Voice: HEART, synthetic (Kokoro af_heart, Apache 2.0, speed 0.9), 7 Dec slot A of the EMMA vs HEART test (Pietro, 3 Dec). Imitates nobody.
 - Master: one clean master, voice, room tone and effects (-16 LUFS target, true peak at or under -1.5 dBTP, word error 0: see the quality log).
-- Music: in the file, Pietro's library: "Paper Wealth" by ChestnutMusicStudios, Pixabay Content License (LICENSED_FOR_ALL_REQUIRED_PLATFORMS), ducked, credited in the caption. The audio is never committed.
+- Music: in the file, Pietro's library: "Suspense Cinematic" by Leberch, Pixabay Content License (LICENSED_FOR_ALL_REQUIRED_PLATFORMS), ducked, credited in the caption. The audio is never committed.
 - Sound effects: build/sfx.py. Visuals and fonts: ours (reel_film.py, cine.py; SIL OFL fonts). No logos, photos or likenesses.
 - Educational only; no advice. Disclosure line in the caption; Instagram's AI label recommended ON (synthetic narration of an original script; drawn, clearly animated picture).
 - Approval: automatic posting per Pietro's 16 Nov decision.
