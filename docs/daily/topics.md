@@ -97,6 +97,8 @@ number with no source is cut.
 | 2026-12-06 | Reel (Superday in 40s #6, full frame, vault) | Enterprise value after a share issue: equity $400M + debt $150M - cash $50M = $500M; new shares for $100M: $500M + $150M - $150M = $500M, not $600M; close: the $100M repays debt (still $500M); bonus: a $40M buyback (still $500M) |
 | 2026-12-07 | Reel (Superday in 40s #7, full frame, deal room) | Pre-money vs post-money: $20M for 20%; post-money 20 / 20% = $100M (includes the investor's $20M of new cash); pre-money 100 - 20 = $80M; check 20 / 100 = 20%, 80 / 100 = 80%; 8M founder shares at $10, 2M new; close: $30M for 25% (post $120M, pre $90M); bonus: $25M at $100M pre-money = 20% |
 | 2026-12-07 | Reel (Superday in 40s #8, full frame, factory) | Leverage covenant: debt $500M / EBITDA $100M = 5.0x, limit 6x (this example loan's rule); EBITDA -20% to $80M: 500 / 80 = 6.25x, broken (not 5 x 1.2 = 6x; the ratio rises 25%); close: repay $20M to get back to 6x (6 x 80 = 480); bonus: 500 / 6 = $83.3M of EBITDA |
+| 2026-12-08 | Reel (Superday in 40s #9, full frame, deal room) | Revenue vs cost synergies: $10M of new sales at a 20% margin = $2M of profit; a $10M cost cut = $10M of profit; at 10x $20M vs $100M (5x); close: new sales to match the cut ($50M); bonus: 40% margin ($4M, $40M) |
+| 2026-12-08 | Reel (Superday in 40s #10, full frame, vault) | Convertible bond: $100M converts at $50 = 2M shares; stock $80: 2M x 80 = $160M > $100M, lenders swap; no cash out; old owners 10M of 12M shares, give up 1/6; close: stock at $40 (2M x 40 = $80M < $100M, take the cash); bonus: indifference price $50 |
 
 ## Ideas (YouTube long and Shorts)
 
