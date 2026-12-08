@@ -2713,6 +2713,26 @@
       "caption": "",
       "published_id": null,
       "published_at_utc": null
+    },
+    {
+      "id": "reel-w7-convertible",
+      "type": "reel",
+      "scheduled_utc": "2026-12-08T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w7-convertible",
+      "video": "w7-convertible.mp4",
+      "cover": "w7-convertible.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #10: A $100M bond becomes $160M of stock. Who pays?\n\nMost people say the company, in cash. No cash moves at all.\n\nIt's a convertible bond: the lenders can swap it for shares at $50 each.\n$100M / $50 = 2M shares.\n\nThe stock climbs to $80.\n2M x $80 = $160M, more than the $100M they'd get back in cash. So they swap.\n\nThe company pays nothing in cash. It issues 2M new shares.\n\nThe old owners had 10M shares. Now there are 12M, and they own 10 of them. They paid, with a sixth of the company.\n\nThat's why bankers count convertibles in the diluted share count when the stock is above the conversion price.\n\n(Our example: an invented company and bond; interest and fees left out. Not advice.)\n\nYour turn: what if the stock fell to $40? Swap or take the cash? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: The Numbers by ChestnutMusicStudios (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #convertiblebonds #ibinterview #finance",
+      "first_comment": "Bonus: at what share price would the lenders not care whether they swap or take the cash? Answer in the replies.",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "chestnutmusicstudios-03-the-numbers-602989.mp3",
+        "credit": "Music: The Numbers by ChestnutMusicStudios (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 10
     }
   ],
   "reel_slots_et": {
