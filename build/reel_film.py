@@ -815,15 +815,30 @@ def factory_load(t_drop, t_land, svg, x=310, y_top=-300, y_land=760):
 PRESENTER_Z = .95             # 7 Dec: the presenter layer in board shots, in front of the table
 
 
-def presenter(aid, look, x, pose_keys, seed=8, scale=1.5, ground=1420, d=None):
+def presenter(aid, look, x, pose_keys, seed=8, scale=1.5, ground=1420, d=None, steps=None):
     """7 Dec (daily visual improvement; quality log 5 and 6 Dec: people in board shots were under a fifth of the frame
     and the table hid them below the chest). In board shots the person stands IN FRONT of the table on its own layer
     (PRESENTER_Z), full figure, 1.5 times the set scale, like a presenter beside the screen: about 500 px tall on
     screen with board_presenter_cam(), the face just under the board, the feet on the floor below the table.
-    Returns (actor, layer svg): put the layer last in the shot's layers (after the table) and the actor in actors."""
-    a = C.actor(aid, look, pos=[[0, x, ground]], pose_keys=pose_keys, dir=1, walk=False, seed=seed, scale=scale)
-    shadow = f'<ellipse cx="{x}" cy="{ground + 4}" rx="{70 * scale:.0f}" ry="{12 * scale:.0f}" fill="#000" opacity=".28"/>'
+    Returns (actor, layer svg): put the layer last in the shot's layers (after the table) and the actor in actors.
+
+    8 Dec (daily visual improvement; quality log 7 Dec item 3: the payoff hold had the lowest motion, 0.94): steps =
+    [[t0, t1, x_to], ...] makes the presenter WALK (legs on the gait, shadow following) from where she stands to
+    x_to between shot seconds t0 and t1, e.g. a step toward the board as the payoff number lands. Footstep sounds:
+    presenter_steps(actor, shot_dur) gives the foot-landing times for the shot's fx list."""
+    pos = [[0, x, ground]]
+    for t0, t1, x2 in (steps or []):
+        pos += [[t0, pos[-1][1], ground], [t1, x2, ground, "inout"]]
+    a = C.actor(aid, look, pos=pos, pose_keys=pose_keys, dir=1, walk=bool(steps), seed=seed, scale=scale)
+    sh_keys = [[k[0], k[1] - x, 0] + ([k[3]] if len(k) > 3 else []) for k in pos]
+    shadow = (f'<g {C.kv(translate=sh_keys)}><ellipse cx="{x}" cy="{ground + 4}" rx="{70 * scale:.0f}" ry="{12 * scale:.0f}" '
+              f'fill="#000" opacity=".28"/></g>')
     return a, lay(PRESENTER_Z, shadow + a["svg"])
+
+
+def presenter_steps(a, dur, surface="stone", gain=.35):
+    """8 Dec: footstep fx events (shot seconds) for a presenter() that walks; [] if she stands still."""
+    return [("step", t, gain, 0, dict(surface=surface)) for t in C.footsteps(a, dur)]
 
 
 def board_presenter_cam(screen, zoom=.45, dx=0, dy=0):
@@ -961,7 +976,7 @@ def sound(work, slug, voice, b, events, room=True, lufs=-16.0):
                 scored=False, foley_level_db=-20.0)
 
 
-def cover_art(shots, t, work):
+def cover_art(shots, t, work, drop=0):
     """3 Dec (Pietro): engaging covers from the animation itself. A clean 1080 x 1920 frame of the film at time t (the
     most dramatic moment: the character's face and the set), with no captions and no overlays (words, numbers, follow
     ask), written to work/cover_art.png, where reel_cover.make() puts it under the hook."""
@@ -975,4 +990,15 @@ def cover_art(shots, t, work):
     html, _ = C.film_html(bare, W, H, caps="", mark=False)
     png = C.stills(html, [round(t, 2)], work, "coverart", W, H)[0]
     shutil.copy(png, pathlib.Path(work) / "cover_art.png")
+    if drop:
+        # 8 Dec (cover improvement): reel_cover puts the title in the top panel, which covered the thought bubble
+        # (the most engaging thing in the frame). drop=px moves the picture down so the bubble sits under the title;
+        # the gap above is the frame's own top rows stretched (it sits under the cover's dark shade).
+        from PIL import Image
+        im = Image.open(pathlib.Path(work) / "cover_art.png").convert("RGB")
+        top = im.crop((0, 0, W, 8)).resize((W, drop))
+        out = Image.new("RGB", (W, H))
+        out.paste(top, (0, 0))
+        out.paste(im.crop((0, 0, W, H - drop)), (0, drop))
+        out.save(pathlib.Path(work) / "cover_art.png")
     return pathlib.Path(work) / "cover_art.png"
