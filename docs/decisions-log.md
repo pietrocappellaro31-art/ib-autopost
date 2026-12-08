@@ -2,6 +2,15 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 8 Dec 2026: the 21:00 trial slot gets its own publisher trigger
+
+The 7 Dec hook trial (w6-lbo-price-hk1, due 21:00 ET) posted at 21:58 ET: GitHub ran the publish workflow only once in
+the 02:00 to 03:00 UTC window (at 02:57). Pietro asked why the third Reel did not post (it had, as a Trial Reel, which
+goes to non-followers first and stays off the grid) and approved starting the publisher at each slot time. The 08:00,
+12:30 and 18:00 slots already had such scheduled tasks ("Carousel 08:00" at 08:03, "Reel 12:30" at 12:33, "IG Story"
+at 18:03); the new scheduled task "Reel trial 21:00" (trig_01PNz4JpDjgwnJJDHeQQuxVz) dispatches the publish workflow
+at 21:03 ET when a post is due, and notifies Pietro only if the run fails or the trial is still unpublished.
+
 ## 6 Dec 2026: a late day posted the same night
 
 The 05:49 ET Reel run of 6 Dec stopped at the usage limit and resumed at 23:16 ET with no Reel posted that day. Pietro,
