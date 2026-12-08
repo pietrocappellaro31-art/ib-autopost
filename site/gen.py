@@ -113,7 +113,7 @@ def page(path, title, body, desc, sticky=True, noindex=False):
 
 
 def card(item, href, free):
-    tag = '<span class="tag free">FREE</span>' if free else '<span class="tag soon">COMING SOON</span>'
+    tag = '<span class="tag free">FREE</span>' if free else ('<span class="tag free">AVAILABLE</span>' if item.get("buy") else '<span class="tag soon">COMING SOON</span>')
     price = "Free" if free else item["price"]
     return (f'<a class="card" href="{href}"><div><span class="tag">{E(item["tag"])}</span> {tag}</div>'
             f'<h3>{E(item["title"])}</h3><p>{E(item["blurb"])}</p>'
@@ -135,7 +135,7 @@ def qotd():
     return f"""<div class="qcard" id="qotd"><div class="kicker">Question of the day · <span id="qtag">{E(t)}</span></div>
 <div class="q" id="qq">{E(q)}</div><div class="ans" id="qa">{ans}</div>
 <div class="row"><button class="btn" id="qshow" type="button">Show the answer</button><button class="btn ghost" id="qnext" type="button">Another question</button></div>
-<p class="fine" style="margin-top:14px">New question every day. More like this in <a href="/products/400-technical-questions/">400 technical questions</a>.</p></div>
+<p class="fine" style="margin-top:14px">New question every day. More like this in <a href="/products/technical-interview-playbook/">The Technical Interview Playbook</a>.</p></div>
 <script>(function(){{var Q={data};var d=new Date();var i=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)%Q.length;
 var c=document.getElementById('qotd');function esc(s){{var e=document.createElement('p');e.textContent=s;return e.outerHTML}}
 function show(k){{var x=Q[k];document.getElementById('qtag').textContent=x.t;document.getElementById('qq').textContent=x.q;document.getElementById('qa').innerHTML=x.a.map(esc).join('');c.classList.remove('open');document.getElementById('qshow').textContent='Show the answer'}}
@@ -208,10 +208,18 @@ def build():
         if p["sample_q"]:
             sample = f'<div class="kicker">Sample preview</div><div class="sample"><p><b>{E(p["sample_q"])}</b></p>{"".join(f"<p>{E(x)}</p>" for x in p["sample"])}</div>'
         note = "You'll get one email when it's out, plus our weekly interview-prep email. Unsubscribe any time." if p["form"] == "crash" else "You'll get our weekly interview-prep email, which announces every launch. Unsubscribe any time."
+        if p.get("buy"):
+            status = '<span class="tag free">AVAILABLE</span>'
+            action = f'<p><a class="btn" href="{E(p["buy"])}">Buy now · {E(p["price"])}</a></p><p class="fine">Secure checkout through Payhip. Instant PDF download. 14-day refund policy.</p>'
+        else:
+            status = '<span class="tag soon">COMING SOON</span>'
+            action = '<p class="fine">Contents and price are planned and may change before launch.</p>' + kit_form(p['form'], "Tell me when it's out", note)
+        freebtn = ''
+        if p.get("free_sample"):
+            freebtn = f'<p style="margin-top:14px"><a href="{E(p["free_sample"])}" download>Download a free sample (10 questions, PDF)</a></p>'
         body = f"""<section><div class="wrap"><div class="crumbs"><a href="/library/">Library</a> / {E(p['kind'])}</div><div class="two"><div>
-<span class="tag">{E(p['tag'])}</span> <span class="tag soon">COMING SOON</span><h1 style="margin-top:12px">{E(p['title'])}</h1><p class="lead">{E(p['blurb'])}</p>
-<p><b style="font-size:22px">{E(p['price'])}</b> · {E(p['kind'])} · {E(p['fmt'])}</p><p class="fine">Contents and price are planned and may change before launch.</p>
-{kit_form(p['form'], "Tell me when it's out", note)}</div><div class="panel"><div class="kicker">What's inside</div><ul class="toc">{inside}</ul></div></div></div></section>
+<span class="tag">{E(p['tag'])}</span> {status}<h1 style="margin-top:12px">{E(p['title'])}</h1><p class="lead">{E(p['blurb'])}</p>
+<p><b style="font-size:22px">{E(p['price'])}</b> · {E(p['kind'])} · {E(p['fmt'])}</p>{action}{freebtn}</div><div class="panel"><div class="kicker">What's inside</div><ul class="toc">{inside}</ul></div></div></div></section>
 <section class="alt"><div class="wrap two"><div>{sample}</div><div><dl class="specs">{specs}</dl></div></div></section>
 <section><div class="wrap two"><div><h2>Not ready?</h2><p class="lead">Start with the free guide and decide later.</p></div><div class="panel"><span class="tag free">FREE GUIDE</span>
 <h3 style="margin-top:10px">{E(fg['title'])}</h3><p>{E(fg['blurb'])}</p>{kit_form(fg['form'])}</div></div></section>"""
@@ -304,7 +312,9 @@ def build():
     (DIST / "_redirects").write_text("\n".join([
         "/free /free-guides/ 301", "/guide /go/dcf/ 301", "/guides /free-guides/ 301", "/dcf /go/dcf/ 301", "/landing /go/dcf/ 301",
         "/go /go/dcf/ 301", "/products /library/ 301", "/superday /superday-prep/ 301", "/prep /superday-prep/ 301",
-        "/statements /go/statements/ 301", "/why /go/why/ 301", "/why-ib /go/why/ 301", ""]))
+        "/statements /go/statements/ 301", "/products/400-technical-questions/ /products/technical-interview-playbook/ 301", "/why /go/why/ 301", "/why-ib /go/why/ 301", ""]))
+    if (ROOT / "static").exists():
+        shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     urls = ["/", "/library/", "/free-guides/", "/start-here/", "/superday-prep/", "/calendar/", "/news/", "/faq/", "/refunds/", "/terms/", "/privacy/"] + \
            [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/products/{p['slug']}/" for p in PRODUCTS]
