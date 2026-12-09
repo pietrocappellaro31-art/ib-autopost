@@ -1,0 +1,22 @@
+Superday in 40s #11: It owes $350M. It sells for $300M. Who takes the loss?
+
+Most people say everyone loses the same, about 14% each ($300M / $350M = 86 cents on the dollar). It doesn't work like that.
+
+Debt is paid in order of priority, top to bottom. That's the payment waterfall.
+
+1. The senior loan, $200M, is paid first, in full.
+2. That leaves $100M for the bonds. They're owed $150M, so bondholders get 67 cents on the dollar and $50M goes unpaid.
+3. The shareholders are paid last. Nothing is left: $0.
+
+Who is paid, and in what order, is a classic restructuring question in banking interviews.
+
+(Our example: an invented company with two layers of debt; no fees or costs of the sale, and strict priority. Real cases can be negotiated. Not advice.)
+
+Your turn: if it sells for $180M instead, who gets what? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Corporate Business Background by Alex Morgan (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #restructuring #ibinterview #finance

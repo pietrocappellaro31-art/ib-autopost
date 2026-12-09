@@ -2779,6 +2779,46 @@
       "trial": true,
       "published_at_utc": "2026-12-09T02:05:05.321788+00:00",
       "first_comment_id": "18664014955011309"
+    },
+    {
+      "id": "reel-w7-who-gets-paid",
+      "type": "reel",
+      "scheduled_utc": "2026-12-09T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w7-who-gets-paid",
+      "video": "w7-who-gets-paid.mp4",
+      "cover": "w7-who-gets-paid.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #11: It owes $350M. It sells for $300M. Who takes the loss?\n\nMost people say everyone loses the same, about 14% each ($300M / $350M = 86 cents on the dollar). It doesn't work like that.\n\nDebt is paid in order of priority, top to bottom. That's the payment waterfall.\n\n1. The senior loan, $200M, is paid first, in full.\n2. That leaves $100M for the bonds. They're owed $150M, so bondholders get 67 cents on the dollar and $50M goes unpaid.\n3. The shareholders are paid last. Nothing is left: $0.\n\nWho is paid, and in what order, is a classic restructuring question in banking interviews.\n\n(Our example: an invented company with two layers of debt; no fees or costs of the sale, and strict priority. Real cases can be negotiated. Not advice.)\n\nYour turn: if it sells for $180M instead, who gets what? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Corporate Business Background by Alex Morgan (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #restructuring #ibinterview #finance",
+      "first_comment": "Bonus: if it sold for $400M instead, how much would the shareholders get?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "alex-morgan-corporate-business-background-568143.mp3",
+        "credit": "Music: Corporate Business Background by Alex Morgan (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 11
+    },
+    {
+      "id": "reel-w7-liq-pref",
+      "type": "reel",
+      "scheduled_utc": "2026-12-09T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w7-liq-pref",
+      "video": "w7-liq-pref.mp4",
+      "cover": "w7-liq-pref.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #12: $20M bought 20% of a startup. It sells for $30M. Does the investor get $6M or $20M?\n\nMost people say $6M, because 20% of $30M is $6M. That's the wrong answer, and it's the one I'd have given too.\n\nStartup investors usually don't buy plain shares. They buy preferred ones, and in our example hers come with a 1x liquidation preference.\n\nSo when the company's sold, she gets the bigger of two things: her $20M back first, or her 20% share.\n\n20% of $30M is only $6M. She'd be mad to take that, so she takes her $20M back.\n\nThe founders own 80% and they're left with $10M. Two thirds of the money goes to a fifth of the company.\n\nIt's the same deal as Superday in 40s number 7, where $20M bought 20% at a $100M post-money valuation. This is what you'll see when the exit comes in lower.\n\n(Our example: an invented startup; a standard 1x non-participating preference, one round of preferred, the rest held by the founders, no debt or fees. Not advice.)\n\nYour turn: above what sale price would she rather take her 20%? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Chain Reaction by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #venturecapital #ibinterview #finance",
+      "first_comment": "Bonus: if the company sold for $200M, would she take the $20M or her 20%? How much?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "whvle-chain-reaction-cinematic-amp-inspiring-205.mp3",
+        "credit": "Music: Chain Reaction by Whvle (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 12
     }
   ],
   "reel_slots_et": {
