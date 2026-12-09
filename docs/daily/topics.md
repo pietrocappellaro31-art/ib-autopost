@@ -99,6 +99,8 @@ number with no source is cut.
 | 2026-12-07 | Reel (Superday in 40s #8, full frame, factory) | Leverage covenant: debt $500M / EBITDA $100M = 5.0x, limit 6x (this example loan's rule); EBITDA -20% to $80M: 500 / 80 = 6.25x, broken (not 5 x 1.2 = 6x; the ratio rises 25%); close: repay $20M to get back to 6x (6 x 80 = 480); bonus: 500 / 6 = $83.3M of EBITDA |
 | 2026-12-08 | Reel (Superday in 40s #9, full frame, deal room) | Revenue vs cost synergies: $10M of new sales at a 20% margin = $2M of profit; a $10M cost cut = $10M of profit; at 10x $20M vs $100M (5x); close: new sales to match the cut ($50M); bonus: 40% margin ($4M, $40M) |
 | 2026-12-08 | Reel (Superday in 40s #10, full frame, vault) | Convertible bond: $100M converts at $50 = 2M shares; stock $80: 2M x 80 = $160M > $100M, lenders swap; no cash out; old owners 10M of 12M shares, give up 1/6; close: stock at $40 (2M x 40 = $80M < $100M, take the cash); bonus: indifference price $50 |
+| 2026-12-09 | Reel (Superday in 40s #11, full frame, trading floor) | Payment waterfall / absolute priority: owes $350M (senior loan $200M, bonds $150M), sells for $300M; senior $200M in full; bonds $100M of $150M (67 cents, $50M unpaid); shareholders $0; wrong answer everyone -14% (300 / 350 = 86 cents); close: sale at $180M (senior 180, 90 cents; bonds 0; shares 0); bonus $400M (shareholders $50M) |
+| 2026-12-09 | Reel (Superday in 40s #12, full frame, factory) | 1x non-participating liquidation preference: $20M for 20%, sold for $30M; investor takes max($20M, 20% x 30 = $6M) = $20M; founders (80%) $10M; two thirds of the money to a fifth of the company; close: converts above 20 / 20% = $100M; bonus at $200M: $40M |
 
 ## Ideas (YouTube long and Shorts)
 

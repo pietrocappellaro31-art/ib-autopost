@@ -1,0 +1,22 @@
+A company raises $100M. Does enterprise value go up $100M, or $0?
+
+Most people say it's now worth $100M more. Nope.
+
+Before: equity value $400M + debt $150M - cash $50M = enterprise value $500M.
+
+Then it sells new shares for $100M. Equity value goes to $500M. But that $100M sits in the bank, so cash goes to $150M too.
+
+After: $500M + $150M - $150M = $500M. Same enterprise value.
+
+Here's the thing you want to say in the interview: EV prices the business, not the bank balance, so you don't add value just by filling the account. It moves once the money is put to work.
+
+(Our example: an invented company, new shares sold at the market price, no fees. Not advice.)
+
+Your turn: if it used the $100M to pay off debt instead, what's enterprise value? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: War Hearts by CloudSystem (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #finance #valuation
