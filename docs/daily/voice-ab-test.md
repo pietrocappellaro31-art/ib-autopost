@@ -17,3 +17,5 @@ he asks).
 | 2026-12-05 | B (18:00) | w6-lbo-price | EMMA | 1636 | 1421 | 10.5 | 16 | 5 | not available (API: follows not supported for Reels) |
 | 2026-12-06 LATE | A (posted 23:51 ET, not 12:30) | w6-comps-deals | EMMA | 1296 | 1154 | 9.6 | 5 | 3 | not available (API: follows not supported for Reels) |
 | 2026-12-06 LATE | B (posted 23:43 ET, not 18:00) | w6-ev-raise | HEART | 1631 | 1388 | 12.4 | 13 | 3 | not available (API: follows not supported for Reels) |
+| 2026-12-07 | A (12:30) | w7-pre-post | HEART | 1429 | 1211 | 10.6 | 13 | 8 | not available (API: follows not supported for Reels) |
+| 2026-12-07 | B (18:00) | w7-covenant | EMMA | 1333 | 1131 | 11.6 | 12 | 4 | not available (API: follows not supported for Reels) |
