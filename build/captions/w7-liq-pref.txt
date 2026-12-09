@@ -1,0 +1,24 @@
+Superday in 40s #12: $20M bought 20% of a startup. It sells for $30M. Does the investor get $6M or $20M?
+
+Most people say $6M, because 20% of $30M is $6M. That's the wrong answer, and it's the one I'd have given too.
+
+Startup investors usually don't buy plain shares. They buy preferred ones, and in our example hers come with a 1x liquidation preference.
+
+So when the company's sold, she gets the bigger of two things: her $20M back first, or her 20% share.
+
+20% of $30M is only $6M. She'd be mad to take that, so she takes her $20M back.
+
+The founders own 80% and they're left with $10M. Two thirds of the money goes to a fifth of the company.
+
+It's the same deal as Superday in 40s number 7, where $20M bought 20% at a $100M post-money valuation. This is what you'll see when the exit comes in lower.
+
+(Our example: an invented startup; a standard 1x non-participating preference, one round of preferred, the rest held by the founders, no debt or fees. Not advice.)
+
+Your turn: above what sale price would she rather take her 20%? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Chain Reaction by Whvle (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #venturecapital #ibinterview #finance

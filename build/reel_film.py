@@ -309,7 +309,7 @@ TICKERS = ["ALDR +1.2%", "BKRN -0.8%", "CVLT +0.4%", "DMSN -2.1%", "ERGO +3.0%",
            "HSPN -1.4%", "IVRY +0.2%", "JNTO -0.3%"]      # invented tickers for set dressing, no real company
 
 
-def trading_floor(seed=7, hero_x=800, t_scroll=40.0):
+def trading_floor(seed=7, hero_x=800, t_scroll=40.0, board=None):
     """A bank's trading floor at night (28 Nov), laid out for a vertical frame like interview_room. Back wall (z .3):
     a dark wall with a long LED ticker band (invented tickers scrolling left) and three wall screens with drifting
     lines. Middle (z .5): a row of trading desks with banks of glowing monitors that flicker. Floor (z .6). Hero desk
@@ -365,6 +365,22 @@ def trading_floor(seed=7, hero_x=800, t_scroll=40.0):
              + "".join(f'<path d="M{-2600 + k * 240},1040 L{-2600 + k * 240 - 340},2660" stroke="#343947" stroke-width="3"/>' for k in range(32)))
     chair, desk, anc = hero_desk(hero_x)
     layers = dict(wall=(.3, wall), row=(.5, row), floor=(.6, floor), chair=(.72, chair), desk=(.86, desk))
+    if board:
+        # 9 Dec (daily visual improvement; quality log 7 and 8 Dec open item: the trading floor had no presenter framing).
+        # board=(x, y, w, h): a big market wall screen hung over the desk row on the z .5 layer, in a dark bezel with a
+        # live price strip along its top edge, two hanging rods and a cool glow on the floor under it, so an episode
+        # can use presenter() and board_presenter_cam() here as on deal_room, vault and factory (anchors["screen"]
+        # becomes the board; anchors["desk_screen"] keeps the hero desk's monitor).
+        sx, sy, sw_, sh_ = board
+        bsvg = (f'<path d="M{sx + 120},-400 L{sx + 120},{sy - 26} M{sx + sw_ - 120},-400 L{sx + sw_ - 120},{sy - 26}" stroke="#141822" stroke-width="10"/>'
+                + _r(sx - 26, sy - 70, sw_ + 52, sh_ + 96, "#0C0F16", rx=14, sw=4)
+                + ticker_strip(sx - 10, sy - 62, sw_ + 20, seed=seed + 1, h=36, speed=-60)
+                + f'<rect x="{sx}" y="{sy}" width="{sw_}" height="{sh_}" fill="#F4EFE6"/>'
+                + f'<circle cx="{sx + sw_ - 22}" cy="{sy + sh_ + 12}" r="6" fill="{GREEN}" data-flick=\'[0.9,0.5,4]\'/>')
+        glow = (f'<ellipse cx="{sx + sw_ / 2}" cy="{sy + sh_ / 2}" rx="{sw_ * .75:.0f}" ry="{sh_ * .8:.0f}" fill="url(#tfGlow)" opacity=".45"/>')
+        layers["row"] = (.5, row)
+        layers["board"] = (.5, glow + bsvg)
+        anc = dict(anc, desk_screen=anc["screen"], screen=board)
     return layers, anc
 
 
@@ -976,7 +992,7 @@ def sound(work, slug, voice, b, events, room=True, lufs=-16.0):
                 scored=False, foley_level_db=-20.0)
 
 
-def cover_art(shots, t, work, drop=0):
+def cover_art(shots, t, work, drop=0, dx=0):
     """3 Dec (Pietro): engaging covers from the animation itself. A clean 1080 x 1920 frame of the film at time t (the
     most dramatic moment: the character's face and the set), with no captions and no overlays (words, numbers, follow
     ask), written to work/cover_art.png, where reel_cover.make() puts it under the hook."""
@@ -1000,5 +1016,19 @@ def cover_art(shots, t, work, drop=0):
         out = Image.new("RGB", (W, H))
         out.paste(top, (0, 0))
         out.paste(im.crop((0, 0, W, H - drop)), (0, drop))
+        out.save(pathlib.Path(work) / "cover_art.png")
+    if dx:
+        # 9 Dec (cover improvement): in a close-up the face can sit on the tile's left edge (cut by the 3:4 crop and
+        # the rounded grid corner). dx=px moves the picture right (or left, negative) so the face and the thought
+        # bubble both sit inside the tile; the uncovered strip is the frame's own edge column stretched.
+        from PIL import Image
+        im = Image.open(pathlib.Path(work) / "cover_art.png").convert("RGB")
+        out = Image.new("RGB", (W, H))
+        if dx > 0:
+            out.paste(im.crop((0, 0, 6, H)).resize((dx, H)), (0, 0))
+            out.paste(im.crop((0, 0, W - dx, H)), (dx, 0))
+        else:
+            out.paste(im.crop((-dx, 0, W, H)), (0, 0))
+            out.paste(im.crop((W - 6, 0, W, H)).resize((-dx, H)), (W + dx, 0))
         out.save(pathlib.Path(work) / "cover_art.png")
     return pathlib.Path(work) / "cover_art.png"
