@@ -2148,8 +2148,8 @@
         "story-2026-12-09.jpg"
       ],
       "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+      "published_id": "17874161568680687",
+      "published_at_utc": "2026-12-09T23:04:54.648943+00:00"
     },
     {
       "id": "n3-05-convertible",
@@ -2814,13 +2814,15 @@
       "caption": "Superday in 40s #12: $20M bought 20% of a startup. It sells for $30M. Does the investor get $6M or $20M?\n\nMost people say $6M, because 20% of $30M is $6M. That's the wrong answer, and it's the one I'd have given too.\n\nStartup investors usually don't buy plain shares. They buy preferred ones, and in our example hers come with a 1x liquidation preference.\n\nSo when the company's sold, she gets the bigger of two things: her $20M back first, or her 20% share.\n\n20% of $30M is only $6M. She'd be mad to take that, so she takes her $20M back.\n\nThe founders own 80% and they're left with $10M. Two thirds of the money goes to a fifth of the company.\n\nIt's the same deal as Superday in 40s number 7, where $20M bought 20% at a $100M post-money valuation. This is what you'll see when the exit comes in lower.\n\n(Our example: an invented startup; a standard 1x non-participating preference, one round of preferred, the rest held by the founders, no debt or fees. Not advice.)\n\nYour turn: above what sale price would she rather take her 20%? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Chain Reaction by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #venturecapital #ibinterview #finance",
       "first_comment": "Bonus: if the company sold for $200M, would she take the $20M or her 20%? How much?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18137826145775548",
       "music": {
         "track": "whvle-chain-reaction-cinematic-amp-inspiring-205.mp3",
         "credit": "Music: Chain Reaction by Whvle (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 12
+      "series_no": 12,
+      "published_at_utc": "2026-12-09T23:04:35.790705+00:00",
+      "first_comment_id": "17944515801402646"
     },
     {
       "id": "reel-w6-ev-raise-hk1",
