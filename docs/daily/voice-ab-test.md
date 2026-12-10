@@ -19,3 +19,5 @@ he asks).
 | 2026-12-06 LATE | B (posted 23:43 ET, not 18:00) | w6-ev-raise | HEART | 1631 | 1388 | 12.4 | 13 | 3 | not available (API: follows not supported for Reels) |
 | 2026-12-07 | A (12:30) | w7-pre-post | HEART | 1429 | 1211 | 10.6 | 13 | 8 | not available (API: follows not supported for Reels) |
 | 2026-12-07 | B (18:00) | w7-covenant | EMMA | 1333 | 1131 | 11.6 | 12 | 4 | not available (API: follows not supported for Reels) |
+| 2026-12-08 | A (12:30) | w7-cost-sales | EMMA | 1250 | 1086 | 10.4 | 8 | 1 | not available (API: follows not supported for Reels) |
+| 2026-12-08 | B (18:00) | w7-convertible | HEART | 1308 | 1136 | 11.7 | 20 | 0 | not available (API: follows not supported for Reels) |

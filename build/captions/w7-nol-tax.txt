@@ -1,0 +1,26 @@
+Superday in 40s #14: Lost $100M last year. Made $100M this year. Is the tax $0 or $21M?
+
+Most people say $0, because the loss cancels the profit. That's wrong. And $21M is wrong too.
+
+Last year's loss is a tax asset: a net operating loss (NOL), carried forward to cut future taxable profit.
+
+The catch: under US federal rules, a loss from 2018 or later can only cut 80% of a year's taxable income.
+
+80% of $100M = $80M of loss used this year.
+$100M - $80M = $20M still taxed.
+21% x $20M = $4.2M of tax.
+
+And the $20M of loss that's left rolls on to next year.
+
+NOLs come up in M&A interviews because they can be worth real money to a buyer: they cut the tax the business pays later.
+
+(Our example: an invented company; the US federal rate of 21%, no state tax or other deductions. The 80% limit is from the IRS instructions for Form 172: https://www.irs.gov/instructions/i172. Not tax advice.)
+
+Your turn: next year it makes $100M again. What's the tax? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Beams by Whvle (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #finance #accounting

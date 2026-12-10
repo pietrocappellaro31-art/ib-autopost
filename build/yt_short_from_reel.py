@@ -80,6 +80,9 @@ def youtube_text(caption, music_line=MUSIC):
             out.append(SUBSCRIBE)
         else:
             out.append(l)
+    # 10 Dec (quality log 9 Dec open item 2): a caption written before the mix carries a placeholder credit
+    # ("Music: TBD"); drop it so the real credit below takes its place instead of leaving TBD in youtube.txt
+    out = [l for l in out if not re.match(r"\s*Music:\s*(TBD|TODO|\?)\s*$", l, re.I)]
     desc = "\n".join(out).rstrip()
     if music_line not in desc:          # 29 Nov: Reel captions carry the credit since 28 Nov; do not write it twice
         desc = desc.replace("Narration: AI-generated voice; script is our original work.",

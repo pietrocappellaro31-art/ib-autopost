@@ -2845,6 +2845,46 @@
       "trial": true,
       "published_at_utc": "2026-12-10T02:04:42.529036+00:00",
       "first_comment_id": "18140130649639481"
+    },
+    {
+      "id": "reel-w7-pik-note",
+      "type": "reel",
+      "scheduled_utc": "2026-12-10T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w7-pik-note",
+      "video": "w7-pik-note.mp4",
+      "cover": "w7-pik-note.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #13: A $100M loan at 10%. Nothing paid for 5 years. Do you owe $150M or $161M?\n\nMost people say $150M. $10M a year, times 5 years, plus the $100M. That's wrong.\n\nIt's a PIK loan: payment in kind. The interest isn't paid in cash. It gets added to the loan, and next year's 10% is charged on the bigger number.\n\nYear 1: $100M x 1.1 = $110M\nYear 2: $110M x 1.1 = $121M\nYear 3: $133.1M\nYear 4: $146.41M\nYear 5: $161.05M\n\nSo you owe about $161M. The extra $11M is interest on interest, and none of it was ever paid in cash.\n\nPIK debt shows up in leveraged buyouts, which is why it comes up in interviews: it doesn't hit cash, but the balance compounds fast.\n\n(Our example: an invented borrower; 10% a year, compounded once a year, all interest paid in kind, no fees. Not advice.)\n\nYour turn: at 10%, roughly when does the debt double? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Time by SergePavkinMusic (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #leveragedfinance #ibinterview #finance",
+      "first_comment": "Bonus: same loan, but at 12% for 5 years. What do you owe?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "sergepavkinmusic-time-151115.mp3",
+        "credit": "Music: Time by SergePavkinMusic (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 13
+    },
+    {
+      "id": "reel-w7-nol-tax",
+      "type": "reel",
+      "scheduled_utc": "2026-12-10T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w7-nol-tax",
+      "video": "w7-nol-tax.mp4",
+      "cover": "w7-nol-tax.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #14: Lost $100M last year. Made $100M this year. Is the tax $0 or $21M?\n\nMost people say $0, because the loss cancels the profit. That's wrong. And $21M is wrong too.\n\nLast year's loss is a tax asset: a net operating loss (NOL), carried forward to cut future taxable profit.\n\nThe catch: under US federal rules, a loss from 2018 or later can only cut 80% of a year's taxable income.\n\n80% of $100M = $80M of loss used this year.\n$100M - $80M = $20M still taxed.\n21% x $20M = $4.2M of tax.\n\nAnd the $20M of loss that's left rolls on to next year.\n\nNOLs come up in M&A interviews because they can be worth real money to a buyer: they cut the tax the business pays later.\n\n(Our example: an invented company; the US federal rate of 21%, no state tax or other deductions. The 80% limit is from the IRS instructions for Form 172: https://www.irs.gov/instructions/i172. Not tax advice.)\n\nYour turn: next year it makes $100M again. What's the tax? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Beams by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #accounting",
+      "first_comment": "Bonus: with no 80% cap, what would the tax be this year and next? Compare the two-year total.",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "whvle-beams-inspiring-amp-cinematic-205994.mp3",
+        "credit": "Music: Beams by Whvle (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 14
     }
   ],
   "reel_slots_et": {
