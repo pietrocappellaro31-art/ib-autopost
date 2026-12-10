@@ -1,0 +1,24 @@
+A founder sells 20% of her startup for $20M and says it's a $100M company. Is it, or is it $80M?
+
+Most people say $100M, before the deal. Wrong moment.
+
+$20M / 20% = $100M. That's the post-money value: what the company is worth right after the money lands.
+
+Here's the catch. Those $100M include the investor's own $20M, which is now just sitting in the company's bank account, because nobody has spent a cent of it yet. It just came in.
+
+Take that cash out and you get the pre-money value: $100M - $20M = $80M. That's what the business was worth before the round.
+
+Check it: the investor owns $20M of $100M, which is 20%. The founders keep $80M of $100M, 80%.
+
+In an interview, say which one you mean. Every time.
+
+(Our example: an invented startup and investor, one round, no option pool. Not advice.)
+
+Your turn: $30M buys 25%. What's the pre-money? Tell me below.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Inspiring Corporate by YourTunes (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #ibinterview #venturecapital #valuation
