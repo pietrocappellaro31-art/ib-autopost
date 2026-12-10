@@ -2179,8 +2179,8 @@
         "story-2026-12-10.jpg"
       ],
       "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+      "published_id": "17942154900126838",
+      "published_at_utc": "2026-12-10T23:06:12.368228+00:00"
     },
     {
       "id": "n3-06-five-years",
@@ -2880,13 +2880,15 @@
       "caption": "Superday in 40s #14: Lost $100M last year. Made $100M this year. Is the tax $0 or $21M?\n\nMost people say $0, because the loss cancels the profit. That's wrong. And $21M is wrong too.\n\nLast year's loss is a tax asset: a net operating loss (NOL), carried forward to cut future taxable profit.\n\nThe catch: under US federal rules, a loss from 2018 or later can only cut 80% of a year's taxable income.\n\n80% of $100M = $80M of loss used this year.\n$100M - $80M = $20M still taxed.\n21% x $20M = $4.2M of tax.\n\nAnd the $20M of loss that's left rolls on to next year.\n\nNOLs come up in M&A interviews because they can be worth real money to a buyer: they cut the tax the business pays later.\n\n(Our example: an invented company; the US federal rate of 21%, no state tax or other deductions. The 80% limit is from the IRS instructions for Form 172: https://www.irs.gov/instructions/i172. Not tax advice.)\n\nYour turn: next year it makes $100M again. What's the tax? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Beams by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #accounting",
       "first_comment": "Bonus: with no 80% cap, what would the tax be this year and next? Compare the two-year total.",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18179619163457627",
       "music": {
         "track": "whvle-beams-inspiring-amp-cinematic-205994.mp3",
         "credit": "Music: Beams by Whvle (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 14
+      "series_no": 14,
+      "published_at_utc": "2026-12-10T23:05:57.984372+00:00",
+      "first_comment_id": "18182981356444419"
     },
     {
       "id": "reel-w7-pre-post-hk1",
