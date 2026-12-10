@@ -339,8 +339,8 @@ def s5(b, d):
     sc += T(MX + MW - 40, MY + 372, "NEXT YEAR", 26, INK, anchor="end", extra=f'letter-spacing="2" {fade(t_next)}')
     layers = pres_layers(sc, pl)
     t_mid = t_four + .5
-    cam = [[0, *pcam(.42, -20, 40)], [t_mid, *pcam(.44, -20, 40), "lin"], [t_four + 1.4, *pcam(.48, -10, 60), "inout"],
-           [d, *board_presenter_cam(ANC["screen"], .58, 0, 70), "inout"]]
+    cam = [[0, *pcam(.40, -30, 50)], [t_mid, *pcam(.44, -20, 40), "lin"], [t_four + 1.4, *pcam(.48, -10, 60), "lin"],
+           [d, *board_presenter_cam(ANC["screen"], .58, 0, 70), "lin"]]   # 10 Dec: 31 s read static (eased camera after the walk)
     fx = ([("marker", t_21 - .2, .35, 0, dict(sec=.6)), ("hit", t_four, .5, 0, dict(pitch=147)), ("paper", t_rolls - .3, .35, .2, dict(sec=.5, crisp=.6)),
            ("flap", t_next, .3, .3, dict())] + presenter_steps(a, d, surface="carpet"))
     return shot(d, layers, [a], cam, []), fx

@@ -256,3 +256,19 @@ runs:
   wer_music_vs_clean at every duck level although no word was hidden. A mix heard word for word as the script
   (wer_music_vs_script 0) now passes too.
 - w6-lbo-price: the marker effect on "three" in line 5 moved 0.5 s later (it masked the word in the master).
+
+## 10 Dec 2026 (Reels #13 and #14, hook trial w7-pre-post-hk1)
+
+- The hook board is never blank (the daily VISUAL improvement; quality log 9 Dec open item 3): the navy panel behind
+  the hook's words now carries a drawing that moves on the words: build/reelf_pik_note.py `iou_calendar()` (five
+  calendar pages Y1 to Y5 crossed out as the years pass, a NO CASH stamp) and build/reelf_nol_tax.py `hook_bars()`
+  (-$100M growing down, +$100M growing up). Place it in the panel's lower strip (y + 300 to + 410, x within the first
+  520 board px): that is the part the hook camera shows under the text. Before/after:
+  build/out/w7-pik-note/visual-before-after.jpg.
+- New drawn diagrams: a compounding stack (bars split into borrowed, simple interest and interest on interest; rect
+  y/height keyed with C.kv, labels that fade on the payoff) and a capped loss shield (hatched pattern, clip grow).
+- yt_short_from_reel.youtube_text drops a "Music: TBD" placeholder line, so a caption written before the mix no
+  longer leaves TBD in youtube.txt (quality log 9 Dec open item 2).
+- Lessons: at_word(token) matches the FIRST occurrence; a hook ending on a repeated word ("one?", "million?") needs
+  nth, or the hook text leaves early. Kokoro read "US" as the word "us": say "American". A media branch cannot be
+  deleted from here (403); to replace a queued file, fast-forward the reel/<slug> branch with a new commit.

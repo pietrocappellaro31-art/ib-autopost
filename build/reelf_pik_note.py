@@ -344,7 +344,7 @@ def s4(b, d):
     sc += (f'<ellipse cx="{x5 + BW / 2}" cy="{BASE - BAL[5] * PXM - 26}" rx="70" ry="38" fill="none" stroke="{GREEN}" stroke-width="7" '
            f'{C.kv(dash=[[0, 0], [t_161 + .3, 0], [t_161 + .75, 1]])}/>')
     layers = pres_layers(sc, pl)
-    cam = [[0, *pcam(.42, 0, 40)], [t_161, *pcam(.44, 0, 40), "lin"], [t_161 + 1.2, *pcam(.48, 0, 60), "inout"], [d, *pcam(.50, 0, 70), "lin"]]
+    cam = [[0, *pcam(.38, 0, 70)], [t_161, *pcam(.45, 0, 40), "lin"], [t_161 + 1.2, *pcam(.48, 0, 60), "lin"], [d, *pcam(.51, 0, 70), "lin"]]   # 10 Dec: 23 to 24 s read static (the camera barely moved before the payoff)
     fx = ([("tick", g, .3, 0, dict()), ("tick", g + .55, .3, 0, dict(tock=True)), ("hit", t_161 - .5, .45, 0, dict(pitch=147)),
            ("marker", t_161 + .3, .4, 0, dict(sec=.5))] + presenter_steps(a, d, surface="stone"))
     return shot(d, layers, [a], cam, [], shake=.15), fx
