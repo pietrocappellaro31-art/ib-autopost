@@ -2858,13 +2858,15 @@
       "caption": "Superday in 40s #13: A $100M loan at 10%. Nothing paid for 5 years. Do you owe $150M or $161M?\n\nMost people say $150M. $10M a year, times 5 years, plus the $100M. That's wrong.\n\nIt's a PIK loan: payment in kind. The interest isn't paid in cash. It gets added to the loan, and next year's 10% is charged on the bigger number.\n\nYear 1: $100M x 1.1 = $110M\nYear 2: $110M x 1.1 = $121M\nYear 3: $133.1M\nYear 4: $146.41M\nYear 5: $161.05M\n\nSo you owe about $161M. The extra $11M is interest on interest, and none of it was ever paid in cash.\n\nPIK debt shows up in leveraged buyouts, which is why it comes up in interviews: it doesn't hit cash, but the balance compounds fast.\n\n(Our example: an invented borrower; 10% a year, compounded once a year, all interest paid in kind, no fees. Not advice.)\n\nYour turn: at 10%, roughly when does the debt double? Tell me below.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Time by SergePavkinMusic (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #leveragedfinance #ibinterview #finance",
       "first_comment": "Bonus: same loan, but at 12% for 5 years. What do you owe?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18103887233241582",
       "music": {
         "track": "sergepavkinmusic-time-151115.mp3",
         "credit": "Music: Time by SergePavkinMusic (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 13
+      "series_no": 13,
+      "published_at_utc": "2026-12-10T17:34:46.579149+00:00",
+      "first_comment_id": "18654836677009806"
     },
     {
       "id": "reel-w7-nol-tax",
