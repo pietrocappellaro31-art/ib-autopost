@@ -2944,7 +2944,7 @@
       "caption": "POV: your interviewer asks, \"This company lost $20M last year, on $100M of sales. What's it worth?\"\n\nMost candidates freeze, or say it's worth nothing because there's no profit. Here's the answer that wins, in three steps.\n\n1. No profit, so no P/E. A multiple of a loss tells you nothing.\n\n2. Use sales instead. Say similar companies trade at 5x sales.\n\n3. $100M of sales x 5 = about $500M of enterprise value.\n\nThen say why buyers would pay that: they're paying for growth, and for the profit to come.\n\n(Our example: an invented company, and the 5x is an assumption for the example, not a market figure. Not advice.)\n\nWould you have frozen? Be honest, tell me below. And your turn: $60M of sales at 4x, what's it worth?\n\nSend this to a friend with a superday coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Interstellar by Leberch (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #valuation #finance",
       "first_comment": "Bonus: $80M of sales, and similar companies trade at 6x sales. What's it worth?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18189964408422517",
       "music": {
         "track": "leberch-interstellar-589820.mp3",
         "credit": "Music: Interstellar by Leberch (Pixabay)",
@@ -2952,7 +2952,9 @@
       },
       "trial": true,
       "trial_format": "pov-interview",
-      "trial_format_no": 1
+      "trial_format_no": 1,
+      "published_at_utc": "2026-12-11T20:34:48.364238+00:00",
+      "first_comment_id": "17976109020180880"
     },
     {
       "id": "reel-w3-real-return-hk1",
