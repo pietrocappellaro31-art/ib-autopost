@@ -2,6 +2,27 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 10 Dec 2026: a fourth Reel a day, the 90-day format trial
+
+Pietro, 10 Dec: "We are not performing well enough. We will therefore add +1 trial reel each day. This trial reel will
+have a different format every 3 days and you will experiment with everything and anything. This will go on for a period
+of 90 days - at the end of these 90 days you will decide which one performed better and make that the main video. This
+will not remove any other of the videos we are already posting. Just add one more each day - pick the most efficient
+time of the day." And: "we need to find a way to convert more followers and our videos are stuck in the 1000 to 2000 views."
+
+Standing from 11 Dec 2026:
+- Four Reels a day: slot A 12:30 and slot B 18:00 (main, "Superday in 40s"), slot D 15:30 ET (the format trial, a Trial
+  Reel), slot C 21:00 ET (the hook trial). publish.py MAX_REELS_PER_EASTERN_DAY = 4; reel_queue.py takes slot D only with
+  --trial --format <today's key>. Carousel 08:00 and the Story stay.
+- Thirty formats, three days each, 11 Dec 2026 to 10 Mar 2027 (build/trial_formats.py); results and scoring in
+  docs/daily/format-trials.md. On 11 Mar 2027 the winner becomes the main Reel format (Pietro asked us to decide).
+- Why 15:30 ET: see docs/daily/format-trials.md (no follower-online data from Meta; our 12:30 Reels have the weakest
+  record; 15:30 is the open gap before 18:00).
+- publish.py records the follower count each run (performance.json followers_by_day_et, shown in performance.md), so
+  follows per day can be measured; Meta gives no follows per Reel.
+- Every Reel caption (main and trials) carries one share line, e.g. "Send this to a friend with a superday coming up."
+  Shares are what push a Reel past the first test audience; ours run at about 2 per 1,000 reached.
+
 ## 8 Dec 2026: the 21:00 trial slot gets its own publisher trigger
 
 The 7 Dec hook trial (w6-lbo-price-hk1, due 21:00 ET) posted at 21:58 ET: GitHub ran the publish workflow only once in

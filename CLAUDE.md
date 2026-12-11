@@ -17,6 +17,10 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 11 Dec (Pietro, 10 Dec): FOUR Reels a day. Main A 12:30 and B 18:00 ET as before, plus the 90-day FORMAT TRIAL
+  in slot D 15:30 ET (a Trial Reel; a different format every 3 days, `build/trial_formats.py`, log
+  `docs/daily/format-trials.md`; on 11 Mar 2027 the winner becomes the main format), plus the hook trial at 21:00 ET.
+  Every caption carries a share line ("Send this to ..."); publish.py records followers per day.**
 - **YouTube from 4 Dec (Pietro): Shorts ONLY, and they are the Reels (the library-music file from
   `build/yt_short_from_reel.py`). No long films: every long-film line below is history.** `docs/decisions-log.md` 4 Dec.
 - **Reels from 4 Dec (Pietro, 3 Dec): TWO fully animated full-frame Reels a day, 12:30 ET (slot A) and 18:00 ET (slot B),

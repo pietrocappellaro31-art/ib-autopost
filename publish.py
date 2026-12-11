@@ -41,7 +41,7 @@ DEFAULT_SLOTS_ET = (clock(8, 0), clock(12, 30), clock(17, 30))
 # Per-day Reel cap overrides (Eastern date: cap). 6 Dec: Pietro asked for one Reel "today and two tonight" after the run
 # hit the usage limit; all three landed before midnight ET, inside 6 Dec's normal cap, so 7 Dec needs no override.
 REEL_CAP_OVERRIDE = {}
-MAX_REELS_PER_EASTERN_DAY = 3   # 3 Dec (Pietro): two main Reels (12:30, 18:00 ET) plus one hook trial at 21:00 ET (reel_queue enforces it)
+MAX_REELS_PER_EASTERN_DAY = 4   # 10 Dec (Pietro): two main Reels (12:30, 18:00 ET), the format trial (15:30 ET, slot D) and the hook trial (21:00 ET); reel_queue enforces it
 ONE_REEL_FROM = "2026-11-27"     # before this Eastern day the earlier cap of 3 applies (26 Nov's slot C posts)
 # (26 Nov to 27 Nov the cap was 1; from 28 Nov it is 2. A day never posts more than 2.)
 PROBE_HOURS = 6                      # while Meta blocks the app, try once every 6 hours, never more
@@ -674,6 +674,19 @@ def collect_insights(ig_user_id, limit=40):
     except Exception as error:
         problems.add("online_followers")
         first_error.append("online_followers: " + str(error)[:300])
+    followers = None                             # 10 Dec (Pietro: convert more followers): daily follower count, so
+    try:                                         # follows per day can be set against what was posted that day
+        followers = call_graph(ig_user_id, {"fields": "followers_count"}).get("followers_count")
+    except Exception as error:
+        problems.add("followers_count")
+        first_error.append("followers_count: " + str(error)[:300])
+    history = {}
+    try:
+        history = json.load(open(PERF_JSON)).get("followers_by_day_et", {}) or {}
+    except Exception:
+        pass
+    if followers is not None:
+        history[datetime.now(EASTERN).date().isoformat()] = followers
     granted, comments_read = None, None
     try:                                         # which permissions the token carries, and a read-only comments check
         granted = sorted(x["permission"] for x in call_graph("me/permissions", {}).get("data", []) if x.get("status") == "granted")
@@ -687,7 +700,7 @@ def collect_insights(ig_user_id, limit=40):
             comments_read = f"no: {str(error)[:160]}"
     return dict(updated_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), media=rows,
                 token_permissions=granted, comments_access=comments_read,
-                online_followers_by_hour_pacific=online, unavailable=sorted(problems), first_errors=first_error)
+                online_followers_by_hour_pacific=online, followers_by_day_et=history, unavailable=sorted(problems), first_errors=first_error)
 
 
 def write_performance(perf):
@@ -708,6 +721,11 @@ def write_performance(perf):
     if perf.get("online_followers_by_hour_pacific"):
         lines += ["", "Followers online by hour (Pacific time, as Meta reports it): "
                   + ", ".join(f"{h}h {v}" for h, v in sorted(perf["online_followers_by_hour_pacific"].items(), key=lambda kv: int(kv[0])))]
+    fh = perf.get("followers_by_day_et") or {}
+    if fh:
+        days = sorted(fh)
+        lines += ["", "Followers by day (Eastern, read at each publish run): " + ", ".join(
+            f"{d} {fh[d]}" + (f" ({fh[d] - fh[days[i - 1]]:+d})" if i else "") for i, d in enumerate(days[-14:], start=len(days) - min(14, len(days))))]
     if perf.get("unavailable"):
         lines += ["", "Not readable with the current token: " + ", ".join(perf["unavailable"])]
         lines += [f"- {e}" for e in perf.get("first_errors", [])]

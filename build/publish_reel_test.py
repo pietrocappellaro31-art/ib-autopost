@@ -46,7 +46,7 @@ check.failed = False
 P.wait_until_ready = lambda *a, **k: None
 
 # 1. two Reels a day (27 Nov, Pietro)
-check("cap is two Reels plus one trial a day (3 Dec)", P.MAX_REELS_PER_EASTERN_DAY == 3)
+check("cap is two Reels plus two trials a day (10 Dec)", P.MAX_REELS_PER_EASTERN_DAY == 4)
 mc = {"carousels_paused": True, "posts": [dict(id="deck-1", scheduled_utc="2026-12-02T13:00:00"), dict(id="story-2026-12-02", scheduled_utc="2026-12-02T23:00:00")]}
 check("a held post never goes", P.find_due_posts({"posts": [dict(id="r", hold=True, scheduled_utc="2026-12-02T23:00:00")]}, datetime(2026, 12, 3, tzinfo=timezone.utc)) == [])
 check("carousels held while paused, Stories go", [x["id"] for x in P.find_due_posts(mc, datetime(2026, 12, 3, tzinfo=timezone.utc))] == ["story-2026-12-02"])
@@ -98,9 +98,10 @@ except RuntimeError:
 # 6. the daily cap releases three Reels (two main and the trial) and holds a fourth (3 Dec)
 now = datetime(2026, 11, 28, 23, 30, tzinfo=timezone.utc)
 m = {"posts": [post(id="a", scheduled_utc="2026-11-28T17:30:00"), post(id="b", scheduled_utc="2026-11-28T23:00:00"),
-               post(id="c", scheduled_utc="2026-11-28T23:10:00"), post(id="d", scheduled_utc="2026-11-28T23:20:00")]}
+               post(id="c", scheduled_utc="2026-11-28T23:10:00"), post(id="d", scheduled_utc="2026-11-28T23:20:00"),
+               post(id="e", scheduled_utc="2026-11-28T23:25:00")]}
 due = P.apply_daily_cap(m, list(m["posts"]), now)
-check("three Reels released, the fourth held", [x["id"] for x in due] == ["a", "b", "c"])
+check("four Reels released, the fifth held (10 Dec)", [x["id"] for x in due] == ["a", "b", "c", "d"])
 m26 = {"posts": [post(id="c", scheduled_utc="2026-11-27T02:00:00"),
                  post(id="p1", published_id="1", published_at_utc="2026-11-26T17:30:00"),
                  post(id="p2", published_id="2", published_at_utc="2026-11-26T23:00:00")]}
