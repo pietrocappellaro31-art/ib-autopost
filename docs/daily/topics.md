@@ -103,6 +103,9 @@ number with no source is cut.
 | 2026-12-09 | Reel (Superday in 40s #12, full frame, factory) | 1x non-participating liquidation preference: $20M for 20%, sold for $30M; investor takes max($20M, 20% x 30 = $6M) = $20M; founders (80%) $10M; two thirds of the money to a fifth of the company; close: converts above 20 / 20% = $100M; bonus at $200M: $40M |
 | 2026-12-10 | Reel (Superday in 40s #13, full frame, vault) | PIK (payment in kind) loan: $100M at 10%, nothing paid 5 years; interest added each year: 110, 121, 133.1, 146.41, 161.05 = about $161M, not $150M ($10M x 5); $11M interest on interest; close: when does it double (about 7 years, rule of 72); bonus: 12% for 5 years = $176M |
 | 2026-12-10 | Reel (Superday in 40s #14, full frame, deal room) | NOL carryforward and the US 80% limit (IRS Form 172 instructions): lost $100M, made $100M; loss cuts at most 80% of taxable income: $80M used, $20M taxed, 21% = $4.2M, $20M of loss carried on; not $0, not $21M; close: next year's tax on $100M ($16.8M); bonus: no cap gives $0 then $21M, same $21M total |
+| 2026-12-11 | Reel (Superday in 40s #15, full frame, trading floor) | Stock-based compensation is a real cost: $10M of stock at $20 = 500,000 new shares; same end as paying $10M cash and selling the shares at $20 (same cash, +500,000 shares); owners 20M / 20.5M = 97.6%; close: at $40, 250,000 shares; bonus at $25, 400,000 |
+| 2026-12-11 | Reel (Superday in 40s #16, full frame, factory) | Option pool shuffle: $20M for 20% = $100M post, headline pre-money $80M; 10% pool created pre-money from the founders: 20 / 10 / 70, founders $70M; close: 15% pool, $65M; bonus: $30M for 20%, 10% pool: post $150M, pre $120M, founders $105M |
+| 2026-12-11 | Reel (format trial 1, POV interview, day 1) | Valuing a loss-making company: lost $20M on $100M of sales; no P/E on a loss; EV / sales at an assumed 5x = $500M EV; close: $60M at 4x = $240M; bonus: $80M at 6x = $480M |
 
 ## Ideas (YouTube long and Shorts)
 

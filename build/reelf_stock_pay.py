@@ -244,7 +244,7 @@ def s0(b, d):
     sc += f'<g {gone(hook_end - .1, .4)}><rect x="{MX}" y="{MY}" width="{MW}" height="{MH}" fill="{NAVY}"/></g>'
     near = f'<g {gone(hook_end - .1, .3)}>' + pay_envelope(t_stock - .3, t_leaves, x=HKX, y=HKY, k=HKK) + '</g>'
     layers = layers_with(sc, pl, near)
-    cam = [[0, cam_x(PRX + 120, PZ), cam_y(1000, PZ), 1.0], [hook_end - .3, cam_x(PRX + 90, PZ), cam_y(960, PZ), 1.16, "inout"],
+    cam = [[0, cam_x(PRX + 120, PZ), cam_y(1000, PZ), 1.0], [hook_end - .3, cam_x(PRX + 90, PZ), cam_y(960, PZ), 1.16, "lin"],   # 11 Dec yt_preview: "inout" left second 6 static
            [hook_end + .5, *pcam(.36, -40, 60)[:3], "inout"], [d, *pcam(.42, -30, 40)[:3], "sine"]]
     over = [hook([[("Paid ", False), ("$10M", True), (" in stock.", False)], [("No cash leaves.", False)], [("Cost: ", False), ("$0 or $10M?", True)]],
                  at=0, d=hook_end, top=300, size=88, kicker=SERIES)]

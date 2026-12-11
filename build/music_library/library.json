@@ -1209,13 +1209,6 @@
   },
   {
    "date": "2026-12-11",
-   "slug": "w8-stock-pay",
-   "kind": "short",
-   "id": "paulyudin-finance-finance-music-632476",
-   "mood": "tense"
-  },
-  {
-   "date": "2026-12-11",
    "slug": "w8-option-pool",
    "kind": "short",
    "id": "penguinmusic-inspiring-minimal-434823",
@@ -1227,6 +1220,13 @@
    "kind": "short",
    "id": "leberch-interstellar-589820",
    "mood": "reflective"
+  },
+  {
+   "date": "2026-12-11",
+   "slug": "w8-stock-pay",
+   "kind": "short",
+   "id": "paulyudin-finance-finance-music-632476",
+   "mood": "tense"
   }
  ],
  "originals": [
