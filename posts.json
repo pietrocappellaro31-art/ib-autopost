@@ -2986,13 +2986,15 @@
       "caption": "Superday in 40s #15: A company pays its staff $10M in stock. No cash leaves. Does it cost $0 or $10M?\n\nMost people say $0. The cash flow statement even adds stock pay back, so it looks free. That's wrong.\n\nHere's the thing: those shares are new. At $20 a share, $10M of stock is 500,000 new shares.\n\nNow picture it with cash. You pay your team $10M in cash, then you sell those same 500,000 shares at $20 and get your $10M back. Where are you? Same cash as before, 500,000 more shares. That's exactly where paying in stock leaves you.\n\nSo the owners still pay the $10M. They just pay it with a smaller slice: 20M shares out of 20.5M, about 97.6% of the company instead of 100%.\n\nThat's why I'd always treat stock pay as a real cost in a model, even when no cash moves. Your interviewer will too.\n\n(Our example: an invented company with 20M shares at $20, no tax. Not advice.)\n\nYour turn: same $10M, but the stock is at $40. How many new shares? Tell me below.\n\nSend this to a friend who thinks stock pay is free.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Finance by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #accounting #finance",
       "first_comment": "Bonus: $10M of stock pay with the shares at $25. How many new shares?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18400079350225183",
       "music": {
         "track": "paulyudin-finance-finance-music-632476.mp3",
         "credit": "Music: Finance by Paul Yudin (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 15
+      "series_no": 15,
+      "published_at_utc": "2026-12-11T17:34:50.476490+00:00",
+      "first_comment_id": "18144957697712906"
     }
   ],
   "reel_slots_et": {
