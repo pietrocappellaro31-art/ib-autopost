@@ -2916,7 +2916,8 @@
   "reel_slots_et": {
     "A": "12:30",
     "B": "18:00",
-    "C": "21:00"
+    "C": "21:00",
+    "D": "15:30"
   },
   "reel_slots_note": "1 Dec (Pietro): ONE Reel a day in the launch-film standard, slot B 18:00 ET. A stays defined for a deliberate test only.",
   "carousels_paused": false,
@@ -2925,5 +2926,14 @@
     "name": "Superday in 40s",
     "start": 1,
     "note": "3 Dec (Pietro): numbered series; the number is on the cover kicker, in the hook (small '#N' above the question) and in the caption's first line"
+  },
+  "format_trial": {
+    "start": "2026-12-11",
+    "end": "2027-03-10",
+    "slot": "D",
+    "days_per_format": 3,
+    "formats": "build/trial_formats.py",
+    "log": "docs/daily/format-trials.md",
+    "note": "10 Dec (Pietro): +1 Trial Reel a day for 90 days, a different format every 3 days; at the end the best format becomes the main video. Nothing else is removed."
   }
 }

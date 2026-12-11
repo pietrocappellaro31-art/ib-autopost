@@ -127,6 +127,10 @@ def check_caption(text):
         problems.append("em dash")
     if FOLLOW_ASK not in text:
         problems.append(f"missing the follow ask ('{FOLLOW_ASK} for ...', Pietro 23 Nov)")
+    # 10 Dec (Pietro: views stuck at 1,000 to 2,000): one line asking viewers to send the Reel to someone, since shares
+    # are what carry a Reel past its first test audience (ours: about 2 per 1,000 reached)
+    if not re.search(r"\b(send|share) (this|it)\b", text, re.I):
+        problems.append("missing the share line (e.g. 'Send this to a friend with a superday coming up.', 10 Dec)")
     return problems
 
 
@@ -174,7 +178,7 @@ def backup_tracks(chosen, volume, n=2):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
-    ap.add_argument("--slot", choices=["A", "B", "C"], required=True)
+    ap.add_argument("--slot", choices=["A", "B", "C", "D"], required=True)
     ap.add_argument("--date", help="Eastern date, default today")
     ap.add_argument("--master", choices=["library", "scored", "clean"], help="28 Nov default: library (the library-music mix)")
     ap.add_argument("--caption")
@@ -187,6 +191,7 @@ def main():
     ap.add_argument("--music-volume", type=int, default=15, help="0-100, one level for the whole Reel (no ducking)")
     ap.add_argument("--trending-ok", action="store_true", help="28 Nov: allow --audio-id (only if Pietro asks)")
     ap.add_argument("--trial", action="store_true", help="26 Nov: post as a Trial Reel (non-followers first)")
+    ap.add_argument("--format", dest="trial_format", help="10 Dec: slot D format-trial key (build/trial_formats.py); checked against the day's format")
     ap.add_argument("--series-no", type=int, help="the Reel's number in posts.json reel_series (default: next free)")
     ap.add_argument("--no-music", action="store_true", help="only if Pietro asks for a Reel without music")
     ap.add_argument("--dry-run", action="store_true")
@@ -253,8 +258,21 @@ def main():
         sys.exit(f"NOT QUEUED: {', '.join(x['id'] for x in main_reels)} already on {day}; two Reels a day")
     if a.slot == "C" and not a.trial:               # 3 Dec (Pietro): slot C (21:00 ET) is only for the daily hook trial
         sys.exit("NOT QUEUED: slot C is the daily hook trial; pass --trial")
-    if len(same_day) >= 3:
-        sys.exit(f"NOT QUEUED: three Reels already on {day} (two main and one trial)")
+    # 10 Dec (Pietro): a fourth Reel a day, the 90-day format trial in slot D (15:30 ET), always a Trial Reel with the
+    # day's format from build/trial_formats.py; slot C stays the hook trial
+    if a.slot == "D":
+        import trial_formats
+        fmt = trial_formats.format_for(day)
+        if not a.trial:
+            sys.exit("NOT QUEUED: slot D is the daily format trial; pass --trial")
+        if fmt is None:
+            sys.exit(f"NOT QUEUED: {day} is outside the 90-day format trial ({trial_formats.START} to {trial_formats.END})")
+        if a.trial_format != fmt["key"]:
+            sys.exit(f"NOT QUEUED: {day} is format {fmt['number']} '{fmt['key']}'; pass --format {fmt['key']}")
+    elif a.trial_format:
+        sys.exit("NOT QUEUED: --format is only for slot D")
+    if len(same_day) >= 4:
+        sys.exit(f"NOT QUEUED: four Reels already on {day} (two main, the format trial and the hook trial)")
     if any(x.get("slot") == a.slot for x in same_day):
         sys.exit(f"NOT QUEUED: slot {a.slot} on {day} is taken")
     pid = f"reel-{a.slug}"
@@ -273,6 +291,9 @@ def main():
         entry["music"] = dict(track=lib["track"], credit=lib["credit"], source="Pietro's library (Pixabay), in the file")
     if a.trial:
         entry["trial"] = True
+    if a.slot == "D":
+        entry["trial_format"] = a.trial_format
+        entry["trial_format_no"] = fmt["number"]
     if series_no:
         entry["series_no"] = series_no
     if not cover:
