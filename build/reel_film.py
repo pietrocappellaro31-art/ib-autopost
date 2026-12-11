@@ -1012,7 +1012,17 @@ def cover_art(shots, t, work, drop=0, dx=0):
         # the gap above is the frame's own top rows stretched (it sits under the cover's dark shade).
         from PIL import Image
         im = Image.open(pathlib.Path(work) / "cover_art.png").convert("RGB")
-        top = im.crop((0, 0, W, 8)).resize((W, drop))
+        # 11 Dec (cover improvement): stretching the top 8 rows streaked whatever ran across them (a ticker, a board
+        # edge) into vertical bars under the title; the gap is now one smooth band in the frame's own mean top colour,
+        # shading into the picture's first row over its last 120 px
+        row = np.asarray(im.crop((0, 0, W, 8))).reshape(-1, 3).mean(axis=0)
+        first = np.asarray(im.crop((0, 0, W, 1)).resize((W, 1))).astype(float)[0]
+        band = np.tile(row, (drop, W, 1))
+        k = min(120, drop)
+        for i in range(k):
+            a = i / max(k - 1, 1)
+            band[drop - k + i] = row * (1 - a) + first * a
+        top = Image.fromarray(band.astype("uint8"))
         out = Image.new("RGB", (W, H))
         out.paste(top, (0, 0))
         out.paste(im.crop((0, 0, W, H - drop)), (0, drop))

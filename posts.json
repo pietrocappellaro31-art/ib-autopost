@@ -2911,6 +2911,68 @@
       "trial": true,
       "published_at_utc": "2026-12-11T02:05:01.897213+00:00",
       "first_comment_id": "18139249024708364"
+    },
+    {
+      "id": "reel-w8-option-pool",
+      "type": "reel",
+      "scheduled_utc": "2026-12-11T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w8-option-pool",
+      "video": "w8-option-pool.mp4",
+      "cover": "w8-option-pool.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #16: An investor values your startup at $80M. Is your stake worth $80M or $70M?\n\nMost founders say $80M. It's the headline number on the term sheet. That's wrong.\n\n$20M buys 20%, so the company is worth $100M after the money comes in. Take the $20M out and you get the $80M pre-money.\n\nBut the deal also asks for an option pool: 10% of the company, kept aside for people you'll hire later.\n\nAnd that pool is created before the money lands, so it comes out of your side, not the investor's. Investor 20%, pool 10%, you 70%.\n\n70% of $100M is $70M. Founders call it the option pool shuffle: the headline says $80M, your stake is worth $70M.\n\n(Our example: an invented startup, founders own 100% before the round, the pool is 10% of the company after it. Not advice.)\n\nYour turn: same deal, but a 15% pool. What's your stake worth? Tell me below.\n\nSend this to a friend who's about to raise money, or has a VC interview coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Inspiring Minimal by PenguinMusic (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #venturecapital #startups #ibinterview",
+      "first_comment": "Bonus: $30M for 20%, with a 10% pool. What's the headline pre-money, and what's your stake worth?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "penguinmusic-inspiring-minimal-434823.mp3",
+        "credit": "Music: Inspiring Minimal by PenguinMusic (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 16
+    },
+    {
+      "id": "reel-trial-pov-loss-value",
+      "type": "reel",
+      "scheduled_utc": "2026-12-11T20:30:00",
+      "slot": "D",
+      "media_branch": "reel/trial-pov-loss-value",
+      "video": "trial-pov-loss-value.mp4",
+      "cover": "trial-pov-loss-value.jpg",
+      "master": "library",
+      "caption": "POV: your interviewer asks, \"This company lost $20M last year, on $100M of sales. What's it worth?\"\n\nMost candidates freeze, or say it's worth nothing because there's no profit. Here's the answer that wins, in three steps.\n\n1. No profit, so no P/E. A multiple of a loss tells you nothing.\n\n2. Use sales instead. Say similar companies trade at 5x sales.\n\n3. $100M of sales x 5 = about $500M of enterprise value.\n\nThen say why buyers would pay that: they're paying for growth, and for the profit to come.\n\n(Our example: an invented company, and the 5x is an assumption for the example, not a market figure. Not advice.)\n\nWould you have frozen? Be honest, tell me below. And your turn: $60M of sales at 4x, what's it worth?\n\nSend this to a friend with a superday coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Interstellar by Leberch (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #valuation #finance",
+      "first_comment": "Bonus: $80M of sales, and similar companies trade at 6x sales. What's it worth?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "leberch-interstellar-589820.mp3",
+        "credit": "Music: Interstellar by Leberch (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "trial": true,
+      "trial_format": "pov-interview",
+      "trial_format_no": 1
+    },
+    {
+      "id": "reel-w3-real-return-hk1",
+      "type": "reel",
+      "scheduled_utc": "2026-12-12T02:00:00",
+      "slot": "C",
+      "media_branch": "reel/w3-real-return-hk1",
+      "video": "w3-real-return-hk1.mp4",
+      "cover": "w3-real-return-hk1.jpg",
+      "master": "library",
+      "caption": "Your savings earn 4%. Inflation is 3%. Tax is 25%. Are you 1% richer, or 0%?\n\nMost people say 1%, because 4 minus 3 is 1. Once you add the tax, it's zero.\n\nSay you've got $10,000. A year at 4% pays you $400. Tax at 25% takes $100 of that, so you keep $300 and you're at $10,300.\n\nNow look at prices. They're up 3%, so what cost $10,000 last year costs $10,300 today. You've got more dollars, but they buy exactly what you could buy before.\n\nHere's why the shortcut misses it: you pay tax on the whole 4%, including the 3% that only kept up with prices. That's the catch.\n\n(Our example: one year, interest taxed as income at 25%. Not advice.)\n\nYour turn: same 4% and 25% tax, but inflation's 4%. Richer or poorer? Tell me below.\n\nSend this to the friend who keeps saying their savings account is beating inflation.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Corporate by Eliveta (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #inflation",
+      "first_comment": "Bonus: same 4% and 3%, but in a tax-free account. How much richer are you?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "eliveta-corporate-491206.mp3",
+        "credit": "Music: Corporate by Eliveta (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "trial": true
     }
   ],
   "reel_slots_et": {
