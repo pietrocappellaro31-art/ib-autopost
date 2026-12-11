@@ -57,3 +57,4 @@ we are already posting. Just add one more each day - pick the most efficient tim
 
 | Date | Trial day | Format | Slug | Hook | Length (s) | Reach | Views | Avg watch (s) | Shares | Saves | Comments | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 | 1 | POV: the interview room (day 1 of 3) | trial-pov-loss-value | Lost $20M on $100M of sales. What's it worth? (asked by the interviewer to camera, 1.1 s of silence, the 3 steps on your notepad) | 43.3 | | | | | | | first frontal character; voice HEART; Interstellar by Leberch |
