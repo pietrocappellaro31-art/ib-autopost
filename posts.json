@@ -2156,8 +2156,8 @@
       "series": "Technical of the Day",
       "scheduled_utc": "2026-12-12T13:00:00",
       "caption": "A $100 convertible bond converts into 5 shares. Is it debt or equity?\n\nEither one. Never both.\n\nConversion price: $100 / 5 = $20. Share at $25? It's in the money, so add the 5 shares to the diluted count and take the bond out of debt. Share at $15? Nobody converts, so it stays as $100 of debt in the EV bridge.\n\nFor diluted EPS it's the if-converted method. Add the shares, and add back the after-tax interest too, because a converted bond stops paying it.\n\nCounting it as shares and as debt is the mistake they're listening for.\n\n#investmentbanking #ibinterview #valuation #convertiblebonds",
-      "published_id": null,
-      "published_at_utc": null,
+      "published_id": "18033455411870568",
+      "published_at_utc": "2026-12-12T13:04:30.862357+00:00",
       "images": [
         "n3-05-convertible-01.jpg",
         "n3-05-convertible-02.jpg",
