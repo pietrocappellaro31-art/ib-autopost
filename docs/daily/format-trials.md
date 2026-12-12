@@ -58,3 +58,5 @@ we are already posting. Just add one more each day - pick the most efficient tim
 | Date | Trial day | Format | Slug | Hook | Length (s) | Reach | Views | Avg watch (s) | Shares | Saves | Comments | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-11 | 1 | POV: the interview room (day 1 of 3) | trial-pov-loss-value | Lost $20M on $100M of sales. What's it worth? (asked by the interviewer to camera, 1.1 s of silence, the 3 steps on your notepad) | 43.3 | | | | | | | first frontal character; voice HEART; Interstellar by Leberch |
+| 2026-12-12 | 2 | POV: the interview room (day 2 of 3) | trial-pov-cash-days | Sales $365M. Paid in 60 days, not 30. What happens to cash? (asked to camera, 0.8 s of silence, the 3 steps on your notepad, she slides the next question across the desk) | 41.7 | | | | | | | day 2 changes: silence 0.8 s (1.1), closing shot moves (lean in, sheet slid onto your pad; motion lowest 6 s 0.93 at the opening silence, 1 window under 1.2 against 3 on day 1), 1.6 s shorter; voice EMMA; Real Estate Architecture by Viacheslav Starostin |
+

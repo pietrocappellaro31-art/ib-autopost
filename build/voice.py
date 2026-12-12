@@ -54,6 +54,8 @@ PHONEMES = {
     "harris": "hˈɛɹɪs",
     # 29 Nov (Reel, real return)
     "poorer": "pˈʊɹəɹ",
+    # 12 Dec (Reel #18, the SAFE cap)
+    "combinator's": "kˈɑmbənˌAtəɹz",
     # 26 Nov (first full-frame Reel)
     "superday": "sˈupəɹdˌA",
     # 23 Nov (YouTube #16, Enron): names and words the dictionary lacks

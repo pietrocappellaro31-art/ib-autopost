@@ -3001,6 +3001,88 @@
       "series_no": 15,
       "published_at_utc": "2026-12-11T17:34:50.476490+00:00",
       "first_comment_id": "18144957697712906"
+    },
+    {
+      "id": "reel-w8-asset-deal",
+      "type": "reel",
+      "scheduled_utc": "2026-12-12T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/w8-asset-deal",
+      "video": "w8-asset-deal.mp4",
+      "cover": "w8-asset-deal.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #17: Buy a company's shares or its assets, both for $100M. Which one saves $15M of tax?\n\nMost people say it makes no difference. Same company, same price. That's wrong.\n\nThe company's assets have a tax value of $40M. That's what's left to deduct from future profit.\n\nBuy the shares and nothing changes inside the company: the $40M stays. Buy the assets and your tax value is what you paid, $100M. The IRS puts it plainly: the buyer's basis in the assets is the amount paid for them (Instructions for Form 8594, irs.gov/instructions/i8594).\n\nThat's $60M more to deduct over the years. At a 25% tax rate, $15M of tax you won't pay.\n\nSo buyers ask for an asset deal, and sellers often push back, because it can cost them more tax.\n\n(Our example: an invented company, a 25% example rate, the $15M spread over the years and not discounted. Not tax advice.)\n\nYour turn: same $100M, but the assets' tax value is $80M. How much tax does the buyer save? Tell me below.\n\nSend this to a friend who still thinks a deal's structure is just paperwork.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Suspense Cinematic by Leberch (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #mergersandacquisitions #ibinterview #tax",
+      "first_comment": "Bonus: at the 21% US federal rate instead of 25%, how much tax does the extra $60M save?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "leberch-suspense-cinematic-248035.mp3",
+        "credit": "Music: Suspense Cinematic by Leberch (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 17
+    },
+    {
+      "id": "reel-w8-safe-cap",
+      "type": "reel",
+      "scheduled_utc": "2026-12-12T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/w8-safe-cap",
+      "video": "w8-safe-cap.mp4",
+      "cover": "w8-safe-cap.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #18: $1M in a SAFE with a $10M cap. The next round values the startup at $20M. Does she own 5% or 10%?\n\nMost people say 5%. $1M out of $20M. That's wrong.\n\nA SAFE is cash now, for shares later, when the startup raises a priced round.\n\nThe cap is the highest valuation the SAFE converts at. The round says $20M, the cap says $10M, so she converts at $10M.\n\nOn the standard post-money SAFE, her stake is the amount over the cap: $1M / $10M = 10%, just before the new money comes in. Y Combinator's own example works the same way: a $1M raise at a cap of about $6.7M sells about 15% (ycombinator.com/safe).\n\nHer shares cost about half what the new investors pay. That's the reward for going first.\n\n(Our example: an invented startup and investor, a post-money SAFE, the round at $20M pre-money. Not investment advice.)\n\nYour turn: the round adds $5M at $20M pre-money. What does she own after it? Tell me below.\n\nSend this to a friend who's about to sign a SAFE, or has a VC interview coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Motivation by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#venturecapital #startups #investmentbanking #ibinterview",
+      "first_comment": "Bonus: same $1M SAFE, but a $40M cap. What does she own when the round prices at $20M?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "paulyudin-motivation-motivation-music-573993.mp3",
+        "credit": "Music: Motivation by Paul Yudin (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 18
+    },
+    {
+      "id": "reel-trial-pov-cash-days",
+      "type": "reel",
+      "scheduled_utc": "2026-12-12T20:30:00",
+      "slot": "D",
+      "media_branch": "reel/trial-pov-cash-days",
+      "video": "trial-pov-cash-days.mp4",
+      "cover": "trial-pov-cash-days.jpg",
+      "master": "library",
+      "caption": "POV: your interviewer asks, \"Sales are $365M. Customers now pay in 60 days, not 30. What happens to cash?\"\n\nMost candidates say nothing, because the sales are the same. Here's the answer that wins, in three steps.\n\n1. Sales per day. $365M over 365 days. That's $1M walking in the door every single day of the year.\n\n2. Customers now take 30 more days to pay, so 30 x $1M = $30M more is sitting with them instead of with you.\n\n3. Profit? Same. Cash? Down $30M.\n\nThen say why: cash comes in when customers pay, not when you sell.\n\n(Our example: an invented company, sales spread evenly over the year. Not advice.)\n\nWould you have said \"nothing\"? Be honest, tell me below. And your turn: 45 days instead of 30, how much cash?\n\nSend this to a friend who's prepping working capital questions for a superday.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Real Estate Architecture by Viacheslav Starostin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #accounting #finance",
+      "first_comment": "Bonus: customers stretch to 90 days instead of 30. How much cash is tied up?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "viacheslavstarostin-real-estate-construction-arc.mp3",
+        "credit": "Music: Real Estate Architecture by Viacheslav Starostin (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "trial": true,
+      "trial_format": "pov-interview",
+      "trial_format_no": 1
+    },
+    {
+      "id": "reel-w7-nol-tax-hk1",
+      "type": "reel",
+      "scheduled_utc": "2026-12-13T02:00:00",
+      "slot": "C",
+      "media_branch": "reel/w7-nol-tax-hk1",
+      "video": "w7-nol-tax-hk1.mp4",
+      "cover": "w7-nol-tax-hk1.jpg",
+      "master": "library",
+      "caption": "Lost $100M. Made $100M. The tax isn't $0. It isn't $21M either.\n\nMost people say $0, because the loss cancels the profit. Others say the old loss doesn't count, so $21M. Both wrong.\n\nLast year's loss is a tax asset: a net operating loss (NOL), carried forward to cut future taxable profit.\n\nThe catch: under US federal rules, a loss from 2018 or later can only cut 80% of a year's taxable income.\n\n80% of $100M = $80M of loss used this year.\n$100M - $80M = $20M still taxed.\n21% x $20M = $4.2M of tax.\n\nAnd the $20M of loss that's left rolls on to next year.\n\nNOLs come up in M&A interviews because they can be worth real money to a buyer: they cut the tax the business pays later.\n\n(Our example: an invented company; the US federal rate of 21%, no state tax or other deductions. The 80% limit is from the IRS instructions for Form 172: https://www.irs.gov/instructions/i172. Not tax advice.)\n\nYour turn: next year it makes $100M again. What's the tax? Tell me below.\n\nSend this to a friend who's prepping M&A technicals.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Corporate Business Background by Alex Morgan (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #finance #accounting",
+      "first_comment": "Bonus: with no 80% cap, what would the tax be this year and next, added up?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "alex-morgan-corporate-business-background-568143.mp3",
+        "credit": "Music: Corporate Business Background by Alex Morgan (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "trial": true
     }
   ],
   "reel_slots_et": {
