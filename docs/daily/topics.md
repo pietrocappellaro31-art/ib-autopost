@@ -106,6 +106,9 @@ number with no source is cut.
 | 2026-12-11 | Reel (Superday in 40s #15, full frame, trading floor) | Stock-based compensation is a real cost: $10M of stock at $20 = 500,000 new shares; same end as paying $10M cash and selling the shares at $20 (same cash, +500,000 shares); owners 20M / 20.5M = 97.6%; close: at $40, 250,000 shares; bonus at $25, 400,000 |
 | 2026-12-11 | Reel (Superday in 40s #16, full frame, factory) | Option pool shuffle: $20M for 20% = $100M post, headline pre-money $80M; 10% pool created pre-money from the founders: 20 / 10 / 70, founders $70M; close: 15% pool, $65M; bonus: $30M for 20%, 10% pool: post $150M, pre $120M, founders $105M |
 | 2026-12-11 | Reel (format trial 1, POV interview, day 1) | Valuing a loss-making company: lost $20M on $100M of sales; no P/E on a loss; EV / sales at an assumed 5x = $500M EV; close: $60M at 4x = $240M; bonus: $80M at 6x = $480M |
+| 2026-12-12 | Reel (Superday in 40s #17, full frame, vault) | Asset deal vs stock deal: same $100M price; assets' tax value $40M stays in a share deal; asset deal basis = amount paid (IRS Form 8594 instructions) $100M; $60M more to deduct; 25% example rate = $15M saved over the years, undiscounted; close: tax value $80M ($5M); bonus: 21% = $12.6M |
+| 2026-12-12 | Reel (Superday in 40s #18, full frame, deal room) | Post-money SAFE with a valuation cap: $1M at a $10M cap, round at $20M pre-money: $1M / $10M = 10% (not 5%), about half the round's price per share (Y Combinator SAFE page); close: +$5M at $20M pre (8%); bonus: $40M cap (about 5%) |
+| 2026-12-12 | Reel (format trial 1, POV interview, day 2) | Collection days and cash: sales $365M = $1M a day; customers pay in 60 days not 30: 30 x $1M = $30M more owed, profit same, cash -$30M; close: 45 days ($15M); bonus: 90 days ($60M) |
 
 ## Ideas (YouTube long and Shorts)
 

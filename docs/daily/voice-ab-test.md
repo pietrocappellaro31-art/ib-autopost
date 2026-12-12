@@ -23,3 +23,5 @@ he asks).
 | 2026-12-08 | B (18:00) | w7-convertible | HEART | 1308 | 1136 | 11.7 | 20 | 0 | not available (API: follows not supported for Reels) |
 | 2026-12-09 | A (12:30) | w7-who-gets-paid | HEART | 1226 | 1073 | 9.0 | 6 | 1 | not available (API: follows not supported for Reels) |
 | 2026-12-09 | B (18:00) | w7-liq-pref | EMMA | 148 | 125 | 7.2 | 0 | 0 | not available (API: follows not supported for Reels) |
+| 2026-12-10 | A (12:30) | w7-pik-note | EMMA | 144 | 129 | 5.2 | 0 | 0 | not available (API: follows not supported for Reels) |
+| 2026-12-10 | B (18:00) | w7-nol-tax | HEART | 1739 | 1512 | 21.4 | 7 | 1 | not available (API: follows not supported for Reels) |

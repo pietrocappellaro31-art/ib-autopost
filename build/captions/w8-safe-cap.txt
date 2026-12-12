@@ -1,0 +1,24 @@
+Superday in 40s #18: $1M in a SAFE with a $10M cap. The next round values the startup at $20M. Does she own 5% or 10%?
+
+Most people say 5%. $1M out of $20M. That's wrong.
+
+A SAFE is cash now, for shares later, when the startup raises a priced round.
+
+The cap is the highest valuation the SAFE converts at. The round says $20M, the cap says $10M, so she converts at $10M.
+
+On the standard post-money SAFE, her stake is the amount over the cap: $1M / $10M = 10%, just before the new money comes in. Y Combinator's own example works the same way: a $1M raise at a cap of about $6.7M sells about 15% (ycombinator.com/safe).
+
+Her shares cost about half what the new investors pay. That's the reward for going first.
+
+(Our example: an invented startup and investor, a post-money SAFE, the round at $20M pre-money. Not investment advice.)
+
+Your turn: the round adds $5M at $20M pre-money. What does she own after it? Tell me below.
+
+Send this to a friend who's about to sign a SAFE, or has a VC interview coming up.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: Motivation by Paul Yudin (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#venturecapital #startups #investmentbanking #ibinterview
