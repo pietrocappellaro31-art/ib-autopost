@@ -2651,8 +2651,8 @@
         "story-2026-12-12.jpg"
       ],
       "caption": "",
-      "published_id": null,
-      "published_at_utc": null
+      "published_id": "18425119099152819",
+      "published_at_utc": "2026-12-12T23:06:16.273175+00:00"
     },
     {
       "id": "story-2026-12-13",
@@ -3036,13 +3036,15 @@
       "caption": "Superday in 40s #18: $1M in a SAFE with a $10M cap. The next round values the startup at $20M. Does she own 5% or 10%?\n\nMost people say 5%. $1M out of $20M. That's wrong.\n\nA SAFE is cash now, for shares later, when the startup raises a priced round.\n\nThe cap is the highest valuation the SAFE converts at. The round says $20M, the cap says $10M, so she converts at $10M.\n\nOn the standard post-money SAFE, her stake is the amount over the cap: $1M / $10M = 10%, just before the new money comes in. Y Combinator's own example works the same way: a $1M raise at a cap of about $6.7M sells about 15% (ycombinator.com/safe).\n\nHer shares cost about half what the new investors pay. That's the reward for going first.\n\n(Our example: an invented startup and investor, a post-money SAFE, the round at $20M pre-money. Not investment advice.)\n\nYour turn: the round adds $5M at $20M pre-money. What does she own after it? Tell me below.\n\nSend this to a friend who's about to sign a SAFE, or has a VC interview coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Motivation by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#venturecapital #startups #investmentbanking #ibinterview",
       "first_comment": "Bonus: same $1M SAFE, but a $40M cap. What does she own when the round prices at $20M?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18144288874728754",
       "music": {
         "track": "paulyudin-motivation-motivation-music-573993.mp3",
         "credit": "Music: Motivation by Paul Yudin (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 18
+      "series_no": 18,
+      "published_at_utc": "2026-12-12T23:06:06.571813+00:00",
+      "first_comment_id": "17970392753981949"
     },
     {
       "id": "reel-trial-pov-cash-days",
