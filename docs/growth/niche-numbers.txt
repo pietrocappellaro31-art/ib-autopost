@@ -1,0 +1,47 @@
+G2 niche checks (prices as stated on the sellers' pages, opened 13 Dec 2026)
+
+Sellers' own arithmetic
+OK  BIWS guide + networking toolkit, list total: computed 344.00, page states 344.00
+OK  BIWS bundle saving: computed 100.00, page states 100.00
+OK  BIWS bundle = guide + 47: computed 244.00, page states 244.00
+OK  BIWS Platinum: 15 course values summed: computed 3,305.00, page states 3,305.00
+OK  BIWS Platinum saving: computed 2,808.00, page states 2,808.00
+OK  BIWS Platinum saving, % of value: computed 84.96, page states 85.00
+OK  Peak Frameworks IB course discount, % off 399: computed 25.56, page states 25.00
+OK  WSO IB Master Program, 3 x 367 (instalments): computed 1,101.00, page states 1,101.00
+    instalment premium over the $997 one-off price: $104 (10.4%)
+OK  WSO Master Program '80% off' 4,878: computed 79.56, page states 80.00
+OK  WSO Academy 10-month plan total: computed 8,000.00, page states 8,000.00
+OK  WSO Academy 24-month plan total: computed 10,600.00, page states 10,600.00
+OK  WSO Academy upfront discount, $: computed 3,600.00, page states 3,600.00
+OK  WSO Academy upfront discount, %: computed 33.96, page states 34.00
+OK  WSO Academy 10-month discount, %: computed 24.53, page states 25.00
+OK  WSO Academy upfront + job-offer guarantee: computed 11,000.00, page states 11,000.00
+OK  Leland coach package, 5 h x 232.75: computed 1,163.75, page states 1,163.75
+OK  PrepLounge early-bird rise: computed 50.00, page states 50.00
+    PrepLounge IB Offer Program per coaching hour if the $279 bought only the 3 sessions: $93.00
+    WSP coaching per hour: 1-3 h $400, 4-9 h $350, 10-19 h $340, 20+ h $330; 4 h minimum bundle = $1,400; 20 h = $6,600
+
+Price ladder (lowest stated price of each product, USD)
+    $    39.00  fe.training IB Interview Skills (about 1 h video)
+    $    99.00  Wall Street Prep Red Book (1,000+ questions, student price)
+    $   197.00  Breaking Into Wall Street IB Interview Guide
+    $   244.00  BIWS guide + networking toolkit
+    $   279.00  PrepLounge IB Offer Program (3 coaching sessions + 1 year)
+    $   297.00  Peak Frameworks Investment Banking course
+    $   497.00  BIWS Platinum (15 courses, 1 year)
+    $   997.00  WSO Investment Banking Master Program
+    $ 1,163.75  Leland coach, 5 h package (one listed coach)
+    $ 1,400.00  Wall Street Prep coaching, 4 h minimum bundle
+    $ 5,000.00  Wall Street Mastermind coaching (M&I's stated average range, low end)
+    $ 7,000.00  WSO Academy, upfront
+    bands: under $100 2; $100 to $299 4; $300 to $999 2; $1,000 and up (coaching, cohorts) 4
+    self-serve products (under $1,000): 8, from $39 to $997; single interview guides/courses at $99 to $297
+    Wall Street Prep's own ladder: Red Book $99 to its 4 h coaching minimum $1,400 = 14.1x
+    PrepLounge is the low outlier for live help: 3 sessions in a $279 package
+
+YouTube title samples (search results, not ranked by views; see niche-titles.tsv)
+    query 'shorts IB interview question answer': 10 titles; how to answer <question> 8; mistake warning 1; label only 1
+      of the how-to-answer titles, question kind: fit/behavioural 5; deal discussion 2; technical 1
+    query 'shorts superday / day in the life': 10 titles; day in the life 7; question explainer 1; label only 1; personal story 1
+    titles in total: 20
