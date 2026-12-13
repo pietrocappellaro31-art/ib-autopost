@@ -9,7 +9,7 @@ examples (numbers checked by content/articles/checks/<slug>.py), a checklist, FA
 in content/questions/ where they exist. The website job renders them under /guides/articles/.
 
 ## Backlog
-- [ ] A1 How to prepare for an investment banking superday
+- [x] A1 How to prepare for an investment banking superday
 - [ ] A2 Investment banking interview questions: the complete map (technical and fit, how to study them)
 - [ ] A3 How to answer "walk me through a DCF"
 - [ ] A4 Enterprise value vs equity value, explained with numbers
@@ -25,3 +25,6 @@ in content/questions/ where they exist. The website job renders them under /guid
 ## Run log
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
+| 12 Dec 21:41 | A1 Superday | investment-banking-superday.md (1,984 words: short answer, 10 H2s, 3 worked examples: prep-hours split, chained depreciation + $100 debt walk-through that balances, words-per-minute timing; checklist, 5 FAQs, 6 question-page links, ends on the three-statements guide signup; 4 sources opened in the run: Duke, Yale SOM, Cambridge, Lafayette) + checks/investment-banking-superday.py | check passes (numbers, title 49, description 149, word count, no dashes, FAQ count); ig-human 76.5 PASS | A2 Interview questions map |
+
+Run notes, 12 Dec: links use site paths /questions/<slug>/ and /guides/<dcf|three-statements|why-ib>/; each article's check script also verifies front matter lengths, the 1,200 to 2,000 word count (body minus URLs), no em/en dashes and 3 to 5 FAQs. Front matter adds slug and checked_by.
