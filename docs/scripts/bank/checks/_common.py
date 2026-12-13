@@ -33,6 +33,13 @@ TRIAL_WORDS = {
     "rate-this-answer": (90, 120),
     "myth-vs-fact": (90, 120),
     "three-mistakes": (90, 120),
+    # S4 (13 Dec): formats 7 to 12
+    "deal-in-30": (70, 100),         # 27 to 38 s: "30 seconds" is the promise, a real deal needs its figures
+    "pause-and-answer": (70, 100),   # plus the spoken 3, 2, 1 countdown and its ticks, 30 to 42 s
+    "kinetic-text": (80, 110),       # type only, numbers slam in on the word
+    "whiteboard": (90, 120),         # the drawing needs a beat per stroke
+    "this-vs-that": (90, 120),       # four rows plus the hook and the close
+    "story-deal": (95, 125),         # dates and names take words; 37 to 48 s
 }
 TRIAL_OPENERS = {
     "pov-interview": "POV: your interviewer asks",
@@ -41,6 +48,12 @@ TRIAL_OPENERS = {
     "rate-this-answer": "Rate this answer:",
     "myth-vs-fact": "Myth or fact?",
     "three-mistakes": "3 mistakes",
+    "deal-in-30": "Deal in 30 seconds:",
+    "pause-and-answer": "Pause and answer:",
+    "kinetic-text": "Just the numbers:",
+    "whiteboard": "Whiteboard:",
+    "this-vs-that": "This vs that:",
+    "story-deal": "Story time:",
 }
 
 
