@@ -10,7 +10,7 @@ Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free pla
 
 ## Backlog (first open item is the next run's job)
 
-- [ ] N1 Weekly brief issue 1 (real news week of 7 Dec 2026): 5 stories, each "what happened, why it matters, you
+- [x] N1 Weekly brief issue 1 (real news week of 7 Dec 2026): 5 stories, each "what happened, why it matters, you
       could be asked", sources linked; also the website's /news/ content in the same file (replacing the samples)
 - [ ] N2 The weekly email calendar for the next 12 weeks (theme per week, which welcome email goes when, when a
       product launch email would go once Pietro says yes)
@@ -25,3 +25,4 @@ Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free pla
 
 | Run (ET) | Item | Files | Checks | Next |
 |---|---|---|---|---|
+| 12 Dec 21:45 | N1 | issues/2026-12-12-weekly-brief-01.md (email + /news/ block, not applied to site/), checks/2026-12-12-weekly-brief-01.py | 5 stories, 7 sources opened 12 Dec; numbers script PASS; ig-human email 75.0 PASS, web 75.9 PASS; 0 em dashes. Reading taken: /news/ content kept inside the issue file (task touches only docs/email/), gen.py changes listed there | N2 |
