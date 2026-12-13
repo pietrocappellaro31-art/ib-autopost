@@ -1,0 +1,54 @@
+{
+  "slug": "depreciation-goes-up-by-10",
+  "category": "accounting",
+  "question": "Walk me through what happens on the three statements when depreciation goes up by $10.",
+  "short_answer": "With a 25% tax rate, operating income falls $10 and net income falls $7.50. On the cash flow statement you add back the $10 because it's non-cash, so cash is up $2.50. On the balance sheet cash is up $2.50 and PP&E is down $10, so assets fall $7.50, matched by a $7.50 drop in retained earnings.",
+  "full_answer": [
+    "Depreciation is a non-cash expense that's deductible for tax. That's the point of the question: the expense costs no cash, but it lowers the tax bill, so cash actually goes up.",
+    "Income statement: operating income down $10, pre-tax income down $10, taxes down $2.50 at 25%, net income down $7.50.",
+    "Cash flow statement: net income down $7.50, depreciation add-back up $10, so cash from operations and the net change in cash are both up $2.50.",
+    "Balance sheet: cash up $2.50 and PP&E down $10, so total assets are down $7.50. On the other side, retained earnings fall by the $7.50 drop in net income. Both sides are down $7.50.",
+    "The tax assumption: this treats book depreciation as deductible for cash taxes in the same year. Real tax depreciation schedules often differ from book ones, which creates deferred taxes. Bring that up only if they push."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Increase in depreciation: $10",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Net income: -$10 x (1 - 25%) = -$7.50",
+      "Cash: -$7.50 net income + $10 add-back = +$2.50",
+      "Assets: cash +$2.50, PP&E -$10, total -$7.50",
+      "Liabilities and equity: retained earnings -$7.50"
+    ],
+    "result": "Cash up $2.50, net income down $7.50, both sides of the balance sheet down $7.50."
+  },
+  "follow_ups": [
+    {
+      "question": "What if depreciation weren't tax-deductible?",
+      "answer": "Net income would fall the full $10, the add-back would be $10, and cash wouldn't change."
+    },
+    {
+      "question": "How would a $10 increase in amortization differ?",
+      "answer": "Same mechanics, except intangible assets fall instead of PP&E."
+    },
+    {
+      "question": "Why does a non-cash expense increase cash?",
+      "answer": "It lowers taxable income, and the tax saved is real cash."
+    }
+  ],
+  "mistakes": [
+    "Saying cash goes down because expenses went up.",
+    "Cutting PP&E by $7.50 instead of the full $10.",
+    "Balancing the PP&E drop with cash instead of retained earnings."
+  ],
+  "related": [
+    "how-are-the-three-financial-statements-linked",
+    "asset-write-down-of-10",
+    "stock-based-compensation-walk-through"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/depreciation-goes-up-by-10.py",
+  "seo_title": "Depreciation Up $10: Three-Statement Walk-Through",
+  "meta_description": "Depreciation rises by $10: the effect on the income statement, cash flow statement and balance sheet, with the numbers worked at a 25% tax rate."
+}

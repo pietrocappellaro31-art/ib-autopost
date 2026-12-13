@@ -1,0 +1,52 @@
+{
+  "slug": "asset-write-down-of-10",
+  "category": "accounting",
+  "question": "Walk me through a $10 asset write-down.",
+  "short_answer": "Assuming the write-down is tax-deductible at a 25% rate, pre-tax income falls $10 and net income falls $7.50. On the cash flow statement you add back the $10 because it's non-cash, so cash is up $2.50. On the balance sheet the asset falls $10 and cash rises $2.50, so assets are down $7.50, matched by retained earnings down $7.50.",
+  "full_answer": [
+    "A write-down, or impairment, says an asset is worth less than the value it's carried at. No cash leaves the business, so in this question it behaves just like depreciation.",
+    "Income statement: pre-tax income down $10, net income down $7.50. Cash flow statement: net income down $7.50, write-down added back $10, cash up $2.50. Balance sheet: cash up $2.50, the asset down $10, retained earnings down $7.50.",
+    "The asset can be PP&E, inventory or goodwill and the answer has the same shape. For inventory, the reduction often runs through the change in inventory line on the cash flow statement instead of a separate add-back, but the cash result is the same.",
+    "The tax caveat: many write-downs, goodwill impairments in particular, aren't deductible for cash taxes when they're booked. If the reduction is only temporary, book taxes fall but cash taxes don't and the gap sits in a deferred tax asset. State the simple assumption up front and offer the caveat if asked."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Write-down: $10",
+      "Tax rate: 25%, assumed deductible"
+    ],
+    "steps": [
+      "Net income: -$10 x (1 - 25%) = -$7.50",
+      "Cash: -$7.50 + $10 add-back = +$2.50",
+      "Assets: cash +$2.50, asset -$10, total -$7.50",
+      "Equity: retained earnings -$7.50"
+    ],
+    "result": "Cash up $2.50; with no tax benefit, cash would be unchanged and both sides would fall $10."
+  },
+  "follow_ups": [
+    {
+      "question": "What if there's no tax benefit at all?",
+      "answer": "Net income falls the full $10, the add-back is $10, cash doesn't change, and the asset and retained earnings both fall $10."
+    },
+    {
+      "question": "Does a write-down affect EBITDA?",
+      "answer": "It can sit inside reported operating expenses, so bankers adjust it out as a one-off when they look at EBITDA."
+    },
+    {
+      "question": "Can a write-down be reversed?",
+      "answer": "Under US GAAP, impairments of assets held for use can't be reversed. IFRS allows reversals for most assets, but never for goodwill."
+    }
+  ],
+  "mistakes": [
+    "Treating the write-down as a cash outflow.",
+    "Applying the tax effect without saying the assumption out loud."
+  ],
+  "related": [
+    "depreciation-goes-up-by-10",
+    "what-is-goodwill",
+    "inventory-goes-up-by-10"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/asset-write-down-of-10.py",
+  "seo_title": "Asset Write-Down of $10: Three-Statement Walk",
+  "meta_description": "How a $10 asset write-down flows through the income statement, cash flow statement and balance sheet, plus the tax caveat interviewers like."
+}

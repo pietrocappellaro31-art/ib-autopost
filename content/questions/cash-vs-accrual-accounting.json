@@ -1,0 +1,48 @@
+{
+  "slug": "cash-vs-accrual-accounting",
+  "category": "accounting",
+  "question": "What's the difference between cash and accrual accounting?",
+  "short_answer": "Cash accounting records revenue when cash comes in and expenses when cash goes out. Accrual accounting records revenue when it's earned and expenses when they're incurred, whatever the timing of the cash. Public companies report on an accrual basis, which is why you need a cash flow statement to see the cash.",
+  "full_answer": [
+    "A simple example. A consultancy delivers $100 of work in December, pays its staff $60 in December, and the client pays in January.",
+    "Accrual basis: December shows revenue of $100, costs of $60 and profit of $40, with a $100 receivable on the balance sheet. January shows no revenue; the receivable just turns into cash.",
+    "Cash basis: December shows minus $60 and January shows plus $100. Over the two months both methods end at $40. The difference is timing.",
+    "Why accrual: it matches revenue with the cost of earning it, so a period's profit means something. Why cash still matters: companies fail when they run out of cash, not when accrual profit dips.",
+    "US GAAP and IFRS both require accrual accounting in financial statements. Some very small businesses keep cash-basis books, but you won't meet that in a banking model."
+  ],
+  "worked_example": {
+    "inputs": [
+      "$100 of work delivered in December, paid in January",
+      "$60 of staff costs paid in December"
+    ],
+    "steps": [
+      "Accrual: December profit $100 - $60 = $40; January $0",
+      "Cash: December -$60; January +$100",
+      "Both total $40 over the two months"
+    ],
+    "result": "Same total, different timing."
+  },
+  "follow_ups": [
+    {
+      "question": "When can accrual profit be positive while cash falls?",
+      "answer": "In a fast-growing company selling on credit: revenue is booked, but customers haven't paid yet."
+    },
+    {
+      "question": "How does the cash flow statement bridge the two?",
+      "answer": "It starts from accrual net income and adjusts for non-cash items and working capital changes."
+    }
+  ],
+  "mistakes": [
+    "Saying accrual accounting ignores cash. It records cash; it just doesn't use cash to decide when revenue counts.",
+    "Confusing when revenue is earned with when the invoice is sent or paid."
+  ],
+  "related": [
+    "deferred-revenue-walk-through",
+    "what-is-working-capital",
+    "walk-me-through-the-three-financial-statements"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/cash-vs-accrual-accounting.py",
+  "seo_title": "Cash vs Accrual Accounting: Interview Answer",
+  "meta_description": "The difference between cash and accrual accounting in two sentences, plus a worked example you can use in an investment banking interview."
+}

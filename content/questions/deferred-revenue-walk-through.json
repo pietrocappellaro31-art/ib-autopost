@@ -1,0 +1,55 @@
+{
+  "slug": "deferred-revenue-walk-through",
+  "category": "accounting",
+  "question": "A customer prepays $120 for a 12-month subscription. Walk me through the statements.",
+  "short_answer": "When the cash arrives nothing hits the income statement. Deferred revenue rises $120, a source of cash in operations, so cash and the deferred revenue liability both go up $120. Each month $10 is recognized as revenue: at a 25% tax rate with no extra costs, net income rises $7.50, deferred revenue falls $10 and cash falls $2.50 for the tax.",
+  "full_answer": [
+    "Deferred revenue is cash received for something not yet delivered. It's a liability, because the company still owes the customer the service.",
+    "Day one: no income statement effect. On the cash flow statement the $120 increase in deferred revenue is a source of cash in operations. On the balance sheet cash is up $120 and deferred revenue is up $120.",
+    "End of month one, $10 earned: revenue up $10, tax up $2.50, net income up $7.50. Cash flow statement: net income plus $7.50, decrease in deferred revenue minus $10, so cash is down $2.50, the tax paid. Balance sheet: cash down $2.50 against deferred revenue down $10 and retained earnings up $7.50.",
+    "After 12 months the whole $120 is revenue, deferred revenue is back to zero and net income totals $90. Cash ends up $90 too: the $120 collected less $30 of tax.",
+    "The tax simplification: this taxes the income as it's earned. US tax rules can tax some advance payments when they're received instead, so say which assumption you're using.",
+    "Why it matters: subscription and software businesses collect cash before they earn it, which is why their cash from operations can run ahead of net income."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Prepayment: $120 for 12 months",
+      "Tax rate: 25%, tax paid as revenue is earned",
+      "No other costs"
+    ],
+    "steps": [
+      "Day one: cash +$120, deferred revenue +$120",
+      "Each month: revenue $120 / 12 = $10; net income $10 x (1 - 25%) = $7.50",
+      "Each month: cash $7.50 - $10 deferred revenue decrease = -$2.50",
+      "Full year: net income $90; cash $120 - $30 tax = $90"
+    ],
+    "result": "Over the year cash and net income both end at $90; the timing is what differs."
+  },
+  "follow_ups": [
+    {
+      "question": "Is deferred revenue part of working capital?",
+      "answer": "Yes. It's an operating liability, so an increase is a source of cash."
+    },
+    {
+      "question": "What's the mirror image of deferred revenue?",
+      "answer": "Accounts receivable, which is revenue earned before the cash comes in."
+    },
+    {
+      "question": "How is deferred revenue different from accounts payable?",
+      "answer": "Payables are cash owed to suppliers; deferred revenue is a service owed to customers."
+    }
+  ],
+  "mistakes": [
+    "Booking the $120 as revenue when the cash arrives.",
+    "Calling deferred revenue an asset."
+  ],
+  "related": [
+    "cash-vs-accrual-accounting",
+    "what-is-working-capital",
+    "how-are-the-three-financial-statements-linked"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/deferred-revenue-walk-through.py",
+  "seo_title": "Deferred Revenue Walk-Through: $120 Prepaid",
+  "meta_description": "A $120 prepaid 12-month subscription on the three statements: the day the cash arrives, the first month and the full year, worked step by step."
+}

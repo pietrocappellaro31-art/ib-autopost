@@ -1,0 +1,41 @@
+{
+  "slug": "how-are-the-three-financial-statements-linked",
+  "category": "accounting",
+  "question": "How are the three financial statements linked?",
+  "short_answer": "Net income from the income statement is the first line of the cash flow statement and also flows into retained earnings on the balance sheet. The cash flow statement adjusts net income for non-cash items and balance sheet changes, and its ending cash becomes the cash line on the balance sheet.",
+  "full_answer": [
+    "This is the question behind every 'walk me through' scenario. Get the links straight once and the scenarios become mechanical.",
+    "Link one is net income. It's the bottom of the income statement, the top of cash from operations, and it increases retained earnings on the balance sheet, less any dividends paid.",
+    "Link two is non-cash items. Depreciation, amortization, stock-based compensation and write-downs reduce net income but use no cash, so they're added back on the cash flow statement. On the balance sheet, depreciation lowers PP&E, amortization lowers intangibles and stock-based compensation raises equity.",
+    "Link three is every other balance sheet change. An increase in an operating asset like receivables or inventory uses cash. An increase in an operating liability like payables or deferred revenue provides cash. Capex raises PP&E and sits in investing. Debt and share issuance sit in financing.",
+    "Link four is cash. Opening cash plus the net change from the cash flow statement gives closing cash, which is the cash line on the balance sheet. In a working model, this is why the balance sheet balances.",
+    "A one-line version for the room: the income statement feeds net income into the other two, the cash flow statement explains every balance sheet movement in cash terms, and its ending cash closes the loop."
+  ],
+  "follow_ups": [
+    {
+      "question": "Why does an increase in accounts receivable reduce cash flow?",
+      "answer": "Revenue was booked in net income but the customer hasn't paid, so you subtract the increase to get back to cash."
+    },
+    {
+      "question": "Where does capex appear?",
+      "answer": "In cash from investing and as higher PP&E. It reaches the income statement later through depreciation."
+    },
+    {
+      "question": "What makes a model's balance sheet balance?",
+      "answer": "Cash from the cash flow statement and retained earnings from net income, as long as every other change is on the cash flow statement."
+    }
+  ],
+  "mistakes": [
+    "Mentioning the cash link but forgetting net income flows into retained earnings.",
+    "Getting the working capital sign backwards: an increase in an operating asset is a use of cash."
+  ],
+  "related": [
+    "walk-me-through-the-three-financial-statements",
+    "depreciation-goes-up-by-10",
+    "what-is-working-capital"
+  ],
+  "guide": "statements",
+  "checked_by": null,
+  "seo_title": "How Are the Three Financial Statements Linked?",
+  "meta_description": "The four links between the income statement, balance sheet and cash flow statement, explained the way you'd say it in an investment banking interview."
+}

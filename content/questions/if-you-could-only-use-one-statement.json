@@ -1,0 +1,36 @@
+{
+  "slug": "if-you-could-only-use-one-statement",
+  "category": "accounting",
+  "question": "If you could use only one financial statement to judge a company, which would you pick?",
+  "short_answer": "Most people pick the cash flow statement, because it shows whether the business really generates cash and it starts from net income, so you see profit too. If you're allowed two, take the income statement and the balance sheet, with opening and closing balance sheets, because you can build the cash flow statement from them.",
+  "full_answer": [
+    "There's no single right answer. The interviewer wants a clear choice and a reason, said quickly.",
+    "The case for the cash flow statement: it opens with net income, then shows non-cash charges, working capital, capex and financing. You see profit, cash generation and how the business is funded on one page. Cash is also harder to dress up than accrual earnings over several years.",
+    "The case for the balance sheet, if pushed: for banks and insurers the assets and liabilities are the business, so the balance sheet tells you most. It also shows leverage and liquidity at a glance.",
+    "For two statements, the usual pick is the income statement plus the balance sheet, as long as you have both the opening and closing balance sheets. Every line of the cash flow statement can be rebuilt from them.",
+    "Keep it short: the pick, one reason, and the exception."
+  ],
+  "follow_ups": [
+    {
+      "question": "What doesn't the cash flow statement tell you?",
+      "answer": "What the company owns and owes in total, so you can't judge leverage without the balance sheet."
+    },
+    {
+      "question": "Why is cash harder to manipulate than earnings?",
+      "answer": "Earnings depend on judgments like revenue timing and reserves; cash depends on money actually moving, though timing tricks still exist."
+    }
+  ],
+  "mistakes": [
+    "Refusing to pick one.",
+    "Choosing the income statement and treating profit as cash."
+  ],
+  "related": [
+    "walk-me-through-the-three-financial-statements",
+    "how-are-the-three-financial-statements-linked",
+    "cash-vs-accrual-accounting"
+  ],
+  "guide": "statements",
+  "checked_by": null,
+  "seo_title": "Only One Financial Statement: Which Would You Pick?",
+  "meta_description": "Which single financial statement to pick in a banking interview, why most choose the cash flow statement, and the best answer if you can have two."
+}

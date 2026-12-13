@@ -1,0 +1,42 @@
+{
+  "slug": "walk-me-through-the-three-financial-statements",
+  "category": "accounting",
+  "question": "Walk me through the three financial statements.",
+  "short_answer": "The income statement shows revenue, expenses and profit over a period, ending in net income. The balance sheet is a snapshot at one date of what the company owns and what it owes plus what belongs to shareholders, and the two sides always match. The cash flow statement starts from net income, adjusts for non-cash items and working capital, then adds investing and financing flows to explain the change in cash.",
+  "full_answer": [
+    "Interviewers ask this to check you can describe each statement in a sentence or two and then say why you need all three. Keep it under a minute and let them pull you into the detail they care about.",
+    "Income statement: it covers a period, such as a quarter or a year. Revenue sits at the top, then cost of goods sold, operating expenses, interest and taxes, with net income at the bottom. It's prepared on an accrual basis, so revenue is recorded when it's earned and expenses when they're incurred, not when cash moves.",
+    "Balance sheet: a picture at a single date. Assets on one side (cash, receivables, inventory, PP&E, goodwill), liabilities and shareholders' equity on the other (payables, debt, deferred revenue, common stock, retained earnings). Assets equal liabilities plus equity, every time.",
+    "Cash flow statement: it also covers a period. Cash from operations starts with net income, adds back non-cash charges like depreciation and adjusts for changes in working capital. Cash from investing covers capex, acquisitions and asset sales. Cash from financing covers debt raised or repaid, shares issued or bought back, and dividends. The three sections add up to the change in the cash balance.",
+    "Finish on why the cash flow statement exists at all: net income is not cash, and this statement reconciles the two. That sets up the usual next question, how the statements link.",
+    "UK and EU note: companies reporting under IFRS often call the income statement the statement of profit or loss and the balance sheet the statement of financial position. Same ideas, different labels."
+  ],
+  "follow_ups": [
+    {
+      "question": "What's the difference between net income and cash flow?",
+      "answer": "Net income is accrual-based and includes non-cash items; cash flow only counts money that actually moved."
+    },
+    {
+      "question": "Which statement covers a single date?",
+      "answer": "The balance sheet. The income statement and the cash flow statement both cover a period."
+    },
+    {
+      "question": "Where does a dividend show up?",
+      "answer": "Not on the income statement. It reduces cash and retained earnings and appears in cash from financing."
+    }
+  ],
+  "mistakes": [
+    "Reading out line items for two minutes instead of giving the purpose of each statement.",
+    "Saying the cash flow statement shows profit. It shows the change in cash.",
+    "Forgetting that the balance sheet is a single date while the other two cover a period."
+  ],
+  "related": [
+    "how-are-the-three-financial-statements-linked",
+    "if-you-could-only-use-one-statement",
+    "cash-vs-accrual-accounting"
+  ],
+  "guide": "statements",
+  "checked_by": null,
+  "seo_title": "Walk Me Through the Three Financial Statements",
+  "meta_description": "How to answer 'walk me through the three financial statements' in an investment banking interview, with a sample answer and the mistakes to avoid."
+}
