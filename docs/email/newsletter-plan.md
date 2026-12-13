@@ -12,7 +12,7 @@ Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free pla
 
 - [x] N1 Weekly brief issue 1 (real news week of 7 Dec 2026): 5 stories, each "what happened, why it matters, you
       could be asked", sources linked; also the website's /news/ content in the same file (replacing the samples)
-- [ ] N2 The weekly email calendar for the next 12 weeks (theme per week, which welcome email goes when, when a
+- [x] N2 The weekly email calendar for the next 12 weeks (theme per week, which welcome email goes when, when a
       product launch email would go once Pietro says yes)
 - [ ] N3 Weekly brief issue 2 (week of 14 Dec)
 - [ ] N4 Launch email sequence drafts for each product (3 emails each: announce, value, last call), with no prices
@@ -26,3 +26,4 @@ Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free pla
 | Run (ET) | Item | Files | Checks | Next |
 |---|---|---|---|---|
 | 12 Dec 21:28 | N1 | issues/2026-12-12-weekly-brief-01.md (email + /news/ block, not applied to site/), checks/2026-12-12-weekly-brief-01.py | 5 stories, 7 sources opened 12 Dec; numbers script PASS; ig-human email 75.0 PASS, web 75.9 PASS; 0 em dashes. Reading taken: /news/ content kept inside the issue file (task touches only docs/email/), gen.py changes listed there | N2 |
+| 12 Dec 21:32 | N2 | email-calendar.md (13 Dec 2026 to 6 Mar 2027), checks/2026-12-12-email-calendar.py | dates, weekdays, issue weeks, NYSE short weeks and launch spacing script PASS; 2 sources opened 12 Dec (Kit free plan help page, NYSE holiday calendar); ig-human 77.0 PASS; 0 em dashes. Reading taken: two broadcasts a week (Sun brief, Wed lesson; welcome 2 to 5 on Wednesdays 1 to 4), launch windows pencilled for wk 8 and wk 11 only after Pietro's yes; welcome copy edits listed, not applied | N3 |
