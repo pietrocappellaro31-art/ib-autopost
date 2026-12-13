@@ -1,0 +1,19 @@
+A buyer offers $25 a share. What multiple did it pay? 3 steps, and 2 shortcuts that get it wrong.
+
+Precedents are prices someone actually paid. You turn each one into a multiple.
+
+Step 1: offer price times diluted shares. $25 x 40M = $1,000M of equity value.
+Step 2: add the target's debt and take off its cash, because whoever buys the shares takes on both, so $1,000M + $400M - $100M = $1,300M.
+Step 3: divide by the target's LTM EBITDA at announcement. 13.0x.
+
+(An invented deal.)
+
+Now the shortcuts. Equity value over EBITDA gives 10.0x, which mixes equity with enterprise value. Wrong. Use the $20 share price from before the offer and you get 11.0x, and you've quietly left out the premium the buyer paid for control, the one thing a precedent is there to show.
+
+You'll get this in the valuation part of an investment banking interview.
+
+Save it for your valuation round.
+
+Send this to a friend who's learning precedent transactions.
+
+#investmentbanking #ibinterview #valuation #mergersandacquisitions

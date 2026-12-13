@@ -1,0 +1,17 @@
+The deal is dilutive. How much in synergies would fix it? Interviewers ask this right after accretion/dilution.
+
+An invented deal. The buyer earns $200M on 100M shares, so EPS is $2.00, and its stock is $30. It buys a target earning $30M for $600M, all in stock, so it issues 20M new shares. No fees.
+
+Combined: $230M on 120M shares, EPS $1.92. That's 4.2% dilutive.
+
+Work backwards. To keep EPS at $2.00 on 120M shares you need $240M of net income, $10M more than you have.
+
+Synergies are taxed, so at 25% you need $10M / 0.75 = $13.3M of pre-tax savings a year. That's the break-even number. The follow-up is whether $13.3M is believable.
+
+A standard M&A question in an investment banking interview.
+
+Save it for your M&A round.
+
+Send this to a friend who's working through merger models.
+
+#investmentbanking #ibinterview #mergersandacquisitions #financeinterview
