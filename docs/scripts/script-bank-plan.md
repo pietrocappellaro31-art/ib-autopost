@@ -18,7 +18,7 @@ run takes it (the daily run does this).
 
 ## Backlog (first open item is the next run's job)
 
-- [ ] S1 10 main Reel scripts (Superday in 40s), varied across accounting, EV, valuation, DCF, M&A, LBO, fit
+- [x] S1 10 main Reel scripts (Superday in 40s), varied across accounting, EV, valuation, DCF, M&A, LBO, fit
 - [ ] S2 Format-trial scripts for formats 1 to 6 (3 each, 18), matched to each format's brief and days
 - [ ] S3 10 main Reel scripts
 - [ ] S4 Format-trial scripts for formats 7 to 12 (18)
@@ -33,3 +33,4 @@ run takes it (the daily run does this).
 
 | Run (ET) | Item | Scripts | Checks | Next |
 |---|---|---|---|---|
+| 2026-12-12 21:45 | S1 | 10 main (Superday in 40s), all "ready, not used": sb-gain-on-sale, sb-deferred-tax (accounting); sb-ev-below-equity (EV); sb-sotp (valuation); sb-growth-sensitivity, sb-mid-year (DCF); sb-debt-deal-accretion, sb-adjusted-ebitda (M&A); sb-irr-moic (LBO); sb-why-banking (fit, the series' first) | all 10 pass (checks/_common.py adds the house rules: no em or en dash, hook <= 18 words with a number on screen, 95 to 120 words, follow in the last line, share, follow, music and AI lines, <= 5 hashtags, ig-human PASS 73.4 to 85.7); hookscore 54 to 79 (house data on two-amount hooks wins over the tool where they differ) | Readings taken without Pietro: captions carry "Superday in 40s #N:" and a Music placeholder for the daily run to fill; hooks rewritten toward "you" and a stake word after hookscore; no tax in the gain-on-sale example (unsourced cash-flow classification kept out). Next: S2 |
