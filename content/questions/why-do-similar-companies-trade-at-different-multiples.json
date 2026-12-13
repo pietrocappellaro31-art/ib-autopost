@@ -43,7 +43,8 @@
     "how-do-you-choose-comparable-companies",
     "pe-vs-ev-ebitda",
     "walk-me-through-comparable-companies-analysis",
-    "walk-me-through-a-dcf"
+    "walk-me-through-a-dcf",
+    "sum-of-the-parts-valuation"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/why-do-similar-companies-trade-at-different-multiples.py",

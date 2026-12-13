@@ -45,7 +45,8 @@
   "related": [
     "asset-write-down-of-10",
     "walk-me-through-the-three-financial-statements",
-    "how-are-the-three-financial-statements-linked"
+    "how-are-the-three-financial-statements-linked",
+    "asset-purchase-vs-stock-purchase"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/what-is-goodwill.py",

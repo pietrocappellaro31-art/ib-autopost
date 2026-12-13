@@ -44,7 +44,8 @@
     "which-multiples-use-enterprise-value",
     "walk-me-through-comparable-companies-analysis",
     "why-do-similar-companies-trade-at-different-multiples",
-    "depreciation-goes-up-by-10"
+    "depreciation-goes-up-by-10",
+    "how-do-you-value-a-company-with-negative-ebitda"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/pe-vs-ev-ebitda.py",

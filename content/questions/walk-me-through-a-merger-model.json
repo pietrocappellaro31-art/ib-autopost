@@ -49,7 +49,9 @@
     "what-makes-a-deal-accretive-or-dilutive",
     "cash-vs-stock-in-an-acquisition",
     "walk-me-through-purchase-price-allocation",
-    "what-is-a-control-premium"
+    "what-is-a-control-premium",
+    "fixed-vs-floating-exchange-ratio",
+    "how-much-synergy-is-needed-to-break-even"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/walk-me-through-a-merger-model.py",

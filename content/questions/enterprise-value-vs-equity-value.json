@@ -43,7 +43,8 @@
   "related": [
     "how-do-you-get-from-equity-value-to-enterprise-value",
     "why-do-you-subtract-cash-from-enterprise-value",
-    "which-multiples-use-enterprise-value"
+    "which-multiples-use-enterprise-value",
+    "convertible-bonds-in-diluted-share-count"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/enterprise-value-vs-equity-value.py",

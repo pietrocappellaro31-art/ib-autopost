@@ -1,0 +1,274 @@
+{
+  "page": {
+    "path": "/questions/",
+    "seo_title": "Investment Banking Interview Questions and Answers",
+    "meta_description": "Investment banking interview questions with short answers to say in the room, worked examples checked by script, and the follow-ups that come next.",
+    "eyebrow": "Question bank",
+    "h1": "Investment banking interview questions, answered and checked.",
+    "h1_emphasis": "checked",
+    "intro": [
+      "These are the questions you're likely to hear in a first round or a Superday for an analyst or summer analyst role. Each page opens with a short answer you can actually say in the room. Then it explains why that answer works, walks through an example and lists the follow-ups an interviewer tends to ask next.",
+      "Every number on these pages is worked out in a script and checked before it goes up. The examples use small round figures on purpose, so you can redo them on paper with someone watching."
+    ],
+    "how_to_use": {
+      "heading": "How to use the bank",
+      "steps": [
+        "Start with accounting and enterprise value. Valuation, M&A and LBO answers all lean on them.",
+        "Read the short answer, close the page and say it out loud. If it runs much past a minute, cut it.",
+        "Work the example on paper, then try each follow-up before you read its answer.",
+        "Fit and markets need a different kind of prep. Draft your own stories, and keep a short note on the markets that you update every week."
+      ]
+    },
+    "start_here": [
+      "how-are-the-three-financial-statements-linked",
+      "enterprise-value-vs-equity-value",
+      "walk-me-through-a-dcf",
+      "why-investment-banking"
+    ],
+    "notes": [
+      "Written for US recruiting first. Where UK and European processes differ, the page says so.",
+      "Independent study material. Not affiliated with any bank."
+    ],
+    "closing": {
+      "heading": "Want the long answer in one place?",
+      "line": "The free guides take the most common questions further, with full worked examples and the follow-ups that come next.",
+      "guide": "dcf"
+    }
+  },
+  "categories": [
+    {
+      "key": "accounting",
+      "name": "Accounting",
+      "anchor": "accounting",
+      "heading": "Accounting and the three statements",
+      "seo_title": "Accounting Interview Questions for Investment Banking",
+      "meta_description": "Three statement and accounting questions for investment banking interviews: the links, the walk-throughs and working capital, each answer checked.",
+      "intro": [
+        "Accounting comes first because every other technical answer rests on it. Interviewers want to see you push one change through the income statement, the cash flow statement and the balance sheet, and finish with a balance sheet that still balances.",
+        "Learn the links first. Then do the walk-throughs out loud until the order of the steps is automatic."
+      ],
+      "guide": "statements",
+      "start_here": "how-are-the-three-financial-statements-linked",
+      "order": [
+        "walk-me-through-the-three-financial-statements",
+        "how-are-the-three-financial-statements-linked",
+        "depreciation-goes-up-by-10",
+        "inventory-goes-up-by-10",
+        "company-raises-100-of-debt",
+        "asset-write-down-of-10",
+        "stock-based-compensation-walk-through",
+        "deferred-revenue-walk-through",
+        "what-is-working-capital",
+        "cash-vs-accrual-accounting",
+        "what-is-goodwill",
+        "if-you-could-only-use-one-statement"
+      ]
+    },
+    {
+      "key": "ev",
+      "name": "Enterprise value",
+      "anchor": "enterprise-value",
+      "heading": "Enterprise value and equity value",
+      "seo_title": "Enterprise Value vs Equity Value Interview Questions",
+      "meta_description": "Enterprise value and equity value questions for banking interviews: the bridge, dilution, which multiples match, and how deals change each one.",
+      "intro": [
+        "Enterprise value is what the whole business is worth to everyone who funds it. Equity value is the slice that belongs to shareholders.",
+        "Most questions here test the bridge between the two, and whether you can pair a multiple with the right value. Get this part solid and comps, DCFs and merger models stop feeling like separate topics."
+      ],
+      "guide": "dcf",
+      "start_here": "enterprise-value-vs-equity-value",
+      "order": [
+        "enterprise-value-vs-equity-value",
+        "how-do-you-get-from-equity-value-to-enterprise-value",
+        "why-do-you-subtract-cash-from-enterprise-value",
+        "why-add-noncontrolling-interest-to-enterprise-value",
+        "treasury-stock-method",
+        "convertible-bonds-in-diluted-share-count",
+        "which-multiples-use-enterprise-value",
+        "equity-value-vs-book-value-of-equity",
+        "can-enterprise-value-be-negative",
+        "company-issues-100-of-stock-effect-on-enterprise-value",
+        "company-raises-100-of-debt-effect-on-enterprise-value",
+        "share-buyback-and-dividend-effect-on-enterprise-value"
+      ]
+    },
+    {
+      "key": "valuation",
+      "name": "Valuation",
+      "anchor": "valuation",
+      "heading": "Valuation",
+      "seo_title": "Valuation Interview Questions for Investment Banking",
+      "meta_description": "Valuation questions for banking interviews: comparable companies, precedent transactions, control premiums and which method gives the highest value.",
+      "intro": [
+        "Valuation questions ask how you'd put a price on a company, and why the methods disagree. You'll set comparable companies, precedent transactions and a DCF side by side, then defend the judgment calls: which peers, which multiple, which year.",
+        "A good answer ends with a range. A single number is the first thing an interviewer will push on."
+      ],
+      "guide": "dcf",
+      "start_here": "how-do-you-value-a-company",
+      "order": [
+        "how-do-you-value-a-company",
+        "walk-me-through-comparable-companies-analysis",
+        "how-do-you-choose-comparable-companies",
+        "walk-me-through-precedent-transactions-analysis",
+        "what-is-a-control-premium",
+        "which-valuation-method-gives-the-highest-value",
+        "what-is-a-football-field-chart",
+        "pe-vs-ev-ebitda",
+        "ltm-vs-forward-multiples",
+        "why-do-similar-companies-trade-at-different-multiples",
+        "how-do-you-value-a-company-with-negative-ebitda",
+        "sum-of-the-parts-valuation"
+      ]
+    },
+    {
+      "key": "dcf",
+      "name": "DCF",
+      "anchor": "dcf",
+      "heading": "The DCF",
+      "seo_title": "DCF Interview Questions and Answers",
+      "meta_description": "DCF interview questions answered: unlevered free cash flow, WACC, beta, terminal value and what moves the answer, all on one worked example.",
+      "intro": [
+        "Almost everyone rehearses the DCF, which is why the follow-ups go so deep. Most of these pages run one example company from unlevered free cash flow through WACC and terminal value to a value per share, then test what moves the result.",
+        "If you can say why each input matters and which way it pushes the value, you're ready for whatever comes after the walk-through."
+      ],
+      "guide": "dcf",
+      "start_here": "walk-me-through-a-dcf",
+      "order": [
+        "walk-me-through-a-dcf",
+        "how-do-you-calculate-unlevered-free-cash-flow",
+        "levered-vs-unlevered-free-cash-flow",
+        "how-do-changes-in-working-capital-affect-free-cash-flow",
+        "how-do-you-calculate-wacc",
+        "how-do-you-calculate-cost-of-equity",
+        "how-do-you-unlever-and-relever-beta",
+        "does-adding-debt-lower-wacc",
+        "how-do-you-calculate-terminal-value",
+        "perpetuity-growth-vs-exit-multiple-method",
+        "how-much-of-a-dcf-comes-from-terminal-value",
+        "what-is-the-mid-year-convention",
+        "how-do-you-use-sensitivity-tables-in-a-dcf",
+        "what-happens-to-a-dcf-if-the-discount-rate-goes-up"
+      ]
+    },
+    {
+      "key": "ma",
+      "name": "M&A",
+      "anchor": "m-and-a",
+      "heading": "Mergers and acquisitions",
+      "seo_title": "M&A Interview Questions: Merger Model and Accretion",
+      "meta_description": "M&A interview questions: the merger model, accretion and dilution, cash vs stock, synergies, purchase price allocation and why deals fail.",
+      "intro": [
+        "M&A questions mostly come back to the merger model. Does the deal raise or lower the buyer's earnings per share, and why?",
+        "Past the math, interviewers want to hear that you know an accretive deal isn't automatically a good one. The model pages share one buyer and one target, so the numbers carry from page to page."
+      ],
+      "guide": "dcf",
+      "start_here": "walk-me-through-a-merger-model",
+      "order": [
+        "walk-me-through-a-merger-model",
+        "what-makes-a-deal-accretive-or-dilutive",
+        "cash-vs-stock-in-an-acquisition",
+        "is-an-accretive-deal-always-a-good-deal",
+        "what-are-synergies-in-m-and-a",
+        "how-much-synergy-is-needed-to-break-even",
+        "walk-me-through-purchase-price-allocation",
+        "how-are-transaction-fees-treated-in-a-merger-model",
+        "asset-purchase-vs-stock-purchase",
+        "fixed-vs-floating-exchange-ratio",
+        "why-do-companies-make-acquisitions",
+        "why-do-mergers-fail"
+      ]
+    },
+    {
+      "key": "lbo",
+      "name": "LBO",
+      "anchor": "lbo",
+      "heading": "Leveraged buyouts",
+      "seo_title": "LBO Interview Questions: Paper LBO, IRR and MOIC",
+      "meta_description": "LBO interview questions answered: the model, the paper LBO, IRR and MOIC, debt tranches, what drives returns and what makes a good candidate.",
+      "intro": [
+        "An LBO asks what a private equity firm can pay for a company and still hit its target return. The questions cover the model, the paper LBO you do in your head, the debt behind the deal and what actually drives returns.",
+        "The worked examples all use the same deal, so you can follow one company from purchase to exit."
+      ],
+      "guide": "dcf",
+      "start_here": "walk-me-through-an-lbo-model",
+      "order": [
+        "walk-me-through-an-lbo-model",
+        "walk-me-through-a-paper-lbo",
+        "what-is-a-sources-and-uses-table",
+        "why-do-private-equity-firms-use-debt-in-an-lbo",
+        "what-are-the-debt-tranches-in-an-lbo",
+        "what-drives-returns-in-an-lbo",
+        "irr-vs-moic",
+        "how-do-you-estimate-irr-in-your-head",
+        "what-is-a-dividend-recap",
+        "what-makes-a-good-lbo-candidate",
+        "how-do-you-use-an-lbo-to-value-a-company",
+        "strategic-buyer-vs-financial-sponsor"
+      ]
+    },
+    {
+      "key": "fit",
+      "name": "Fit",
+      "anchor": "fit",
+      "heading": "Fit and behavioral questions",
+      "seo_title": "Investment Banking Fit Interview Questions",
+      "meta_description": "Fit questions for investment banking interviews: your resume, why banking, why this firm, strengths and weaknesses, teamwork and what to ask them.",
+      "intro": [
+        "Fit questions test whether you can tell a clear story about yourself and explain why you want this job. There's no single right answer, so each page gives you a structure, an example candidate's answer and the mistakes to avoid.",
+        "Write your own version. Then say it out loud until it sounds like you talking, not you reading."
+      ],
+      "guide": "why",
+      "start_here": "why-investment-banking",
+      "order": [
+        "walk-me-through-your-resume",
+        "why-investment-banking",
+        "why-investment-banking-and-not-consulting",
+        "why-our-firm",
+        "what-are-your-strengths-and-weaknesses",
+        "tell-me-about-a-time-you-worked-in-a-team",
+        "do-you-have-any-questions-for-us"
+      ]
+    },
+    {
+      "key": "markets",
+      "name": "Markets",
+      "anchor": "markets",
+      "heading": "Markets and deals",
+      "seo_title": "Markets and Deal Questions for Banking Interviews",
+      "meta_description": "How to answer markets questions in banking interviews: a deal you followed, what is going on in the markets, a stock pitch, and what rates do.",
+      "intro": [
+        "Markets questions check that you follow what's happening and can reason about it. Nobody grades your forecast. They grade how you think.",
+        "These pages give you a method for talking about a deal, the markets or a stock, plus the rate questions that tie it all back to valuation. Look up live figures on the day of your interview, because any level written here would be stale by then."
+      ],
+      "guide": "why",
+      "start_here": "tell-me-about-a-deal-you-have-followed",
+      "order": [
+        "tell-me-about-a-deal-you-have-followed",
+        "what-is-going-on-in-the-markets",
+        "pitch-me-a-stock",
+        "how-do-interest-rates-affect-valuations",
+        "what-happens-to-bond-prices-when-interest-rates-rise"
+      ]
+    }
+  ],
+  "guides": {
+    "dcf": {
+      "form": "dcf",
+      "heading": "Answer the DCF question in one clean pass.",
+      "line": "The free DCF guide has the step-by-step answer, a full worked example and the follow-ups that come next.",
+      "button": "Get the free guide"
+    },
+    "statements": {
+      "form": "statements",
+      "heading": "Link the three statements without losing the thread.",
+      "line": "The free three statements guide has the links, a method for any \"what happens if\" question and worked walk-throughs.",
+      "button": "Get the free guide"
+    },
+    "why": {
+      "form": "why",
+      "heading": "Own the first question of the interview.",
+      "line": "The free why banking guide gives you a structure, worked examples and a worksheet to draft your own answer.",
+      "button": "Get the free guide"
+    }
+  }
+}

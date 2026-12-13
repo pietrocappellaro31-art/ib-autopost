@@ -44,7 +44,8 @@
   "related": [
     "what-is-working-capital",
     "asset-write-down-of-10",
-    "cash-vs-accrual-accounting"
+    "cash-vs-accrual-accounting",
+    "how-do-changes-in-working-capital-affect-free-cash-flow"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/inventory-goes-up-by-10.py",

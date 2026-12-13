@@ -41,7 +41,8 @@
   "related": [
     "why-do-you-subtract-cash-from-enterprise-value",
     "enterprise-value-vs-equity-value",
-    "equity-value-vs-book-value-of-equity"
+    "equity-value-vs-book-value-of-equity",
+    "how-do-you-value-a-company-with-negative-ebitda"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/can-enterprise-value-be-negative.py",

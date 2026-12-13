@@ -42,7 +42,8 @@
     "how-do-you-use-sensitivity-tables-in-a-dcf",
     "how-do-you-calculate-wacc",
     "how-much-of-a-dcf-comes-from-terminal-value",
-    "does-adding-debt-lower-wacc"
+    "does-adding-debt-lower-wacc",
+    "what-is-the-mid-year-convention"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-happens-to-a-dcf-if-the-discount-rate-goes-up.py",

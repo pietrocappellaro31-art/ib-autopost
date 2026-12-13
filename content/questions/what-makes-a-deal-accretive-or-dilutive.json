@@ -46,7 +46,8 @@
     "walk-me-through-a-merger-model",
     "cash-vs-stock-in-an-acquisition",
     "is-an-accretive-deal-always-a-good-deal",
-    "pe-vs-ev-ebitda"
+    "pe-vs-ev-ebitda",
+    "how-much-synergy-is-needed-to-break-even"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-makes-a-deal-accretive-or-dilutive.py",
