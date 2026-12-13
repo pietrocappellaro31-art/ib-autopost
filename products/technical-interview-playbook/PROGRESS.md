@@ -29,9 +29,13 @@ Chapter 3 unlevered free cash flow (from 1.41); Chapter 4 deferred tax liability
 | Batch | Run (ET) | Questions | Running total |
 |---|---|---|---|
 | 1 | 12 Dec 2026 21:48 | 1.1 to 1.50 | 50 / 605 |
+| 2 | 13 Dec 2026 01:21 | 1.51 to 1.97 (Chapter 1 complete) | 97 / 605 |
 
-Next batch: 1.51 to 1.97 (accounting, 47 questions: finish the chapter: e.g. more walk-throughs such as
-PP&E write-down, debt at a discount, interest capitalisation, equity method and minority interest, pensions,
-convertible bond, LIFO reserve, revenue vs cash in long contracts, IFRS vs US GAAP differences).
-Page count: 16 pages for the first 50 questions; at that density the full book runs past the 143 pages the site
-states. Recheck at the end and correct site/content.py's LENGTH line with Pietro's yes if needed.
+Next batch: Chapter 2, 2.1 to 2.50 (enterprise value and equity value, the whole chapter). Keep 2.1 (EV vs equity
+value) and 2.17 (options, treasury stock method: $50, 100 shares, 10 options at $30: 104 shares, $5,200, with the $60
+strike follow-up) exactly as the free sample prints them. Topics: the bridge and each item in it (cash, debt,
+preferred, noncontrolling interest from 1.66, associates from 1.65, pension deficits from 1.68, leases from 1.43 and
+1.62, convertibles from 1.69), which multiples go with which value, transactions that move EV vs equity value,
+negative EV, RSUs and the TSM variants, diluted shares with several tranches.
+Page count: 28 pages for 97 questions (Chapter 1 complete). At that density the full book runs to about 175 pages,
+not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with Pietro's yes.

@@ -444,4 +444,437 @@ Q = [
            "buyback adds to EPS.",
          fu="Does higher EPS mean shareholders are better off? Not necessarily. The extra debt adds risk, and the "
             "market may lower the multiple it pays for each dollar of earnings."),
+
+    # ---------------- Part F ----------------
+    dict(id="1.51", lvl="BASIC", part="More walk-throughs",
+         q="A company buys $10 of inventory on credit from a supplier. Walk me through it.",
+         a="Inventory and accounts payable both rise $10; nothing else changes.",
+         walk=[(IS, "No change. The inventory is not an expense until it is sold."),
+               (CF, "The $10 increase in inventory uses cash and the $10 increase in accounts payable provides it, so "
+                    "cash from operations is unchanged."),
+               (BS, "Inventory up $10, accounts payable up $10. Balanced.")],
+         fu="Compare 1.16, where the same inventory was bought with cash. The supplier is now funding it."),
+    dict(id="1.52", lvl="BASIC", part="More walk-throughs",
+         q="The company then pays the $10 it owes that supplier. What changes?",
+         a="Cash and accounts payable both fall $10.",
+         walk=[(IS, "No change."),
+               (CF, "The $10 decrease in accounts payable is a use of cash: cash from operations down $10."),
+               (BS, "Cash down $10, accounts payable down $10. Balanced.")]),
+    dict(id="1.53", lvl="ADVANCED", part="More walk-throughs",
+         q="A company writes down $100 of equipment that is no longer worth its book value. Walk me through it, "
+           "assuming the loss is deductible for tax only when the equipment is sold or scrapped.",
+         a="Net income falls $75 and cash does not change. The $25 of tax relief is real but deferred, so it sits as "
+           "a deferred tax asset until the equipment is sold.",
+         walk=[(IS, "Impairment charge $100, pre-tax income down $100. Tax expense falls $25 through a deferred tax "
+                    "benefit, so net income is down $75."),
+               (CF, "Net income down $75, add back the $100 non-cash impairment, less the $25 non-cash deferred tax "
+                    "benefit: no change in cash."),
+               (BS, "PP&E down $100, deferred tax asset up $25, so assets down $75. Retained earnings down $75. "
+                    "Balanced.")],
+         trap="Claiming an immediate $25 cash saving. That only holds if the tax authority allows the deduction now; "
+              "the simplified answer in 1.20 makes that assumption on purpose.",
+         note="US GAAP first tests whether undiscounted future cash flows cover the book value, then writes the asset "
+              "down to fair value. IFRS writes it down to the recoverable amount, the higher of fair value less costs "
+              "of disposal and value in use."),
+    dict(id="1.54", lvl="INTERMEDIATE", part="More walk-throughs",
+         q="A company expects $10 of its receivables will never be collected and records an allowance for doubtful "
+           "accounts. Walk me through it.",
+         a="Net income falls $7.50 and, with tax following the accounts, cash rises $2.50.",
+         walk=[(IS, "Bad debt expense of $10 in operating expenses. Net income down $7.50."),
+               (CF, "Net income down $7.50, add back the $10 non-cash provision: cash from operations up $2.50."),
+               (BS, "Cash up $2.50. Net receivables down $10, because the allowance is a negative line against gross "
+                    "receivables, so assets are down $7.50. Retained earnings down $7.50. Balanced.")],
+         note="In the US the tax deduction for bad debts usually comes when a specific debt is written off, not when "
+              "the allowance is built. Then cash does not move yet and a $2.50 deferred tax asset appears instead, as "
+              "in 1.53."),
+    dict(id="1.55", lvl="INTERMEDIATE", part="More walk-throughs",
+         q="A $10 receivable is later confirmed as lost and written off against that allowance. What changes?",
+         a="Nothing on the income statement or the cash flow statement. Gross receivables and the allowance both fall "
+           "$10, so net receivables do not change.",
+         fu="Why no expense now? It was expensed when the allowance was built (1.54). Writing it off only confirms the "
+            "estimate. If the tax deduction comes at write-off, this is when the $2.50 of cash tax is saved."),
+    dict(id="1.56", lvl="ADVANCED", part="More walk-throughs",
+         q="A company issues a five-year bond with a $100 face value and a 5% coupon, but investors pay only $90 for "
+           "it. Walk me through the issue and year one, amortising the discount straight line.",
+         a="Day one: cash and debt both rise $90. In year one interest expense is $7, the $5 coupon plus $2 of "
+           "discount amortisation; net income falls $5.25 and cash falls $3.25.",
+         walk=[(IS, "Year one: interest expense $5 + $2 = $7. Pre-tax income down $7, net income down $5.25."),
+               (CF, "Issue: cash from financing up $90. Year one: net income down $5.25, add back the $2 of non-cash "
+                    "amortisation: cash from operations down $3.25."),
+               (BS, "Issue: cash up $90, debt up $90. End of year one: cash down $3.25. Debt carrying value up $2, to "
+                    "$92, and retained earnings down $5.25, so liabilities and equity are down $3.25. Balanced.")],
+         fu="What is the carrying value at maturity? $100. The discount is fully amortised, so the company repays "
+            "exactly the face value.",
+         note="Both US GAAP and IFRS require the effective interest method, which charges a constant rate on the "
+              "carrying value (about 7.5% here). Straight line is the interview shortcut; the totals are the same."),
+    dict(id="1.57", lvl="ADVANCED", part="More walk-throughs",
+         q="A company borrows $100 on a three-year term loan and pays $3 of fees to arrange it. Leaving the cash "
+           "interest aside, walk me through day one and year one.",
+         a="Day one: cash and the debt's carrying value both rise $97. Each year $1 of fees is amortised into "
+           "interest expense: net income falls $0.75 and cash rises $0.25.",
+         walk=[(IS, "Year one: $1 of fee amortisation in interest expense, net income down $0.75."),
+               (CF, "Day one: financing up $97, the $100 borrowed less $3 of fees. Year one: net income down $0.75, add "
+                    "back the $1 non-cash amortisation: cash from operations up $0.25."),
+               (BS, "Day one: cash up $97, debt up $97 (shown net of the fees). Year one: cash up $0.25, debt carrying "
+                    "value up $1 and retained earnings down $0.75, so liabilities and equity up $0.25. Balanced.")],
+         note="Under US GAAP term loan fees reduce the carrying value of the debt; fees on a revolving credit facility "
+              "are often shown as an asset instead. IFRS folds them into the effective interest rate."),
+    dict(id="1.58", lvl="INTERMEDIATE", part="More walk-throughs",
+         q="A company has $100 of PIK notes at 10%: the interest is paid in kind, added to the principal instead of "
+           "paid in cash. Walk me through year one.",
+         a="Net income falls $7.50 and cash rises $2.50, because the $10 of interest is a non-cash expense that "
+           "still saves tax.",
+         walk=[(IS, "Interest expense $10, pre-tax income down $10, net income down $7.50."),
+               (CF, "Net income down $7.50, add back the $10 of non-cash PIK interest: cash from operations up $2.50."),
+               (BS, "Cash up $2.50. Debt up $10, to $110, and retained earnings down $7.50, so liabilities and equity "
+                    "are up $2.50. Balanced.")],
+         fu="What is year two's interest? $11, 10% of $110. PIK debt compounds, which is why it sits in riskier "
+            "parts of a capital structure.",
+         note="This assumes the interest is deductible as it accrues. US rules can delay or limit that, for example "
+              "the cap on net interest deductions at 30% of adjusted taxable income."),
+    dict(id="1.59", lvl="ADVANCED", part="More walk-throughs",
+         q="A company repays $100 of debt early and has to pay a 2% prepayment premium. Walk me through it.",
+         a="A $2 loss on extinguishment cuts net income by $1.50; cash falls $101.50.",
+         walk=[(IS, "Loss on extinguishment of debt $2, net income down $1.50."),
+               (CF, "Operations: net income down $1.50, add back the $2 loss: up $0.50. Financing: $102 paid, the "
+                    "principal plus the premium. Net change in cash down $101.50."),
+               (BS, "Cash down $101.50. Debt down $100 and retained earnings down $1.50, so liabilities and equity "
+                    "down $101.50. Balanced.")],
+         fu="What else goes into the loss? Any unamortised fees or discount on that debt (1.56, 1.57) are written off "
+            "at the same time.",
+         note="US GAAP puts prepayment premiums in financing. The tax saving on the loss is in operations, which is "
+              "why operations rise $0.50."),
+    dict(id="1.60", lvl="ADVANCED", part="More walk-throughs",
+         q="A company borrows $100 at 8% to build a new plant, and the year's $8 of interest is capitalised into the "
+           "cost of the plant. Walk me through the interest. Assume tax follows the accounts.",
+         a="Nothing on the income statement this year. The $8 paid is treated as part of capex, so cash falls $8 and "
+           "PP&E rises $8.",
+         walk=[(IS, "No interest expense: it is capitalised because the plant is still being built."),
+               (CF, "Capitalised interest is part of capex: cash from investing down $8."),
+               (BS, "Cash down $8, PP&E (construction in progress) up $8. Balanced.")],
+         fu="When does it reach the income statement? Through depreciation once the plant is in use. Until then "
+            "EBIT, interest coverage and cash from operations all look better than they would if the interest were "
+            "expensed.",
+         note="US GAAP and IFRS (IAS 23) both require it for assets that take a long time to build. US tax rules also "
+              "capitalise interest on self-built property, so the assumption here is a fair one."),
+    dict(id="1.61", lvl="INTERMEDIATE", part="More walk-throughs",
+         q="Depreciation goes up by $10 at a company that is losing money and cannot use any tax losses. What "
+           "happens?",
+         a="Net income falls the full $10 and cash does not change, because there is no taxable profit to shelter.",
+         walk=[(IS, "Depreciation up $10, net income down $10. No tax effect."),
+               (CF, "Net income down $10, add back $10 of depreciation: no change in cash."),
+               (BS, "PP&E down $10, retained earnings down $10. Balanced.")],
+         fu="Compare 1.13: the $2.50 of extra cash there is the tax shield, and it only exists when there is tax to "
+            "save."),
+    dict(id="1.62", lvl="ADVANCED", part="More walk-throughs",
+         q="A company signs a five-year lease, paying $10 at the end of each year, with a 6% discount rate. Ignoring "
+           "tax, compare year one under US GAAP (operating lease) and IFRS 16.",
+         a="Both record a lease liability and right-of-use asset of $42.12, the present value of the payments, and "
+           "cash falls $10 under both. Under US GAAP net income and cash from operations both fall $10. Under IFRS "
+           "net income falls $10.95, EBITDA is $10 higher than under US GAAP and only the $2.53 of interest sits in "
+           "operations.",
+         walk=[(IS, "US GAAP: one straight-line lease cost of $10 in operating expenses. IFRS: depreciation $42.12 / 5 "
+                    "= $8.42 and interest 6% × $42.12 = $2.53, total $10.95, both below EBITDA."),
+               (CF, "US GAAP: net income down $10, all in operations. IFRS: net income down $10.95, add back $8.42 of "
+                    "depreciation: operations down $2.53 (the interest); financing down $7.47 (the principal). Cash "
+                    "down $10 either way."),
+               (BS, "Liability: $42.12 + $2.53 interest − $10 paid = $34.65, down $7.47 under both. US GAAP: "
+                    "right-of-use asset also down $7.47, so assets down $17.47 = liabilities down $7.47 + equity down "
+                    "$10. IFRS: asset down $8.42, so assets down $18.42 = $7.47 + $10.95. Both balance.")],
+         fu="Why is the IFRS cost higher in year one? Interest is charged on a balance that is largest at the start, "
+            "so the cost is front-loaded; it falls below $10 later in the lease. See 1.43 for keeping multiples "
+            "consistent."),
+    dict(id="1.63", lvl="INTERMEDIATE", part="More walk-throughs",
+         q="A company expects to lose a lawsuit and records a $40 provision for the settlement. Ignoring tax, walk "
+           "me through it. When does a company have to record one?",
+         a="Net income falls $40 and cash does not change until the settlement is paid.",
+         walk=[(IS, "Litigation expense $40, net income down $40."),
+               (CF, "Net income down $40, add back the $40 non-cash provision: no change in cash."),
+               (BS, "Accrued liabilities up $40, retained earnings down $40. Balanced.")],
+         note="US GAAP records a loss contingency when it is probable (likely to occur) and can be reasonably "
+              "estimated; if only a range is known and no amount in it is a better estimate, it records the low "
+              "end. IFRS (IAS 37) uses a lower bar, more likely than not, and records the best estimate. Possible "
+              "but not probable losses are disclosed in the notes, not recorded."),
+
+    # ---------------- Part G ----------------
+    dict(id="1.64", lvl="BASIC", part="Investments, subsidiaries and consolidation",
+         q="How does a company account for a stake in another company?",
+         a="It depends on how much influence the stake gives. Below about 20% there is usually no significant "
+           "influence, so the stake is carried at fair value. Between about 20% and 50% the investor normally has "
+           "significant influence and uses the equity method: one line on the balance sheet and its share of the "
+           "investee's profit on the income statement. Above 50% it controls the company and consolidates it: 100% "
+           "of the subsidiary's assets, liabilities, revenue and costs, with a noncontrolling interest for the part "
+           "it does not own.",
+         note="The percentages are guides, not rules. Control and influence are judged on the facts, such as board "
+              "seats, voting agreements and, in the US, variable interest entity rules."),
+    dict(id="1.65", lvl="INTERMEDIATE", part="Investments, subsidiaries and consolidation",
+         q="A company owns 30% of an associate. The associate earns $50 and pays $20 of dividends in total. Ignoring "
+           "tax on the investor's share, walk me through the investor's statements.",
+         a="The investor records $15 of income, receives $6 of cash and its investment grows $9.",
+         walk=[(IS, "Equity income of 30% × $50 = $15, net income up $15."),
+               (CF, "Net income up $15, less the $15 of non-cash equity income, plus $6 of dividends received "
+                    "(30% × $20): cash from operations up $6."),
+               (BS, "Cash up $6, investment in associate up $15 − $6 = $9, so assets up $15. Retained earnings up "
+                    "$15. Balanced.")],
+         fu="How does the stake show up in an enterprise value bridge? It is subtracted, because none of the "
+            "associate's EBITDA is in the investor's EBITDA. Chapter 2 covers it."),
+    dict(id="1.66", lvl="INTERMEDIATE", part="Investments, subsidiaries and consolidation",
+         q="A parent owns 80% of a subsidiary that earns $50 of net income. How does that appear in the consolidated "
+           "accounts?",
+         a="All of the subsidiary's revenue and costs are consolidated, so the full $50 is inside consolidated net "
+           "income. Then $10, the 20% belonging to the other shareholders, is shown as net income attributable to "
+           "the noncontrolling interest, leaving $40 attributable to the parent. On the balance sheet the "
+           "noncontrolling interest, a line within equity, grows by $10 less any dividends paid to those "
+           "shareholders.",
+         fu="Why add noncontrolling interest to enterprise value? Consolidated EBITDA includes 100% of the "
+            "subsidiary, so enterprise value must include the part of it the parent does not own."),
+    dict(id="1.67", lvl="ADVANCED", part="Investments, subsidiaries and consolidation",
+         q="A parent sells goods that cost it $20 to its subsidiary for $30, and the subsidiary still holds them at "
+           "year end. What happens on consolidation?",
+         a="The sale is eliminated: $30 of revenue and $20 of cost of goods sold come out, and the subsidiary's "
+           "inventory is cut from $30 to $20 so that the $10 of profit is not recognised. A group cannot make a "
+           "profit by selling to itself; the profit counts only when the goods are sold outside the group.",
+         fu="What if the subsidiary sells the goods to an outside customer the next year? The $10 is then recognised, "
+            "along with the profit on the outside sale."),
+
+    # ---------------- Part H ----------------
+    dict(id="1.68", lvl="INTERMEDIATE", part="Pensions, convertibles and preferred stock",
+         q="What is the difference between a defined benefit and a defined contribution pension, and how do you "
+           "treat an underfunded plan? Say the obligation is $500 and the plan assets are $420.",
+         a="In a defined contribution plan the company pays a set amount into each employee's account and has no "
+           "further obligation; the expense is the contribution. In a defined benefit plan it promises a level of "
+           "retirement income, so it carries the investment and longevity risk. The balance sheet shows the gap "
+           "between the obligation and the plan assets: here $500 − $420 = an $80 deficit. Bankers usually treat the "
+           "deficit as a debt-like item in the bridge from enterprise value to equity value, often after tax, since "
+           "contributions to fill it are tax-deductible: $80 × (1 − 25%) = $60.",
+         note="Whether to deduct the deficit before or after tax varies by bank and by country. Defined benefit "
+              "plans are more common in UK and European companies than in younger US ones."),
+    dict(id="1.69", lvl="ADVANCED", part="Pensions, convertibles and preferred stock",
+         q="Net income is $50 and there are 20 shares. The company also has $100 of 4% convertible bonds that convert "
+           "into 4 shares. What are basic and diluted EPS?",
+         a="Basic EPS is $50 / 20 = $2.50. For diluted EPS use the if-converted method: assume conversion, so the "
+           "4 shares are added and the interest disappears. After-tax interest is $100 × 4% × 0.75 = $3, so earnings "
+           "become $53 over 24 shares: diluted EPS of about $2.21. That is below basic EPS, so the bonds are "
+           "dilutive and are included.",
+         fu="When would you leave them out? When including them would raise EPS (anti-dilutive). In valuation, a "
+            "convertible that is out of the money is treated as debt and one that is in the money as shares.",
+         note="US GAAP (after the 2020 simplification, ASU 2020-06) generally records a convertible as a single liability. IFRS splits it into a debt "
+              "component and an equity component, so reported interest expense is higher under IFRS."),
+    dict(id="1.70", lvl="INTERMEDIATE", part="Pensions, convertibles and preferred stock",
+         q="Is preferred stock debt or equity?",
+         a="It sits between the two. Like debt it usually carries a fixed dividend, ranks ahead of common shares and "
+           "often has no vote; like equity it rarely has a fixed repayment date and missing a dividend is not a "
+           "default. Accounting follows the terms: preferred stock the company must redeem for cash is a liability, "
+           "otherwise it is equity (in the US, shares the holder can force the company to redeem sit between "
+           "liabilities and equity). In valuation it is added to enterprise value like debt, because its holders "
+           "are paid before common shareholders.",
+         fu="What about convertible preferred? Treat it like a convertible bond (1.69): as shares if it is in the "
+            "money, otherwise at its liquidation value."),
+
+    # ---------------- Part I ----------------
+    dict(id="1.71", lvl="ADVANCED", part="Revenue and inventory in depth",
+         q="A US company reports inventory of $300 under LIFO and discloses a LIFO reserve of $60, up from $50 a year "
+           "earlier. Its LIFO cost of goods sold is $1,000. Restate to FIFO.",
+         a="FIFO inventory is LIFO inventory plus the reserve: $300 + $60 = $360. FIFO cost of goods sold is LIFO "
+           "cost of goods sold less the increase in the reserve: $1,000 − $10 = $990. Pre-tax income is $10 higher "
+           "under FIFO, net income $7.50 higher.",
+         fu="Why bother? To compare a LIFO company with peers on FIFO or IFRS, which does not allow LIFO (1.44)."),
+    dict(id="1.72", lvl="INTERMEDIATE", part="Revenue and inventory in depth",
+         q="A company signs a $1,000 fixed-price contract expected to cost $800. In year one it incurs $300 of cost "
+           "and bills the customer $250. Revenue is recognised over time on costs incurred. What does it report?",
+         a="The contract is $300 / $800 = 37.5% complete, so revenue is 37.5% × $1,000 = $375 against $300 of cost: "
+           "gross profit of $75. It has billed only $250, so the $125 earned but not yet billed is a contract asset "
+           "on the balance sheet.",
+         fu="What if it had billed $450? Then it has billed $75 more than it has earned, and that sits as a contract "
+            "liability.",
+         note="ASC 606 and IFRS 15 use the same model. Recognising revenue over time needs the customer to control "
+              "the work as it is done, or a right to payment for work completed."),
+    dict(id="1.73", lvl="ADVANCED", part="Revenue and inventory in depth",
+         q="On that $1,000 contract, the expected total cost rises to $1,100. What happens?",
+         a="The whole expected loss of $100 is recognised as soon as it is foreseen, not spread over the remaining "
+           "work. Under US GAAP it is a provision for an anticipated loss on the contract; under IFRS it is an "
+           "onerous contract provision.",
+         trap="Recognising the loss only as the work is done. Profits are spread over the contract; expected losses "
+              "are booked at once."),
+    dict(id="1.74", lvl="INTERMEDIATE", part="Revenue and inventory in depth",
+         q="An online platform sells a $100 concert ticket and keeps $15. Should it report $100 or $15 of revenue?",
+         a="It depends on whether it is the principal or the agent: whether it controls the ticket before the "
+           "customer gets it. A principal reports $100 of revenue and $85 of cost, a 15% gross margin. An agent "
+           "reports only its $15 commission as revenue. Gross profit is $15 either way.",
+         trap="Comparing EV/revenue multiples between a company that reports gross and one that reports net. Compare "
+              "on gross profit or EBITDA instead."),
+
+    # ---------------- Part J ----------------
+    dict(id="1.75", lvl="INTERMEDIATE", part="US GAAP and IFRS",
+         q="Can a company revalue its property upwards? A building's fair value is $50 above its book value.",
+         a="Under IFRS (IAS 16) it may choose the revaluation model for a whole class of assets: the building goes "
+           "up $50 and, ignoring deferred tax, a revaluation surplus in equity rises $50 through other comprehensive "
+           "income, not net income. Depreciation is then higher in later years. US GAAP does not allow upward "
+           "revaluation of property, plant and equipment.",
+         fu="What would deferred tax do? The tax base has not changed, so a deferred tax liability of 25% of the $50 "
+            "would come out of the surplus."),
+    dict(id="1.76", lvl="INTERMEDIATE", part="US GAAP and IFRS",
+         q="How do US GAAP and IFRS treat research and development costs?",
+         a="Under US GAAP research and development is expensed as incurred, with exceptions for some software costs. "
+           "Under IFRS (IAS 38) research is expensed but development must be capitalised once the company can show "
+           "the project is technically feasible, that it intends and is able to finish and use or sell it, that it "
+           "will bring future benefits and that the cost can be measured reliably. The capitalised cost is then "
+           "amortised.",
+         fu="Why does it matter for comps? An IFRS company that capitalises development reports higher EBITDA than a "
+            "US peer doing the same work (1.42)."),
+    dict(id="1.77", lvl="INTERMEDIATE", part="US GAAP and IFRS",
+         q="Can an impairment be reversed?",
+         a="Under IFRS, yes for most assets except goodwill: if the value recovers, the write-down is reversed, but "
+           "only up to the book value the asset would have had with no impairment. IFRS also reverses inventory "
+           "write-downs when values recover. Under US GAAP, impairments of assets held and used and write-downs of "
+           "inventory are not reversed. Goodwill impairments are never reversed under either.",
+         fu="What does this do to earnings? IFRS earnings can swing back up after a recovery; US GAAP earnings "
+            "cannot."),
+    dict(id="1.78", lvl="INTERMEDIATE", part="US GAAP and IFRS",
+         q="What is other comprehensive income?",
+         a="Gains and losses that change equity without passing through net income. The main ones: currency "
+           "translation of foreign subsidiaries, some unrealised gains and losses on investments in debt securities, "
+           "the effective part of cash flow hedges, and remeasurements of defined benefit pensions. They build up in "
+           "accumulated other comprehensive income within equity. Net income plus other comprehensive income is "
+           "comprehensive income.",
+         trap="Leaving it out of a balance sheet roll. Retained earnings move with net income and dividends; "
+              "accumulated other comprehensive income moves separately."),
+
+    # ---------------- Part K ----------------
+    dict(id="1.79", lvl="INTERMEDIATE", part="Share count and EPS",
+         q="A company has 100 shares at the start of the year and issues 20 more on 1 October. Net income is $210. "
+           "What is EPS?",
+         a="EPS uses the weighted average share count. The 20 new shares were outstanding for a quarter of the year, "
+           "so the average is 100 + 20 × 3 / 12 = 105 shares and EPS is $210 / 105 = $2.00.",
+         trap="Dividing by the 120 shares at year end, which gives $1.75 and understates EPS."),
+    dict(id="1.80", lvl="BASIC", part="Share count and EPS",
+         q="What does a 2-for-1 stock split do? The company has 100 shares at $40.",
+         a="Each share becomes two: 200 shares, and the price should move to about $20. Market capitalisation stays at "
+           "$4,000, and no statement changes apart from the share count. EPS halves, and prior periods are restated "
+           "on the new share count so they stay comparable.",
+         fu="So why split? To bring the share price into a range that suits buyers. It creates no value."),
+    dict(id="1.81", lvl="INTERMEDIATE", part="Share count and EPS",
+         q="How can a company have negative shareholders' equity, and is it always a bad sign?",
+         a="Equity goes negative when cumulative losses, dividends and buybacks exceed the capital raised plus "
+           "retained profits. Some mature, very cash-generative companies get there on purpose by returning more "
+           "cash than they have booked as profit, funded with debt. Leveraged recapitalisations do it too. So it is "
+           "not always a bad sign; judge it by cash flow and the ability to service debt, not by book equity.",
+         fu="What multiple is meaningless then? Price to book value, and return on equity."),
+
+    # ---------------- Part L ----------------
+    dict(id="1.82", lvl="INTERMEDIATE", part="Taxes, continued",
+         q="Pre-tax income is $200 and tax expense is $44. What is the effective tax rate, and why might it differ "
+           "from the statutory rate?",
+         a="$44 / $200 = 22%. It can differ from the statutory rate (21% US federal, 25% UK main rate) because of "
+           "state and foreign taxes at other rates, tax credits such as research credits, expenses that are not "
+           "deductible, changes in valuation allowances on deferred tax assets, and one-off items.",
+         fu="Which rate goes in a DCF? A normalised rate you expect the company to pay over the long run, not one "
+            "year's effective rate if that year had one-offs."),
+    dict(id="1.83", lvl="ADVANCED", part="Taxes, continued",
+         q="A company has a $50 deferred tax liability measured at a 25% tax rate. The rate is cut to 20%. Walk me "
+           "through it.",
+         a="The liability is remeasured to $50 × 20 / 25 = $40. The $10 reduction is a deferred tax benefit: net "
+           "income rises $10 and cash does not change.",
+         walk=[(IS, "Tax expense falls $10, net income up $10."),
+               (CF, "Net income up $10, less the $10 non-cash deferred tax benefit: no change in cash."),
+               (BS, "Deferred tax liability down $10, retained earnings up $10. Balanced.")],
+         fu="And a company with net deferred tax assets? A rate cut lowers their value and reduces net income."),
+
+    # ---------------- Part M ----------------
+    dict(id="1.84", lvl="BASIC", part="Ratios and quality of earnings",
+         q="EBITDA is $200, debt $600, cash $100 and interest expense $40. What are the leverage and coverage ratios?",
+         a="Gross leverage is $600 / $200 = 3.0x. Net leverage is ($600 − $100) / $200 = 2.5x. Interest coverage is "
+           "$200 / $40 = 5.0x.",
+         fu="Which one do lenders watch? Usually net leverage and coverage, with covenant definitions that set out "
+            "exactly which adjustments to EBITDA count."),
+    dict(id="1.85", lvl="BASIC", part="Ratios and quality of earnings",
+         q="Cash is $50, receivables $100, inventory $150 and current liabilities $200. What are the current and "
+           "quick ratios?",
+         a="Current ratio = ($50 + $100 + $150) / $200 = 1.5x. The quick ratio leaves out inventory, which is "
+           "slowest to turn into cash: ($50 + $100) / $200 = 0.75x.",
+         fu="Is a quick ratio below 1.0x a problem? Not for a business with negative working capital (1.9); context "
+            "matters."),
+    dict(id="1.86", lvl="INTERMEDIATE", part="Ratios and quality of earnings",
+         q="Net income is $45, revenue $500, total assets $600 and equity $300. Break return on equity into its parts.",
+         a="ROE = $45 / $300 = 15%. In DuPont form: net margin 9% ($45 / $500) × asset turnover about 0.83x "
+           "($500 / $600) × equity multiplier 2.0x ($600 / $300) = 15%.",
+         fu="Why split it? It shows whether returns come from margins, efficient use of assets or leverage. Two "
+            "companies with the same ROE can be very different businesses."),
+    dict(id="1.87", lvl="INTERMEDIATE", part="Ratios and quality of earnings",
+         q="EBIT is $80, the tax rate 25% and invested capital $400. What is the return on invested capital?",
+         a="NOPAT = $80 × (1 − 25%) = $60. ROIC = $60 / $400 = 15%. If the company's cost of capital is, say, 9%, "
+           "each dollar it invests at that return creates value.",
+         fu="Why use ROIC rather than ROE? It is unaffected by how the company is financed, so it compares operating "
+            "performance across different capital structures."),
+    dict(id="1.88", lvl="INTERMEDIATE", part="Ratios and quality of earnings",
+         q="Reported EBITDA is $100 after a $15 restructuring charge and including a $5 gain on selling a building. "
+           "What is adjusted EBITDA?",
+         a="Add back the one-off charge and remove the one-off gain: $100 + $15 − $5 = $110.",
+         trap="Accepting every add-back. If a company restructures every year, the charge is a cost of doing business, "
+              "not a one-off."),
+    dict(id="1.89", lvl="INTERMEDIATE", part="Ratios and quality of earnings",
+         q="Is stock-based compensation a real cost? Should you add it back to EBITDA?",
+         a="It is a real cost: employees are paid in shares instead of cash, which dilutes existing shareholders. "
+           "It is added back on the cash flow statement because no cash leaves, and many companies add it back in "
+           "adjusted EBITDA. In a valuation you should count it once, either as an expense in cash flow or through "
+           "the dilution in the share count, but never ignore it in both places.",
+         trap="Adding it back to cash flow and then valuing the company on today's share count. That counts the "
+              "benefit and ignores the cost."),
+    dict(id="1.90", lvl="INTERMEDIATE", part="Ratios and quality of earnings",
+         q="What signs suggest a company's earnings are lower quality than they look?",
+         a="Cash from operations persistently below net income. Receivables growing faster than revenue, or "
+           "inventory building up. More costs being capitalised, or asset lives lengthened to cut depreciation. "
+           "One-off charges that recur every year. Large gains from asset sales inside operating income. Frequent "
+           "changes in accounting policies or segments. Each one has innocent explanations, so treat them as "
+           "questions to ask, not conclusions."),
+    dict(id="1.91", lvl="INTERMEDIATE", part="Ratios and quality of earnings",
+         q="What are discontinued operations, and how do you treat them?",
+         a="A business the company has sold or plans to sell or close, where that is a major change for the group, "
+           "such as exiting a line of business. Its results are shown net of tax on one line below income from "
+           "continuing operations, and its assets and liabilities are shown separately as held for sale. In a model "
+           "or comps you leave them out of projections and multiples, because they will not be part of the company "
+           "you are valuing.",
+         note="US GAAP (ASC 205-20) and IFRS (IFRS 5) are close here; assets held for sale are no longer depreciated "
+              "under either."),
+
+    # ---------------- Part N ----------------
+    dict(id="1.92", lvl="INTERMEDIATE", part="Rebuilding the statements",
+         q="Net income is $50 and D&A $20. Over the year receivables rose $15, inventory fell $5, payables rose $8 "
+           "and deferred revenue fell $3. What is cash from operations?",
+         a="$50 + $20 − $15 + $5 + $8 − $3 = $65. An increase in an operating asset uses cash; an increase in an "
+           "operating liability provides it, and the reverse for decreases.",
+         trap="Getting the signs backwards on the asset lines. Rising receivables lower cash (1.8)."),
+    dict(id="1.93", lvl="INTERMEDIATE", part="Rebuilding the statements",
+         q="Net PP&E goes from $400 to $430 over the year. Depreciation is $50 and the company sold equipment with a "
+           "book value of $10. What was capex?",
+         a="Roll the account forward: beginning + capex − depreciation − book value of disposals = ending. So capex "
+           "= $430 − $400 + $50 + $10 = $90.",
+         fu="Which other accounts roll forward the same way? Retained earnings (1.94), debt (1.95), goodwill and "
+            "intangibles."),
+    dict(id="1.94", lvl="BASIC", part="Rebuilding the statements",
+         q="Retained earnings go from $300 to $340 and net income is $70. How much was paid in dividends?",
+         a="Beginning retained earnings + net income − dividends = ending, so dividends = $300 + $70 − $340 = $30.",
+         fu="What else can move retained earnings? Some accounting changes applied to past periods, and in some "
+            "countries buybacks that are charged against them."),
+    dict(id="1.95", lvl="BASIC", part="Rebuilding the statements",
+         q="Debt goes from $500 to $450, and the company issued $100 of new debt during the year. How much did it "
+           "repay?",
+         a="$500 + $100 − repayments = $450, so repayments = $150.",
+         fu="Where do you check it? Cash from financing should show $100 issued and $150 repaid."),
+    dict(id="1.96", lvl="INTERMEDIATE", part="Rebuilding the statements",
+         q="Your three-statement model's balance sheet is out by $20. How do you find the error?",
+         a="Start with the size of the gap. Look for an item of exactly $20 that is in one statement but not linked "
+           "to another, then for an item of $10 entered with the wrong sign, because a sign error doubles the gap. "
+           "Check that balance sheet cash comes from the cash flow statement, that every balance sheet line that "
+           "changes has a matching cash flow line, and that retained earnings roll forward with net income and "
+           "dividends. Then find the first year it goes wrong and work only on that year.",
+         fu="What is the fastest way to see whether a new link broke it? Add the check row (assets minus liabilities "
+            "and equity) at the top of the sheet so it is always in view."),
+    dict(id="1.97", lvl="INTERMEDIATE", part="Rebuilding the statements",
+         q="Net income is $80, D&A $30, working capital increased by $20 and capex was $50. What are cash from "
+           "operations and free cash flow, and how much of the profit turned into free cash?",
+         a="Cash from operations = $80 + $30 − $20 = $90. Free cash flow = $90 − $50 = $40, so only 50% of net "
+           "income turned into free cash.",
+         fu="Is 50% conversion bad? Not by itself. A growing company investing in capacity and working capital "
+            "converts less; the question is whether that investment earns a good return (1.87)."),
 ]
