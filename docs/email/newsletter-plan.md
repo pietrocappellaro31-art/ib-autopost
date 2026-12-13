@@ -14,7 +14,13 @@ Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free pla
       could be asked", sources linked; also the website's /news/ content in the same file (replacing the samples)
 - [x] N2 The weekly email calendar for the next 12 weeks (theme per week, which welcome email goes when, when a
       product launch email would go once Pietro says yes)
-- [ ] N3 Weekly brief issue 2 (week of 14 Dec)
+- [ ] N3 Weekly brief issue 2 (week of 14 Dec). FRAME DONE 13 Dec: issues/2026-12-13-weekly-brief-02.md (the week's
+      scheduled events checked, evergreen answers, intro, close). Still open: fill the five stories, from Sat 19 Dec
+
+**Date gate (13 Dec):** a brief can only be written after its week ends. A run before Sat 19 Dec skips N3, and a run
+before Sat 26 Dec skips N7 (issue 3, week of 21 Dec): they take the first open item that isn't gated. If only gated
+items are open, the run stops after clearing the lock, and step 3 (all ticked) doesn't apply yet.
+
 - [ ] N4 Launch email sequence drafts for each product (3 emails each: announce, value, last call), with no prices
       final until Pietro approves
 - [ ] N5 Re-engagement email and a "reply with your interview date" segmentation email
@@ -27,3 +33,4 @@ Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free pla
 |---|---|---|---|---|
 | 12 Dec 21:28 | N1 | issues/2026-12-12-weekly-brief-01.md (email + /news/ block, not applied to site/), checks/2026-12-12-weekly-brief-01.py | 5 stories, 7 sources opened 12 Dec; numbers script PASS; ig-human email 75.0 PASS, web 75.9 PASS; 0 em dashes. Reading taken: /news/ content kept inside the issue file (task touches only docs/email/), gen.py changes listed there | N2 |
 | 12 Dec 21:32 | N2 | email-calendar.md (13 Dec 2026 to 6 Mar 2027), checks/2026-12-12-email-calendar.py | dates, weekdays, issue weeks, NYSE short weeks and launch spacing script PASS; 2 sources opened 12 Dec (Kit free plan help page, NYSE holiday calendar); ig-human 77.0 PASS; 0 em dashes. Reading taken: two broadcasts a week (Sun brief, Wed lesson; welcome 2 to 5 on Wednesdays 1 to 4), launch windows pencilled for wk 8 and wk 11 only after Pietro's yes; welcome copy edits listed, not applied | N3 |
+| 13 Dec 01:11 | N3 (frame) | issues/2026-12-13-weekly-brief-02.md, checks/2026-12-13-weekly-brief-02.py | 5 calendar sources opened 13 Dec (BLS, ECB, BoE, BoJ, Renaissance IPO calendar); dates and worked numbers script PASS; ig-human 77.8 PASS; 0 em dashes. Reading taken: issue 2 covers news of 14 to 18 Dec, which hasn't happened, so this run built the frame and left N3 open with a date gate (fill from Sat 19 Dec; N7 from Sat 26 Dec) | N4 |
