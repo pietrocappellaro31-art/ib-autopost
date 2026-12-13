@@ -42,7 +42,8 @@
   "related": [
     "inventory-goes-up-by-10",
     "deferred-revenue-walk-through",
-    "cash-vs-accrual-accounting"
+    "cash-vs-accrual-accounting",
+    "how-do-changes-in-working-capital-affect-free-cash-flow"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/what-is-working-capital.py",

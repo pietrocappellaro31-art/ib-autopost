@@ -39,7 +39,8 @@
   "related": [
     "deferred-revenue-walk-through",
     "what-is-working-capital",
-    "walk-me-through-the-three-financial-statements"
+    "walk-me-through-the-three-financial-statements",
+    "if-you-could-only-use-one-statement"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/cash-vs-accrual-accounting.py",

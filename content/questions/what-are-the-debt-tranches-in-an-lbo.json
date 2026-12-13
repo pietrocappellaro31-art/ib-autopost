@@ -46,7 +46,8 @@
     "why-do-private-equity-firms-use-debt-in-an-lbo",
     "what-is-a-sources-and-uses-table",
     "what-is-a-dividend-recap",
-    "walk-me-through-an-lbo-model"
+    "walk-me-through-an-lbo-model",
+    "what-happens-to-bond-prices-when-interest-rates-rise"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-are-the-debt-tranches-in-an-lbo.py",

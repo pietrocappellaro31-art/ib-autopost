@@ -47,7 +47,8 @@
     "what-is-a-control-premium",
     "why-do-companies-make-acquisitions",
     "cash-vs-stock-in-an-acquisition",
-    "enterprise-value-vs-equity-value"
+    "enterprise-value-vs-equity-value",
+    "pitch-me-a-stock"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/tell-me-about-a-deal-you-have-followed.py",

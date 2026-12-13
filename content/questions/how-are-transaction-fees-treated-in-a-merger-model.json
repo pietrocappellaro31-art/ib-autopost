@@ -47,7 +47,8 @@
   "related": [
     "walk-me-through-a-merger-model",
     "walk-me-through-purchase-price-allocation",
-    "company-raises-100-of-debt"
+    "company-raises-100-of-debt",
+    "asset-purchase-vs-stock-purchase"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/how-are-transaction-fees-treated-in-a-merger-model.py",

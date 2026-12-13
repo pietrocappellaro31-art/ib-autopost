@@ -44,7 +44,8 @@
   "related": [
     "enterprise-value-vs-equity-value",
     "why-add-noncontrolling-interest-to-enterprise-value",
-    "treasury-stock-method"
+    "treasury-stock-method",
+    "convertible-bonds-in-diluted-share-count"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-get-from-equity-value-to-enterprise-value.py",

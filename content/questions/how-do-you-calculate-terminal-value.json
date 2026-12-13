@@ -43,7 +43,8 @@
     "perpetuity-growth-vs-exit-multiple-method",
     "how-much-of-a-dcf-comes-from-terminal-value",
     "walk-me-through-a-dcf",
-    "which-multiples-use-enterprise-value"
+    "which-multiples-use-enterprise-value",
+    "what-is-the-mid-year-convention"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-calculate-terminal-value.py",
