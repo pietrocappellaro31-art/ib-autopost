@@ -1,0 +1,15 @@
+You prepay $120 for a year of insurance. What's the expense today? $0.
+
+Paying for something and using it up are different events. On day 1 cash falls $120 and a prepaid expense, an asset, rises $120. The income statement doesn't move.
+
+Each month $10 of it gets used, so $10 of insurance expense lands on the income statement and the asset falls $10. At a 25% tax rate January's net income is $7.5 lower, cash is $2.5 higher, and the balance sheet still balances.
+
+It's the mirror image of deferred revenue, and it's a common accounting question in an investment banking interview because it tests whether you know when an expense is recognised.
+
+(Illustrative numbers; tax assumed to follow the books.)
+
+Save it for your next accounting round.
+
+Send this to a friend who's learning the three statements.
+
+#investmentbanking #ibinterview #accounting #financeinterview
