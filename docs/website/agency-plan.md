@@ -82,9 +82,17 @@ finishes it end to end, tests it, commits, updates the preview, ticks the item a
       `site/static/fonts/` (Google Fonts is also blocked from the build sandbox). Reference page: `/system/` (noindex).
       QA: `python3 site/gen.py && python3 site/qa.py --shots DIR` (all pages at 390 and 1440, console, overflow, links,
       Kit ids, weight, em dashes, reduced motion; exit 1 on any failure).
-- [ ] W2 Home page, cinematic: full-bleed hero with a signature animated scene (an SVG/canvas "deal room": a question
+- [x] W2 Home page, cinematic: full-bleed hero with a signature animated scene (an SVG/canvas "deal room": a question
       types itself, numbers tick, a DCF bar chart draws), the [01] to [06] indexed sections, question of the day,
       free guide capture with the strongest offer, the 30-day plan teaser, products, FAQ, closing CTA band.
+      Done 13 Dec. `site/home.py` builds the page (gen.py calls `home.body`). Hero: headline beside the CTA with
+      reassurance, then the full-bleed "deal room" (`data-scene`): the question types itself, five steps light up and a
+      waterfall assembles (FCF, terminal value, discounting with dashed ghosts, staircase to EV, net debt, equity, $14.00
+      per share). Numbers from `home.hero_dcf()`, which asserts them two ways on every build. Final state is in the HTML
+      (no JS and reduced motion show it still). Sections: [01] question of the day + Playbook free sample, [02] the DCF
+      guide as a red cover object with contents and the Kit form, [03] 30-tile plan grid with a live day preview
+      (`data-plan`; first tap previews, second opens the day), [04] stats + library index, [05] five FAQ tiles with
+      FAQPage JSON-LD, [06] closing band.
 - [ ] W3 Signature interactive: "Build a DCF in 6 scrolls", a scroll-driven chapter where the valuation assembles
       (cash flows, terminal value, discounting, EV, equity value per share) with a WACC slider that updates the
       result live. Numbers checked by script. Ends on the free guide form.
@@ -111,3 +119,4 @@ finishes it end to end, tests it, commits, updates the preview, ticks the item a
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
 | 12 Dec 21:36 | W1 | Design system v2 (`site/static/site.css` 26 KB, `site.js` 13 KB): tokens, self-hosted Source Serif 4 / Plex Sans / Plex Mono, grain, paper/white/night sections, numbered nav, header that hides on scroll down, full-screen menu (works without JS), sticky mobile CTA that steps aside near forms, split-line headlines, reveals, count-ups, question marquee, magnetic buttons, cursor dot, View Transitions, reading bar, reduced motion. gen.py refactored: every page on the new shell, footer, closing band; home restyled with real-number stats; `/system/` reference page; `site/qa.py`. | qa.py: 26 pages x 390/1440, 0 console errors, 0 broken links, Kit ids OK, max page 66 KB of 150, no overflow, reduced motion and no-JS checked; menu, header, sticky, count-ups tested in Playwright. Reading: took "luxury" as light serif display + ink buttons, red kept to dots and accents. Open for Pietro: legal pages still say Italy (business in Winter Park?). | W2 cinematic home |
+| 13 Dec 01:28 | W2 | Cinematic home: hero with the self-assembling "deal room" DCF scene (illustrative $m: FCF 100 to 140, WACC 10%, g 2.5%, EV 1,636, net debt 236, $14.00 a share, terminal value 73% of EV), sections [01] to [06] (question of the day + free Playbook sample, the DCF guide as a cover object with the Kit form 10238361, 30-day plan grid with day preview, stats + library index, FAQ with JSON-LD, closing band). New `site/home.py`; scene and plan engines in `site.js` (+6 KB). | qa.py: 26 pages x 390/1440, 0 console errors, 0 broken links, Kit ids OK, max page 97 KB of 150, no overflow, reduced motion OK; scene checked frame by frame at 390 and 1440, no-JS and reduced-motion show the final chart; plan tile hover, tap-to-preview and second tap tested. DCF figures asserted in `hero_dcf()` (perpetuity vs explicit sum, rounded parts add up). Reading: kept one night section (closing band), hero on paper with the scene on white. Preview note: the artifact viewer blocks plain download links, so the free-sample link works only on the live site. Open for Pietro: legal pages still say Italy (business in Winter Park?). | W3 Build a DCF in 6 scrolls |

@@ -175,45 +175,10 @@ def build():
     DIST.mkdir()
     g0 = GUIDE_BY["dcf"]
 
-    # home
-    routes = [("Undergraduates.", "Going for a first internship or analyst role.", "three-statements", "tech-400"),
-              ("Master's and MBA students.", "Recruiting on a short timeline.", "dcf", "crash-course"),
-              ("Career switchers.", "Moving into banking from another field.", "why-ib", "behavioral")]
-    route_html = "".join(
-        f'<div class="card"><h3>{E(a)}</h3><p>{E(b)}</p><p class="fine">FREE GUIDE</p>'
-        f'<p><a href="/guides/{g}/">{E(GUIDE_BY[g]["title"].rstrip("."))}</a></p><p class="fine">THEN · {E(PROD_BY[p]["price"])}</p>'
-        f'<p><a href="/products/{PROD_BY[p]["slug"]}/">{E(PROD_BY[p]["title"].rstrip("."))}</a></p></div>' for a, b, g, p in routes)
-    # real numbers only, each derived from content.py and asserted
-    pb = PROD_BY["tech-400"]
-    pb_q = sum(int(n.split()[0]) for _, n in pb["inside"])
-    assert pb_q == 605 and "605" in pb["blurb"], pb_q
-    plan_days = sum(len(days) for _, days in SUPERDAY)
-    assert plan_days == 30, plan_days
-    stats = [(pb_q, "Questions in the Playbook, coming soon"), (plan_days, "Days in the free Superday plan"),
-             (len(QUESTIONS), "Worked questions of the day"), (len(GUIDES), "Free starter guides")]
-    stats_html = "".join(f'<div class="stat"><span class="num" data-count="{n}">{n}</span><p class="label">{E(l)}</p></div>' for n, l in stats)
-    toc0 = "".join(f'<li><span>{E(a)}</span><span>{E(b)}</span></li>' for a, b in g0['inside'][:5])
-    body = f"""<section class="s hero"><div class="wrap"><p class="label">[00] Investment banking interview preparation</p>
-<h1 data-split>Be ready for <em>every</em> question<span class="dot">.</span></h1>
-<div class="two" style="margin-top:clamp(28px,4vw,56px)"><div><p class="lead">Guides, question banks and models for investment banking interviews. Try a question before you take anything.</p>
-<div class="actions" style="margin-top:28px"><a class="btn" href="{CTA_HREF}">{CTA_LABEL}</a><a class="btn ghost" href="/superday-prep/">30-day Superday plan</a></div></div>
-<div>{qotd()}</div></div></div></section>
-{marquee([q for _, q, _ in QUESTIONS])}
-<section class="s s--tight"><div class="wrap"><div class="stats">{stats_html}</div></div></section>
-<section class="alt"><div class="wrap">{s_head(1, label="Free guide", title=f"This week's free guide: <em>{E(g0['title'].rstrip('.'))}</em>.", lead=E(g0['blurb']))}
-<div class="two"><div><p class="label">Free PDF · {E(dict(g0['meta'])['LENGTH'])}</p>{kit_form('dcf')}</div>
-<div class="panel"><p class="kicker">What's inside</p><ul class="toc">{toc0}</ul></div></div></div></section>
-<section><div class="wrap">{s_head(2, label="The starters", title="Start with a <em>free</em> guide.", lead= "Each one is a short starter on a single topic, yours for an email address.")}
-<div class="grid">{guide_cards()}</div><p style="margin-top:32px"><a class="link" href="/free-guides/">All free guides</a></p></div></section>
-<section class="alt"><div class="wrap">{s_head(3, label="The library", title="Then go <em>deep</em>.", lead= "Question banks, a model, templates and a course for the weeks before your interviews. Coming soon: join the weekly email to hear first.")}
-<div class="grid">{product_cards()}</div><p style="margin-top:32px"><a class="link" href="/library/">The whole library</a></p></div></section>
-<section><div class="wrap">{s_head(4, label="Three routes", title="Pick your <em>starting</em> point.", lead= "Three routes into the library. Each begins with a free guide.")}<div class="grid">{route_html}</div></div></section>
-<section class="s--paper2"><div class="wrap"><div class="s-head__bar"><span class="idx">[05]</span><span class="idx">Plan and calendar</span></div>
-<div class="two" style="margin-top:clamp(28px,4.4vw,64px)"><div><h2>Thirty days to your <em>Superday</em>.</h2><p class="lead">A free day-by-day plan: technicals, deals, your story and two mock interviews.</p>
-<div class="actions" style="margin-top:28px"><a class="btn" href="/superday-prep/">Open the plan</a></div></div>
-<div class="panel"><p class="kicker">Recruiting calendar</p><h3>Dates from the banks' own pages.</h3><p style="color:var(--ink-2)">Application dates only from the banks' own careers pages, each linked and dated. Re-checked every week.</p><a class="link" href="/calendar/">See the calendar</a></div></div></div></section>
-{cta_band('dcf', 6)}"""
-    page("/", None, body, "Guides, question banks and models for investment banking interviews. Free DCF guide, question of the day and a 30-day Superday plan.")
+    # home (W2): site/home.py builds the hero scene and sections [01] to [06]
+    import home
+    page("/", None, home.body(sys.modules[__name__]),
+         "Guides, question banks and models for investment banking interviews. Free DCF guide, question of the day and a 30-day Superday plan.")
 
     # library + free guides
     page("/library/", "Library", f"""<section><div class="wrap"><h1 data-split>The library<span class="dot">.</span></h1><p class="lead">Starters are free for an email. Question banks, models, templates and courses are paid and coming soon.</p>

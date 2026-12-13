@@ -209,6 +209,96 @@
     setP();
   }
 
+  /* ---------- home: the deal room (an illustrative DCF answer assembles itself; final state is in the HTML) ---------- */
+  var scene = $("[data-scene]");
+  if (scene) (function () {
+    var cols = $$(".wf__c", scene), steps = $$(".deal__steps li", scene), typeEl = $(".deal__type span", scene),
+      q = $(".deal__type", scene).getAttribute("data-type"), px = $(".deal__px", scene), rep = $(".deal__replay", scene),
+      S = parseFloat(scene.getAttribute("data-scale")), timers = [], frames = [];
+    var Y = cols.slice(0, 5), TV = cols[5], EV = cols[6], DEBT = cols[7], EQ = cols[8];
+    function num(c, k) { return parseFloat(c.getAttribute("data-" + k)); }
+    function pct(v) { return (v / S * 100).toFixed(2); }
+    function set(c, base, h, delay) {
+      var b = $(".bar", c); b.style.setProperty("--d", (delay || 0) + "ms"); b.style.setProperty("--b", pct(base)); b.style.setProperty("--h", pct(h));
+    }
+    function lab(c, v) { $(".v", c).textContent = (c.hasAttribute("data-minus") ? "-" : "") + Math.round(v).toLocaleString("en-US"); }
+    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function tween(from, to, dur, delay, draw) {
+      at(delay || 0, function () {
+        var t0 = null;
+        function f(t) { if (t0 === null) t0 = t; var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3); draw(from + (to - from) * e); if (p < 1) frames.push(w.requestAnimationFrame(f)); }
+        frames.push(w.requestAnimationFrame(f));
+      });
+    }
+    function grow(c, from, to, dur, delay) { at(delay || 0, function () { $(".v", c).style.opacity = 1; }); tween(from, to, dur, delay, function (v) { lab(c, v); }); }
+    function step(n) { steps.forEach(function (li, i) { li.classList.toggle("is-on", i === n - 1); li.classList.toggle("is-done", i < n - 1); }); }
+    function reset() {
+      timers.forEach(clearTimeout); frames.forEach(w.cancelAnimationFrame); timers = []; frames = [];
+      scene.classList.add("is-pre"); scene.classList.remove("ph-ghost");
+      cols.forEach(function (c) { set(c, 0, 0, 0); $(".v", c).textContent = ""; $(".v", c).style.opacity = 0; });
+      set(DEBT, num(EV, "val"), 0, 0);
+      step(0); typeEl.textContent = ""; px.textContent = "$0.00"; rep.hidden = true;
+    }
+    function play() {
+      reset();
+      var t = 350, i;
+      for (i = 0; i < q.length; i++) (function (k) { at(t + k * 46, function () { typeEl.textContent = q.slice(0, k + 1); }); })(i);
+      t += q.length * 46 + 550;
+      at(t, function () { step(1); Y.forEach(function (c, k) { set(c, 0, num(c, "raw"), k * 90); grow(c, 0, num(c, "raw"), 1100, k * 90); }); });
+      t += 2300;
+      at(t, function () { step(2); set(TV, 0, num(TV, "raw"), 0); grow(TV, 0, num(TV, "raw"), 1200, 0); });
+      t += 2400;
+      at(t, function () {
+        step(3); scene.classList.add("ph-ghost");
+        Y.concat([TV]).forEach(function (c, k) { set(c, 0, num(c, "val"), k * 70); tween(num(c, "raw"), num(c, "val"), 1100, k * 70, function (v) { lab(c, v); }); });
+      });
+      t += 2800;
+      at(t, function () {
+        step(4); scene.classList.remove("ph-ghost");
+        Y.concat([TV]).forEach(function (c, k) { set(c, num(c, "base"), num(c, "val"), k * 80); });
+        set(EV, 0, num(EV, "val"), 700); grow(EV, 0, num(EV, "val"), 1200, 700);
+      });
+      t += 3000;
+      at(t, function () {
+        step(5); set(DEBT, num(DEBT, "base"), num(DEBT, "val"), 0); grow(DEBT, 0, num(DEBT, "val"), 900, 0);
+        set(EQ, 0, num(EQ, "val"), 500); grow(EQ, 0, num(EQ, "val"), 1100, 500);
+      });
+      at(t + 900, function () { scene.classList.remove("is-pre"); });
+      tween(0, parseFloat(px.getAttribute("data-to")), 1300, t + 900, function (v) { px.textContent = "$" + v.toFixed(2); });
+      at(t + 2600, function () { rep.hidden = false; });
+    }
+    if (RM || !IO) { step(5); return; }
+    reset();
+    var so2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { so2.disconnect(); play(); } }, { threshold: 0.3 });
+    so2.observe($(".deal__body", scene));
+    rep.addEventListener("click", play);
+  })();
+
+  /* ---------- home: the 30-day plan teaser (hover, focus or first tap previews a day) ---------- */
+  var plan = $("[data-plan]"), pread = $(".pg__read");
+  if (plan && pread) (function () {
+    var tiles = $$(".pg__d", plan), cur = null, ptr = "mouse", tm;
+    function show(t) {
+      if (t === cur) return;
+      if (cur) cur.classList.remove("is-on");
+      cur = t; t.classList.add("is-on"); pread.classList.add("is-swap"); clearTimeout(tm);
+      tm = setTimeout(function () {
+        $('[data-pg="n"]', pread).textContent = "Day " + ("0" + t.getAttribute("data-day")).slice(-2);
+        $('[data-pg="t"]', pread).textContent = t.getAttribute("data-t");
+        $('[data-pg="l"]', pread).textContent = t.getAttribute("data-l");
+        $('[data-pg="k"]', pread).textContent = t.getAttribute("data-k");
+        pread.classList.remove("is-swap");
+      }, RM ? 0 : 200);
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) { ptr = e.pointerType; });
+      t.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(t); });
+      t.addEventListener("focus", function () { try { if (t.matches(":focus-visible")) show(t); } catch (x) { show(t); } });
+      t.addEventListener("click", function (e) { if (ptr !== "mouse" && t !== cur) { e.preventDefault(); show(t); } ptr = "mouse"; });
+    });
+    if (tiles[0]) { tiles[0].classList.add("is-on"); cur = tiles[0]; }
+  })();
+
   /* ---------- forms: a sending state, then the normal post to Kit ---------- */
   $$("form.sub").forEach(function (f) {
     f.addEventListener("submit", function () {
