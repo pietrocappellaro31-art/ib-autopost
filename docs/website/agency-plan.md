@@ -92,6 +92,7 @@ finishes it end to end, tests it, commits, updates the preview, ticks the item a
       targets checked, performance timings and page weights within budget, reduced-motion check, keyboard focus check.
 - [ ] W11 Second design pass ("make it sicker"): look at every screenshot like a creative director, list the ten
       weakest moments and fix them.
+- [ ] W12a Render content/articles/*.md (from the "Article writer" job) under /guides/articles/ with an index, and the recruiting calendar from docs/growth/recruiting-calendar.json when it exists.
 - [ ] W12 Go live: if the deploy secrets exist, confirm the live site serves the new pages; otherwise keep the preview
       current and remind Pietro of the one step.
 
