@@ -1,0 +1,17 @@
+How do you get LTM EBITDA? It's 1 line of arithmetic, and it changes the multiple you quote.
+
+LTM means last twelve months. Comps use it because a company's last annual number goes stale: by the time it files its third quarter, that year ended 9 months ago.
+
+The formula is last full year, plus this year to date, minus the same months last year.
+
+An invented company: FY 2025 EBITDA $80M, the first 9 months of 2026 $66M, the first 9 months of 2025 $60M. LTM is $80M + $66M - $60M = $86M, the 12 months from October 2025 to September 2026.
+
+With an enterprise value of $860M that's 10.0x LTM EBITDA. On the old year it would look like 10.8x.
+
+Do it for every company in the comp set, each from its own latest filing, with one-off items taken out. It's a standard comps question in an investment banking interview.
+
+Save it for your comps round.
+
+Send this to a friend who's building their first comp set.
+
+#investmentbanking #ibinterview #valuation #financeinterview

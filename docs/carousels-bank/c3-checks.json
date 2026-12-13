@@ -1,0 +1,101 @@
+{
+ "checks": {
+  "fy25": 80,
+  "ytd26": 66,
+  "ytd25": 60,
+  "ltm": 86,
+  "ltm_ev": 860,
+  "mult_fy": 10.75,
+  "mult_ltm": 10.0,
+  "ltm_months": 12,
+  "wrong_months": 21,
+  "offer": 25,
+  "shares": 40,
+  "debt": 400,
+  "cash": 100,
+  "t_ebitda": 100,
+  "undisturbed": 20,
+  "offer_eq": 1000,
+  "deal_ev": 1300,
+  "deal_mult": 13.0,
+  "wrong_eq_mult": 10.0,
+  "wrong_old_ev": 1100,
+  "wrong_old_mult": 11.0,
+  "premium": 0.25,
+  "b_ni": 200,
+  "b_sh": 100,
+  "b_px": 30,
+  "t_ni": 30,
+  "price": 600,
+  "tax": 0.25,
+  "b_eps": 2.0,
+  "new_sh": 20.0,
+  "pf_sh": 120.0,
+  "pf_ni": 230,
+  "pf_eps": 1.9167,
+  "dilution": -0.0417,
+  "need_ni": 240.0,
+  "syn_after": 10.0,
+  "syn_pre": 13.3333,
+  "pf_eps_syn": 2.0,
+  "syn_naive_after": 7.5,
+  "fcf1": 50,
+  "g": 0.02,
+  "w_buyer": 0.07,
+  "w_target": 0.1,
+  "v_buyer": 1000.0,
+  "v_target": 625.0,
+  "v_gap": 375.0,
+  "v_gap_pct": 0.6
+ },
+ "decks": {
+  "c3-ltm-ebitda": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 92
+  },
+  "c3-deal-multiple": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 97
+  },
+  "c3-breakeven-synergies": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 111
+  },
+  "c3-whose-wacc": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 94
+  }
+ }
+}

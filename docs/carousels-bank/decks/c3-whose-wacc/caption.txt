@@ -1,0 +1,20 @@
+A safe buyer with a 7% WACC values a riskier target. Whose WACC goes in the DCF? The target's.
+
+Why? A discount rate prices the risk of the cash flows you're discounting, and in an acquisition those cash flows belong to the target, which doesn't get any safer just because a bigger, steadier company is the one writing the cheque.
+
+An invented example. The target makes $50M of free cash flow next year, growing 2% a year forever. Its own WACC is 10%.
+
+At 10%: $50M / (10% - 2%) = $625M.
+At the buyer's 7%: $1,000M.
+
+That's $375M of value from a borrowed rate. It's also how buyers overpay.
+
+So build the target's WACC from its peers' betas and the debt it will carry. The buyer's own WACC still matters. It's the hurdle the deal has to clear.
+
+A classic WACC follow-up in an investment banking interview.
+
+Save it for your WACC round.
+
+Send this to a friend who's prepping DCF questions.
+
+#investmentbanking #ibinterview #wacc #valuation
