@@ -1,7 +1,8 @@
 """Chapter 3: Valuation: comps, precedents, DCF and WACC (88 questions on the site).
-Batch 4 (13 Dec 2026): 3.1 to 3.50. Batch 5 adds 3.51 to 3.88 (more DCF, WACC and its inputs; 3.70 fixed by the sample).
+Batch 4 (13 Dec 2026): 3.1 to 3.50. Batch 5 (13 Dec 2026): 3.51 to 3.88 (DCF judgement, WACC and its inputs,
+putting the valuation together; 3.70 keeps the free sample wording).
 Every number is asserted in checks/check_ch03.py. Conventions: 25% tax rate unless a question says otherwise.
-3.32 and 3.46 are printed in the free sample and keep the sample's wording.
+3.32, 3.46 and 3.70 are printed in the free sample and keep the sample's wording.
 Powers are written with ^ (1.08^5); the builder sets them as superscripts.
 Fields: id, lvl, part, q, a, walk (unused here), fu (follow-up), trap, note (region or assumption note)."""
 
@@ -17,6 +18,9 @@ C = "Precedent transactions"
 D = "Unlevered free cash flow"
 E = "The DCF, step by step"
 F = "Terminal value"
+G = "What moves a DCF"
+H = "WACC and its inputs"
+I = "Putting the valuation together"
 
 Q = [
     # ---------------- Part A: the methods ----------------
@@ -520,4 +524,383 @@ Q = [
            "$817. That is about 8.2 times the final-year cash flow, against 10.0 times with zero growth.",
          fu="What else would you consider for a declining business? Whether it is worth more wound down than run "
             "for ever. Compare the DCF with a liquidation value. See 3.6."),
+    # ---------------- Part G: what moves a DCF ----------------
+    dict(id="3.51", lvl="INTERMEDIATE", part=G,
+         q="EBIT is $200 a year. The tax rate rises from 25% to 30%. What happens to unlevered free cash flow and to "
+           "the DCF value?",
+         a="Unlevered free cash flow starts from EBIT after tax, so it falls by the extra tax: $200 × 75% = $150 "
+           "before, $200 × 70% = $140 after, $10 less every year. Depreciation, capex and working capital do not "
+           "change. If the $10 is lost every year for ever with no growth, at an 8% discount rate that is $10 / 8% = "
+           "$125 of value. A higher tax rate also makes the interest tax shield worth more, so the after-tax cost of "
+           "debt and WACC fall slightly, which usually offsets only a small part of the loss.",
+         trap="Saying the tax rate only matters for net income. Unlevered free cash flow is after tax; only the tax "
+              "effect of interest is left out of it."),
+    dict(id="3.52", lvl="BASIC", part=G,
+         q="Depreciation rises by $10, with no change to capex or anything else. What happens to unlevered free "
+           "cash flow? Use a 25% tax rate.",
+         a="It rises by $2.50. EBIT falls by $10, so tax falls by $10 × 25% = $2.50 and EBIT after tax falls by "
+           "$7.50. Depreciation is then added back in full, +$10. Net: −$7.50 + $10 = +$2.50, the tax saving. "
+           "The DCF value rises by the present value of those tax savings.",
+         fu="So should a company always depreciate faster? For tax, faster depreciation brings the saving forward, "
+            "which is worth something. The total deduction over the asset's life is the same, so the gain is "
+            "timing, not extra deductions. Book depreciation in the accounts can differ from tax depreciation; "
+            "the cash effect comes from the tax figure.",
+         trap="Saying unlevered free cash flow rises by $10, or that nothing happens because depreciation is "
+              "non-cash. The add-back cancels the expense; the tax saving is real cash."),
+    dict(id="3.53", lvl="INTERMEDIATE", part=G,
+         q="Revenue is $1,000 and receivables are 20% of revenue. The company starts collecting faster and "
+           "receivables fall to 15% of revenue. Next year revenue grows to $1,100. What does this do to free cash "
+           "flow?",
+         a="Two effects. In the year it happens, receivables fall from $200 to $150, which releases $50 of cash: a "
+           "one-off boost to free cash flow. After that, growth needs less working capital. When revenue grows by "
+           "$100, receivables now rise by 15% × $100 = $15 instead of 20% × $100 = $20, so free cash flow is $5 "
+           "higher next year, and the gap grows with revenue. Both raise the DCF value.",
+         trap="Treating the $50 release as recurring. Cash comes out of working capital once; only the lower "
+              "investment needed for growth repeats."),
+    dict(id="3.54", lvl="INTERMEDIATE", part=G,
+         q="You add $20 of capex to every year of a five-year DCF, including the final year, with nothing else "
+           "changing. WACC is 8% and terminal growth is 2%. How much value do you lose?",
+         a="Two pieces. The five projected years lose $20 a year, worth about $80 today ($20 × the five-year "
+           "annuity factor at 8%, 3.993). The final-year free cash flow also falls by $20, and the terminal value "
+           "with it: $20 × 1.02 / (8% − 2%) = $340 at the end of year 5, or $340 / 1.08^5 = about $231 today. "
+           "Total: about $311, and three quarters of it comes through the terminal value.",
+         fu="Is extra capex always bad for value? No. Capex that funds growth with a return above WACC adds value "
+            "(see 3.57). Model the revenue and margin it buys, not just the cost.",
+         trap="Changing only the projected years and forgetting that the final year's capex feeds the terminal "
+              "value."),
+    dict(id="3.55", lvl="INTERMEDIATE", part=G,
+         q="Your cash flows are projected in today's prices, with no inflation. Your WACC is 8% in nominal terms and "
+           "inflation is 2%. What rate should you use?",
+         a="A real rate, because real cash flows must be discounted at a real rate. (1 + nominal) = (1 + real) × "
+           "(1 + inflation), so real = 1.08 / 1.02 − 1 = about 5.9%. Discounting real cash flows at a nominal 8% "
+           "would understate the value. Most DCFs avoid the problem by projecting nominal cash flows, with prices "
+           "and costs rising, and using a nominal WACC.",
+         trap="Mixing the two: nominal growth in the cash flows and a real discount rate overstates value; real "
+              "cash flows and a nominal rate understate it. 8% − 2% = 6% is only an approximation."),
+    dict(id="3.56", lvl="ADVANCED", part=G,
+         q="What is a reverse DCF? A company's enterprise value at today's share price is $2,000, next year's free "
+           "cash flow is $100 and WACC is 9%. What growth is the market pricing in?",
+         a="A reverse DCF starts from the market price and solves for the assumption that justifies it, instead of "
+           "starting from assumptions and solving for value. Here, with a growing perpetuity: $2,000 = $100 / (9% − "
+           "g), so 9% − g = $100 / $2,000 = 5% and g = 4%. Check: $100 / (9% − 4%) = $2,000. Growth of 4% for "
+           "ever is above the 2% to 3% range in 3.45, so either the market expects years of faster growth before "
+           "a slowdown, or it applies a lower discount rate than yours.",
+         fu="Why do investors like it? It turns a vague debate about value into one question: is that growth rate "
+            "believable?"),
+    dict(id="3.57", lvl="ADVANCED", part=G,
+         q="Next year's after-tax operating profit (NOPAT) is $100, WACC is 8% and the company grows 3% a year for "
+           "ever. What is it worth if it earns a 15% return on new investment? And at 8%, or with no growth?",
+         a="Growth has to be paid for. To grow at g with a return on new capital of ROIC, a company reinvests g / "
+           "ROIC of its NOPAT, and free cash flow is the rest. At 15%: it reinvests 3% / 15% = 20%, free cash flow "
+           "is $80 and value is $80 / (8% − 3%) = $1,600. At 8%: it reinvests 37.5%, free cash flow is $62.50 and "
+           "value is $62.50 / 5% = $1,250. With no growth: no reinvestment, $100 / 8% = $1,250. Growth at a return "
+           "equal to WACC adds nothing; only growth above WACC creates value.",
+         fu="And at a 6% return? It reinvests 50%, free cash flow is $50, value $1,000. Growth below WACC destroys "
+            "value.",
+         trap="Raising the growth rate in a model without raising the investment needed to deliver it."),
+    dict(id="3.58", lvl="ADVANCED", part=G,
+         q="A company has $100 of tax losses carried forward (NOLs) and expects to use them evenly over the next "
+           "two years. The tax rate is 25%. How do you value them, at a 10% discount rate?",
+         a="Value them as the tax they save, kept separate from the operating DCF so the assumption is visible. "
+           "$100 × 25% = $25 of tax saved, $12.50 a year. Present value: $12.50 / 1.1 = $11.36 plus $12.50 / 1.1^2 "
+           "= $10.33, about $21.69 in total. Add it to enterprise value. The rate should reflect how sure you are "
+           "that the losses will be used; the cost of equity or higher is a common choice.",
+         note="US: losses arising after 2017 carry forward without limit but can offset at most 80% of taxable "
+              "income, and after a change of ownership Section 382 caps how much can be used each year, which "
+              "matters in M&A. UK: carried-forward losses can be set against the first £5 million of profits a year in "
+              "full, but against only 50% of profits above that.",
+         trap="Valuing the losses at their face amount, $100, or at the full $25 of tax without discounting."),
+    dict(id="3.59", lvl="INTERMEDIATE", part=G,
+         q="How does a DCF change for a private company?",
+         a="The mechanics are the same; the inputs are harder to find. There is no share price, so there is no "
+           "beta of its own: borrow the betas of listed peers, unlever them and relever at a capital structure "
+           "that suits the company (see 3.71 and 3.72). Normalise the accounts: owners' salaries, one-off costs "
+           "and related-party deals often need adjusting before the cash flows are a fair base. Many practitioners "
+           "also apply a discount for lack of marketability, because a private stake is harder to sell, or add a "
+           "premium for size or company-specific risk. State any such adjustment openly and do not count the same "
+           "risk twice.",
+         fu="Where does the risk adjustment belong: the cash flows or the rate? Either, but not both. See 3.76."),
+    dict(id="3.60", lvl="INTERMEDIATE", part=G,
+         q="Should interest income on the company's cash be included in unlevered free cash flow?",
+         a="No. Unlevered free cash flow measures the cash the operations produce. Interest earned on cash comes "
+           "from a non-operating asset, and the cash itself is added in the bridge from enterprise value to "
+           "equity value. Counting both the interest and the cash would count the same asset twice. The same "
+           "logic applies to income from equity investments: leave it out of the cash flows and add the value of "
+           "the investment in the bridge, as in Chapter 2.",
+         trap="Starting from net income or pre-tax profit without stripping out interest income and income from "
+              "associates."),
+    dict(id="3.61", lvl="ADVANCED", part=G,
+         q="In the final year of a model, capex equals depreciation and working capital does not change, so free "
+           "cash flow equals NOPAT of $120. You use 3% growth and a 9% WACC. New investment earns 12%. What is "
+           "wrong, and by how much?",
+         a="The model grows for ever without investing. To grow 3% at a 12% return, the company must reinvest 3% / "
+           "12% = 25% of NOPAT, as in 3.57. The model's terminal value is $120 × 1.03 / (9% − 3%) = $2,060. With "
+           "reinvestment, next year's free cash flow is $120 × 1.03 × 75% = $92.70 and the terminal value is "
+           "$92.70 / 6% = $1,545. The model overstates it by $515, a third.",
+         fu="So what should final-year capex look like? Above depreciation for a growing company, by enough to "
+            "fund the growth, and working capital should rise with revenue.",
+         trap="Setting capex equal to depreciation in the final year and calling it the steady state while "
+              "assuming positive growth."),
+
+    # ---------------- Part H: WACC and its inputs ----------------
+    dict(id="3.62", lvl="BASIC", part=H,
+         q="What is WACC, and what does it represent?",
+         a="The weighted average cost of capital: the return the company's lenders and shareholders require, "
+           "together, weighted by how much of each the company uses. WACC = cost of equity × E / (D + E) + cost of "
+           "debt × (1 − tax rate) × D / (D + E), with preferred stock added as a third term if the company has "
+           "any. It is an opportunity cost: the return investors could expect elsewhere for the same risk. It is "
+           "the rate at which unlevered free cash flow is discounted, because that cash flow belongs to both "
+           "groups (see 3.33).",
+         fu="Is it the company's actual borrowing cost? No. It blends a market-based cost of equity with the "
+            "after-tax cost of debt."),
+    dict(id="3.63", lvl="BASIC", part=H,
+         q="Why is the cost of equity higher than the cost of debt?",
+         a="Shareholders are paid last. Lenders have a contractual interest rate and a prior claim on the assets "
+           "if things go wrong; shareholders get whatever is left, which may be nothing, so they demand a higher "
+           "return. Interest is also tax-deductible in most countries, which lowers the after-tax cost of debt "
+           "further.",
+         fu="So why not fund everything with cheap debt? Each extra unit of debt makes the equity riskier and "
+            "eventually the debt too, so the cheaper source raises the cost of both. See 3.74."),
+    dict(id="3.64", lvl="BASIC", part=H,
+         q="How do you calculate the cost of equity? The risk-free rate is 4%, beta is 1.2 and the equity risk "
+           "premium is 5%.",
+         a="With the capital asset pricing model (CAPM): cost of equity = risk-free rate + beta × equity risk "
+           "premium. Here: 4% + 1.2 × 5% = 4% + 6% = 10%. The risk-free rate pays for time, the equity risk "
+           "premium for owning shares rather than government bonds, and beta scales that premium to this "
+           "company's market risk.",
+         fu="Are there alternatives to CAPM? Yes, such as multi-factor models or a dividend-based estimate (see "
+            "3.84 run in reverse), but CAPM is what interviewers expect."),
+    dict(id="3.65", lvl="INTERMEDIATE", part=H,
+         q="What is beta, and where does it come from?",
+         a="Beta measures how much a stock tends to move with the overall market: 1.0 moves with it, above 1.0 "
+           "swings more, below 1.0 less. It only captures market risk, the kind investors cannot diversify away; "
+           "risk specific to one company is ignored because a diversified investor does not need to be paid for "
+           "it. It is estimated by regressing the stock's returns against an index, commonly over two to five "
+           "years, and data providers publish it. A beta measured this way is levered: it reflects the company's "
+           "current debt.",
+         fu="What is an adjusted beta? Raw betas tend to drift towards 1.0 over time, so some providers report "
+            "two thirds of the raw beta plus one third of 1.0. A raw beta of 1.5 becomes about 1.33.",
+         trap="Using a single noisy regression beta for one company. Most valuations use the median of peers' "
+              "unlevered betas instead. See 3.73."),
+    dict(id="3.66", lvl="INTERMEDIATE", part=H,
+         q="Which risk-free rate do you use?",
+         a="The yield on a long-dated government bond in the same currency as the cash flows, most often the "
+           "10-year: US Treasuries for dollars, gilts for sterling, German Bunds for euros. Long-dated, because "
+           "the cash flows run for decades; the same currency, because the rate must carry the same expected "
+           "inflation as the cash flows. Some practitioners use a longer bond or a normalised rate when current "
+           "yields look unusually low or high.",
+         trap="Using a short-term rate, or the US rate for cash flows in another currency."),
+    dict(id="3.67", lvl="INTERMEDIATE", part=H,
+         q="What is the equity risk premium, and how is it estimated?",
+         a="The extra return investors expect for holding the stock market rather than risk-free government bonds. "
+           "It cannot be observed directly, so it is estimated. Historical estimates average past excess returns "
+           "of shares over bonds, and the answer depends on the period and averaging method chosen. Implied "
+           "estimates work backwards from today's index level and expected cash flows to the return the market "
+           "is pricing in, the same idea as a reverse DCF (see 3.56). Banks and valuation firms each publish a "
+           "house figure; use the one your team uses and say so.",
+         fu="Why does it matter so much? It is multiplied by beta, so a small change in the premium moves the cost "
+            "of equity, and the value, a lot."),
+    dict(id="3.68", lvl="BASIC", part=H,
+         q="How do you estimate the cost of debt? A company's bonds yield 6% to maturity. The tax rate is 25%.",
+         a="Use the rate the company would pay to borrow today, not the coupon on old debt. For traded bonds that "
+           "is the yield to maturity; otherwise use the yield on bonds of companies with the same credit rating, "
+           "or the rate on recent loans. Then take off the tax shield: 6% × (1 − 25%) = 4.5% after tax.",
+         fu="A bond with a 3% coupon trades well below par. Which rate do you use? The yield, which is above 3%. "
+            "The coupon reflects market conditions when the bond was issued.",
+         trap="Using the coupon, or forgetting to tax-affect the rate. Do not tax-affect it if the company has no "
+              "taxable profit to shield."),
+    dict(id="3.69", lvl="INTERMEDIATE", part=H,
+         q="Do you weight WACC by book values or market values? A company's book equity is $300, its market "
+           "capitalisation $900 and its debt $300.",
+         a="Market values, because WACC is the return investors require on what their stakes are worth today, "
+           "not on what was paid in years ago. Here the book weights would be 50% equity and 50% debt; the market "
+           "weights are $900 / $1,200 = 75% equity and $300 / $1,200 = 25% debt. Using book values would load the "
+           "cheaper debt too heavily and understate WACC. For debt, book value is often an acceptable proxy unless "
+           "the bonds trade far from par.",
+         fu="Current weights or target weights? See 3.75."),
+    dict(id="3.70", lvl="INTERMEDIATE", part=H,
+         q="A company has $600 of equity, $400 of debt, a cost of equity of 10%, a pre-tax cost of debt of 6% and a "
+           "25% tax rate. What is WACC?",
+         a="0.6 × 10% + 0.4 × 6% × 0.75 = 6.0% + 1.8% = 7.8%. Variant: equity $700, debt $300, cost of equity 11%, "
+           "pre-tax cost of debt 5%: 0.7 × 11% + 0.3 × 5% × 0.75 = 7.70% + 1.125% = 8.825%.",
+         trap="Forgetting to tax-affect the cost of debt, or weighting by book values rather than market values, "
+              "are the two classic slips."),
+    dict(id="3.71", lvl="ADVANCED", part=H,
+         q="What is the difference between a levered and an unlevered beta? A peer's levered beta is 1.2, its "
+           "debt-to-equity ratio is 50% and its tax rate is 25%. What is its unlevered beta?",
+         a="A levered (equity) beta reflects both the business risk and the extra risk debt puts on shareholders. "
+           "An unlevered (asset) beta strips out the debt and shows business risk alone. With the common formula "
+           "that assumes debt carries no market risk: unlevered beta = levered beta / (1 + (1 − tax rate) × D/E) "
+           "= 1.2 / (1 + 0.75 × 0.5) = 1.2 / 1.375 = about 0.873.",
+         fu="Why does debt raise the equity beta? Interest comes first, so the shareholders' slice of the cash flow "
+            "swings more when the business swings.",
+         trap="Unlevering a peer's beta with your own company's debt-to-equity ratio instead of the peer's, or "
+              "using book equity in the ratio instead of market value."),
+    dict(id="3.72", lvl="ADVANCED", part=H,
+         q="Take the unlevered beta of 0.873 from 3.71. Your company's target debt-to-equity ratio is 30% and its "
+           "tax rate is 25%. The risk-free rate is 4% and the equity risk premium is 5%. What is its cost of "
+           "equity?",
+         a="Relever at the company's own structure: levered beta = 0.873 × (1 + 0.75 × 0.3) = 0.873 × 1.225 = about "
+           "1.069. Cost of equity = 4% + 1.069 × 5% = about 9.35%. The peer had more debt, so the company's equity "
+           "is less risky than the peer's and its beta is lower.",
+         fu="Would you use one peer? No. Unlever the betas of the whole peer group, take the median, and relever "
+            "once. See 3.73."),
+    dict(id="3.73", lvl="INTERMEDIATE", part=H,
+         q="Why do you unlever and relever peers' betas instead of using the company's own beta?",
+         a="Three reasons. A single company's regression beta is noisy: change the period or the index and it "
+           "moves. The company may have no usable beta at all: private, recently listed or thinly traded. And "
+           "peers carry different amounts of debt, so their levered betas mix business risk with financial risk. "
+           "Unlevering puts every peer on the same all-equity footing, the median gives a steadier estimate of "
+           "business risk, and relevering at the company's own target structure adds back its financial risk.",
+         trap="Taking the average of peers' levered betas, which mixes different capital structures."),
+    dict(id="3.74", lvl="ADVANCED", part=H,
+         q="What happens to WACC as a company adds debt? Start all equity: the risk-free rate is 4%, the unlevered "
+           "beta 1.0 and the equity risk premium 5%. Then move to a debt-to-equity ratio of 50%, borrowing at 5% "
+           "before tax with a 25% tax rate.",
+         a="All equity, WACC is the cost of equity: 4% + 1.0 × 5% = 9.0%. At 50% debt-to-equity, debt is a third "
+           "of capital and equity two thirds. The levered beta is 1.0 × (1 + 0.75 × 0.5) = 1.375, so the cost of "
+           "equity rises to 4% + 1.375 × 5% = 10.875%. WACC = 2/3 × 10.875% + 1/3 × 5% × 75% = 7.25% + 1.25% = "
+           "8.5%. WACC falls, because cheap after-tax debt replaces equity faster than the equity's cost rises. "
+           "The fall does not go on for ever: with more debt the cost of debt itself rises and the risk of "
+           "financial distress grows, so WACC flattens and then turns up. The lowest point is the optimal "
+           "capital structure in theory.",
+         fu="And with no taxes? In Modigliani and Miller's theory the cheaper debt is then exactly offset by the "
+            "riskier equity, and WACC does not change with leverage at all. The tax shield is what lets debt lower "
+            "WACC."),
+    dict(id="3.75", lvl="INTERMEDIATE", part=H,
+         q="Should WACC use the company's current capital structure or a target one?",
+         a="Usually a target: the mix the company is expected to hold over the long run, often based on peers' "
+           "median or management's stated policy. A DCF discounts cash flows for decades, so the rate should "
+           "reflect the structure over that time, not a snapshot that may be temporarily high or low. Use the same "
+           "target to relever beta (see 3.72) and to weight the costs, so the two match.",
+         fu="When does the structure change too much for one WACC? In an LBO, where debt is paid down quickly. "
+            "That is when adjusted present value (see 3.42) or a year-by-year rate is used."),
+    dict(id="3.76", lvl="ADVANCED", part=H,
+         q="Would you add a size premium or a company-specific risk premium to the cost of equity?",
+         a="Some practitioners add a premium for small companies, citing evidence that small stocks have earned "
+           "more than CAPM predicts, and some add a company-specific premium for risks such as reliance on one "
+           "customer. Both are judgement calls and both are debated: CAPM says only market risk should be paid "
+           "for, and the size evidence varies by period. If you use one, keep it modest, explain it, and make "
+           "sure the same risk is not also in the cash flows. A risk that hits the cash flows, such as losing a "
+           "big customer, is usually better shown there, in a lower case or a probability-weighted forecast, "
+           "than hidden in the rate.",
+         trap="Cutting the cash flow forecast for a risk and then adding a premium for the same risk."),
+    dict(id="3.77", lvl="INTERMEDIATE", part=H,
+         q="How would you estimate WACC for a private company?",
+         a="Build each input from the market instead of the company's own data. Beta: unlever listed peers' "
+           "betas, take the median and relever at a target structure (3.71 to 3.73). Weights: a target structure "
+           "from peers or what lenders would provide, since there is no market value of equity. Cost of debt: the "
+           "rate the company actually borrows at, or the yield for its likely credit rating. Then decide whether "
+           "a size or illiquidity adjustment is warranted (see 3.59 and 3.76).",
+         trap="Using book values of equity for the weights because no market value exists."),
+    dict(id="3.78", lvl="ADVANCED", part=H,
+         q="Your WACC in US dollars is 8%. The cash flows are in Brazilian reais. Expected inflation is 2% in the "
+           "US and 5% in Brazil. What discount rate do you use?",
+         a="Keep currency and rate consistent: either convert the cash flows to dollars at forecast exchange rates "
+           "and use 8%, or keep them in reais and use a rate in reais. To convert the rate, adjust for the "
+           "inflation difference: (1 + 8%) × (1 + 5%) / (1 + 2%) − 1 = about 11.2%. The shortcut 8% + 3% = 11% is "
+           "close but understates it slightly. Done consistently, both routes give the same value.",
+         fu="Where does country risk go? Many practitioners add a country risk premium to the cost of equity for "
+            "emerging markets, often based on the spread on the government's dollar bonds. Again, do not also "
+            "cut the cash flows for the same risk.",
+         trap="Discounting cash flows in reais at a dollar WACC. The higher Brazilian inflation is in the cash "
+              "flows but not in the rate, which overstates value."),
+    dict(id="3.79", lvl="INTERMEDIATE", part=H,
+         q="How does preferred stock enter WACC? Equity is $500 at a cost of 11%, preferred stock $100 with an 8% "
+           "dividend, and debt $400 at 6% before tax. The tax rate is 25%.",
+         a="As a third source of capital with its own weight and cost. Preferred dividends are paid from after-tax "
+           "profit, so there is no tax shield. Weights: 50%, 10% and 40% of $1,000. WACC = 50% × 11% + 10% × 8% + "
+           "40% × 6% × 75% = 5.5% + 0.8% + 1.8% = 8.1%.",
+         trap="Tax-affecting the preferred dividend as if it were interest."),
+    dict(id="3.80", lvl="ADVANCED", part=H,
+         q="A company has two divisions with very different risks. Do you use one WACC?",
+         a="Not if the gap is large. A single company-wide WACC overstates the value of the riskier division and "
+           "understates the safer one, and over time it steers investment towards the riskier one. Value each "
+           "division with a WACC built from its own peers (unlevered betas, target structure), which suits a "
+           "sum-of-the-parts (see 3.7). The company's overall WACC should then be roughly the value-weighted "
+           "blend of the divisions' rates.",
+         fu="Is the same true of a single project? Yes. The discount rate belongs to the risk of the cash flows, "
+            "not to the company that owns them."),
+
+    # ---------------- Part I: putting the valuation together ----------------
+    dict(id="3.81", lvl="INTERMEDIATE", part=I,
+         q="Your DCF, trading comps and precedents give three different ranges. How do you bring them together?",
+         a="First explain the differences, then weigh them. Precedents above comps is expected: control premiums "
+           "and synergies (3.2). A DCF far from both points to an assumption to test: growth, margins, WACC or the "
+           "terminal value (3.39). Then weigh by situation: in a sale, precedents and what a buyer can pay "
+           "(including an LBO) count most; for a listed company's standalone value, comps and the DCF. Show the "
+           "ranges side by side on a football field (3.4) and settle on the range where most methods overlap, "
+           "with the reasons.",
+         trap="Averaging the three midpoints. It hides why they differ, which is what the interviewer wants to "
+              "hear."),
+    dict(id="3.82", lvl="INTERMEDIATE", part=I,
+         q="How would you value a company with negative EBITDA?",
+         a="EBITDA and earnings multiples mean nothing when they are negative, so move up the income statement or "
+           "out in time. Revenue multiples (EV / revenue, often on next year's figures) against peers at a similar "
+           "growth rate and gross margin. Operating metrics where they drive value, such as subscribers or users, "
+           "used with care. A DCF long enough for the company to reach a steady margin, with the terminal value "
+           "carrying most of the value and tested hard. And precedents, if similar companies have been bought.",
+         fu="What is the weakness of a revenue multiple? It ignores profitability. Two companies with the same "
+            "revenue can be worth very different amounts if one will never reach a decent margin."),
+    dict(id="3.83", lvl="ADVANCED", part=I,
+         q="How do you value a bank with a price-to-book multiple? A bank earns a 12% return on equity, its cost of "
+           "equity is 10% and it grows 3% a year. Book value per share is $40.",
+         a="For banks, equity is the right base, because debt and deposits are part of the business (see 3.5). "
+           "The justified price-to-book multiple ties the multiple to returns: P/B = (ROE − g) / (cost of equity "
+           "− g) = (12% − 3%) / (10% − 3%) = 9% / 7% = about 1.29x. Value per share = 1.29x × $40 = about $51.43 "
+           "(using the unrounded multiple). A bank earning exactly its cost of equity is worth 1.0x book; one "
+           "earning less is worth less than book.",
+         fu="What do you look at when comparing banks' P/B multiples? Return on tangible equity against the cost "
+            "of equity. A higher multiple should come with higher returns."),
+    dict(id="3.84", lvl="INTERMEDIATE", part=I,
+         q="What is a dividend discount model? Next year's dividend is $2.00 per share, the cost of equity is 9% and "
+           "dividends grow 4% a year for ever.",
+         a="It values a share as the present value of its future dividends, discounted at the cost of equity, "
+           "which gives equity value directly. With constant growth it is the Gordon growth formula: $2.00 / (9% − "
+           "4%) = $40.00 per share. It suits companies that pay out most of what they earn on a stable policy, "
+           "such as banks, insurers and utilities. If earnings per share are $4.00, the price implies a P/E of "
+           "10.0x.",
+         fu="Why not use it for a company that pays no dividend? It would value the shares at zero. For those, "
+            "value the cash flows instead."),
+    dict(id="3.85", lvl="INTERMEDIATE", part=I,
+         q="How do you value a company for an IPO? Comps imply $25 per share and the bankers suggest a 10% "
+           "discount.",
+         a="Mostly with trading comps, since the company is about to join them, cross-checked with a DCF. The "
+           "comps-implied value is then usually discounted so new investors have room for gains and the shares "
+           "trade well after listing; how large a discount is a judgement on demand and market conditions. Here "
+           "the offer price would be about $25 × (1 − 10%) = $22.50 per share, often set as a range around it "
+           "for the bookbuild.",
+         fu="Who bears the cost of the discount? The existing shareholders who sell, and the company if it issues "
+            "new shares: they receive less per share than the market will pay once trading starts."),
+    dict(id="3.86", lvl="BASIC", part=I,
+         q="How would you value the coffee shop down the street?",
+         a="It is private and small, so start with what it earns for an owner. Normalise the profit: pay the owner "
+           "a market salary, strip out personal costs and one-offs. Apply a multiple from sales of similar small "
+           "businesses, which are usually far lower than listed companies' multiples, because the business is "
+           "small, depends on its owner and is hard to sell. Cross-check with a simple DCF at a high discount rate "
+           "and with the value of its assets (equipment, the lease, any stock) as a floor.",
+         fu="What single thing matters most? Whether the profit survives the owner leaving: the location, the "
+            "lease terms and the regular customers."),
+    dict(id="3.87", lvl="INTERMEDIATE", part=I,
+         q="Which methods would you lead with for: a listed company being sold, a company preparing an IPO, a "
+           "distressed retailer, a bank and an early-stage technology company?",
+         a="Listed company being sold: precedents and the premiums paid, an LBO analysis for what a financial "
+           "buyer can pay, with comps and a DCF alongside. IPO: trading comps, cross-checked with a DCF (3.85). "
+           "Distressed retailer: liquidation value and what each class of creditor recovers, plus a DCF of the "
+           "restructured business (3.6). Bank: price-to-book against return on equity and a dividend discount "
+           "model (3.83, 3.84). Early-stage technology company: revenue multiples against growth peers and a long "
+           "DCF tested hard (3.82).",
+         trap="Giving the same three methods for every case. The point of the question is the match."),
+    dict(id="3.88", lvl="ADVANCED", part=I,
+         q="What are the most common mistakes in a valuation, and how do you catch them?",
+         a="Mismatches: an enterprise value multiple on net income, or an equity value multiple on EBITDA "
+           "(Chapter 2); unlevered cash flow at the cost of equity (3.33); nominal cash flows at a real rate or "
+           "the wrong currency (3.55, 3.78). Double counting: cash in the cash flows and the bridge (3.60), the "
+           "tax shield in both cash flow and WACC (3.42), a risk in both the forecast and the rate (3.76). A "
+           "terminal value that grows without reinvesting (3.61) or implies an unrealistic multiple (3.47). The "
+           "wrong share count or a missed debt-like item in the bridge. Catch them by cross-checking: the implied "
+           "multiple against comps, the share of value in the terminal value, and a reverse DCF against today's "
+           "price.",
+         fu="Which one do interviewers test most? The mismatches: which multiple, which cash flow, which rate. "
+            "They show whether you understand the logic or memorised the steps."),
 ]

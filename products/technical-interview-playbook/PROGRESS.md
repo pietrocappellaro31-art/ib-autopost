@@ -32,16 +32,20 @@ Chapter 3 unlevered free cash flow (from 1.41); Chapter 4 deferred tax liability
 | 2 | 13 Dec 2026 01:21 | 1.51 to 1.97 (Chapter 1 complete) | 97 / 605 |
 | 3 | 13 Dec 2026 06:27 | 2.1 to 2.50 (Chapter 2 complete) | 147 / 605 |
 | 4 | 13 Dec 2026 08:07 | 3.1 to 3.50 (Chapter 3, first half) | 197 / 605 |
+| 5 | 13 Dec 2026 11:27 | 3.51 to 3.88 (Chapter 3 complete) | 235 / 605 |
 
-Next batch: Chapter 3, 3.51 to 3.88 (38 questions; finishes Chapter 3). Written so far: parts The valuation methods
-(3.1 to 3.9), Trading comparables (3.10 to 3.22), Precedent transactions (3.23 to 3.27), Unlevered free cash flow
-(3.28 to 3.31), The DCF, step by step (3.32 to 3.42), Terminal value (3.43 to 3.50). Fixed by the free sample in the
-next batch: 3.70 WACC (60/40, 10%, 6%, 25%: 7.8%; variant 70/30, 11%, 5%: 8.825%). Suggested parts for 3.51 to 3.88:
-WACC and its inputs (cost of equity and CAPM, beta levering and unlevering, risk-free rate and equity risk premium,
-cost of debt, target vs current weights; 3.70 sits here), more DCF judgement (changes to inputs and what they do to
-value, DCF for a private company, currency and country risk), and a closing part on putting the valuation together.
-Promised by batch 4: 3.33 says WACC and its inputs are covered later in this chapter; 3.42 mentions APV.
+Next batch: Chapter 4, 4.1 to 4.50 (Mergers and acquisitions, 69 on the site). Chapter 3 parts: The valuation
+methods (3.1 to 3.9), Trading comparables (3.10 to 3.22), Precedent transactions (3.23 to 3.27), Unlevered free cash
+flow (3.28 to 3.31), The DCF, step by step (3.32 to 3.42), Terminal value (3.43 to 3.50), What moves a DCF (3.51 to
+3.61), WACC and its inputs (3.62 to 3.80; 3.70 keeps the sample wording), Putting the valuation together (3.81 to 3.88).
+Fixed by the free sample in Chapter 4: 4.11 all-stock deal (buyer net income $100, 50 shares at $20, target net income
+$20, $300 in new stock: 15 new shares, pro forma EPS $1.846 vs $2.00, dilutive about 7.7%; the sample's reason text on
+10x vs 15x earnings yields) and its promised follow-up 4.15 breakeven synergies (after-tax synergies of $10 bring EPS
+back to $2.00, about $13.33 pre-tax at 25%). Also promised: Chapter 4 covers the deferred tax liability on asset
+write-ups and goodwill (from 1.35 and 1.48). Suggested parts: why companies buy, deal process and structures, accretion
+and dilution (4.11 sits here), synergies, purchase accounting (goodwill, write-ups, DTL), deal financing and
+consideration mix, tax structures (stock vs asset deals, 338(h)(10), UK notes).
 Powers are written 1.08^5 in the source; build.py sets them as superscripts (the brand fonts lack superscript digits).
-Page count: 53 pages for 197 questions (Chapter 3's first 50 took 13 pages). At that density the full book runs to
-about 165 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with
+Page count: 63 pages for 235 questions (Chapter 3's 88 took about 23 pages). At that density the full book runs to
+about 160 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with
 Pietro's yes.

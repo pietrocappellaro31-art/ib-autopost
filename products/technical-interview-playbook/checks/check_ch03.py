@@ -1,6 +1,6 @@
-"""Checks every number in Chapter 3 of the Technical Interview Playbook (valuation), batch 4: 3.1 to 3.50.
+"""Checks every number in Chapter 3 of the Technical Interview Playbook (valuation): 3.1 to 3.88 (batches 4 and 5).
 For each numeric answer: compute it here, assert the arithmetic, then assert the computed figures appear in the printed
-answer. Also asserts that 3.32 and 3.46 keep the free sample's wording. Run from the repo root:
+answer. Also asserts that 3.32, 3.46 and 3.70 keep the free sample's wording. Run from the repo root:
     python3 products/technical-interview-playbook/checks/check_ch03.py"""
 import pathlib
 import statistics
@@ -178,6 +178,170 @@ has(Q, "3.49", "15%", "2%")
 tv = 100 * (1 - .02) / (.10 + .02)
 assert f(tv, 0) == "817" and close(100 * .98, 98) and f(tv / 100, 1) == "8.2" and close(gordon(100, .10, 0) / 100, 10.0)
 has(Q, "3.50", "$100", "10%", "2%", "$98", "12%", "$817", "8.2", "10.0")
+
+# ======================= batch 5: 3.51 to 3.88 =======================
+# 3.70 free-sample wording held exactly
+if byid["3.70"]["q"] != ("A company has $600 of equity, $400 of debt, a cost of equity of 10%, a pre-tax cost of debt "
+                         "of 6% and a 25% tax rate. What is WACC?"):
+    _fail.append("3.70 question drifted from the free sample")
+if byid["3.70"]["a"] != ("0.6 × 10% + 0.4 × 6% × 0.75 = 6.0% + 1.8% = 7.8%. Variant: equity $700, debt $300, cost of "
+                         "equity 11%, pre-tax cost of debt 5%: 0.7 × 11% + 0.3 × 5% × 0.75 = 7.70% + 1.125% = 8.825%."):
+    _fail.append("3.70 answer drifted from the free sample")
+if byid["3.70"]["trap"] != ("Forgetting to tax-affect the cost of debt, or weighting by book values rather than market "
+                            "values, are the two classic slips."):
+    _fail.append("3.70 trap drifted from the free sample")
+
+
+def wacc(parts):
+    """parts: list of (value, cost, tax_affected)"""
+    tot = sum(v for v, _, _ in parts)
+    return sum(v / tot * c * ((1 - t) if ta else 1) for v, c, ta in parts)
+
+
+def unlever(bl, de, tax):
+    return bl / (1 + (1 - tax) * de)
+
+
+def relever(bu, de, tax):
+    return bu * (1 + (1 - tax) * de)
+
+
+# 3.51 tax rate up
+assert 200 * .75 == 150 and close(200 * .70, 140) and close(150 - 200 * .70, 10) and close(10 / .08, 125)
+has(Q, "3.51", "$200", "25%", "30%", "75%", "70%", "$150", "$140", "$10", "8%", "$125")
+
+# 3.52 depreciation up $10: +$2.50
+d_ebit = -10; d_tax = d_ebit * t; d_nopat = d_ebit - d_tax; d_ufcf = d_nopat + 10
+assert close(d_tax, -2.5) and close(d_nopat, -7.5) and close(d_ufcf, 2.5)
+has(Q, "3.52", "$10", "25%", "$2.50", "$7.50")
+
+# 3.53 receivables 20% -> 15% of revenue
+assert 1000 * .20 == 200 and 1000 * .15 == 150 and 200 - 150 == 50
+assert close(.15 * 100, 15) and close(.20 * 100, 20) and close(20 - 15, 5) and 1100 - 1000 == 100
+has(Q, "3.53", "$1,000", "20%", "15%", "$1,100", "$200", "$150", "$50", "$100", "$15", "$20", "$5")
+
+# 3.54 capex +$20 every year incl. the final year
+ann = (1 - 1.08 ** -5) / .08
+assert f(ann, 3) == "3.993" and f(20 * ann, 0) == "80"
+dtv = 20 * 1.02 / (.08 - .02)
+assert close(dtv, 340, 1e-9) and f(pv(dtv, .08, 5), 0) == "231"
+tot = 20 * ann + pv(dtv, .08, 5)
+assert f(tot, 0) == "311" and 0.72 < pv(dtv, .08, 5) / tot < 0.78          # "three quarters"
+has(Q, "3.54", "$20", "8%", "2%", "$80", "3.993", "$340", "$231", "$311")
+
+# 3.55 real rate
+assert f((1.08 / 1.02 - 1) * 100, 1) == "5.9" and close(.08 - .02, .06)
+has(Q, "3.55", "8%", "2%", "5.9%", "6%")
+
+# 3.56 reverse DCF
+g = .09 - 100 / 2000
+assert close(g, .04) and close(100 / 2000, .05) and close(gordon(100, .09, g), 2000, 1e-9)
+has(Q, "3.56", "$2,000", "$100", "9%", "5%", "4%", "2%", "3%")
+
+
+def value_driver(nopat, roic, wacc_, g):
+    reinv = g / roic if g else 0
+    fcf = nopat * (1 - reinv)
+    return reinv, fcf, fcf / (wacc_ - g)
+
+
+# 3.57 growth, ROIC and value
+r15, f15, v15 = value_driver(100, .15, .08, .03)
+r8, f8, v8 = value_driver(100, .08, .08, .03)
+_, _, v0 = value_driver(100, .08, .08, 0)
+r6, f6, v6 = value_driver(100, .06, .08, .03)
+assert close(r15, .20) and close(f15, 80) and close(v15, 1600, 1e-9)
+assert close(r8, .375) and close(f8, 62.5) and close(v8, 1250, 1e-9) and close(v0, 1250, 1e-9)
+assert close(r6, .50) and close(f6, 50) and close(v6, 1000, 1e-9)
+has(Q, "3.57", "$100", "8%", "3%", "15%", "20%", "$80", "$1,600", "37.5%", "$62.50", "5%", "$1,250", "6%", "50%",
+    "$50", "$1,000")
+
+# 3.58 NOLs
+sav = 100 * t / 2
+assert close(sav, 12.5) and f(pv(sav, .1, 1)) == "11.36" and f(pv(sav, .1, 2)) == "10.33"
+assert f(pv(sav, .1, 1) + pv(sav, .1, 2)) == "21.69" and 100 * t == 25
+has(Q, "3.58", "$100", "25%", "10%", "$25", "$12.50", "$11.36", "$10.33", "$21.69", "80%", "50%")
+
+# 3.61 terminal year without reinvestment
+reinv = .03 / .12
+model_tv = 120 * 1.03 / (.09 - .03)
+fcf_next = 120 * 1.03 * (1 - reinv)
+right_tv = fcf_next / (.09 - .03)
+assert close(reinv, .25) and close(model_tv, 2060, 1e-9) and close(fcf_next, 92.7, 1e-9) and close(right_tv, 1545, 1e-9)
+assert close(model_tv - right_tv, 515, 1e-9) and close((model_tv - right_tv) / right_tv, 1 / 3, 1e-9)
+has(Q, "3.61", "$120", "3%", "9%", "12%", "25%", "$2,060", "75%", "$92.70", "6%", "$1,545", "$515")
+
+# 3.64 CAPM
+assert close(.04 + 1.2 * .05, .10) and close(1.2 * .05, .06)
+has(Q, "3.64", "4%", "1.2", "5%", "6%", "10%")
+
+# 3.65 adjusted beta (Blume)
+assert f(2 / 3 * 1.5 + 1 / 3 * 1.0, 2) == "1.33"
+has(Q, "3.65", "1.5", "1.33")
+
+# 3.68 after-tax cost of debt
+assert close(.06 * (1 - t), .045)
+has(Q, "3.68", "6%", "25%", "4.5%", "3%")
+
+# 3.69 book vs market weights
+assert 300 / 600 == .5 and 900 / 1200 == .75 and 300 / 1200 == .25
+has(Q, "3.69", "$300", "$900", "50%", "$1,200", "75%", "25%")
+
+# 3.70 WACC (free sample)
+assert close(wacc([(600, .10, False), (400, .06, True)]), .078)
+assert close(.6 * .10, .06) and close(.4 * .06 * .75, .018)
+assert close(wacc([(700, .11, False), (300, .05, True)]), .08825)
+assert close(.7 * .11, .077) and close(.3 * .05 * .75, .01125)
+has(Q, "3.70", "$600", "$400", "10%", "6%", "25%", "6.0%", "1.8%", "7.8%", "$700", "$300", "11%", "5%", "7.70%",
+    "1.125%", "8.825%")
+
+# 3.71 unlever
+bu = unlever(1.2, .5, t)
+assert close(1 + .75 * .5, 1.375) and f(bu, 3) == "0.873"
+has(Q, "3.71", "1.2", "50%", "25%", "1.375", "0.873")
+
+# 3.72 relever and cost of equity (from the rounded 0.873 as printed, and from the unrounded beta)
+for b in (0.873, bu):
+    bl = relever(b, .3, t)
+    assert f(bl, 3) == "1.069" and f((.04 + bl * .05) * 100, 2) == "9.35"
+assert close(1 + .75 * .3, 1.225)
+has(Q, "3.72", "0.873", "30%", "25%", "4%", "5%", "1.225", "1.069", "9.35%")
+
+# 3.74 WACC as debt is added (Hamada, debt beta zero)
+ke0 = .04 + 1.0 * .05
+bl = relever(1.0, .5, t)
+ke = .04 + bl * .05
+w = wacc([(2, ke, False), (1, .05, True)])
+assert close(ke0, .09) and close(bl, 1.375) and close(ke, .10875) and close(w, .085)
+assert close(2 / 3 * ke, .0725) and close(1 / 3 * .05 * .75, .0125)
+has(Q, "3.74", "4%", "1.0", "5%", "50%", "25%", "9.0%", "1.375", "10.875%", "75%", "7.25%", "1.25%", "8.5%")
+
+# 3.78 currency conversion of the discount rate
+r = 1.08 * 1.05 / 1.02 - 1
+assert f(r * 100, 1) == "11.2" and r > .11
+has(Q, "3.78", "8%", "2%", "5%", "11.2%", "3%", "11%")
+
+# 3.79 WACC with preferred stock
+w = wacc([(500, .11, False), (100, .08, False), (400, .06, True)])
+assert close(w, .081) and close(.5 * .11, .055) and close(.1 * .08, .008) and close(.4 * .06 * .75, .018)
+has(Q, "3.79", "$500", "11%", "$100", "8%", "$400", "6%", "25%", "50%", "10%", "40%", "$1,000", "75%", "5.5%",
+    "0.8%", "1.8%", "8.1%")
+
+# 3.83 justified P/B
+pb = (.12 - .03) / (.10 - .03)
+assert f(pb, 2) == "1.29" and f(pb * 40, 2) == "51.43" and f(1.29 * 40, 2) == "51.60"   # hence "unrounded"
+has(Q, "3.83", "12%", "10%", "3%", "$40", "9%", "7%", "1.29x", "$51.43", "1.0x")
+
+# 3.84 dividend discount model
+p = 2.00 / (.09 - .04)
+assert close(p, 40) and close(p / 4.00, 10)
+has(Q, "3.84", "$2.00", "9%", "4%", "$40.00", "$4.00", "10.0x")
+
+# 3.85 IPO discount
+assert close(25 * (1 - .10), 22.5)
+has(Q, "3.85", "$25", "10%", "$22.50")
+
+# 3.59, 3.60, 3.62, 3.63, 3.66, 3.67, 3.73, 3.75 to 3.77, 3.80 to 3.82, 3.86 to 3.88 carry no figures
 
 # 3.1 to 3.3, 3.5, 3.6, 3.8, 3.10 to 3.13, 3.16, 3.19, 3.22 to 3.24, 3.30, 3.32 to 3.34, 3.41 to 3.43 carry no
 # checked figures (3.24's "three to five years" is a convention, written in words)
