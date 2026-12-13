@@ -36,7 +36,7 @@ MENU = NAV + [("/build-a-dcf/", "Build a DCF"), ("/start-here/", "Start here"), 
 
 def asset_version():
     h = hashlib.md5()
-    for f in ("site.css", "site.js"):
+    for f in ("site.css", "site.js", "shop.css"):
         h.update((ROOT / "static" / f).read_bytes())
     return h.hexdigest()[:8]
 
@@ -114,12 +114,14 @@ def footer_min():
             f'<p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">The whole site</a> · &copy; {date.today().year}</p></div></div></footer>')
 
 
-def page(path, title, body, desc, sticky=True, noindex=False, progress=False, minimal=None):
+def page(path, title, body, desc, sticky=True, noindex=False, progress=False, minimal=None, sticky_html=None, css=None):
     full = "Investment Banking Interviews" if title is None else f"{title} | Investment Banking Interviews"
     url = SITE + path
     v = ASSET_V
     stick = (f'<div class="sticky"><span><b>Free guide</b>Walk me through a DCF</span>'
              f'<a class="btn btn--plain" href="{CTA_HREF}">{CTA_LABEL}</a></div>') if sticky else ""
+    if sticky_html:
+        stick = sticky_html
     prog = '<div class="progress" aria-hidden="true"></div>' if progress else ""
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -134,7 +136,7 @@ def page(path, title, body, desc, sticky=True, noindex=False, progress=False, mi
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v={v}">
+<link rel="stylesheet" href="/site.css?v={v}">{f'<link rel="stylesheet" href="/{css}?v={v}">' if css else ''}
 <script>document.documentElement.className+=" js";setTimeout(function(){{if(!window.__ib)document.documentElement.classList.remove("js")}},3000)</script>
 {REDIRECT_JS}<script src="/site.js?v={v}" defer></script></head><body>
 <a class="skip" href="#main">Skip to content</a>{prog}
@@ -198,26 +200,16 @@ def build():
          "Watch a DCF valuation assemble as you scroll: free cash flow, terminal value, discounting, enterprise value and share price, then move WACC and growth yourself.",
          progress=True)
 
-    # library + free guides
-    page("/library/", "Library", f"""<section><div class="wrap"><h1 data-split>The library<span class="dot">.</span></h1><p class="lead">Starters are free for an email. Question banks, models, templates and courses are paid and coming soon.</p>
-<h2 style="margin-top:30px">Free</h2><div class="grid">{guide_cards()}</div><h2 style="margin-top:40px">Coming soon</h2><div class="grid">{product_cards()}</div></div></section>{cta_band()}""",
-         "Every free guide and paid resource for investment banking interviews in one place.")
-    page("/free-guides/", "Free guides", f"""<section><div class="wrap"><h1 data-split>Free guides<span class="dot">.</span></h1><p class="lead">Short starters on a single topic, free for an email address.</p><div class="grid">{guide_cards()}</div></div></section>{cta_band()}""",
-         "Free investment banking interview guides: DCF, the three statements and why investment banking.")
-
-    # guide pages + go pages
+    # W5 library, free guides and guide pages (site/products.py: objects, sticky panel, previews, tiles, comparison)
+    import products
+    products.check()
+    page("/library/", "Library", products.library_body(sys.modules[__name__]),
+         "Every free guide and paid resource for investment banking interviews in one place, side by side.", css="shop.css")
+    page("/free-guides/", "Free guides", products.free_guides_body(sys.modules[__name__]),
+         "Free investment banking interview guides: DCF, the three statements and why investment banking.", css="shop.css")
     for g in GUIDES:
-        nxt = PROD_BY[g["next"]]
-        inside = "".join(f"<li><span>{E(a)}</span><span>{E(b)}</span></li>" for a, b in g["inside"])
-        sample = "".join(f"<p>{E(x)}</p>" for x in g["sample"])
-        specs = "".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in g["meta"])
-        body = f"""<section><div class="wrap"><div class="crumbs"><a href="/library/">Library</a> / {E(g['kind'])}</div><div class="two"><div>
-<span class="tag">{E(g['tag'])}</span> <span class="tag free">FREE</span><h1 data-split style="margin-top:14px">{E(g['title'])}</h1><p class="lead">{E(g['blurb'])}</p>
-{kit_form(g['form'])}</div><div class="panel"><div class="kicker">What's inside</div><ul class="toc">{inside}</ul></div></div></div></section>
-<section class="alt"><div class="wrap two"><div><div class="kicker">Sample preview</div><div class="sample"><p><b>{E(g['sample_q'])}</b></p>{sample}</div></div>
-<div><dl class="specs">{specs}</dl></div></div></section>
-<section><div class="wrap"><div class="kicker">Next step</div><div class="grid">{card(nxt, f"/products/{nxt['slug']}/", False)}</div></div></section>"""
-        page(f"/guides/{g['slug']}/", g["title"].rstrip("."), body, g["blurb"])
+        page(f"/guides/{g['slug']}/", g["title"].rstrip("."), products.item_body(sys.modules[__name__], g), g["blurb"],
+             sticky_html=products.sticky_bar(g), css="shop.css")
 
     # W4 funnel pages: one screen decides (site/funnel.py checks every outcome against the guide's contents)
     import funnel
@@ -231,31 +223,10 @@ def build():
         page(f"/thanks/{key}/", "Check your inbox" if key in SHORT else "You're on the list", funnel.thanks_body(sys.modules[__name__], key),
              "Thanks for signing up.", sticky=False, noindex=True, minimal="Thank you")
 
-    # product pages
+    # W5 product pages
     for p in PRODUCTS:
-        fg = GUIDE_BY[p["free"]]
-        inside = "".join(f"<li><span>{E(a)}</span><span>{E(b)}</span></li>" for a, b in p["inside"])
-        specs = "".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in p["meta"])
-        sample = ""
-        if p["sample_q"]:
-            sample = f'<div class="kicker">Sample preview</div><div class="sample"><p><b>{E(p["sample_q"])}</b></p>{"".join(f"<p>{E(x)}</p>" for x in p["sample"])}</div>'
-        note = "You'll get one email when it's out, plus our weekly interview-prep email. Unsubscribe any time." if p["form"] == "crash" else "You'll get our weekly interview-prep email, which announces every launch. Unsubscribe any time."
-        if p.get("buy"):
-            status = '<span class="tag free">AVAILABLE</span>'
-            action = f'<p><a class="btn" href="{E(p["buy"])}">Buy now · {E(p["price"])}</a></p><p class="fine">Secure checkout through Payhip. Instant PDF download. 14-day refund policy.</p>'
-        else:
-            status = '<span class="tag soon">COMING SOON</span>'
-            action = '<p class="fine">Contents and price are planned and may change before launch.</p>' + kit_form(p['form'], "Tell me when it's out", note)
-        freebtn = ''
-        if p.get("free_sample"):
-            freebtn = f'<p style="margin-top:14px"><a href="{E(p["free_sample"])}" download>Download a free sample (10 questions, PDF)</a></p>'
-        body = f"""<section><div class="wrap"><div class="crumbs"><a href="/library/">Library</a> / {E(p['kind'])}</div><div class="two"><div>
-<span class="tag">{E(p['tag'])}</span> {status}<h1 data-split style="margin-top:14px">{E(p['title'])}</h1><p class="lead">{E(p['blurb'])}</p>
-<p><b style="font-size:22px">{E(p['price'])}</b> · {E(p['kind'])} · {E(p['fmt'])}</p>{action}{freebtn}</div><div class="panel"><div class="kicker">What's inside</div><ul class="toc">{inside}</ul></div></div></div></section>
-<section class="alt"><div class="wrap two"><div>{sample}</div><div><dl class="specs">{specs}</dl></div></div></section>
-<section><div class="wrap two"><div><h2>Not ready?</h2><p class="lead">Start with the free guide and decide later.</p></div><div class="panel"><span class="tag free">FREE GUIDE</span>
-<h3 style="margin-top:10px">{E(fg['title'])}</h3><p>{E(fg['blurb'])}</p>{kit_form(fg['form'])}</div></div></section>{cta_band()}"""
-        page(f"/products/{p['slug']}/", p["title"].rstrip("."), body, p["blurb"])
+        page(f"/products/{p['slug']}/", p["title"].rstrip("."), products.item_body(sys.modules[__name__], p), p["blurb"],
+             sticky_html=products.sticky_bar(p), css="shop.css")
 
     # start here
     sh = [("Undergraduates.", "Going for a first internship or analyst role.", "Learn how the statements link before anything else. Every technical question builds on it.", "three-statements", "tech-400"),
@@ -373,6 +344,8 @@ def build():
         "/statements /go/statements/ 301", "/products/400-technical-questions/ /products/technical-interview-playbook/ 301", "/why /go/why/ 301", "/why-ib /go/why/ 301", ""]))
     if (ROOT / "static").exists():
         shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
+        minify_css(DIST / "site.css")
+        minify_css(DIST / "shop.css")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     urls = ["/", "/build-a-dcf/", "/library/", "/free-guides/", "/start-here/", "/superday-prep/", "/calendar/", "/news/", "/faq/", "/refunds/", "/terms/", "/privacy/"] + \
            [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/products/{p['slug']}/" for p in PRODUCTS]
@@ -382,6 +355,16 @@ def build():
                                       '<text x="10" y="44" font-family="Georgia,serif" font-weight="700" font-size="34" fill="#fff">IB</text><circle cx="52" cy="42" r="5" fill="#D93A12"/></svg>')
     og()
     print("built", sum(1 for _ in DIST.rglob("*.html")), "pages")
+
+
+def minify_css(f):
+    """Strip comments and spare whitespace from the shipped stylesheet (the source stays readable)."""
+    import re
+    c = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
+    c = re.sub(r"\s+", " ", c)
+    c = re.sub(r"\s*([{};,>])\s*", r"\1", c)
+    c = re.sub(r";}", "}", c)
+    f.write_text(c.strip() + "\n")
 
 
 def og():

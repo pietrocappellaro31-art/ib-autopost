@@ -9,8 +9,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
-from content import FORMS, GUIDES  # noqa: E402
+from content import FORMS, GUIDES, PRODUCTS  # noqa: E402
 import dcf  # noqa: E402
+import products  # noqa: E402
 
 BUDGET = 150 * 1024
 VIEWPORTS = [(390, 844), (1440, 900)]
@@ -68,7 +69,8 @@ def main():
         for path in todo:
             f = DIST / ("404.html" if path == "/404.html" else path.lstrip("/") + "index.html")
             txt = f.read_text()
-            weight = len(txt.encode()) + css + js
+            extra = sum((DIST / c).stat().st_size for c in re.findall(r'<link rel="stylesheet" href="/([\w.-]+\.css)\?', txt) if c != "site.css")
+            weight = len(txt.encode()) + css + js + extra
             if weight > BUDGET:
                 fails.append(f"{path}: weight {weight} > {BUDGET}")
             if "—" in txt:
@@ -186,13 +188,60 @@ def main():
                 if not ok:
                     fails.append(f"{path}: Kit says {status}, page went to {url} (requests {seen})")
                 ctx.close()
+        # W5: product pages. The panel stays on screen on desktop, the preview opens full size, tiles open,
+        # the Playbook counter equals the question files, and each notify form goes to the right Kit form.
+        pb = products.playbook()
+        for it in GUIDES + PRODUCTS:
+            path = products.href(it)
+            if path not in todo:
+                continue
+            txt = (DIST / path.lstrip("/") / "index.html").read_text()
+            want = str(FORMS[it["form"]])
+            if f'id="notify"' not in txt or not re.search(r'<aside class="pd__panel" id="notify".*?data-kit="' + want + '"', txt, re.S):
+                fails.append(f"{path}: panel form is not Kit {want}")
+            if it.get("key") == "tech-400" and f"{pb['written']} of {pb['planned']} questions written" not in txt:
+                fails.append(f"{path}: production counter does not match the question files ({pb['written']})")
+            for vw, vh in VIEWPORTS:
+                ctx = br.new_context(viewport={"width": vw, "height": vh})
+                pg = ctx.new_page()
+                pg.route(re.compile(r"^(?!http://127\.0\.0\.1).*"), lambda r: r.abort())
+                pg.goto(base + path, wait_until="load")
+                pg.wait_for_timeout(300)
+                if vw > 960:
+                    pg.evaluate("document.querySelector('.pd__rest .pd__b:last-child').scrollIntoView({block:'center'})")
+                    pg.wait_for_timeout(500)
+                    top = pg.evaluate("document.querySelector('.pd__card').getBoundingClientRect().top")
+                    if not (0 <= top < vh * 0.4):
+                        fails.append(f"{path} @{vw}: price panel not held on screen (top {top:.0f})")
+                if pg.query_selector("[data-gal] .gal__i"):
+                    pg.evaluate("document.querySelector('[data-gal]').scrollIntoView({block:'center'})")
+                    pg.wait_for_timeout(300)
+                    pg.click("[data-gal] .gal__i")
+                    pg.wait_for_timeout(400)
+                    r = pg.evaluate("(() => { const d = document.querySelector('dialog.lb'); const i = d && d.querySelector('img'); return {open: !!(d && d.open), ok: !!(i && i.complete && i.naturalWidth > 900)}; })()")
+                    pg.keyboard.press("ArrowRight")
+                    pg.wait_for_timeout(300)
+                    n = pg.evaluate("document.querySelector('dialog.lb [data-n]').textContent")
+                    pg.keyboard.press("Escape")
+                    pg.wait_for_timeout(200)
+                    closed = pg.evaluate("!document.querySelector('dialog.lb').open")
+                    if not (r["open"] and r["ok"] and n.startswith("02") and closed):
+                        fails.append(f"{path} @{vw}: lightbox {r} page {n} closed {closed}")
+                t = pg.query_selector("details.tile:not([open]) summary")
+                if t:
+                    t.scroll_into_view_if_needed()
+                    t.click()
+                    pg.wait_for_timeout(200)
+                    if not pg.evaluate("document.querySelectorAll('details.tile[open]').length >= 2"):
+                        fails.append(f"{path} @{vw}: tile did not open")
+                ctx.close()
         for k in FORMS:
             if not (DIST / "thanks" / k / "index.html").is_file():
                 fails.append(f"missing /thanks/{k}/")
         # reduced motion: nothing hidden on load, marquee still, words not split
         ctx = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         pg = ctx.new_page()
-        for path in [x for x in ("/", "/system/", "/build-a-dcf/", "/go/dcf/", "/thanks/dcf/") if x in todo]:
+        for path in [x for x in ("/", "/system/", "/build-a-dcf/", "/go/dcf/", "/thanks/dcf/", "/library/", "/products/technical-interview-playbook/") if x in todo]:
             pg.goto(base + path, wait_until="load")
             pg.wait_for_timeout(300)
             r = pg.evaluate("""({hidden:[...document.querySelectorAll('[data-reveal],[data-split]')].filter(e=>getComputedStyle(e).opacity<0.99||getComputedStyle(e).visibility==='hidden').length,
