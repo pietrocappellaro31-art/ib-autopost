@@ -10,7 +10,7 @@ shot). For each: a still PNG preview at 1080x1920 in build/scene_pack/previews/ 
 renders it without errors, and a line in build/scene_pack/README.md. Original art only.
 
 ## Backlog
-- [ ] SP1 Interview room set: desk, two chairs, window with city at night, interviewer and candidate poses (asking, thinking, answering)
+- [x] SP1 Interview room set: desk, two chairs, window with city at night, interviewer and candidate poses (asking, thinking, answering)
 - [ ] SP2 Trading floor set: rows of screens with moving tickers, characters looking up
 - [ ] SP3 Whiteboard diagrams: EV bridge, three statements links, DCF waterfall, LBO returns bars (animated draw-on)
 - [ ] SP4 Boardroom set with a deal-signing moment (two companies' logos invented, never real brands)
@@ -23,3 +23,4 @@ renders it without errors, and a line in build/scene_pack/README.md. Original ar
 ## Run log
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
+| 13 Dec 01:50 | SP1 | `interview_room_night.py`: night interview room (glass wall on an invented skyline with flickering windows, moon, blinking mast light, a plane; desk, banker's lamp, laptop, CV, water; two office chairs, clock, plant); seated poses candidate listen/think/answer/nervous, interviewer listen/ask/note/nod; `talk()`, `think_keys()`, `stack()`, `cam()`; demo of 4 shots; preview PNG 0.4 MB; README line | `test_interview_room_night.py` 5/5 pass: renders 6 stills with no page error, no blur layer (check_shots), no near-black frame, pose fields all known to the rig, think hand 3 px from the chin (worked from the arm angles), preview under 1 MB | SP2 trading floor set |
