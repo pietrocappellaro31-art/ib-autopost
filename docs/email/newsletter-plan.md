@@ -25,4 +25,4 @@ Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free pla
 
 | Run (ET) | Item | Files | Checks | Next |
 |---|---|---|---|---|
-| 12 Dec 21:45 | N1 | issues/2026-12-12-weekly-brief-01.md (email + /news/ block, not applied to site/), checks/2026-12-12-weekly-brief-01.py | 5 stories, 7 sources opened 12 Dec; numbers script PASS; ig-human email 75.0 PASS, web 75.9 PASS; 0 em dashes. Reading taken: /news/ content kept inside the issue file (task touches only docs/email/), gen.py changes listed there | N2 |
+| 12 Dec 21:28 | N1 | issues/2026-12-12-weekly-brief-01.md (email + /news/ block, not applied to site/), checks/2026-12-12-weekly-brief-01.py | 5 stories, 7 sources opened 12 Dec; numbers script PASS; ig-human email 75.0 PASS, web 75.9 PASS; 0 em dashes. Reading taken: /news/ content kept inside the issue file (task touches only docs/email/), gen.py changes listed there | N2 |
