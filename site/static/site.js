@@ -426,6 +426,35 @@
     if (!RM) w.setTimeout(function () { if (bk.classList.contains("is-open")) return; bk.classList.add("is-peek"); w.setTimeout(function () { bk.classList.remove("is-peek"); }, 1100); }, 1600);
   });
 
+  /* ---------- W5 preview gallery: counter, arrows, and a lightbox that pages through the same set ---------- */
+  var lb, lbImg, lbN, lbSet = [], lbI = 0;
+  function lbShow(i) { lbI = (i + lbSet.length) % lbSet.length; lbImg.src = lbSet[lbI].href; lbImg.alt = $("img", lbSet[lbI]).alt; lbN.textContent = ("0" + (lbI + 1)).slice(-2) + " / " + ("0" + lbSet.length).slice(-2); }
+  function lbMake() {
+    lb = d.createElement("dialog"); lb.className = "lb"; lb.setAttribute("aria-label", "Page preview");
+    lb.innerHTML = '<p class="lb__top"><span data-n></span><button type="button" data-x aria-label="Close">&times;</button></p><img alt=""><p class="lb__foot"><button type="button" data-p aria-label="Previous page">&larr;</button><button type="button" data-q aria-label="Next page">&rarr;</button></p>';
+    d.body.appendChild(lb); lbImg = $("img", lb); lbN = $("[data-n]", lb);
+    $("[data-x]", lb).addEventListener("click", function () { lb.close(); });
+    $("[data-p]", lb).addEventListener("click", function () { lbShow(lbI - 1); });
+    $("[data-q]", lb).addEventListener("click", function () { lbShow(lbI + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") lbShow(lbI - 1); if (e.key === "ArrowRight") lbShow(lbI + 1); });
+  }
+  $$("[data-gal]").forEach(function (g) {
+    var tr = $(".gal__track", g), it = $$(".gal__i", tr), n = $("[data-gal-n]", g);
+    function at() { var w = it[0] ? it[0].getBoundingClientRect().width + 16 : 1; return Math.min(it.length - 1, Math.round(tr.scrollLeft / w)); }
+    function go(k) { var i = Math.max(0, Math.min(it.length - 1, at() + k)); tr.scrollTo({ left: it[i].offsetLeft - it[0].offsetLeft, behavior: RM ? "auto" : "smooth" }); }
+    tr.addEventListener("scroll", function () { if (n) n.textContent = ("0" + (at() + 1)).slice(-2); }, { passive: true });
+    var p = $("[data-gal-prev]", g), q = $("[data-gal-next]", g);
+    if (p) p.addEventListener("click", function () { go(-1); });
+    if (q) q.addEventListener("click", function () { go(1); });
+    it.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        if (!w.HTMLDialogElement) return;
+        e.preventDefault(); if (!lb) lbMake(); lbSet = it; lbShow(i); lb.showModal();
+      });
+    });
+  });
+
   /* ---------- forms: post to Kit in the background, then our own thank-you page.
      Anything short of Kit's clear "success" falls back to the normal post, so the page Kit shows still works. ---------- */
   $$("form.sub").forEach(function (f) {

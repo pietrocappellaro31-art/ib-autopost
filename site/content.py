@@ -83,7 +83,7 @@ PRODUCTS = [
          sample=["Proceeds = 10 × $30 = $300. Shares repurchased = 300 / 50 = 6. Net new shares = 4.",
                  "Diluted shares = 104. Equity value = 104 × $50 = $5,200.",
                  "Follow-up: what if the options had a $60 strike? They are out of the money at $50, so they are ignored: 100 diluted shares and $5,000 of equity value."],
-         meta=[("FORMAT", "PDF"), ("LENGTH", "143 pages, 605 questions"), ("LEVELS", "Basic, intermediate, advanced"), ("REGION", "US + UK/EU"),
+         meta=[("FORMAT", "PDF"), ("LENGTH", "605 questions, ten chapters"), ("LEVELS", "Basic, intermediate, advanced"), ("REGION", "US + UK/EU"),
                ("ROLE", "Investment banking, Private equity"), ("STAGE", "First round, Superday, Final round")],
          free="dcf", form="brief", region="US + UK/EU"),
     dict(slug="behavioral-question-bank", key="behavioral", hash="p-behavioral", tag="FIT", kind="Question bank", price="$19",
