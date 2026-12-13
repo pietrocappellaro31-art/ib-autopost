@@ -1,0 +1,53 @@
+{
+  "slug": "how-do-you-value-a-company-with-negative-ebitda",
+  "category": "valuation",
+  "question": "How do you value a company with negative EBITDA?",
+  "short_answer": "Use metrics that are still positive, like revenue or an industry measure such as subscribers, and look at forward multiples from the year the company is expected to turn profitable. A DCF also works if you project far enough for the business to reach steady margins, and for a struggling company a liquidation value sets a floor.",
+  "full_answer": [
+    "Negative EBITDA makes EV/EBITDA and P/E meaningless, so pick a metric where the company and its peers all have positive numbers. EV/Revenue is the usual first step, and EV/Gross profit can be better when margins differ a lot between peers.",
+    "Forward multiples help when profits are expected within a few years. Take the EBITDA forecast for the first year it's comfortably positive, apply a multiple, and discount that future value back to today at a rate that reflects the risk of getting there.",
+    "A DCF can carry negative cash flows in the early years, as long as the forecast runs long enough for the business to reach a mature margin. The terminal value will carry most of the value, so test it hard.",
+    "For a business in real trouble, the question changes to what the assets would fetch and what creditors would recover. That's a liquidation or restructuring analysis, not a growth valuation."
+  ],
+  "worked_example": {
+    "inputs": [
+      "LTM revenue: $200; LTM EBITDA: negative",
+      "Peer EV/Revenue: 3.0x to 4.0x",
+      "EBITDA forecast three years out: $40; peer EV/EBITDA 12.0x; discount rate 20%"
+    ],
+    "steps": [
+      "Revenue approach: $200 x 3.0 = $600 to $200 x 4.0 = $800",
+      "Forward approach: $40 x 12.0 = $480 in three years",
+      "Discounted: $480 / 1.20^3 = $480 / 1.728 = about $278"
+    ],
+    "result": "Revenue multiples give $600 to $800, the discounted forward EBITDA about $278. A gap that size is the point to discuss: peer revenue multiples assume peer margins, which this company doesn't have yet."
+  },
+  "follow_ups": [
+    {
+      "question": "Why discount at a rate as high as 20%?",
+      "answer": "Reaching profit is uncertain, so the rate reflects equity-like risk; call it an assumption and show a range."
+    },
+    {
+      "question": "Would you use EV/Revenue for a mature company?",
+      "answer": "Rarely, because it ignores margins; it's a fallback when profits aren't there yet."
+    },
+    {
+      "question": "What industry metrics could you use?",
+      "answer": "Value per user, per subscriber or per unit of capacity, as long as the peers report the same measure."
+    }
+  ],
+  "mistakes": [
+    "Reporting a negative EV/EBITDA multiple as if it meant something.",
+    "Applying peer revenue multiples without pointing out the margin gap."
+  ],
+  "related": [
+    "how-do-you-value-a-company",
+    "can-enterprise-value-be-negative",
+    "ltm-vs-forward-multiples",
+    "walk-me-through-a-dcf"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-value-a-company-with-negative-ebitda.py",
+  "seo_title": "How to Value a Company With Negative EBITDA",
+  "meta_description": "How to value an unprofitable company in an IB interview: revenue multiples, discounted forward EBITDA, a longer DCF or a liquidation floor."
+}

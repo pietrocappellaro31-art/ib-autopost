@@ -1,0 +1,51 @@
+{
+  "slug": "which-valuation-method-gives-the-highest-value",
+  "category": "valuation",
+  "question": "Which valuation method gives the highest value?",
+  "short_answer": "Precedent transactions usually come out highest, because the prices include a control premium and often synergies. A DCF can land anywhere since it depends entirely on your assumptions, and an LBO analysis tends to sit lowest because it shows what a financial buyer can pay and still earn its target return.",
+  "full_answer": [
+    "The ordering is a tendency, not a rule. What the interviewer wants is the reasoning: what each method captures, and when that changes the ranking.",
+    "Precedents include a premium for control, so they normally sit above trading comps, which price small minority stakes. On the same target, a comps midpoint of $500 and a precedents midpoint of $550 put precedents 10% higher.",
+    "The DCF moves with growth, margins, the discount rate and the terminal value. With an optimistic plan it can be the highest number on the page; with a cautious one, the lowest. That's why it's shown as a range across discount rates and terminal assumptions.",
+    "Exceptions: if the market has rallied since most precedent deals were struck, comps can come out above precedents. If the deals were distressed sales, they'll sit low. And for a business that can carry a lot of debt, the LBO value can get close to what a strategic buyer would pay."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Trading comps enterprise value: $450 to $550",
+      "Precedent transactions enterprise value: $500 to $600"
+    ],
+    "steps": [
+      "Midpoints: $500 and $550",
+      "$550 / $500 - 1 = 10%"
+    ],
+    "result": "Precedents sit 10% above comps on the same target."
+  },
+  "follow_ups": [
+    {
+      "question": "Which gives the lowest value?",
+      "answer": "Often the LBO, or a liquidation value if the business is struggling."
+    },
+    {
+      "question": "Why might a DCF come out above everything else?",
+      "answer": "Usually the forecast assumes strong growth or a high terminal value; check those first."
+    },
+    {
+      "question": "Should you go with the highest method?",
+      "answer": "No; weigh each by how well it fits the situation and explain the choice."
+    }
+  ],
+  "mistakes": [
+    "Stating the order as a law instead of a tendency.",
+    "Forgetting that where a DCF lands depends on its inputs."
+  ],
+  "related": [
+    "how-do-you-value-a-company",
+    "what-is-a-control-premium",
+    "what-is-a-football-field-chart",
+    "walk-me-through-precedent-transactions-analysis"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/which-valuation-method-gives-the-highest-value.py",
+  "seo_title": "Which Valuation Method Gives the Highest Value?",
+  "meta_description": "Why precedent transactions usually give the highest value, where a DCF and an LBO land, and the exceptions interviewers like to test."
+}

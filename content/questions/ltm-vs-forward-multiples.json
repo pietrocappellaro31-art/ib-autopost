@@ -1,0 +1,52 @@
+{
+  "slug": "ltm-vs-forward-multiples",
+  "category": "valuation",
+  "question": "What is the difference between LTM and forward multiples?",
+  "short_answer": "LTM multiples divide value by the last twelve months of actual results, while forward multiples use forecasts for the next year or two. Forward multiples matter more for growing companies because the price reflects future earnings, and for a growing company they come out lower than the LTM multiple on the same value.",
+  "full_answer": [
+    "LTM, or trailing, figures are reported and reviewed, so they're reliable. Forward figures come from consensus forecasts or company guidance, so they're less certain but closer to what investors are actually paying for.",
+    "To get LTM figures, take the last full fiscal year, add the year-to-date period of the current year and subtract the same period of the previous year. That rolls the year forward to the latest quarter.",
+    "When peers have different year ends, calendarise them so every company covers the same period. A company with a June year end builds its calendar year from half of one fiscal year and half of the next. If its EBITDA is $80 for the year to June 2026 and $100 for the year to June 2027, and results are spread evenly, calendar 2026 EBITDA is about $80 x 50% + $100 x 50% = $90.",
+    "In precedent transactions you mostly use LTM, because forecasts for private targets are rarely public. In trading comps you show both, and the forward column usually carries more weight."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBITDA for the year to December 2025: $100",
+      "Nine months to September 2026: $84; same nine months of 2025: $75",
+      "Next twelve months EBITDA forecast: $120; enterprise value $1,200"
+    ],
+    "steps": [
+      "LTM EBITDA: $100 + $84 - $75 = $109",
+      "LTM EV/EBITDA: $1,200 / $109 = 11.0x",
+      "Forward EV/EBITDA: $1,200 / $120 = 10.0x"
+    ],
+    "result": "The same company trades at 11.0x LTM and 10.0x forward, because its EBITDA is growing."
+  },
+  "follow_ups": [
+    {
+      "question": "Why can forward multiples mislead?",
+      "answer": "Forecasts can be too optimistic, and analysts may define adjusted EBITDA differently."
+    },
+    {
+      "question": "What does NTM mean?",
+      "answer": "Next twelve months, a forward period that rolls with the calendar rather than the fiscal year."
+    },
+    {
+      "question": "What would you see for a shrinking company?",
+      "answer": "Its forward multiple sits above the LTM one, which tells you the market expects earnings to fall."
+    }
+  ],
+  "mistakes": [
+    "Mixing LTM and forward figures across peers in one column.",
+    "Comparing companies with different year ends without calendarising."
+  ],
+  "related": [
+    "walk-me-through-comparable-companies-analysis",
+    "walk-me-through-precedent-transactions-analysis",
+    "how-do-you-value-a-company-with-negative-ebitda"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/ltm-vs-forward-multiples.py",
+  "seo_title": "LTM vs Forward Multiples: Interview Answer",
+  "meta_description": "The difference between LTM and forward multiples, how to calculate LTM and calendarise a fiscal year, with a worked example."
+}

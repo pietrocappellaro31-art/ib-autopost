@@ -1,0 +1,53 @@
+{
+  "slug": "what-is-a-football-field-chart",
+  "category": "valuation",
+  "question": "What is a football field chart?",
+  "short_answer": "It's a horizontal bar chart that shows the valuation range from each method side by side, usually per share or as enterprise value. It lets a client see at a glance where the methods agree, where they don't, and where an offer price or the current share price sits against them.",
+  "full_answer": [
+    "Each bar is one method: the 52-week share price range, trading comps, precedent transactions, a DCF, and sometimes an LBO or analyst price targets. The left end is the low case and the right end the high case. A vertical line often marks the current price or the proposed offer.",
+    "Build every bar on the same basis. If one is per share and another is enterprise value, convert so they line up, and use the same diluted share count throughout.",
+    "Read the overlap first. Where most bars cover the same prices, that's the zone bankers would usually defend. A bar far off to one side needs an explanation, like a control premium in precedents or a high growth case in the DCF.",
+    "The 52-week range is a reference, not a valuation. It shows what the market has recently paid for small stakes, which is useful context for judging any offer."
+  ],
+  "worked_example": {
+    "inputs": [
+      "52-week range: $16.00 to $24.00 per share",
+      "Trading comps: $17.50 to $22.50",
+      "Precedent transactions: $20.00 to $25.00",
+      "DCF: enterprise value $460 to $620; net debt $100; 20 diluted shares"
+    ],
+    "steps": [
+      "DCF per share: ($460 - $100) / 20 = $18.00 to ($620 - $100) / 20 = $26.00",
+      "Highest low end across the bars: $20.00; lowest high end: $22.50"
+    ],
+    "result": "Every bar covers $20.00 to $22.50, so that's where the methods agree."
+  },
+  "follow_ups": [
+    {
+      "question": "Why include the 52-week range?",
+      "answer": "Boards and shareholders compare any offer with recent trading, so it frames the conversation."
+    },
+    {
+      "question": "Per share or enterprise value?",
+      "answer": "Per share is common for listed targets; enterprise value suits private companies."
+    },
+    {
+      "question": "What if no bars overlap?",
+      "answer": "Explain why, and say which method you trust more for this company."
+    }
+  ],
+  "mistakes": [
+    "Mixing per share bars and enterprise value bars on one chart.",
+    "Treating the 52-week range as a valuation method."
+  ],
+  "related": [
+    "how-do-you-value-a-company",
+    "which-valuation-method-gives-the-highest-value",
+    "walk-me-through-comparable-companies-analysis",
+    "walk-me-through-precedent-transactions-analysis"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-is-a-football-field-chart.py",
+  "seo_title": "What Is a Football Field Chart? IB Interview Answer",
+  "meta_description": "What a football field valuation chart shows, how bankers build and read one, and a worked example finding where the methods overlap."
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "walk-me-through-comparable-companies-analysis",
+  "category": "valuation",
+  "question": "Walk me through a comparable companies analysis.",
+  "short_answer": "You pick a group of listed companies that look like the target, calculate their multiples such as EV/EBITDA and P/E, and look at the range, usually the median and the quartiles. Then you apply that range to the target's own numbers to get an implied enterprise value or equity value, and from there an implied share price.",
+  "full_answer": [
+    "First, the peer set: companies in the same business, ideally of similar size, growth and geography. Then gather the inputs for each one: share price, diluted shares, the items that take you from equity value to enterprise value, and the financials, both the last twelve months and forecasts.",
+    "Next, calculate the multiples and clean them. Strip out one-off items so EBITDA reflects the normal business, make sure every company covers the same period, and flag outliers rather than letting them drag the average. The median and the 25th to 75th percentile range are far less sensitive to one odd company than the mean.",
+    "Finally, apply the range to the target. Multiply its metric by the low and high multiple, bridge from enterprise value to equity value, and divide by diluted shares.",
+    "One thing to watch across borders. Under IFRS 16 most lease costs sit below EBITDA, as depreciation and interest, while US GAAP operating lease costs stay inside it. A European peer can therefore show higher EBITDA for the same business, so put every company on the same basis before comparing."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Target LTM EBITDA: $50",
+      "Peer EV/EBITDA: 8.0x, 9.0x, 10.0x, 11.0x, 12.0x",
+      "Net debt: $100; diluted shares: 20"
+    ],
+    "steps": [
+      "25th percentile 9.0x, median 10.0x, 75th percentile 11.0x",
+      "Implied enterprise value: $50 x 9.0 = $450 to $50 x 11.0 = $550, midpoint $500",
+      "Equity value: $450 - $100 = $350 to $550 - $100 = $450",
+      "Per share: $350 / 20 = $17.50 to $450 / 20 = $22.50"
+    ],
+    "result": "Implied share price of $17.50 to $22.50, midpoint $20.00."
+  },
+  "follow_ups": [
+    {
+      "question": "Why use the median and not the mean?",
+      "answer": "One extreme multiple can pull the mean a long way; the median barely moves."
+    },
+    {
+      "question": "LTM or forward multiples?",
+      "answer": "Show both; forward multiples matter more for growing companies because the market is pricing the future."
+    },
+    {
+      "question": "What if the target is private?",
+      "answer": "Same method, but you may apply a discount for the lack of a liquid market, and the target's numbers are often less reliable."
+    }
+  ],
+  "mistakes": [
+    "Mixing LTM and forward figures in the same column.",
+    "Applying an EV multiple and dividing straight by shares without bridging to equity value."
+  ],
+  "related": [
+    "how-do-you-choose-comparable-companies",
+    "walk-me-through-precedent-transactions-analysis",
+    "ltm-vs-forward-multiples",
+    "which-multiples-use-enterprise-value",
+    "how-do-you-get-from-equity-value-to-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/walk-me-through-comparable-companies-analysis.py",
+  "seo_title": "Comparable Companies Analysis: Interview Walk-Through",
+  "meta_description": "How to walk through a trading comps analysis in an IB interview, with a worked example from peer multiples to an implied share price."
+}

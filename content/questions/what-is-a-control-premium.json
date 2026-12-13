@@ -1,0 +1,53 @@
+{
+  "slug": "what-is-a-control-premium",
+  "category": "valuation",
+  "question": "What is a control premium and why do buyers pay it?",
+  "short_answer": "It's the amount a buyer pays above the target's undisturbed share price to acquire the whole company, usually shown as a percentage. Buyers pay it because control lets them run the business, take all its cash flows and capture synergies, and because shareholders won't sell for less than the market already gives them.",
+  "full_answer": [
+    "Measure it against the undisturbed price, meaning the share price before any rumour or leak about the deal moved it. If the stock jumped on press reports, the premium over the latest price understates what the buyer is really paying.",
+    "A minority shareholder owns a slice of the cash flows but can't decide how they're used. A controlling owner can change the strategy, cut costs, refinance, merge the business with another one or sell assets. That power is what the premium pays for, along with whatever synergies the buyer expects.",
+    "There's no fixed size. It depends on how much the buyer can gain, how many bidders there are and how richly the market already values the company. Strategic buyers can often pay more than financial sponsors because they can count on cost and revenue synergies.",
+    "In the UK, the Takeover Code puts the start of the offer period on public record, which helps pin down the undisturbed date. In either market, show the premium against more than one reference, such as the undisturbed price and an average price over the previous month."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Undisturbed share price: $20; diluted shares: 20",
+      "Offer price: $26",
+      "Net debt: $100; LTM EBITDA: $50"
+    ],
+    "steps": [
+      "Premium: $26 / $20 - 1 = 30%",
+      "Equity purchase price: $26 x 20 = $520, against a market value of $400",
+      "Implied enterprise value: $520 + $100 = $620, or 12.4x EBITDA, against 10.0x before the offer"
+    ],
+    "result": "The buyer pays $120 above market value, a 30% premium, which lifts EV/EBITDA from 10.0x to 12.4x."
+  },
+  "follow_ups": [
+    {
+      "question": "Why is the premium measured on the share price and not enterprise value?",
+      "answer": "It's paid to shareholders; the debt is usually repaid or refinanced at face value."
+    },
+    {
+      "question": "Does buying a minority stake come with a premium?",
+      "answer": "Usually not; without control a buyer has little reason to pay above market."
+    },
+    {
+      "question": "Where does the premium go in the accounts?",
+      "answer": "Most of what's paid above the fair value of the net assets ends up as goodwill on the buyer's balance sheet."
+    }
+  ],
+  "mistakes": [
+    "Measuring the premium against a share price that already includes deal rumours.",
+    "Quoting one standard premium as if it applied to every deal."
+  ],
+  "related": [
+    "walk-me-through-precedent-transactions-analysis",
+    "what-is-goodwill",
+    "which-valuation-method-gives-the-highest-value",
+    "enterprise-value-vs-equity-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-is-a-control-premium.py",
+  "seo_title": "What Is a Control Premium? IB Interview Answer",
+  "meta_description": "What a control premium is, why buyers pay above the share price for a whole company, and a worked example of its effect on EV/EBITDA."
+}
