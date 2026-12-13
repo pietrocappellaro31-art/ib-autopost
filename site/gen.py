@@ -31,7 +31,7 @@ CTA_HREF = "/go/dcf/"
 NAV = [("/library/", "Library"), ("/free-guides/", "Free guides"), ("/superday-prep/", "30-day plan"),
        ("/calendar/", "Calendar"), ("/news/", "Weekly brief")]
 SHORT = {"dcf": "DCF", "statements": "three statements", "why": "why banking"}
-MENU = NAV + [("/start-here/", "Start here"), ("/faq/", "FAQ")]
+MENU = NAV + [("/build-a-dcf/", "Build a DCF"), ("/start-here/", "Start here"), ("/faq/", "FAQ")]
 
 
 def asset_version():
@@ -91,7 +91,7 @@ def header(path):
 
 def footer():
     cols = [("Free", [(f"/guides/{g['slug']}/", g["title"].rstrip(".")) for g in GUIDES]),
-            ("Prepare", [("/start-here/", "Start here"), ("/superday-prep/", "30-day Superday plan"), ("/calendar/", "Recruiting calendar"), ("/news/", "Weekly brief")]),
+            ("Prepare", [("/start-here/", "Start here"), ("/build-a-dcf/", "Build a DCF in six scrolls"), ("/superday-prep/", "30-day Superday plan"), ("/calendar/", "Recruiting calendar"), ("/news/", "Weekly brief")]),
             ("Library", [("/library/", "The library")] + [(f"/products/{p['slug']}/", p["title"].rstrip(".")) for p in PRODUCTS[:3]]),
             ("Company", [("/faq/", "FAQ"), ("/refunds/", "Refunds"), ("/terms/", "Terms"), ("/privacy/", "Privacy"), (INSTAGRAM, "Instagram")])]
     def ul(items):
@@ -179,6 +179,12 @@ def build():
     import home
     page("/", None, home.body(sys.modules[__name__]),
          "Guides, question banks and models for investment banking interviews. Free DCF guide, question of the day and a 30-day Superday plan.")
+
+    # W3: build a DCF in six scrolls (site/dcf.py checks every number before the page is written)
+    import dcf
+    page("/build-a-dcf/", "Build a DCF in six scrolls", dcf.body(sys.modules[__name__]),
+         "Watch a DCF valuation assemble as you scroll: free cash flow, terminal value, discounting, enterprise value and share price, then move WACC and growth yourself.",
+         progress=True)
 
     # library + free guides
     page("/library/", "Library", f"""<section><div class="wrap"><h1 data-split>The library<span class="dot">.</span></h1><p class="lead">Starters are free for an email. Question banks, models, templates and courses are paid and coming soon.</p>
@@ -349,7 +355,7 @@ def build():
     if (ROOT / "static").exists():
         shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    urls = ["/", "/library/", "/free-guides/", "/start-here/", "/superday-prep/", "/calendar/", "/news/", "/faq/", "/refunds/", "/terms/", "/privacy/"] + \
+    urls = ["/", "/build-a-dcf/", "/library/", "/free-guides/", "/start-here/", "/superday-prep/", "/calendar/", "/news/", "/faq/", "/refunds/", "/terms/", "/privacy/"] + \
            [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/products/{p['slug']}/" for p in PRODUCTS]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
                                       "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n")

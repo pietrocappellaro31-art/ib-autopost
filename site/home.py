@@ -71,7 +71,7 @@ def deal_scene():
 <div class="deal__chart" aria-hidden="true"><div class="wf">{html_cols}</div></div>
 <div class="deal__out"><p class="label">Value per share</p><p class="num deal__px" data-to="{d['px']}">${d['px']}</p>
 <p class="deal__note">Terminal value is <b>{d['tv_share']}%</b> of the enterprise value. Expect the follow-up.</p>
-<a class="link" href="/go/dcf/">The full answer, free</a></div></div></div></div>"""
+<div class="deal__links"><a class="link" href="/go/dcf/">The full answer, free</a><a class="link" href="/build-a-dcf/">Build it yourself</a></div></div></div></div></div>"""
 
 
 def guide_cover(g):
