@@ -1,0 +1,15 @@
+More debt in an LBO means a higher return, right? Only if the deal goes well.
+
+Here's an invented example. A fund buys a company for $1,000, once with 50% debt and once with 70%. We'll keep it simple: no debt repaid, interest paid from the company's cash, no fees, sold after 5 years.
+
+It sells for $1,500. The 50% deal turns $500 into $1,000, so 2.0x and a 14.9% IRR. The 70% deal turns $300 into $800: 2.67x, 21.7%.
+
+Now it sells for $800. The 50% deal gets $300 back (0.6x, -9.7% IRR). The 70% deal? $100 back. That's 0.33x and -19.7%.
+
+Debt multiplies the gain and the loss. It also brings more interest and less room for error, and you'll get marked up for saying both halves in an LBO question, whether it's a private equity or an investment banking interview.
+
+Save it for your LBO round.
+
+Send this to a friend who's prepping for PE interviews.
+
+#investmentbanking #ibinterview #lbo #privateequity

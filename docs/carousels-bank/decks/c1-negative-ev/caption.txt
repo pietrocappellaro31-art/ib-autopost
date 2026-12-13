@@ -1,0 +1,15 @@
+Can enterprise value be negative? Yes. Interviewers like this one because it sounds impossible.
+
+EV is a bridge: equity value plus debt minus cash. A share price can't fall below zero, so equity value can't either. But cash gets subtracted. That's where it turns.
+
+Take an invented company. 10M shares at $5 makes $50M of equity value. It has $20M of debt and $100M of cash. So $50M + $20M - $100M = -$30M.
+
+Think about what that means. You'd pay $50M for every share and walk away with $80M of net cash, plus the business thrown in. The market's pricing the business itself below zero, because it expects the cash to be burned or doubts shareholders will ever see it.
+
+EV multiples stop meaning anything here. Expect it in the valuation part of an investment banking interview.
+
+Save it for your valuation round.
+
+Send this to a friend who's prepping enterprise value questions.
+
+#investmentbanking #ibinterview #valuation #enterprisevalue

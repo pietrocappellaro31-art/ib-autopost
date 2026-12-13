@@ -1,0 +1,17 @@
+Cut WACC by 1% or add 1% to terminal growth: which adds more value to a DCF? Most people say it's a tie.
+
+Both shrink WACC minus g from 8% to 7%, so the terminal value formula looks the same. It isn't a tie.
+
+Invented company: $100 of free cash flow a year for 5 years, then 2% growth forever, WACC 10%. Value $1,171.
+WACC 9%: $1,336.
+Growth 3%: $1,293.
+
+Growth even gives the bigger terminal value, $1,471 against $1,457. It still loses, because WACC does two jobs: it sits in the terminal value formula and it discounts every cash flow, terminal value included.
+
+This is a classic DCF question in investment banking interviews, and the follow-up is the sensitivity table.
+
+Save it for your DCF round.
+
+Send this to a friend who's building their first DCF.
+
+#investmentbanking #ibinterview #dcf #valuation
