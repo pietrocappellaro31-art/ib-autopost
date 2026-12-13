@@ -1,0 +1,41 @@
+{
+  "slug": "why-do-mergers-fail",
+  "category": "ma",
+  "question": "Why do mergers fail?",
+  "short_answer": "Split it in two: deals that never close, and deals that close but don't create value. Deals fail to close because of regulators, financing, shareholder votes or a big change in the target's business. Deals that close fail mostly because the buyer overpaid, the synergies didn't arrive or integration went badly.",
+  "full_answer": [
+    "Failing to close. Competition regulators can block a deal or demand remedies the buyer won't accept: the FTC and DOJ in the US, the CMA in the UK and the European Commission in the EU. Foreign investment reviews can stop cross-border deals. Financing can fall through, shareholders can vote it down, a rival bidder can win, or a material adverse change can let one side walk away.",
+    "Overpaying. Competitive auctions and confident management push the premium up. If the premium is bigger than the value of realistic synergies, the buyer's shareholders lose even if everything else goes to plan.",
+    "Synergies that don't arrive. Cost cuts take longer and cost more than planned, and revenue synergies are often built on hopes about customers.",
+    "Integration. Different systems, cultures and incentives slow everything down. Key people leave, customers drift to competitors during the disruption, and management attention moves away from the core business.",
+    "Strategy. Some deals are done for size or to diversify rather than because the businesses are better together. Shareholders can diversify on their own, so that's rarely a good reason."
+  ],
+  "follow_ups": [
+    {
+      "question": "How can a buyer protect itself?",
+      "answer": "Diligence, a realistic synergy case, a price discipline and an integration plan ready before closing."
+    },
+    {
+      "question": "What's a material adverse change clause?",
+      "answer": "A contract term that lets the buyer walk away if the target's business suffers a major unexpected blow before closing."
+    },
+    {
+      "question": "Why do buyers overpay?",
+      "answer": "Competition for the asset, optimism about synergies and incentives tied to growing the company."
+    }
+  ],
+  "mistakes": [
+    "Quoting a failure rate without a source.",
+    "Mixing up deals that don't close with deals that close and disappoint."
+  ],
+  "related": [
+    "is-an-accretive-deal-always-a-good-deal",
+    "what-are-synergies-in-m-and-a",
+    "what-is-a-control-premium",
+    "why-do-companies-make-acquisitions"
+  ],
+  "guide": "dcf",
+  "checked_by": null,
+  "seo_title": "Why Do Mergers Fail? M&A Interview Answer",
+  "meta_description": "Why mergers fail, split into deals that never close and deals that close but destroy value: regulators, overpaying, synergies and integration."
+}

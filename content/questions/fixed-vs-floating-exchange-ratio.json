@@ -1,0 +1,47 @@
+{
+  "slug": "fixed-vs-floating-exchange-ratio",
+  "category": "ma",
+  "question": "What's the difference between a fixed and a floating exchange ratio?",
+  "short_answer": "In a stock deal, a fixed exchange ratio sets how many buyer shares each target share gets, so the number of new shares is known but the value moves with the buyer's share price. A floating ratio fixes the value per target share, so the number of shares issued moves instead. Collars mix the two, holding one fixed inside a price band.",
+  "full_answer": [
+    "Fixed ratio: the target's holders carry the risk of the buyer's share price falling before closing, and the buyer's ownership split is locked in. This is the more common structure in large US stock-for-stock mergers.",
+    "Floating ratio (fixed value): the target's holders know what they'll get in dollars, and the buyer carries the price risk. If its shares fall, it issues more of them and its existing holders are diluted further.",
+    "Collars set limits. A fixed-value deal might switch to a fixed ratio if the buyer's price moves outside a band, which caps how many shares the buyer could have to issue. A fixed-ratio deal can have the opposite protection for the seller.",
+    "Walk-away rights sometimes sit on top: if the price moves too far, one side can terminate."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Offer: $26 a target share, paid in buyer stock at $50; 20 target shares; buyer has 100 shares",
+      "The buyer's share price then falls 10% to $45 before closing"
+    ],
+    "steps": [
+      "Exchange ratio: $26 / $50 = 0.52 buyer shares per target share; 10.4 new shares; target holders own 9.4%",
+      "Fixed ratio at $45: each target share gets 0.52 x $45 = $23.40, so the premium falls from 30% to 17%",
+      "Floating ratio at $45: $520 / $45 = 11.56 new shares (0.578 per target share), and target holders own 10.4%"
+    ],
+    "result": "Under a fixed ratio the target's holders lose $2.60 a share; under a floating ratio the buyer issues more shares instead."
+  },
+  "follow_ups": [
+    {
+      "question": "Which does the target prefer?",
+      "answer": "Usually a floating ratio or a collar, since it protects the value it receives."
+    },
+    {
+      "question": "Why do buyers prefer a fixed ratio?",
+      "answer": "It caps the shares they issue and the dilution to their holders."
+    }
+  ],
+  "mistakes": [
+    "Saying a fixed ratio fixes the value the target's holders receive.",
+    "Forgetting that a floating ratio can force the buyer to issue many more shares."
+  ],
+  "related": [
+    "cash-vs-stock-in-an-acquisition",
+    "what-is-a-control-premium",
+    "walk-me-through-a-merger-model"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/fixed-vs-floating-exchange-ratio.py",
+  "seo_title": "Fixed vs Floating Exchange Ratio in a Stock Deal",
+  "meta_description": "Fixed vs floating exchange ratios in stock-for-stock M&A, who carries the share price risk, how collars work, and a worked 10% price drop example."
+}

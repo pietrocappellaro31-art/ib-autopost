@@ -1,0 +1,48 @@
+{
+  "slug": "asset-purchase-vs-stock-purchase",
+  "category": "ma",
+  "question": "What's the difference between an asset purchase and a stock purchase?",
+  "short_answer": "In a stock purchase the buyer buys the shares, takes the whole company with all its liabilities, and the tax basis of the assets doesn't change. In an asset purchase the buyer picks the assets and liabilities it wants and gets a stepped-up tax basis, which means bigger tax deductions later. Buyers usually like asset deals; sellers that are C corporations usually prefer stock deals because an asset sale can be taxed twice.",
+  "full_answer": [
+    "Liabilities: a stock purchase brings everything, known and unknown, so the buyer leans on diligence, warranties and indemnities. An asset purchase lets it leave some liabilities behind, though some, like certain environmental ones, can follow the assets anyway.",
+    "Tax for the buyer (US): in an asset purchase the price is allocated to the assets for tax, and goodwill and most acquired intangibles are amortized over 15 years under Section 197. That deduction is worth real cash. In a stock purchase there's no step-up, so the book write-ups create a deferred tax liability instead.",
+    "Tax for the seller (US): if a C corporation sells assets, the company pays tax on the gain, and shareholders pay again when the proceeds are paid out. Selling shares avoids the company-level tax.",
+    "Middle ground: a Section 338(h)(10) election or a Section 336(e) election lets some stock deals, such as buying an S corporation or a subsidiary from a group, be treated as asset purchases for tax. Buyers sometimes pay a bit more to get it.",
+    "Practical side: asset deals can need each contract and licence transferred, which takes time. In the UK and much of Europe share deals are the norm; UK share purchases pay 0.5% stamp duty."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Purchase price: $520; tax basis of the target's net assets: $300; tax rate 25%",
+      "Simplification: the whole step-up goes to goodwill and intangibles, amortized over 15 years for tax"
+    ],
+    "steps": [
+      "Tax step-up: $520 - $300 = $220",
+      "Annual tax deduction: $220 / 15 = $14.67",
+      "Annual cash tax saving: $14.67 x 25% = $3.67, or $55 over 15 years before discounting"
+    ],
+    "result": "The asset structure is worth $3.67 a year of cash tax savings to the buyer, which a stock purchase doesn't give."
+  },
+  "follow_ups": [
+    {
+      "question": "Why is there a deferred tax liability in a stock purchase?",
+      "answer": "Book values are written up but tax values aren't, so book taxes run ahead of cash taxes."
+    },
+    {
+      "question": "Who usually wins the argument?",
+      "answer": "It's negotiated: a buyer wanting an asset deal may raise the price to cover the seller's extra tax."
+    }
+  ],
+  "mistakes": [
+    "Saying the buyer gets a tax step-up in a plain stock purchase.",
+    "Forgetting the double tax a C corporation seller faces in an asset sale."
+  ],
+  "related": [
+    "walk-me-through-purchase-price-allocation",
+    "what-is-goodwill",
+    "how-are-transaction-fees-treated-in-a-merger-model"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/asset-purchase-vs-stock-purchase.py",
+  "seo_title": "Asset Purchase vs Stock Purchase: M&A Interview Answer",
+  "meta_description": "Asset vs stock purchases: liabilities, the buyer's tax step-up, the seller's double tax, Section 338(h)(10), and a worked tax saving example."
+}

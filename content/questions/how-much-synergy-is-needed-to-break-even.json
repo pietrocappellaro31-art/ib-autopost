@@ -1,0 +1,48 @@
+{
+  "slug": "how-much-synergy-is-needed-to-break-even",
+  "category": "ma",
+  "question": "How do you work out the synergies needed for a deal to break even on EPS?",
+  "short_answer": "Work out the pro forma net income needed to keep EPS at the buyer's standalone level: standalone EPS times pro forma shares. The gap between that and the pro forma net income without synergies is the after-tax synergy needed. Divide by one minus the tax rate to get the pre-tax figure.",
+  "full_answer": [
+    "This question comes up when a deal is dilutive and someone asks how much has to go right to fix it.",
+    "Pro forma shares are fixed once the funding is set, so the EPS target turns into a net income target. Everything else in the model already sits in pro forma net income, so the gap is what synergies have to cover.",
+    "Then compare the answer with what's realistic. If the breakeven figure is a large share of the target's cost base, the deal depends on cuts that may not happen.",
+    "The same method works for any lever: the extra revenue, the lower interest rate or the lower purchase price needed to break even."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Buyer: 100 shares at $25 (P/E 10x), net income $250, EPS $2.50",
+      "Target: net income $40, bought for $520 all in stock; tax rate 25%"
+    ],
+    "steps": [
+      "New shares: $520 / $25 = 20.8, so 120.8 in total",
+      "EPS without synergies: $290 / 120.8 = $2.40, about 4.0% dilutive",
+      "Net income needed: $2.50 x 120.8 = $302",
+      "After-tax gap: $302 - $290 = $12; pre-tax: $12 / (1 - 25%) = $16"
+    ],
+    "result": "The deal needs $16 a year of pre-tax synergies to break even on EPS."
+  },
+  "follow_ups": [
+    {
+      "question": "Would funding with debt change the answer?",
+      "answer": "Yes: the share count and the interest cost both change, so you rerun the gap."
+    },
+    {
+      "question": "Why gross up by the tax rate?",
+      "answer": "Synergies are earned before tax, but EPS counts them after tax."
+    }
+  ],
+  "mistakes": [
+    "Forgetting to gross the after-tax gap up for tax.",
+    "Using the buyer's standalone share count instead of the pro forma one."
+  ],
+  "related": [
+    "what-are-synergies-in-m-and-a",
+    "what-makes-a-deal-accretive-or-dilutive",
+    "cash-vs-stock-in-an-acquisition"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-much-synergy-is-needed-to-break-even.py",
+  "seo_title": "Breakeven Synergies in a Merger Model, Worked Example",
+  "meta_description": "How to calculate the synergies an acquisition needs to break even on EPS, with a worked dilutive stock deal that needs $16 of pre-tax synergies."
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "is-an-accretive-deal-always-a-good-deal",
+  "category": "ma",
+  "question": "Is an accretive deal always a good deal?",
+  "short_answer": "No. EPS accretion only says earnings per share go up, and you can get that by overpaying with highly valued stock or by adding a lot of debt. A deal is good if the value it creates, mostly synergies, is more than the premium paid.",
+  "full_answer": [
+    "Accretion is about accounting earnings, not value. It ignores the risk added by new debt, the price paid compared with what the target is worth, and what the buyer's shares are worth after the deal.",
+    "A buyer with a high P/E can buy almost any business on a lower P/E with stock and show accretion. That's sometimes called P/E arbitrage. The market usually doesn't reward it, because the combined company is valued on its combined cash flows, not on the arithmetic of share counts.",
+    "Debt-funded deals can look accretive because after-tax interest is cheap, but the buyer is now riskier. Its cost of equity rises, so a higher EPS may be worth less.",
+    "The cleaner test compares value created with value paid away. If the buyer pays a $100 premium for synergies worth $60, its shareholders lose $40 whatever happens to EPS. Return on invested capital against the cost of capital is the other common check."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Buyer: 100 shares at $50, net income $250, EPS $2.50",
+      "Target: 20 shares at $20 (market value $400), net income $40",
+      "Offer: $38 a share, a 90% premium, all in stock; no synergies"
+    ],
+    "steps": [
+      "Purchase price: $38 x 20 = $760, a purchase P/E of 19x",
+      "New shares: $760 / $50 = 15.2; pro forma EPS: $290 / 115.2 = $2.52, so about 0.7% accretive",
+      "Combined market value with no synergies: $5,000 + $400 = $5,400",
+      "Value per buyer share: $5,400 / 115.2 = $46.88, against $50 before"
+    ],
+    "result": "EPS rises, but $360 of value moves to the target's holders and each buyer share is worth about 6.25% less."
+  },
+  "follow_ups": [
+    {
+      "question": "Can a dilutive deal be a good deal?",
+      "answer": "Yes, if it buys growth or synergies that arrive after the first years the model measures."
+    },
+    {
+      "question": "Why do buyers still talk about accretion?",
+      "answer": "It's easy to explain to shareholders and many boards look at it, but it's a check, not the decision."
+    }
+  ],
+  "mistakes": [
+    "Treating accretion as proof the deal creates value.",
+    "Forgetting that new debt raises the buyer's risk and cost of equity."
+  ],
+  "related": [
+    "what-makes-a-deal-accretive-or-dilutive",
+    "what-are-synergies-in-m-and-a",
+    "what-is-a-control-premium",
+    "why-do-mergers-fail"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/is-an-accretive-deal-always-a-good-deal.py",
+  "seo_title": "Is an Accretive Deal Always Good? IB Interview Answer",
+  "meta_description": "Why EPS accretion doesn't prove an acquisition creates value, with a worked stock deal that is accretive yet cuts the buyer's value per share."
+}
