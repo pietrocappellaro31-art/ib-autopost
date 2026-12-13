@@ -17,7 +17,7 @@ never present Pietro as a banker; US recruiting first, note UK/EU differences wh
 
 ## Backlog (first open item is the next run's job; about 12 questions per run)
 
-- [ ] Q1 Accounting (12): three statements links, walk-throughs (depreciation, inventory, debt raise, write-down,
+- [x] Q1 Accounting (12): three statements links, walk-throughs (depreciation, inventory, debt raise, write-down,
       stock-based compensation, deferred revenue), working capital, cash vs accrual, goodwill
 - [ ] Q2 EV and equity value (12): bridge, why subtract cash, dilution (treasury stock method), which multiples
       match, effect of transactions on EV
@@ -35,3 +35,6 @@ never present Pietro as a banker; US recruiting first, note UK/EU differences wh
 
 | Run (ET) | Item | Files | Checks | Next |
 |---|---|---|---|---|
+| 12 Dec 21:24 | Q1 Accounting | 12 json (three statements, links, depreciation, inventory, debt raise, write-down, SBC, deferred revenue, working capital, cash vs accrual, goodwill, one statement) + 9 checks, shared checks/_bs.py, validator checks/_validate.py | 9/9 checks pass, validator clean; ig-human 69.9 (only hit: 'leverage' as the finance term, kept) | Q2 EV and equity value |
+
+Run notes, 12 Dec (first run, Pietro away, readings taken): tax rate 25% in every walk-through; worked_example is {inputs: [str], steps: [str], result: str}; follow_ups are [{question, answer}]; checked_by is null only on pages with no numbers; related links only to existing slugs (add any forward link to PLANNED in checks/_validate.py); run `python3 content/questions/checks/_validate.py` from the repo root before every push.

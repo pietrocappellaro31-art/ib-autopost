@@ -1,0 +1,52 @@
+{
+  "slug": "stock-based-compensation-walk-through",
+  "category": "accounting",
+  "question": "Walk me through $10 of stock-based compensation on the three statements.",
+  "short_answer": "Assuming a 25% tax rate and that the expense is deductible as booked, operating expenses rise $10 and net income falls $7.50. It's non-cash, so you add back $10 and cash rises $2.50. On the balance sheet cash is up $2.50; retained earnings fall $7.50 while common stock and additional paid-in capital rise $10, so equity is up $2.50.",
+  "full_answer": [
+    "Stock-based compensation pays employees in shares or options instead of cash. No cash leaves the company, but the cost is real for existing shareholders because they get diluted.",
+    "Income statement: operating expenses up $10, net income down $7.50. Cash flow statement: net income down $7.50, stock-based compensation added back $10, cash up $2.50.",
+    "Balance sheet: cash up $2.50. Two things happen inside equity. The expense lowers retained earnings by the after-tax $7.50, and the shares granted raise common stock and APIC by the full $10. Net equity change is plus $2.50, which matches the cash.",
+    "The tax simplification: in the US the company's tax deduction generally follows the value when an award vests or is exercised, not the book expense, so the timing and size of the tax benefit differ. Saying 'assuming it's deductible as booked' covers you.",
+    "Why bankers care: adding back stock-based compensation makes cash flow look bigger, but the dilution is a real cost. Many analysts don't add it back in a DCF, treating it like a cash expense, so future dilution isn't ignored. Be ready to say what you'd do and why."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Stock-based compensation: $10",
+      "Tax rate: 25%, assumed deductible as booked"
+    ],
+    "steps": [
+      "Net income: -$10 x (1 - 25%) = -$7.50",
+      "Cash: -$7.50 + $10 add-back = +$2.50",
+      "Equity: retained earnings -$7.50, common stock and APIC +$10, net +$2.50"
+    ],
+    "result": "Assets +$2.50 (cash) = equity +$2.50."
+  },
+  "follow_ups": [
+    {
+      "question": "Is stock-based compensation a real expense?",
+      "answer": "Yes. It uses no cash, but it moves value from existing shareholders to employees through dilution."
+    },
+    {
+      "question": "Where does it show up on the cash flow statement?",
+      "answer": "As an add-back in cash from operations."
+    },
+    {
+      "question": "How does it affect the share count?",
+      "answer": "Unvested and unexercised awards can add to diluted shares, for options through the treasury stock method."
+    }
+  ],
+  "mistakes": [
+    "Saying equity falls. It rises, because new shares are issued for the full $10.",
+    "Ignoring dilution when valuing a company that pays a lot in stock."
+  ],
+  "related": [
+    "depreciation-goes-up-by-10",
+    "asset-write-down-of-10",
+    "how-are-the-three-financial-statements-linked"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/stock-based-compensation-walk-through.py",
+  "seo_title": "Stock-Based Compensation: Three-Statement Walk",
+  "meta_description": "What $10 of stock-based compensation does to the three statements, why equity goes up, and how bankers treat it in a valuation."
+}

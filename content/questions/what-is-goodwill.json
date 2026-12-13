@@ -1,0 +1,54 @@
+{
+  "slug": "what-is-goodwill",
+  "category": "accounting",
+  "question": "What is goodwill and how is it created?",
+  "short_answer": "Goodwill is created when one company buys another for more than the fair value of its identifiable net assets. It stands for things that can't be separated out and valued on their own, like the workforce, expected synergies and the business as a going concern. US public companies and IFRS reporters don't amortize it; they test it for impairment at least once a year.",
+  "full_answer": [
+    "A worked example. A buyer pays $500 for 100% of a target whose net assets have a book value of $300. Its PP&E and identifiable intangibles are worth $50 more than book, so the fair value of net assets is $350. Goodwill is $500 minus $350, or $150.",
+    "A layer interviewers sometimes add: in a stock purchase, where the tax basis of the assets doesn't step up, the $50 write-up creates a deferred tax liability. At 25% that's $12.50, so fair value of net assets drops to $337.50 and goodwill rises to $162.50.",
+    "Goodwill only comes from acquisitions. A company can't put its own brand or culture on the balance sheet as goodwill, however valuable they are.",
+    "Rules differ by place. US public companies don't amortize goodwill, while US private companies can elect to amortize it over ten years or less. IFRS doesn't allow amortization. UK companies reporting under FRS 102 amortize goodwill over its useful life.",
+    "Impairment: if the acquired business is worth less than its carrying amount, goodwill is written down. That's non-cash and isn't deductible for tax when it's booked, so net income falls by the full amount and cash doesn't change."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Purchase price: $500 for 100%",
+      "Book value of net assets: $300",
+      "Fair value write-up: $50",
+      "Tax rate for the deferred tax layer: 25%"
+    ],
+    "steps": [
+      "Fair value of net assets: $300 + $50 = $350",
+      "Goodwill: $500 - $350 = $150",
+      "With a deferred tax liability of $50 x 25% = $12.50: net assets $337.50, goodwill $162.50"
+    ],
+    "result": "Goodwill is $150, or $162.50 once the deferred tax liability is counted."
+  },
+  "follow_ups": [
+    {
+      "question": "Can goodwill be negative?",
+      "answer": "If the price is below the fair value of net assets it's a bargain purchase, booked as a gain."
+    },
+    {
+      "question": "Why do analysts sometimes strip goodwill out of book value?",
+      "answer": "It can't be sold on its own, so tangible book value excludes it, especially when looking at banks."
+    },
+    {
+      "question": "Does goodwill affect a DCF?",
+      "answer": "Not directly. A DCF values cash flows, and goodwill and its impairments are non-cash."
+    }
+  ],
+  "mistakes": [
+    "Working out goodwill as price minus book value and skipping the fair value write-ups.",
+    "Saying goodwill is amortized everywhere, or nowhere."
+  ],
+  "related": [
+    "asset-write-down-of-10",
+    "walk-me-through-the-three-financial-statements",
+    "how-are-the-three-financial-statements-linked"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/what-is-goodwill.py",
+  "seo_title": "What Is Goodwill? How It's Created, With Example",
+  "meta_description": "What goodwill is, how an acquisition creates it, a worked $500 purchase example and how US, IFRS and UK rules treat it after the deal."
+}

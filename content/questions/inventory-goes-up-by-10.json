@@ -1,0 +1,53 @@
+{
+  "slug": "inventory-goes-up-by-10",
+  "category": "accounting",
+  "question": "What happens on the three statements when inventory goes up by $10, paid in cash?",
+  "short_answer": "Nothing changes on the income statement, because buying inventory isn't an expense until the goods are sold. On the cash flow statement the $10 increase in inventory reduces cash from operations, so cash falls $10. On the balance sheet cash is down $10 and inventory is up $10, so total assets don't change.",
+  "full_answer": [
+    "The idea being tested: inventory becomes an expense only when it's sold, through cost of goods sold. Buying it just swaps one asset (cash) for another (inventory).",
+    "Income statement: no change. Cash flow statement: the increase in inventory is a use of cash in operations, so cash from operations is down $10. Balance sheet: cash down $10, inventory up $10, no change in total assets.",
+    "If it's bought on credit instead, accounts payable goes up $10 too. On the cash flow statement the inventory increase (minus $10) and the payables increase (plus $10) cancel, so cash doesn't move. The balance sheet shows inventory up $10 against accounts payable up $10.",
+    "When the inventory is later sold for $15 in cash: revenue up $15, COGS up $10, pre-tax income up $5 and net income up $3.75 at a 25% tax rate. Inventory falls $10, which is a source of cash, so cash from operations is $3.75 plus $10, or $13.75. That's the $15 collected less $1.25 of tax. On the balance sheet, cash up $13.75 and inventory down $10 lift assets by $3.75, matched by retained earnings up $3.75."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Inventory bought for $10 in cash",
+      "Later sold for $15 in cash",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Purchase: cash -$10, inventory +$10, no income statement effect",
+      "Sale: pre-tax income $15 - $10 = $5, tax $1.25, net income $3.75",
+      "Sale cash: $3.75 + $10 inventory decrease = $13.75",
+      "Sale balance sheet: cash +$13.75, inventory -$10, retained earnings +$3.75"
+    ],
+    "result": "The purchase only moves cash into inventory; profit appears when the goods are sold."
+  },
+  "follow_ups": [
+    {
+      "question": "Why isn't buying inventory an expense?",
+      "answer": "Accrual accounting matches a cost to the revenue it helps earn, so the cost waits on the balance sheet until the sale."
+    },
+    {
+      "question": "What if the inventory is written down by $10?",
+      "answer": "That is an expense: net income falls $7.50 at a 25% tax rate, and the write-down is added back as non-cash."
+    },
+    {
+      "question": "Is inventory part of working capital?",
+      "answer": "Yes. It's an operating current asset, so an increase is a use of cash."
+    }
+  ],
+  "mistakes": [
+    "Running the purchase straight through COGS.",
+    "Putting the cash outflow in investing instead of operations."
+  ],
+  "related": [
+    "what-is-working-capital",
+    "asset-write-down-of-10",
+    "cash-vs-accrual-accounting"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/inventory-goes-up-by-10.py",
+  "seo_title": "Inventory Up $10: Three-Statement Walk-Through",
+  "meta_description": "What a $10 inventory purchase does to each financial statement, paid in cash or on credit, and what happens when the goods are sold."
+}

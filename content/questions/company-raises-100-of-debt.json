@@ -1,0 +1,56 @@
+{
+  "slug": "company-raises-100-of-debt",
+  "category": "accounting",
+  "question": "A company raises $100 of debt. Walk me through the three statements.",
+  "short_answer": "On the day it's raised, nothing hits the income statement. Cash from financing is up $100, and on the balance sheet cash and debt both rise by $100. The interest comes later: at 10% a year it's a $10 expense, which cuts net income by $7.50 at a 25% tax rate and lowers cash by the same $7.50.",
+  "full_answer": [
+    "Split your answer into the day of the raise and the first year, because the interviewer will usually ask the second part straight after the first.",
+    "Day one: no income statement effect. Cash from financing up $100. Balance sheet: cash up $100, debt up $100.",
+    "After a year at 10%, with interest paid in cash: interest expense of $10 cuts pre-tax income by $10 and taxes by $2.50, so net income falls $7.50. On the cash flow statement there's no add-back, because interest is a cash cost, so cash falls $7.50. On the balance sheet cash is down $7.50 and retained earnings are down $7.50.",
+    "If the company then repays $20 of principal: no income statement effect, cash from financing down $20, and cash and debt both fall $20. After all three steps cash is up $72.50 against debt up $80 and retained earnings down $7.50.",
+    "Under US GAAP, interest paid is an operating cash flow, which is why it sits inside net income here. IFRS lets a company classify interest paid in operating or financing, so a UK or European company may show it in a different section."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Debt raised: $100",
+      "Interest rate: 10%, paid in cash",
+      "Tax rate: 25%",
+      "Principal repaid after year one: $20"
+    ],
+    "steps": [
+      "Day one: cash +$100, debt +$100",
+      "Interest: $100 x 10% = $10; net income -$10 x (1 - 25%) = -$7.50; cash -$7.50",
+      "Repayment: cash -$20, debt -$20",
+      "Total: cash $100 - $7.50 - $20 = +$72.50; debt +$80; retained earnings -$7.50"
+    ],
+    "result": "Assets +$72.50 = liabilities +$80 plus equity -$7.50."
+  },
+  "follow_ups": [
+    {
+      "question": "What if the interest is paid in kind?",
+      "answer": "Net income still falls $7.50, but the $10 is added back as non-cash and the debt grows by $10, so cash rises $2.50."
+    },
+    {
+      "question": "Does raising debt change enterprise value?",
+      "answer": "Not on its own: debt and cash rise by the same amount, so net debt and enterprise value are unchanged."
+    },
+    {
+      "question": "Where does repaying principal show up?",
+      "answer": "Only in cash from financing and on the balance sheet. Principal repayment never touches the income statement."
+    }
+  ],
+  "mistakes": [
+    "Putting the $100 in cash from operations.",
+    "Adding back interest expense as if it were non-cash.",
+    "Running principal repayment through the income statement."
+  ],
+  "related": [
+    "how-are-the-three-financial-statements-linked",
+    "depreciation-goes-up-by-10",
+    "walk-me-through-the-three-financial-statements"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/company-raises-100-of-debt.py",
+  "seo_title": "Company Raises $100 of Debt: Three-Statement Walk",
+  "meta_description": "A $100 debt raise on the three financial statements: day one, a year of 10% interest, a $20 repayment and the PIK interest follow-up."
+}

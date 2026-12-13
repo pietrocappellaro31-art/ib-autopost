@@ -1,0 +1,51 @@
+{
+  "slug": "what-is-working-capital",
+  "category": "accounting",
+  "question": "What is working capital, and why does it matter for cash flow?",
+  "short_answer": "Working capital is current assets minus current liabilities. In valuation bankers usually mean operating working capital, which leaves out cash and debt: receivables, inventory and prepaid expenses, less payables, accrued expenses and deferred revenue. When it goes up, the business has tied up more cash, so cash flow falls by the increase.",
+  "full_answer": [
+    "There are two definitions and it helps to name both. The accounting one is current assets minus current liabilities. The one used in models and DCFs is operating working capital, which strips out cash and debt because they're financing items, not part of running the business.",
+    "A worked example. Year one: receivables $50, inventory $30, prepaid $5, against payables $40, accrued expenses $10 and deferred revenue $5. Operating working capital is $85 minus $55, or $30. Year two: receivables $60, inventory $35, prepaid $5, against payables $45, accrued $10 and deferred revenue $5. That's $100 minus $60, or $40. Working capital rose $10, so cash flow is $10 lower.",
+    "Why the sign works that way: receivables going up means revenue booked but not collected, and inventory going up means cash spent on goods not yet sold. Payables going up means the company is paying suppliers later, which keeps cash in the business.",
+    "Negative working capital isn't automatically bad. A retailer that's paid at the till and pays its suppliers later, or a subscription business with large deferred revenue, can run negative working capital and generate cash as it grows."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Year 1: receivables $50, inventory $30, prepaid $5, payables $40, accrued $10, deferred revenue $5",
+      "Year 2: receivables $60, inventory $35, prepaid $5, payables $45, accrued $10, deferred revenue $5"
+    ],
+    "steps": [
+      "Year 1: $85 - $55 = $30",
+      "Year 2: $100 - $60 = $40",
+      "Change: +$10, so cash flow -$10"
+    ],
+    "result": "A $10 rise in operating working capital means $10 less cash flow."
+  },
+  "follow_ups": [
+    {
+      "question": "Why leave cash and debt out of operating working capital?",
+      "answer": "They're financing items, handled in the bridge from enterprise value to equity value, not in operating cash flow."
+    },
+    {
+      "question": "Can a profitable, growing company run out of cash?",
+      "answer": "Yes, if receivables and inventory grow faster than profit and soak up the cash."
+    },
+    {
+      "question": "How do you forecast working capital in a model?",
+      "answer": "Usually as days (receivable, inventory and payable days) or as a percentage of revenue or COGS."
+    }
+  ],
+  "mistakes": [
+    "Getting the sign backwards: a rise in working capital reduces cash flow.",
+    "Including cash and short-term debt when calculating the change in operating working capital."
+  ],
+  "related": [
+    "inventory-goes-up-by-10",
+    "deferred-revenue-walk-through",
+    "cash-vs-accrual-accounting"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/what-is-working-capital.py",
+  "seo_title": "What Is Working Capital? IB Interview Answer",
+  "meta_description": "Working capital and operating working capital explained for banking interviews, with a worked example of why a $10 increase cuts cash flow by $10."
+}
