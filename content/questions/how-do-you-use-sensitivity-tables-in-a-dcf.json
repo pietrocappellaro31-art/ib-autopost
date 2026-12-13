@@ -1,0 +1,51 @@
+{
+  "slug": "how-do-you-use-sensitivity-tables-in-a-dcf",
+  "category": "dcf",
+  "question": "How do you use sensitivity tables in a DCF?",
+  "short_answer": "A sensitivity table recalculates the value for a grid of the two inputs you're least sure of, most often WACC against terminal growth or WACC against the exit multiple. It shows the client a range instead of a single number and makes clear which assumptions drive the answer.",
+  "full_answer": [
+    "Pick the inputs that move value most and that people can reasonably disagree on. WACC and the terminal assumption are the standard pair. Operating tables, like revenue growth against EBITDA margin, are common too.",
+    "Keep the steps sensible. WACC moves of half a point to a point and growth moves of half a point are typical. A table where one corner is three times the other tells you the model leans too hard on one assumption.",
+    "Show the output that matters for the deal: value per share for a listed company, enterprise value for a private one. Put the base case in the centre so it's easy to find.",
+    "The table feeds the football field. The DCF bar is often the range from the middle of the table rather than its extreme corners."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBIT for years 1 to 5: $40, $44, $48, $52, $56; tax rate 25%",
+      "Every year: D&A $10, capex $12, increase in net working capital $2",
+      "WACC 10%; terminal growth 3%",
+      "Net debt $100; 20 diluted shares",
+      "Grid: WACC 9%, 10%, 11% against growth 2%, 3%, 4%"
+    ],
+    "steps": [
+      "WACC 9%: $19.12, $22.32, $26.81 per share at 2%, 3%, 4% growth",
+      "WACC 10%: $16.00, $18.32, $21.41",
+      "WACC 11%: $13.58, $15.32, $17.55"
+    ],
+    "result": "Around a base case of $18.32, the table runs from $13.58 to $26.81 per share, so WACC and growth together can nearly double the answer."
+  },
+  "follow_ups": [
+    {
+      "question": "Why is value more sensitive to WACC than to growth?",
+      "answer": "WACC hits every cash flow and the terminal value, though near-equal WACC and growth make the terminal value very sensitive to both."
+    },
+    {
+      "question": "How do you build one in Excel?",
+      "answer": "With a data table that reruns the model for each pair of inputs."
+    }
+  ],
+  "mistakes": [
+    "Using step sizes so wide that the range is meaningless.",
+    "Quoting a corner of the table as if it were the answer."
+  ],
+  "related": [
+    "what-happens-to-a-dcf-if-the-discount-rate-goes-up",
+    "walk-me-through-a-dcf",
+    "what-is-a-football-field-chart",
+    "perpetuity-growth-vs-exit-multiple-method"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-use-sensitivity-tables-in-a-dcf.py",
+  "seo_title": "DCF Sensitivity Tables: Investment Banking Interview",
+  "meta_description": "How bankers use DCF sensitivity tables, which inputs to flex, and a worked WACC against growth table in value per share."
+}

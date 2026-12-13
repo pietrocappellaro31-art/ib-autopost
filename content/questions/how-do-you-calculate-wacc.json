@@ -1,0 +1,54 @@
+{
+  "slug": "how-do-you-calculate-wacc",
+  "category": "dcf",
+  "question": "How do you calculate WACC?",
+  "short_answer": "WACC is the weighted average of what each source of capital costs: the cost of equity times equity's share of total capital, plus the after-tax cost of debt times debt's share, plus preferred stock if there is any. Use market values and a target capital structure for the weights, and apply (1 - tax rate) to the cost of debt because interest is tax-deductible.",
+  "full_answer": [
+    "The formula is WACC = cost of equity x E / (D + E) + cost of debt x (1 - tax rate) x D / (D + E), with a preferred stock term added if the company has it.",
+    "The cost of equity comes from CAPM: the risk-free rate plus beta times the equity risk premium. The cost of debt is what the company would pay to borrow today, which you can read from the yield on its traded bonds, its credit rating, or recent loans, not the coupon on old debt.",
+    "Use market values for the weights. Equity is the market capitalisation; for debt, book value is often close enough unless the bonds trade far from par. For a private company, or one whose structure is about to change, use the target capital structure, often the peer median.",
+    "Debt is cheaper than equity because lenders rank first and interest saves tax. That doesn't mean more debt always lowers WACC: past a point the cost of both debt and equity climbs."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Market value of equity $600; debt $400",
+      "Cost of equity 12%; pre-tax cost of debt 6%; tax rate 25%"
+    ],
+    "steps": [
+      "Weights: $600 / $1,000 = 60% equity; $400 / $1,000 = 40% debt",
+      "After-tax cost of debt: 6% x (1 - 25%) = 4.5%",
+      "WACC: 60% x 12% + 40% x 4.5% = 7.2% + 1.8%"
+    ],
+    "result": "WACC is 9.0%."
+  },
+  "follow_ups": [
+    {
+      "question": "Why use market values rather than book values?",
+      "answer": "The WACC should reflect what investors would need on the capital as it is priced today."
+    },
+    {
+      "question": "Why is the cost of debt after tax?",
+      "answer": "Interest is deductible, so each dollar of interest costs the company less than a dollar."
+    },
+    {
+      "question": "What if the company has no debt?",
+      "answer": "Then WACC equals the cost of equity."
+    }
+  ],
+  "mistakes": [
+    "Using the coupon on old debt instead of today's borrowing cost.",
+    "Weighting by book value of equity.",
+    "Forgetting the tax adjustment on debt."
+  ],
+  "related": [
+    "how-do-you-calculate-cost-of-equity",
+    "how-do-you-unlever-and-relever-beta",
+    "does-adding-debt-lower-wacc",
+    "walk-me-through-a-dcf",
+    "equity-value-vs-book-value-of-equity"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-calculate-wacc.py",
+  "seo_title": "How to Calculate WACC: Investment Banking Interview",
+  "meta_description": "How to calculate WACC in an IB interview: the formula, where each input comes from, and a worked example that lands on 9.0%."
+}

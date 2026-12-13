@@ -1,0 +1,52 @@
+{
+  "slug": "how-do-you-calculate-terminal-value",
+  "category": "dcf",
+  "question": "How do you calculate terminal value in a DCF?",
+  "short_answer": "There are two methods. The perpetuity growth method grows the final year's free cash flow at a constant rate forever: terminal value = final cash flow x (1 + g) / (WACC - g). The exit multiple method applies a multiple, usually EV/EBITDA from comparable companies, to the final year's EBITDA, and either way you then discount the terminal value back to today.",
+  "full_answer": [
+    "Perpetuity growth (also called Gordon growth): take the last forecast year's unlevered free cash flow, grow it one year at the long-term rate, and divide by the WACC minus that rate. The growth rate should be modest, no higher than the long-run growth of the economy the company sells into, or the company would eventually outgrow the world.",
+    "Exit multiple: multiply the final year's EBITDA by a multiple, typically from trading comparables. It assumes the business could be valued, or sold, at that multiple at the end of the forecast.",
+    "Both give a value as of the end of the final forecast year. Discount it back to today with the same factor as the final year's cash flow.",
+    "Run both and compare. Work out the multiple the perpetuity method implies, and the growth rate the exit multiple implies. If either looks out of line with where peers trade or how fast the economy grows, revisit the inputs."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Year-5 unlevered free cash flow $38; year-5 EBITDA $66",
+      "WACC 10%; terminal growth 3%; exit multiple 8.0x"
+    ],
+    "steps": [
+      "Perpetuity growth: $38 x 1.03 / (10% - 3%) = $559.1; today $559.1 / 1.1^5 = $347.2",
+      "Exit multiple: $66 x 8.0 = $528.0; today $528.0 / 1.1^5 = $327.8"
+    ],
+    "result": "The perpetuity method gives a terminal value of $559.1 ($347.2 today) and the exit multiple $528.0 ($327.8 today)."
+  },
+  "follow_ups": [
+    {
+      "question": "Why must growth be below the WACC?",
+      "answer": "Otherwise the formula breaks down and gives an infinite or negative value."
+    },
+    {
+      "question": "What multiple would you use?",
+      "answer": "One in line with current trading comps, ideally adjusted for slower growth by the end of the forecast."
+    },
+    {
+      "question": "Why discount the terminal value?",
+      "answer": "It's a value at the end of the forecast, so it has to be brought back to today like every other cash flow."
+    }
+  ],
+  "mistakes": [
+    "Using the final year's cash flow without growing it one year.",
+    "Leaving the terminal value undiscounted.",
+    "Picking a growth rate above long-run economic growth."
+  ],
+  "related": [
+    "perpetuity-growth-vs-exit-multiple-method",
+    "how-much-of-a-dcf-comes-from-terminal-value",
+    "walk-me-through-a-dcf",
+    "which-multiples-use-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-calculate-terminal-value.py",
+  "seo_title": "How to Calculate Terminal Value: DCF Interview Answer",
+  "meta_description": "How to calculate terminal value with the perpetuity growth and exit multiple methods, with worked numbers for both."
+}

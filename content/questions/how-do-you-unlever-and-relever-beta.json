@@ -1,0 +1,55 @@
+{
+  "slug": "how-do-you-unlever-and-relever-beta",
+  "category": "dcf",
+  "question": "Why and how do you unlever and relever beta?",
+  "short_answer": "A company's observed beta mixes business risk with the extra risk from its debt, so you strip out the debt effect from each comparable company's beta, take the median of those unlevered betas, and relever it at your target's capital structure. The usual formula is levered beta = unlevered beta x (1 + (1 - tax rate) x debt / equity).",
+  "full_answer": [
+    "Why bother: your target's own beta may be unreliable (too few years of trading, a big change in strategy, or no listing at all), and peers carry different amounts of debt. Unlevering puts every peer on an all-equity basis so you compare business risk alone.",
+    "To unlever, divide each peer's levered beta by (1 + (1 - tax rate) x debt / equity), using market values for debt and equity. Take the median or mean of the results.",
+    "To relever, multiply that unlevered beta by (1 + (1 - tax rate) x debt / equity) at the target's capital structure, either its current one or the target one you're using in the WACC. Use the same debt-to-equity figure in the beta and in the WACC weights.",
+    "This version assumes the debt itself carries no market risk. Some practitioners use a version that gives debt a small beta, which matters mainly for heavily indebted companies."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Peer A: levered beta 1.17, debt / equity 0.40",
+      "Peer B: levered beta 1.15, debt / equity 0.20",
+      "Peer C: levered beta 1.76, debt / equity 0.80",
+      "Tax rate 25%; target debt / equity 0.40"
+    ],
+    "steps": [
+      "A: 1.17 / (1 + 0.75 x 0.40) = 0.90",
+      "B: 1.15 / (1 + 0.75 x 0.20) = 1.00",
+      "C: 1.76 / (1 + 0.75 x 0.80) = 1.10",
+      "Median unlevered beta 1.00; relevered: 1.00 x (1 + 0.75 x 0.40)"
+    ],
+    "result": "The target's relevered beta is 1.30, even though Peer C's raw beta of 1.76 would have suggested far more risk."
+  },
+  "follow_ups": [
+    {
+      "question": "Why does debt raise beta?",
+      "answer": "Interest has to be paid first, so shareholders' returns swing more with the business."
+    },
+    {
+      "question": "Is an unlevered beta higher or lower than a levered one?",
+      "answer": "Lower, or equal for a company with no debt."
+    },
+    {
+      "question": "Which capital structure do you relever at?",
+      "answer": "The one you use for the WACC weights, current or target."
+    }
+  ],
+  "mistakes": [
+    "Using book values of debt and equity when market values are available.",
+    "Relevering at one capital structure and weighting the WACC at another."
+  ],
+  "related": [
+    "how-do-you-calculate-cost-of-equity",
+    "how-do-you-calculate-wacc",
+    "does-adding-debt-lower-wacc",
+    "how-do-you-choose-comparable-companies"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-unlever-and-relever-beta.py",
+  "seo_title": "How to Unlever and Relever Beta: Interview Answer",
+  "meta_description": "Why bankers unlever and relever beta, the formula, and a worked example taking three peers' betas to the target's capital structure."
+}

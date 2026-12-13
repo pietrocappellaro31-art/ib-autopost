@@ -1,0 +1,48 @@
+{
+  "slug": "perpetuity-growth-vs-exit-multiple-method",
+  "category": "dcf",
+  "question": "Which terminal value method is better, perpetuity growth or exit multiple?",
+  "short_answer": "Neither is better in every case, so use both and check each against the other. The perpetuity growth method is tied to the company's own cash flows but very sensitive to the growth rate, while the exit multiple is anchored in today's market but brings market pricing into what should be an intrinsic valuation.",
+  "full_answer": [
+    "The perpetuity growth method keeps the DCF intrinsic: the value comes from the company's own cash flow and a long-term growth assumption. Its weak spot is sensitivity, since a small change in growth or WACC moves the terminal value a lot.",
+    "The exit multiple method is easy to explain and is how many bankers and buyers think about value. The catch is that a multiple taken from today's peers assumes the market will price the business the same way years from now, and it pulls relative valuation into the DCF.",
+    "The cross-check is what matters. From the perpetuity method, divide the terminal value by final-year EBITDA to get the implied multiple. From the exit multiple, back out the implied growth rate: g = (terminal value x WACC - final cash flow) / (terminal value + final cash flow). If the implied multiple is far above peers, or the implied growth rate is above long-run economic growth, an input is off.",
+    "In practice bankers often lean on the exit multiple in M&A and for companies with steady trading peers, and on perpetuity growth for long-lived stable businesses. Saying you'd use both and reconcile them is the safest answer."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Year-5 unlevered free cash flow $38; year-5 EBITDA $66; WACC 10%",
+      "Perpetuity growth terminal value at 3%: $559.1",
+      "Exit multiple terminal value at 8.0x: $528.0"
+    ],
+    "steps": [
+      "Implied multiple from the perpetuity method: $559.1 / $66 = 8.5x",
+      "Implied growth from the exit multiple: ($528.0 x 10% - $38) / ($528.0 + $38) = $14.8 / $566.0 = 2.6%"
+    ],
+    "result": "The two methods point the same way: 3% growth implies 8.5x, and 8.0x implies 2.6% growth."
+  },
+  "follow_ups": [
+    {
+      "question": "What does a negative implied growth rate tell you?",
+      "answer": "The exit multiple is low for this business, or the cash flow conversion is high, so check both."
+    },
+    {
+      "question": "Which method is more common in banks?",
+      "answer": "Practice varies; many models show both side by side."
+    }
+  ],
+  "mistakes": [
+    "Treating the two methods as independent when each should check the other.",
+    "Taking an exit multiple from today's peers without asking whether growth will still justify it."
+  ],
+  "related": [
+    "how-do-you-calculate-terminal-value",
+    "how-much-of-a-dcf-comes-from-terminal-value",
+    "how-do-you-use-sensitivity-tables-in-a-dcf",
+    "ltm-vs-forward-multiples"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/perpetuity-growth-vs-exit-multiple-method.py",
+  "seo_title": "Perpetuity Growth vs Exit Multiple: Interview Answer",
+  "meta_description": "Perpetuity growth vs exit multiple terminal value: the trade-offs, the implied multiple and implied growth checks, and a worked example."
+}

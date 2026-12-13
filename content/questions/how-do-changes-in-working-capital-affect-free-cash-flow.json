@@ -1,0 +1,47 @@
+{
+  "slug": "how-do-changes-in-working-capital-affect-free-cash-flow",
+  "category": "dcf",
+  "question": "How do changes in working capital affect free cash flow?",
+  "short_answer": "An increase in net working capital uses cash and lowers free cash flow, while a decrease releases cash and raises it. If receivables or inventory grow, cash is tied up in the business; if payables or deferred revenue grow, the company is holding on to cash that belongs to suppliers or customers.",
+  "full_answer": [
+    "Net working capital here is operating current assets minus operating current liabilities, leaving out cash and debt. In a DCF you subtract the increase in it each year.",
+    "Asset side: when receivables rise, sales were booked but the cash hasn't come in. When inventory rises, cash went into stock that hasn't been sold. Both reduce cash flow.",
+    "Liability side: when payables rise, the company has received goods without paying yet. When deferred revenue rises, customers have paid in advance. Both increase cash flow.",
+    "A growing company usually needs more working capital each year, which is a drag on cash. Some businesses, like subscription software or retailers that sell before paying suppliers, have negative working capital, so growth actually releases cash."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBIT $40; tax rate 25%; D&A $10; capex $12",
+      "In the year: receivables +$10, inventory +$6, payables +$4"
+    ],
+    "steps": [
+      "Increase in net working capital: $10 + $6 - $4 = $12",
+      "Unlevered free cash flow: $30 + $10 - $12 - $12 = $16"
+    ],
+    "result": "Unlevered free cash flow is $16, against $28 if working capital had stayed flat."
+  },
+  "follow_ups": [
+    {
+      "question": "Why might a profitable company run out of cash?",
+      "answer": "Fast growth can tie up more cash in receivables and inventory than the profits bring in."
+    },
+    {
+      "question": "Where does the change in working capital appear?",
+      "answer": "In cash flow from operations, and in the free cash flow line of a DCF."
+    }
+  ],
+  "mistakes": [
+    "Adding an increase in working capital instead of subtracting it.",
+    "Including cash or short-term debt in net working capital."
+  ],
+  "related": [
+    "what-is-working-capital",
+    "how-do-you-calculate-unlevered-free-cash-flow",
+    "inventory-goes-up-by-10",
+    "deferred-revenue-walk-through"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-changes-in-working-capital-affect-free-cash-flow.py",
+  "seo_title": "Working Capital and Free Cash Flow: Interview Answer",
+  "meta_description": "How working capital changes move free cash flow, the sign of each item, and a worked example where growth costs $12 of cash."
+}

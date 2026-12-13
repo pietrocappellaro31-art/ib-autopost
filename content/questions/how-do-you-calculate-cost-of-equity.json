@@ -1,0 +1,53 @@
+{
+  "slug": "how-do-you-calculate-cost-of-equity",
+  "category": "dcf",
+  "question": "How do you calculate the cost of equity?",
+  "short_answer": "Most banks use CAPM: the risk-free rate plus beta times the equity risk premium. The risk-free rate is a government bond yield in the same currency as the cash flows, beta measures how much the stock moves with the market, and the equity risk premium is the extra return investors want for holding stocks over that bond.",
+  "full_answer": [
+    "Risk-free rate: the yield on a long-dated government bond in the cash flows' currency, often the 10-year or 20-year Treasury for a US company. For a company valued in pounds or euros, use the gilt or Bund yield instead, so the currency matches.",
+    "Beta: how sensitive the stock is to the overall market. A beta above 1 means the stock tends to move more than the market. Bankers often use an unlevered peer beta relevered at the target's capital structure rather than the company's own historical beta, which can be noisy.",
+    "Equity risk premium: an assumption, not a market quote. Banks usually take a house figure or one from a data provider, and it should be applied consistently across the comps and the target.",
+    "Some bankers add a size premium for small companies or a country risk premium for emerging markets. If you add one, say so and say why.",
+    "For a dividend-paying company you can cross-check with the dividend growth model: next year's dividend over the share price, plus the dividend growth rate."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Risk-free rate 4.0%",
+      "Relevered beta 1.2",
+      "Equity risk premium 5.0% (assumed)"
+    ],
+    "steps": [
+      "Beta times premium: 1.2 x 5.0% = 6.0%",
+      "Cost of equity: 4.0% + 6.0%"
+    ],
+    "result": "The cost of equity is 10.0%."
+  },
+  "follow_ups": [
+    {
+      "question": "Why is the cost of equity higher than the cost of debt?",
+      "answer": "Shareholders are paid last and have no fixed return, so they need more."
+    },
+    {
+      "question": "What does a beta of 1 mean?",
+      "answer": "The stock tends to move in line with the market."
+    },
+    {
+      "question": "How would a higher beta affect the DCF?",
+      "answer": "A higher cost of equity raises the WACC and lowers the value."
+    }
+  ],
+  "mistakes": [
+    "Mixing a US Treasury yield with euro cash flows.",
+    "Quoting an equity risk premium as if it were a fact rather than an assumption."
+  ],
+  "related": [
+    "how-do-you-unlever-and-relever-beta",
+    "how-do-you-calculate-wacc",
+    "levered-vs-unlevered-free-cash-flow",
+    "walk-me-through-a-dcf"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-calculate-cost-of-equity.py",
+  "seo_title": "How to Calculate Cost of Equity (CAPM): Interview Answer",
+  "meta_description": "How to calculate the cost of equity with CAPM: the risk-free rate, beta and the equity risk premium, with a worked example."
+}

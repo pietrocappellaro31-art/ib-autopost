@@ -1,0 +1,63 @@
+{
+  "slug": "walk-me-through-a-dcf",
+  "category": "dcf",
+  "question": "Walk me through a DCF.",
+  "short_answer": "A DCF values a business as the present value of the cash it will generate. You forecast unlevered free cash flow for about five to ten years, estimate a terminal value for everything after that, and discount both back at the WACC to get enterprise value. Then you move from enterprise value to equity value and divide by the diluted share count to get a value per share.",
+  "full_answer": [
+    "Start with the forecast. Build revenue from the company's drivers, then work down to EBIT, tax it at the company's rate, add back non-cash charges like depreciation and amortisation, and subtract capital expenditure and the increase in net working capital. That gives unlevered free cash flow, the cash available to everyone who funds the business, lenders and shareholders alike.",
+    "Five years is common for a mature company. A young or fast-growing one needs longer, because the forecast should run until growth settles at a steady rate.",
+    "The business doesn't stop after the last forecast year, so you add a terminal value. Either grow the final year's cash flow at a modest rate forever (the perpetuity growth method) or apply an EBITDA multiple to the last year (the exit multiple method). Good models show both and check one against the other.",
+    "The discount rate is the WACC, because unlevered cash flow belongs to debt and equity holders together. Discount each year's cash flow and the terminal value, add them up, and you have enterprise value.",
+    "Finally, subtract net debt and any other non-equity claims, such as preferred stock or noncontrolling interest, to reach equity value, and divide by diluted shares. Because the result swings with a few assumptions, you'd show it as a range in a sensitivity table rather than as one number."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBIT for years 1 to 5: $40, $44, $48, $52, $56; tax rate 25%",
+      "Every year: D&A $10, capex $12, increase in net working capital $2",
+      "WACC 10%; terminal growth 3%",
+      "Net debt $100; 20 diluted shares"
+    ],
+    "steps": [
+      "Unlevered free cash flow: EBIT x 0.75 + $10 - $12 - $2 = $26, $29, $32, $35, $38",
+      "Present values at 10%: $23.6, $24.0, $24.0, $23.9, $23.6, total $119.1",
+      "Terminal value: $38 x 1.03 / (10% - 3%) = $559.1; today $559.1 / 1.1^5 = $347.2",
+      "Enterprise value: $119.1 + $347.2 = $466.3; equity value $466.3 - $100 = $366.3"
+    ],
+    "result": "Equity value of $366.3 over 20 shares gives about $18.32 per share."
+  },
+  "follow_ups": [
+    {
+      "question": "Why discount unlevered free cash flow at the WACC?",
+      "answer": "Both the cash flow and the rate cover all capital providers, so they match."
+    },
+    {
+      "question": "How long should the forecast be?",
+      "answer": "Long enough for the company to reach a steady state, often five years for a mature business and ten for a growth one."
+    },
+    {
+      "question": "What's the most important assumption?",
+      "answer": "Usually the terminal value inputs, since they drive most of the value."
+    },
+    {
+      "question": "Could you do a DCF on levered cash flow?",
+      "answer": "Yes, discount levered free cash flow at the cost of equity to get equity value directly."
+    }
+  ],
+  "mistakes": [
+    "Discounting unlevered cash flow at the cost of equity.",
+    "Forgetting to discount the terminal value back to today.",
+    "Stopping at enterprise value when the question asks for a share price."
+  ],
+  "related": [
+    "how-do-you-calculate-unlevered-free-cash-flow",
+    "how-do-you-calculate-wacc",
+    "how-do-you-calculate-terminal-value",
+    "how-much-of-a-dcf-comes-from-terminal-value",
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "how-do-you-value-a-company"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/walk-me-through-a-dcf.py",
+  "seo_title": "Walk Me Through a DCF: Interview Answer",
+  "meta_description": "How to walk through a DCF in an investment banking interview, with a five-year worked example from free cash flow to value per share."
+}
