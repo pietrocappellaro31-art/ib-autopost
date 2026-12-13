@@ -14,7 +14,9 @@ look at a contact sheet of every deck.
 ## Backlog
 - [x] C1 4 decks: Technical of the Day (accounting, EV, DCF, LBO): c1-prepaid-expense, c1-negative-ev, c1-wacc-or-growth,
   c1-lbo-leverage (build/bank_c1.py on build/bank_lib.py; decks/<slug>/ has the 8 JPGs, caption.txt, alt.txt)
-- [ ] C2 4 decks: Recruiting Playbook (networking email, resume line, superday day, thank-you note)
+- [x] C2 4 decks: Recruiting Playbook (networking email, resume line, superday day, thank-you note): c2-update-email,
+  c2-resume-bullet, c2-superday-day, c2-rejection-reply (build/bank_c2.py; the cold email, networking call and interview
+  thank-you note are already posts n2-18, w1-14, n2-21, so the email is the later update and the thank-you is the reply to a no)
 - [ ] C3 4 decks: Technical of the Day (comps, precedents, M&A, WACC)
 - [ ] C4 4 decks: "Wrong vs right answer" carousels
 - [ ] C5 4 decks: Technical of the Day (working capital, deferred tax, stock comp, dividends)
@@ -24,3 +26,4 @@ look at a contact sheet of every deck.
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
 | 13 Dec 01:40 | C1 | 4 decks x 8 slides: prepaid expense (accounting), negative EV, 1% lower WACC vs 1% higher growth (DCF), LBO leverage both ways; build/bank_lib.py (drawn cover from the Reels' sets and rigged people, safe-area text measurement, caption lint) | problems: none on all 4 (8 slides, 5 of 8 drawn, every text box inside 120 px on covers / brand padding elsewhere); numbers asserted in bank_c1._check() (c1-checks.json); captions: hook under 125, 1 ask, 1 share line, 4 hashtags, ig-human PASS 76 to 85; contact sheets looked at; topics checked against all posts.json captions; worked examples only, no outside facts | C2 Recruiting Playbook decks |
+| 13 Dec 11:40 | C2 | 4 Recruiting Playbook decks x 8 slides: the update email weeks after a call, one resume bullet from duty to result, how to run the superday day, replying to a rejection; build/bank_c2.py on bank_lib and the C1 slide helpers (covers in the café, deal room, an interview room with an added board, the vault) | problems: none on all 4 (5 of 8 drawn each; two 3-line hooks shortened after the first render pushed the cover art into the bottom row); counts asserted in bank_c2.checks() (c2-checks.json: bullet 8 to 18 words, 6 to 4 days = 33.3%, update 4 lines 42 words, reply 3 sentences 41 words); captions: hook under 125 (73 to 112), 1 ask, 1 share line, 4 hashtags, ig-human PASS 75 to 92; contact sheets looked at; topics checked against every posts.json caption (no resume, rejection, update-email or superday-day post); advice only, examples invented and labelled, no outside facts | C3 Technical of the Day (comps, precedents, M&A, WACC) |

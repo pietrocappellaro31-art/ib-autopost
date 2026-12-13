@@ -1,0 +1,65 @@
+{
+ "checks": {
+  "bullet_before_words": 8,
+  "bullet_after_words": 18,
+  "close_cut_days": 2,
+  "close_cut_pct": 33.3,
+  "update_lines": 4,
+  "update_words": 42,
+  "reject_sentences": 3,
+  "reject_words": 41,
+  "night_before_items": 5,
+  "reset_steps": 3,
+  "schedule_rounds": 4
+ },
+ "decks": {
+  "c2-update-email": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 89
+  },
+  "c2-resume-bullet": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 112
+  },
+  "c2-superday-day": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 91
+  },
+  "c2-rejection-reply": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 73
+  }
+ }
+}
