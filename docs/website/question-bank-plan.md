@@ -19,7 +19,7 @@ never present Pietro as a banker; US recruiting first, note UK/EU differences wh
 
 - [x] Q1 Accounting (12): three statements links, walk-throughs (depreciation, inventory, debt raise, write-down,
       stock-based compensation, deferred revenue), working capital, cash vs accrual, goodwill
-- [ ] Q2 EV and equity value (12): bridge, why subtract cash, dilution (treasury stock method), which multiples
+- [x] Q2 EV and equity value (12): bridge, why subtract cash, dilution (treasury stock method), which multiples
       match, effect of transactions on EV
 - [ ] Q3 Valuation (12): comps, precedents, control premium, which method gives the highest value, P/E vs EV/EBITDA,
       negative EBITDA companies, sum of the parts
@@ -36,5 +36,8 @@ never present Pietro as a banker; US recruiting first, note UK/EU differences wh
 | Run (ET) | Item | Files | Checks | Next |
 |---|---|---|---|---|
 | 12 Dec 21:24 | Q1 Accounting | 12 json (three statements, links, depreciation, inventory, debt raise, write-down, SBC, deferred revenue, working capital, cash vs accrual, goodwill, one statement) + 9 checks, shared checks/_bs.py, validator checks/_validate.py | 9/9 checks pass, validator clean; ig-human 69.9 (only hit: 'leverage' as the finance term, kept) | Q2 EV and equity value |
+| 12 Dec 21:41 | Q2 EV and equity value | 12 json (EV vs equity value, bridge, why subtract cash, treasury stock method, convertibles, which multiples match, noncontrolling interest, equity vs book value, negative EV, stock issue / debt raise / buyback and dividend effects on EV) + 12 checks | 12/12 checks pass, validator clean (24 files); ig-human 69.2 (burstiness 48, numbers-heavy reference prose, same band as Q1) | Q3 Valuation |
 
 Run notes, 12 Dec (first run, Pietro away, readings taken): tax rate 25% in every walk-through; worked_example is {inputs: [str], steps: [str], result: str}; follow_ups are [{question, answer}]; checked_by is null only on pages with no numbers; related links only to existing slugs (add any forward link to PLANNED in checks/_validate.py); run `python3 content/questions/checks/_validate.py` from the repo root before every push.
+
+Run notes, 12 Dec 21:41 (Pietro away, readings taken): Q2 pages use category "ev" and guide "dcf"; leases follow IFRS 16 vs US GAAP ASC 842 (lease liabilities in the bridge only when lease costs sit below EBITDA); convertibles show the if-converted test plus net share settlement; transaction-effect pages share one base case (equity value $1,000, debt $300, cash $100) so they read as a set. No forward links, so PLANNED stays empty.

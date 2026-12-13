@@ -1,0 +1,53 @@
+{
+  "slug": "convertible-bonds-in-diluted-share-count",
+  "category": "ev",
+  "question": "How do convertible bonds affect diluted shares and enterprise value?",
+  "short_answer": "Check whether the bond is in the money, meaning the share price is above the conversion price. If it is, add the shares it converts into and remove the bond from debt so it isn't counted twice. If it isn't, leave it in debt and add no shares.",
+  "full_answer": [
+    "A convertible lets the holder swap the bond for a fixed number of shares. The number of shares is the face value divided by the conversion price: a $100 bond with a $25 conversion price converts into 4 shares.",
+    "At a $30 share price the bond is in the money: the 4 shares are worth $120, more than the $100 face value, so a holder would convert. You add 4 shares to the diluted count and take the $100 out of the debt line in the bridge.",
+    "At a $20 share price the shares would only be worth $80, so the holder keeps the bond. It stays in debt. No new shares.",
+    "Many US convertibles now use net share settlement: the company pays the $100 principal in cash and only the value above it in shares. At $30 that's $20 of extra value, or about 0.67 new shares, and the $100 stays in debt. Read the terms before you pick a method. They decide it."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Face value: $100",
+      "Conversion price: $25",
+      "Share prices tested: $30 and $20"
+    ],
+    "steps": [
+      "Shares on conversion: $100 / $25 = 4",
+      "At $30: 4 x $30 = $120 > $100, so add 4 shares and remove $100 of debt",
+      "At $20: 4 x $20 = $80 < $100, so keep $100 of debt",
+      "Net share settlement at $30: ($120 - $100) / $30 = about 0.67 shares"
+    ],
+    "result": "In the money at $30, out of the money at $20."
+  },
+  "follow_ups": [
+    {
+      "question": "Why remove the bond from debt when you add the shares?",
+      "answer": "Otherwise the same claim is counted once as equity and once as debt."
+    },
+    {
+      "question": "Does the treasury stock method apply?",
+      "answer": "Not to a plain convertible, because no cash comes in on conversion."
+    },
+    {
+      "question": "What about convertible preferred stock?",
+      "answer": "Same test; if in the money, add the shares and remove it from preferred stock."
+    }
+  ],
+  "mistakes": [
+    "Adding the conversion shares and leaving the bond in debt too.",
+    "Running a convertible through the treasury stock method."
+  ],
+  "related": [
+    "treasury-stock-method",
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "enterprise-value-vs-equity-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/convertible-bonds-in-diluted-share-count.py",
+  "seo_title": "Convertible Bonds in Diluted Shares and EV",
+  "meta_description": "How to treat a convertible bond in diluted shares and enterprise value: the in the money test, the if-converted method and net share settlement."
+}

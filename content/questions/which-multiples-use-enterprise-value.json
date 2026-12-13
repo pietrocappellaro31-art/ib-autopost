@@ -1,0 +1,52 @@
+{
+  "slug": "which-multiples-use-enterprise-value",
+  "category": "ev",
+  "question": "Which multiples use enterprise value and which use equity value?",
+  "short_answer": "Match the numerator to the metric. Enterprise value goes with metrics before interest that belong to all capital providers, like revenue, EBITDA, EBIT and unlevered free cash flow. Equity value goes with metrics after interest that belong only to shareholders, like net income, levered free cash flow and book value of equity.",
+  "full_answer": [
+    "Ask yourself one thing: has interest already come out of the metric? If it hasn't, debt holders still have a claim on it, so the multiple needs enterprise value on top. If it has, what's left belongs to shareholders, so use equity value.",
+    "That gives EV/Revenue, EV/EBITDA and EV/EBIT on one side, and P/E, price to book and equity value over levered free cash flow on the other. EV/Net income would mix the two and doesn't mean anything.",
+    "An example of why EV multiples travel better. Two companies each have EBITDA of $100, D&A of $20 and an enterprise value of $1,000. Company A has no debt; Company B has $400 of debt at 5%. Both trade at 10.0x EV/EBITDA.",
+    "Their P/E multiples differ. Company A earns $80 x 75% = $60, so its P/E is $1,000 / $60, about 16.7x. Company B pays $20 of interest, earns $60 x 75% = $45, and has equity value of $600, so its P/E is about 13.3x. Same business, different P/E, only because of debt."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBITDA $100, D&A $20, tax 25%, enterprise value $1,000 for both",
+      "Company A: no debt",
+      "Company B: $400 of debt at 5%"
+    ],
+    "steps": [
+      "EV/EBITDA: $1,000 / $100 = 10.0x for both",
+      "A: net income $80 x 75% = $60, P/E $1,000 / $60 = 16.7x",
+      "B: interest $20, net income $60 x 75% = $45, equity value $600, P/E $600 / $45 = 13.3x"
+    ],
+    "result": "Same EV/EBITDA, different P/E because of capital structure."
+  },
+  "follow_ups": [
+    {
+      "question": "Why might you still use P/E?",
+      "answer": "For banks and insurers, where interest is part of operations, and because investors quote it everywhere."
+    },
+    {
+      "question": "Is EV/EBITDA always better?",
+      "answer": "No; it ignores capex and taxes, so EV/EBIT or EV/(EBITDA - capex) is sometimes fairer."
+    },
+    {
+      "question": "What about price to sales?",
+      "answer": "It mixes an equity numerator with a pre-interest metric, so EV/Revenue is the consistent version."
+    }
+  ],
+  "mistakes": [
+    "Pairing enterprise value with net income or EPS.",
+    "Saying P/E and EV/EBITDA should always give the same answer."
+  ],
+  "related": [
+    "enterprise-value-vs-equity-value",
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "why-add-noncontrolling-interest-to-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/which-multiples-use-enterprise-value.py",
+  "seo_title": "Which Multiples Use EV vs Equity Value?",
+  "meta_description": "Which valuation multiples pair with enterprise value and which with equity value, and why P/E moves with debt while EV/EBITDA does not."
+}

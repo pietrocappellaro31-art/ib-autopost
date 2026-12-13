@@ -1,0 +1,50 @@
+{
+  "slug": "equity-value-vs-book-value-of-equity",
+  "category": "ev",
+  "question": "What's the difference between equity value and book value of equity?",
+  "short_answer": "Equity value is the market's price for the shares today: share price times diluted shares. Book value of equity is the accounting number on the balance sheet, assets minus liabilities, built mostly from money raised and profits kept over the years. A healthy company usually trades well above book because markets value future earnings that the balance sheet doesn't record.",
+  "full_answer": [
+    "Book value mostly looks backward. It records paid-in capital and retained earnings at historical cost, and it leaves out internally built assets like a brand, customer relationships or a team.",
+    "Equity value looks forward: it's what investors will pay for the claim on future cash flows. With 100 shares at $20, equity value is $2,000; if book equity is $500, the company trades at 4.0x book.",
+    "Book equity can be negative while the shares are worth a lot. Years of buybacks or dividends larger than earnings can push book equity below zero, and the market can still value the company highly.",
+    "Equity value can't be negative, because shareholders' losses are capped at what they paid. Book value matters more for banks and insurers, where assets are mostly financial and close to market value, which is why price to book is common there."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Shares: 100 at $20",
+      "Book value of equity: $500"
+    ],
+    "steps": [
+      "Equity value: 100 x $20 = $2,000",
+      "Price to book: $2,000 / $500 = 4.0x"
+    ],
+    "result": "The market values the equity at 4.0x its book value."
+  },
+  "follow_ups": [
+    {
+      "question": "When might a company trade below book?",
+      "answer": "When investors doubt the assets are worth their carrying value or expect losses."
+    },
+    {
+      "question": "Which one goes in a DCF?",
+      "answer": "A DCF gives an implied equity value; book value isn't used."
+    },
+    {
+      "question": "Which one do you use for WACC weights?",
+      "answer": "Market values, so equity value, not book."
+    }
+  ],
+  "mistakes": [
+    "Using book equity as the equity weight in WACC.",
+    "Saying equity value can't be below book value."
+  ],
+  "related": [
+    "enterprise-value-vs-equity-value",
+    "how-are-the-three-financial-statements-linked",
+    "can-enterprise-value-be-negative"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/equity-value-vs-book-value-of-equity.py",
+  "seo_title": "Equity Value vs Book Value of Equity",
+  "meta_description": "Market equity value against book value of equity: what each measures, why they differ, negative book equity and when price to book matters."
+}

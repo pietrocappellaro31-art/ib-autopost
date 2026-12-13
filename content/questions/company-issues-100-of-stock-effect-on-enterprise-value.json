@@ -1,0 +1,53 @@
+{
+  "slug": "company-issues-100-of-stock-effect-on-enterprise-value",
+  "category": "ev",
+  "question": "A company issues $100 of new stock. What happens to enterprise value and equity value?",
+  "short_answer": "If it just holds the cash, equity value goes up by $100 and enterprise value doesn't change, because the extra $100 of cash cancels out the extra equity. Enterprise value only moves if the money is spent on something that changes the operating business. Using it to repay debt leaves enterprise value flat too.",
+  "full_answer": [
+    "Start from equity value of $1,000, debt of $300 and cash of $100, so enterprise value is $1,200.",
+    "Issue $100 of stock at the market price: equity value is $1,100 and cash is $200, so enterprise value is $1,100 + $300 - $200 = $1,200. Nothing happened to the business, so nothing happened to its value.",
+    "Spend the $100 on a factory or a small acquisition worth $100: cash goes back to $100 while equity value stays at $1,100, so enterprise value rises to $1,300. The operating business is bigger.",
+    "Use the $100 to repay debt: debt falls to $200 and cash is back at $100, so enterprise value is $1,100 + $200 - $100 = $1,200. Financing moves don't change enterprise value.",
+    "All of this assumes the shares are sold at market price and the market doesn't re-rate the stock. In practice share prices often react to an offering, but that's a market view, not accounting."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Equity value $1,000, debt $300, cash $100",
+      "New stock issued: $100 at market price"
+    ],
+    "steps": [
+      "Before: $1,000 + $300 - $100 = $1,200",
+      "Hold the cash: $1,100 + $300 - $200 = $1,200",
+      "Buy a $100 asset: $1,100 + $300 - $100 = $1,300",
+      "Repay debt: $1,100 + $200 - $100 = $1,200"
+    ],
+    "result": "Enterprise value stays at $1,200 unless the cash buys operating assets."
+  },
+  "follow_ups": [
+    {
+      "question": "What happens to the share price?",
+      "answer": "In theory nothing, if the shares are sold at market value."
+    },
+    {
+      "question": "Does the issue change EV/EBITDA?",
+      "answer": "Not until the money is used for something that changes EBITDA or EV."
+    },
+    {
+      "question": "Where does it show on the cash flow statement?",
+      "answer": "Cash from financing, up $100."
+    }
+  ],
+  "mistakes": [
+    "Saying enterprise value goes up by $100 when the company only raises cash.",
+    "Forgetting that cash rises along with equity value."
+  ],
+  "related": [
+    "company-raises-100-of-debt-effect-on-enterprise-value",
+    "share-buyback-and-dividend-effect-on-enterprise-value",
+    "enterprise-value-vs-equity-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/company-issues-100-of-stock-effect-on-enterprise-value.py",
+  "seo_title": "Issuing $100 of Stock: Effect on Enterprise Value",
+  "meta_description": "What a $100 equity raise does to enterprise value and equity value, then what changes when the cash buys an asset or repays debt."
+}

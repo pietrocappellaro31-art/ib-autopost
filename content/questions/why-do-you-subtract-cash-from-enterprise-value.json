@@ -1,0 +1,52 @@
+{
+  "slug": "why-do-you-subtract-cash-from-enterprise-value",
+  "category": "ev",
+  "question": "Why do you subtract cash when you calculate enterprise value?",
+  "short_answer": "Enterprise value is meant to measure the operating business alone, and cash isn't needed to produce its EBITDA. A buyer who takes over the company also gets the cash, so it lowers the true cost of buying the business. That's why people often talk about net debt, which is debt minus cash.",
+  "full_answer": [
+    "Picture two identical businesses whose operations are each worth $1,000, neither with any debt. Company B also has $200 of spare cash. Company B's shares should be worth $1,200 and Company A's $1,000, but their enterprise values are both $1,000, which is right because the businesses are the same.",
+    "A buyer paying $1,200 for Company B gets the $200 of cash back on day one. So the business itself really costs $1,000.",
+    "Saying cash is subtracted because it's a non-operating asset is a better answer than saying it's subtracted because you could use it to pay down debt. The second one is true, but it doesn't explain why cash is subtracted for a company with no debt.",
+    "Some analysts only subtract excess cash, keeping back the minimum the business needs to operate. If Company B needed $50 on hand to run day to day, its enterprise value would be $1,050. Cash trapped abroad or in restricted accounts is sometimes left in for the same reason."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Value of operations: $1,000 for each company",
+      "Company B's extra cash: $200",
+      "Minimum operating cash (alternative): $50"
+    ],
+    "steps": [
+      "Equity value A: $1,000; equity value B: $1,200",
+      "Enterprise value B: $1,200 - $200 = $1,000",
+      "Subtracting only excess cash: $1,200 - $150 = $1,050"
+    ],
+    "result": "Both companies have an enterprise value of $1,000."
+  },
+  "follow_ups": [
+    {
+      "question": "Do you subtract other assets too?",
+      "answer": "Yes, other non-operating assets like equity investments, as long as their income isn't in the metric."
+    },
+    {
+      "question": "Is cash always subtracted in full?",
+      "answer": "Usually, unless part of it is needed for operations or is restricted."
+    },
+    {
+      "question": "Can net debt be negative?",
+      "answer": "Yes, when cash is larger than debt; that's often called a net cash position."
+    }
+  ],
+  "mistakes": [
+    "Saying cash is subtracted only because it can repay debt.",
+    "Forgetting that the logic is about matching the numerator to operating EBITDA."
+  ],
+  "related": [
+    "enterprise-value-vs-equity-value",
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "can-enterprise-value-be-negative"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/why-do-you-subtract-cash-from-enterprise-value.py",
+  "seo_title": "Why Subtract Cash From Enterprise Value?",
+  "meta_description": "Why cash comes off enterprise value, explained with two identical companies, plus the excess cash nuance and the follow-ups you should expect."
+}

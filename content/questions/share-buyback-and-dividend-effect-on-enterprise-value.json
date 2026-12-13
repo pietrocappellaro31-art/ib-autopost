@@ -1,0 +1,53 @@
+{
+  "slug": "share-buyback-and-dividend-effect-on-enterprise-value",
+  "category": "ev",
+  "question": "How do a share buyback and a dividend affect enterprise value and the share price?",
+  "short_answer": "Paid from cash, both lower equity value and cash by the same amount, so enterprise value doesn't change. A buyback at the market price leaves the share price where it is because the share count falls too. A dividend leaves the share count alone, so the price drops by about the dividend per share.",
+  "full_answer": [
+    "Start with 100 shares at $10, so equity value is $1,000, plus debt of $300 and cash of $200: enterprise value $1,100.",
+    "Buyback of $100 at $10 a share: 10 shares are retired, leaving 90 shares, and equity value falls to $900. The price is $900 / 90 = $10. Cash is $100, so enterprise value is $900 + $300 - $100 = $1,100.",
+    "Dividend of $1 a share, $100 in total: the share count stays at 100 and equity value falls to $900, so the price is $9 once the stock goes ex-dividend. Enterprise value is again $1,100. A shareholder had a $10 share and now has a $9 share plus $1 of cash.",
+    "That's the theory without taxes or signalling. In practice a buyback can move the price if the market reads it as a sign that management thinks the stock is cheap, and dividends and buybacks are taxed differently for some investors.",
+    "Both appear in cash from financing on the cash flow statement and reduce shareholders' equity on the balance sheet. Neither touches the income statement."
+  ],
+  "worked_example": {
+    "inputs": [
+      "100 shares at $10; debt $300; cash $200",
+      "Buyback: $100 at $10 a share",
+      "Dividend: $1 a share"
+    ],
+    "steps": [
+      "Before: equity value $1,000, enterprise value $1,000 + $300 - $200 = $1,100",
+      "Buyback: 90 shares, equity value $900, price $10, enterprise value $900 + $300 - $100 = $1,100",
+      "Dividend: 100 shares, equity value $900, price $9, enterprise value $1,100"
+    ],
+    "result": "Enterprise value is $1,100 in every case; only the share price differs."
+  },
+  "follow_ups": [
+    {
+      "question": "Does a buyback raise EPS?",
+      "answer": "Often, because net income is spread over fewer shares, though lost interest on the cash pulls the other way."
+    },
+    {
+      "question": "What if the buyback is funded with debt?",
+      "answer": "Equity value falls and debt rises by the same amount, so enterprise value still doesn't change."
+    },
+    {
+      "question": "Where do these show in the three statements?",
+      "answer": "Cash from financing and shareholders' equity; nothing on the income statement."
+    }
+  ],
+  "mistakes": [
+    "Saying a buyback raises the share price automatically.",
+    "Saying a dividend reduces enterprise value."
+  ],
+  "related": [
+    "company-raises-100-of-debt-effect-on-enterprise-value",
+    "company-issues-100-of-stock-effect-on-enterprise-value",
+    "enterprise-value-vs-equity-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/share-buyback-and-dividend-effect-on-enterprise-value.py",
+  "seo_title": "Buybacks and Dividends: Effect on EV and Share Price",
+  "meta_description": "What a share buyback and a dividend do to enterprise value, equity value and the share price, with one worked example for each."
+}

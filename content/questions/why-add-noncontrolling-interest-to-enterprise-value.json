@@ -1,0 +1,54 @@
+{
+  "slug": "why-add-noncontrolling-interest-to-enterprise-value",
+  "category": "ev",
+  "question": "Why do you add noncontrolling interest to enterprise value?",
+  "short_answer": "When a company owns more than 50% of a subsidiary, it consolidates 100% of that subsidiary's revenue and EBITDA. Its share price only reflects the part it owns, so you add the outside owners' stake to make enterprise value cover 100% as well. Otherwise EV/EBITDA would be too low.",
+  "full_answer": [
+    "Noncontrolling interest, also called minority interest, is the slice of a consolidated subsidiary that other investors own.",
+    "Example: a parent's own operations make $100 of EBITDA and it owns 80% of a subsidiary making $50. Consolidated EBITDA is $150. If both businesses are worth 10x EBITDA, the parent's equity is worth $1,000 plus 80% of $500, which is $1,400. The outside owners' 20% is worth $100.",
+    "Enterprise value with noncontrolling interest is $1,500, and $1,500 / $150 = 10.0x, the right answer. Without it you'd get $1,400 / $150, about 9.33x, which understates the multiple.",
+    "Equity investments work the other way. If the company owns 30% of another firm, that firm's EBITDA isn't consolidated, but the stake's value is in the share price, so you subtract it.",
+    "The balance sheet shows noncontrolling interest at book value. If the subsidiary is listed or you can estimate its market value, that's better."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Parent EBITDA: $100",
+      "Subsidiary EBITDA: $50, 80% owned",
+      "Both valued at 10x EBITDA, no debt"
+    ],
+    "steps": [
+      "Consolidated EBITDA: $100 + $50 = $150",
+      "Parent equity value: $1,000 + 80% x $500 = $1,400",
+      "Noncontrolling interest: 20% x $500 = $100",
+      "EV/EBITDA: $1,500 / $150 = 10.0x; without it $1,400 / $150 = 9.33x"
+    ],
+    "result": "Adding noncontrolling interest gives the correct 10.0x."
+  },
+  "follow_ups": [
+    {
+      "question": "Why subtract equity investments then?",
+      "answer": "Their income isn't in EBITDA, but their value is in the share price."
+    },
+    {
+      "question": "Is it added to equity value as well?",
+      "answer": "No, it's an addition between equity value and enterprise value only."
+    },
+    {
+      "question": "Where do you find it?",
+      "answer": "In the equity section of the balance sheet, and as a deduction near the bottom of the income statement."
+    }
+  ],
+  "mistakes": [
+    "Subtracting noncontrolling interest because it isn't owned by the parent.",
+    "Treating it the same way as equity investments."
+  ],
+  "related": [
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "which-multiples-use-enterprise-value",
+    "what-is-goodwill"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/why-add-noncontrolling-interest-to-enterprise-value.py",
+  "seo_title": "Why Add Noncontrolling Interest to Enterprise Value?",
+  "meta_description": "Why minority interest is added in the enterprise value bridge, shown with an 80% owned subsidiary, and why equity investments go the other way."
+}
