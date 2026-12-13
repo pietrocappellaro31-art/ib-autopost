@@ -5,7 +5,7 @@ file itself against the bank's rules:
 
 - no em dash or en dash anywhere in the file;
 - the hook (voice-over line 1) is at most 18 spoken words and its on-screen text carries a number (frame 0);
-- the voice-over runs 95 to 120 words for a main Reel (about 37 to 46 s at our narrator's pace: 115 words made the
+- the voice-over runs 95 to 120 words for a main Reel (a format trial: TRIAL_WORDS for its key) (about 37 to 46 s at our narrator's pace: 115 words made the
   44.2 s Reel w8-safe-cap, 12 Dec), and its last line asks for the follow;
 - the caption opens "Superday in 40s #N:" for a main Reel, carries one share line ("Send this to"), the follow line,
   the music credit line, the AI narration line and at most 5 hashtags;
@@ -22,6 +22,26 @@ import sys
 import tempfile
 
 BANK = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+# Format-trial scripts (S2 on, 13 Dec 2026): spoken words per format (our narrator says about 2.6 words a second;
+# the speed round adds five timer beats of about 1.5 s) and the caption's opening words, so the format reads in the
+# first line. Add a format here when its scripts are written.
+TRIAL_WORDS = {
+    "pov-interview": (85, 115),      # 33 to 44 s (day 1 43.3 s, day 2 41.7 s)
+    "wrong-vs-right": (85, 115),
+    "speed-round": (50, 72),         # about 30 s with the five timer beats
+    "rate-this-answer": (90, 120),
+    "myth-vs-fact": (90, 120),
+    "three-mistakes": (90, 120),
+}
+TRIAL_OPENERS = {
+    "pov-interview": "POV: your interviewer asks",
+    "wrong-vs-right": "Wrong answer vs right answer:",
+    "speed-round": "Speed round:",
+    "rate-this-answer": "Rate this answer:",
+    "myth-vs-fact": "Myth or fact?",
+    "three-mistakes": "3 mistakes",
+}
 
 
 def section(md, title):
@@ -69,10 +89,17 @@ def house(slug, kind="main"):
     assert re.search(r"\d", rows[0][2]), "hook on-screen text needs a number in frame 0"
     if kind == "main":
         assert 95 <= sum(words) <= 120, f"voice-over is {sum(words)} words (95 to 120 for 37 to 46 s)"
+    else:
+        assert kind in TRIAL_WORDS, f"unknown kind {kind}: 'main' or a format-trial key of build/trial_formats.py"
+        lo, hi = TRIAL_WORDS[kind]
+        assert lo <= sum(words) <= hi, f"voice-over is {sum(words)} words ({lo} to {hi} for {kind})"
+        assert f"- Kind: format trial, {kind}" in md, f"the Kind line must name the format key {kind}"
     assert "follow" in lines[-1].lower(), "last line must ask for the follow"
     cap = caption_text(md)
     if kind == "main":
         assert cap.startswith("Superday in 40s #N:"), "caption must open 'Superday in 40s #N:'"
+    else:
+        assert cap.startswith(TRIAL_OPENERS[kind]), f"a {kind} caption opens '{TRIAL_OPENERS[kind]}'"
     assert cap.count("Send this to") == 1, "caption needs exactly one share line ('Send this to ...')"
     assert "Follow @investmentbankinginterviews" in cap, "caption needs the follow line"
     assert "(Pixabay)" in cap and "Music:" in cap, "caption needs the music credit line"
