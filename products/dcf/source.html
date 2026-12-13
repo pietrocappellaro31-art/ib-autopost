@@ -1,0 +1,272 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Walk me through a DCF</title><style>
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif700.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif400i.woff2') format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif600i.woff2') format('woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans400.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans600.woff2') format('woff2');font-weight:600}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#F7F5F2}
+body{font-family:'Sans',sans-serif;color:#0A0A0A;font-size:10pt;line-height:1.48;font-variant-numeric:tabular-nums;
+     -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#F7F5F2;
+      padding:25mm 18mm 22mm}
+.page:last-child{page-break-after:auto}
+.hdr{position:absolute;top:9mm;left:18mm;right:18mm;display:flex;align-items:center;gap:3mm;font-size:7.5pt;
+     letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#555}
+.mark{width:7mm;height:7mm;background:#D93A12;color:#fff;font-family:'Serif';font-weight:700;font-size:8.5pt;
+      display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.mark b{color:#0A0A0A}
+.hdr .pn{margin-left:auto;color:#D93A12;font-weight:600}
+.ftr{position:absolute;bottom:9mm;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#666;
+     border-top:0.3mm solid #d8d4ce;padding-top:2.5mm}
+.kick{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#D93A12;margin-bottom:2mm}
+h1{font-family:'Serif';font-weight:700;font-size:25pt;line-height:1.08;margin-bottom:4mm;letter-spacing:-.01em}
+h1 .d,.d{color:#D93A12}
+h2{font-family:'Serif';font-weight:700;font-size:13pt;line-height:1.2;margin:5mm 0 2mm}
+h3{font-family:'Sans';font-weight:600;font-size:10pt;margin:3.5mm 0 1mm}
+p{margin-bottom:2.4mm}
+.lead{font-size:11.5pt;line-height:1.45;color:#222;margin-bottom:4mm}
+ul,ol{margin:0 0 2.5mm 5mm} li{margin-bottom:1.2mm;padding-left:1mm}
+.t{color:#0F766E;font-weight:600} .r{color:#D93A12;font-weight:600}
+.pill{display:inline-block;font-size:7pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+      padding:.8mm 2.4mm;border-radius:10mm;margin-bottom:2mm}
+.pill.t{background:#0F766E} .pill.r{background:#D93A12} .pill.i{background:#0A0A0A}
+.box{border:0.35mm solid #0A0A0A;padding:4mm 5mm;margin:3mm 0 4mm;background:#fff}
+.box.t{border-color:#0F766E;border-left:2mm solid #0F766E}
+.box.r{border-color:#D93A12;border-left:2mm solid #D93A12;background:#fff}
+.box.r,.box.t{color:#0A0A0A;font-weight:400}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.script{font-family:'Serif';font-style:italic;font-weight:400;font-size:11.5pt;line-height:1.5}
+.script li{margin-bottom:1.8mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt}
+th{text-align:left;font-weight:600;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#555;
+    border-bottom:0.4mm solid #0A0A0A;padding:1.5mm 2mm}
+td{padding:1.5mm 2mm;border-bottom:0.2mm solid #ddd8d0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:0.4mm solid #0A0A0A;border-bottom:none}
+tr.hl td{background:#eaf3f1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.card{background:#fff;border:0.25mm solid #d8d4ce;padding:3.5mm 4mm}
+.card h3{margin-top:0}
+.qa{margin-bottom:3.2mm;break-inside:avoid}
+.qa .q{font-weight:600;margin-bottom:.8mm}
+.qa .q span{color:#D93A12;font-family:'Serif';font-weight:700;margin-right:1.5mm}
+.qa .a{color:#222}
+.fine{font-size:7.5pt;color:#666;line-height:1.4}
+.formula{font-family:'Serif';font-weight:700;font-size:13pt;text-align:center;padding:3mm 0;letter-spacing:.01em}
+.step{display:grid;grid-template-columns:9mm 1fr;gap:2mm;margin-bottom:2.6mm}
+.step .no{font-family:'Serif';font-weight:700;font-size:16pt;color:#D93A12;line-height:1}
+.walk{background:#fff;border:0.25mm solid #d8d4ce;padding:3mm 4mm;margin-bottom:3.4mm;break-inside:avoid}
+.walk h3{margin:0 0 1.5mm;font-size:10pt}
+.walk .row{display:grid;grid-template-columns:30mm 1fr;gap:3mm;font-size:9.5pt;padding:1.1mm 0;border-top:0.2mm solid #eee9e2}
+.walk .row b{font-weight:600;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#555;padding-top:.4mm}
+.walk .chk{color:#0F766E;font-weight:600}
+.lines{border-bottom:0.25mm solid #bbb;height:8mm}
+.ws{background:#fff;border:0.25mm solid #d8d4ce;padding:3mm 4mm;margin-bottom:3.5mm}
+.ws h3{margin-top:0}
+.sum h2{font-size:11pt;margin:3.2mm 0 1.2mm}
+.sum p,.sum li{font-size:9pt;margin-bottom:1mm}
+/* cover */
+.cover{background:#0A0A0A;color:#fff;padding:0}
+.cover .bar{height:6mm;background:#D93A12}
+.cover .in{padding:30mm 20mm 0}
+.cover .mk{width:22mm;height:22mm;background:#D93A12;font-family:'Serif';font-weight:700;font-size:26pt;display:flex;
+           align-items:center;justify-content:center;margin-bottom:38mm}
+.cover .mk b{color:#0A0A0A}
+.cover .k{font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#D93A12;margin-bottom:5mm}
+.cover h1{font-size:44pt;line-height:1.02;color:#fff;margin-bottom:8mm}
+.cover .bl{font-size:13pt;line-height:1.45;color:#d6d2cc;max-width:140mm}
+.cover .toc{position:absolute;left:20mm;right:20mm;bottom:34mm;font-size:8.5pt;color:#bdb8b0;columns:2;column-gap:10mm}
+.cover .toc div{padding:1.2mm 0;border-top:0.2mm solid #333;break-inside:avoid}
+.cover .toc span{color:#D93A12;font-weight:600;margin-right:2mm}
+.cover .foot{position:absolute;left:20mm;right:20mm;bottom:14mm;display:flex;justify-content:space-between;font-size:8pt;color:#8f8a83}
+</style></head><body><section class="page cover"><div class="bar"></div><div class="in"><div class="mk">IB<b>.</b></div>
+<div class="k">Free starter guide · Valuation</div><h1>Walk me through a DCF<span class="d">.</span></h1><p class="bl">The five-step answer interviewers expect, a worked example, and the follow-ups that come next.</p></div>
+<div class="toc"><div><span>02</span>The ninety-second answer</div><div><span>03</span>Unlevered free cash flow, line by line</div><div><span>04</span>Terminal value: two methods</div><div><span>05</span>The discount rate, a worked WACC</div><div><span>06</span>Enterprise value to a share price</div><div><span>07</span>A full worked example</div><div><span>08</span>Eight follow-up questions</div><div><span>09</span>The whole thing on one page</div></div>
+<div class="foot"><span>@investmentbankinginterviews</span><span>Edition 1, December 2026</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">02 / 09</div></div><div class="kick">The answer</div><h1>The ninety-second answer<span class="d">.</span></h1>
+<p class="lead">Interviewers ask this to hear whether you understand what a company is worth and why. They want
+the steps in the right order, the right cash flow paired with the right discount rate, and a clean bridge to a share price.</p>
+<span class="pill t">Say it like this</span>
+<div class="box t"><ol class="script">
+<li>Project the company's unlevered free cash flow for five to ten years.</li>
+<li>Estimate a terminal value for every year after that, using a perpetuity growth rate or an exit multiple.</li>
+<li>Discount the projected cash flows and the terminal value back to today at the weighted average cost of capital.</li>
+<li>Add them up. That is enterprise value.</li>
+<li>Subtract net debt and other non-equity claims to get equity value, then divide by diluted shares for a value per share.</li>
+</ol></div>
+<h2>What they are listening for</h2>
+<ul>
+<li><b>Unlevered</b> cash flow, not net income. It is the cash available to every provider of capital.</li>
+<li><b>WACC</b> as the discount rate, because it blends the returns those same providers require.</li>
+<li><b>Terminal value</b> named as its own step. It is usually most of the value, so they expect you to know that.</li>
+<li><b>The bridge.</b> Enterprise value is not the equity value. Saying "net debt and diluted shares" shows you know the difference.</li>
+</ul>
+<h2>Timing</h2>
+<p>Each step takes one or two sentences. Five steps at fifteen to twenty seconds each lands you between seventy-five and
+ninety seconds, which leaves the interviewer room to pick the follow-up. If they want more detail they will ask; page 8
+covers the eight they ask most.</p>
+<span class="pill r">Common mistake</span>
+<div class="box r"><p>Pairing the wrong cash flow with the wrong rate. Unlevered free cash flow goes with WACC and gives
+enterprise value. Levered free cash flow goes with the cost of equity and gives equity value. Mixing them double counts
+or ignores the debt.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">03 / 09</div></div><div class="kick">Step 1</div><h1>Unlevered free cash flow, line by line<span class="d">.</span></h1>
+<p class="lead">Unlevered free cash flow is the cash the business produces before any payment to lenders or shareholders.
+Build it from operating profit, one line at a time. Illustrative numbers, $ in millions.</p>
+<table><tr><th>Line</th><th class="n">$m</th><th>Why it is there</th></tr>
+<tr><td>EBIT (operating profit)</td><td class="n">150.0</td><td>Profit before interest, so it belongs to debt and equity holders alike.</td></tr>
+<tr><td>Less: taxes on EBIT at 25%</td><td class="n">−37.5</td><td>Tax as if the company had no debt. The tax saving on interest is captured in WACC instead.</td></tr>
+<tr class="hl"><td><b>= NOPAT</b></td><td class="n"><b>112.5</b></td><td>Net operating profit after tax.</td></tr>
+<tr><td>Plus: depreciation and amortisation</td><td class="n">+40.0</td><td>An expense on the income statement that uses no cash this year.</td></tr>
+<tr><td>Less: capital expenditure</td><td class="n">−55.0</td><td>Cash spent on equipment and other long-lived assets.</td></tr>
+<tr><td>Less: increase in net working capital</td><td class="n">−10.0</td><td>A growing business ties up cash in receivables and inventory.</td></tr>
+<tr class="tot"><td>= Unlevered free cash flow</td><td class="n">87.5</td><td></td></tr></table>
+<h2>Three lines that trip people up</h2>
+<h3>Interest is missing on purpose</h3>
+<p>The cash flow is the same whoever funds the company. The cost of debt shows up in the discount rate, so counting interest
+here as well would count it twice.</p>
+<h3>Working capital changes sign</h3>
+<p>An <i>increase</i> in working capital is a use of cash and is subtracted. A decrease, for example when customers start paying
+faster, releases cash and is added.</p>
+<h3>Stock-based compensation is a judgement call</h3>
+<p>It uses no cash, so many models add it back. A stricter view treats it as a real cost because it dilutes shareholders.
+Either is defensible in an interview. Say which one you use and keep the share count consistent with it.</p>
+<span class="pill r">Common mistake</span>
+<div class="box r"><p>Starting from net income and stopping there. If you begin from net income you must add back
+after-tax interest: UFCF = net income + after-tax interest + D&amp;A &minus; capex &minus; increase in working capital.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">04 / 09</div></div><div class="kick">Step 2</div><h1>Terminal value: two methods<span class="d">.</span></h1>
+<p class="lead">You cannot project cash flows forever, so the terminal value stands in for every year after the forecast.
+There are two ways to estimate it, and good answers mention both.</p>
+<div class="two"><div class="card"><span class="pill i">Perpetuity growth</span>
+<div class="formula">TV = UFCF<sub>N</sub> &times; (1 + g) / (WACC &minus; g)</div>
+<p>Assumes cash flow grows at a constant rate <i>g</i> forever after year N. The rate should sit at or below the economy's
+long-run nominal growth; many models use 2 to 3 percent.</p>
+<p><b>Use it when</b> the business is mature and stable, or when there are too few comparable companies to trust a multiple.</p></div>
+<div class="card"><span class="pill i">Exit multiple</span>
+<div class="formula">TV = EBITDA<sub>N</sub> &times; multiple</div>
+<p>Assumes the business is sold at the end of the forecast for a multiple that comparable companies trade at today.</p>
+<p><b>Use it when</b> there is a good set of comparables, or when the buyer thinks in exit terms, as private equity does.</p></div></div>
+<h2>Cross-check one with the other</h2>
+<p>Each method implies a value for the other's key input. Working it out is the quickest sanity check in the model. From the
+worked example on page 7 (year-5 UFCF $91.1m, EBITDA $160.5m, WACC 8.5%):</p>
+<table><tr><th>Start from</th><th>Terminal value</th><th>Implies</th></tr>
+<tr><td>Growth of 2.5%</td><td class="n">$1,555.6m</td><td>An exit multiple of <b>9.7x</b> EBITDA</td></tr>
+<tr><td>An exit multiple of 11.0x</td><td class="n">$1,765.7m</td><td>Perpetual growth of <b>3.2%</b></td></tr></table>
+<p class="fine">Implied growth = (TV &times; WACC &minus; UFCF<sub>N</sub>) / (TV + UFCF<sub>N</sub>). Implied multiple = TV / EBITDA<sub>N</sub>.</p>
+<p>If the multiple implies growth above the economy's, or the growth rate implies a multiple far from where peers trade,
+one of the two inputs is wrong.</p>
+<span class="pill r">Common mistakes</span>
+<div class="box r"><ul><li>A growth rate at or above WACC. The formula divides by WACC minus g, so the value explodes or turns negative.</li>
+<li>Discounting the terminal value by N + 1 years. It is a value as at the end of year N, so it is discounted N years, like the year-N cash flow.</li></ul></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">05 / 09</div></div><div class="kick">Step 3</div><h1>The discount rate, a worked WACC<span class="d">.</span></h1>
+<p class="lead">WACC is the return the company's debt and equity holders require, weighted by how much of each the
+company uses. It is the right rate for unlevered cash flow because that cash flow belongs to both groups.</p>
+<div class="formula">WACC = E/(D+E) &times; cost of equity + D/(D+E) &times; cost of debt &times; (1 &minus; tax rate)</div>
+<div class="two"><div><h2>Inputs (illustrative)</h2>
+<table><tr><th>Input</th><th class="n">Value</th></tr>
+<tr><td>Risk-free rate</td><td class="n">4.0%</td></tr><tr><td>Levered beta</td><td class="n">1.10</td></tr>
+<tr><td>Equity risk premium</td><td class="n">5.0%</td></tr><tr><td>Pre-tax cost of debt</td><td class="n">6.0%</td></tr>
+<tr><td>Tax rate</td><td class="n">25%</td></tr><tr><td>Equity, market value</td><td class="n">$800m</td></tr>
+<tr><td>Debt</td><td class="n">$200m</td></tr></table></div>
+<div><h2>Four steps</h2>
+<div class="step"><div class="no">1</div><div><b>Cost of equity (CAPM)</b><br>4.0% + 1.10 &times; 5.0% = <span class="t">9.5%</span></div></div>
+<div class="step"><div class="no">2</div><div><b>After-tax cost of debt</b><br>6.0% &times; (1 &minus; 25%) = <span class="t">4.5%</span></div></div>
+<div class="step"><div class="no">3</div><div><b>Weights at market value</b><br>800 / 1,000 = 80% equity, 20% debt</div></div>
+<div class="step"><div class="no">4</div><div><b>Blend</b><br>80% &times; 9.5% + 20% &times; 4.5% = <span class="t">8.5%</span></div></div></div></div>
+<h2>Where beta comes from for a private company</h2>
+<p>A private company has no share price, so it has no beta of its own. Take the levered betas of comparable public companies,
+strip out each one's debt, take the median, then put back the debt of the company you are valuing.</p>
+<div class="formula" style="font-size:11.5pt">Unlevered beta = levered beta / (1 + (1 &minus; t) &times; D/E)</div>
+<p>With the inputs above: 1.10 / (1 + 0.75 &times; 0.25) = 0.93. Relevering at a
+different debt-to-equity ratio runs the same formula the other way.</p>
+<span class="pill r">Common mistake</span>
+<div class="box r"><p>Weighting equity at book value. Use the market value of equity (share price &times; diluted shares).
+Book value of debt is usually an acceptable stand-in for its market value unless the debt trades far from par.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">06 / 09</div></div><div class="kick">Steps 4 and 5</div><h1>From enterprise value to a share price<span class="d">.</span></h1>
+<p class="lead">The DCF gives enterprise value: the value of the operations to every capital provider. To reach what
+shareholders own, take away every claim that ranks ahead of them and add back anything valuable that the cash flows left out.</p>
+<div class="two"><div><h2>The bridge (illustrative, $m)</h2>
+<table><tr><td>Enterprise value</td><td class="n">1,000.0</td></tr>
+<tr><td>Less: debt</td><td class="n">−300.0</td></tr><tr><td>Plus: cash</td><td class="n">+100.0</td></tr>
+<tr><td>Less: preferred stock</td><td class="n">−50.0</td></tr><tr><td>Less: non-controlling interests</td><td class="n">−30.0</td></tr>
+<tr><td>Plus: equity investments</td><td class="n">+20.0</td></tr>
+<tr class="tot"><td>= Equity value</td><td class="n">740.0</td></tr></table>
+<p class="fine">Cash and equity investments are added back because the operating cash flows do not include the income they earn.</p></div>
+<div><h2>Diluted shares (treasury stock method)</h2>
+<p>50m basic shares; 6m options with a $10 strike; share price $15.</p>
+<table><tr><td>Exercise proceeds: 6m &times; $10</td><td class="n">$60m</td></tr>
+<tr><td>Shares bought back: $60m / $15</td><td class="n">4m</td></tr>
+<tr><td>Net new shares: 6m &minus; 4m</td><td class="n">2m</td></tr>
+<tr class="tot"><td>Diluted shares</td><td class="n">52m</td></tr></table>
+<p>Value per share = $740m / 52m = <span class="t">$14.23</span></p></div></div>
+<h2>Three rules for the share count</h2>
+<ul><li><b>Options and warrants</b> count only if they are in the money, net of the shares the exercise money buys back.</li>
+<li><b>Restricted stock units</b> have no strike price, so they count in full.</li>
+<li><b>Convertible bonds</b> that are in the money count as shares, and then the bond is not subtracted as debt. Count one or the other, never both.</li></ul>
+<span class="pill r">Common mistake</span>
+<div class="box r"><p>Dividing by basic shares. It overstates the value per share whenever there are in-the-money options,
+RSUs or convertibles, and interviewers check for it.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">07 / 09</div></div><div class="kick">Putting it together</div><h1>A full worked example<span class="d">.</span></h1>
+<p class="lead">Northfield Instruments is a fictional maker of lab equipment with $500m of revenue last year.
+Every input below is illustrative, and every figure was computed and checked by script. $ in millions.</p>
+<table><tr><th>Year</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th></tr><tr><td>Revenue</td><td class="n">540.0</td><td class="n">577.8</td><td class="n">612.5</td><td class="n">643.1</td><td class="n">668.8</td></tr><tr><td>Growth</td><td class="n">8%</td><td class="n">7%</td><td class="n">6%</td><td class="n">5%</td><td class="n">4%</td></tr><tr><td>EBIT (20% margin)</td><td class="n">108.0</td><td class="n">115.6</td><td class="n">122.5</td><td class="n">128.6</td><td class="n">133.8</td></tr><tr><td>Less tax at 25%</td><td class="n">−27.0</td><td class="n">−28.9</td><td class="n">−30.6</td><td class="n">−32.2</td><td class="n">−33.4</td></tr><tr><td>NOPAT</td><td class="n">81.0</td><td class="n">86.7</td><td class="n">91.9</td><td class="n">96.5</td><td class="n">100.3</td></tr><tr><td>Plus D&amp;A (4%)</td><td class="n">+21.6</td><td class="n">+23.1</td><td class="n">+24.5</td><td class="n">+25.7</td><td class="n">+26.8</td></tr><tr><td>Less capex (5%)</td><td class="n">−27.0</td><td class="n">−28.9</td><td class="n">−30.6</td><td class="n">−32.2</td><td class="n">−33.4</td></tr><tr><td>Less increase in NWC</td><td class="n">−4.0</td><td class="n">−3.8</td><td class="n">−3.5</td><td class="n">−3.1</td><td class="n">−2.6</td></tr><tr class="tot"><td>Unlevered FCF</td><td class="n">71.6</td><td class="n">77.1</td><td class="n">82.3</td><td class="n">87.0</td><td class="n">91.1</td></tr><tr><td>Discount factor at 8.5%</td><td class="n">0.922</td><td class="n">0.849</td><td class="n">0.783</td><td class="n">0.722</td><td class="n">0.665</td></tr><tr class="hl"><td><b>Present value</b></td><td class="n"><b>66.0</b></td><td class="n"><b>65.5</b></td><td class="n"><b>64.4</b></td><td class="n"><b>62.8</b></td><td class="n"><b>60.6</b></td></tr></table>
+<div class="two"><div><h2>Terminal value and enterprise value</h2>
+<table><tr><td>Sum of PV, years 1 to 5</td><td class="n">319.2</td></tr>
+<tr><td>Terminal value: 91.1 &times; 1.025 / (8.5% &minus; 2.5%)</td><td class="n">1,555.6</td></tr>
+<tr><td>PV of terminal value (&times; 0.665)</td><td class="n">1,034.6</td></tr>
+<tr class="tot"><td>Enterprise value</td><td class="n">1,353.8</td></tr></table>
+<p class="fine">Terminal value is 76% of enterprise value, and implies 9.7x year-5 EBITDA.</p></div>
+<div><h2>Equity value and price</h2>
+<table><tr><td>Enterprise value</td><td class="n">1,353.8</td></tr>
+<tr><td>Less net debt (250 debt &minus; 50 cash)</td><td class="n">−200.0</td></tr>
+<tr class="tot"><td>Equity value</td><td class="n">1,153.8</td></tr>
+<tr><td>Diluted shares (m)</td><td class="n">40.94</td></tr>
+<tr class="tot"><td>Value per share</td><td class="n">$28.19</td></tr></table>
+<p class="fine">40m basic shares plus 2m options at a $15 strike, by the treasury stock
+method at the implied price. Solving price &times; (40 + 2) &minus; 2 &times; 15 = equity value
+avoids the circularity.</p></div></div>
+<p class="fine">Assumptions: WACC 8.5% (page 5), terminal growth 2.5%, end-of-year discounting, working
+capital at 10% of each year's revenue increase.</p>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">08 / 09</div></div><div class="kick">What comes next</div><h1>Eight follow-up questions<span class="d">.</span></h1>
+<div class="two"><div>
+<div class="qa"><div class="q"><span>1</span>Why use unlevered free cash flow and WACC?</div><div class="a">The cash flow is available to all capital providers, so it is discounted at the blended return all of them require. The result is enterprise value, which is independent of how the company is financed.</div></div>
+<div class="qa"><div class="q"><span>2</span>Why not just discount net income?</div><div class="a">Net income includes non-cash items, ignores capex and working capital, and is after interest, so it belongs to equity holders only. It is not cash and it mixes up the capital structure.</div></div>
+<div class="qa"><div class="q"><span>3</span>How would a levered DCF differ?</div><div class="a">Use levered free cash flow (after interest and debt repayments) and discount at the cost of equity. The answer is equity value directly, so there is no net debt bridge.</div></div>
+<div class="qa"><div class="q"><span>4</span>Which terminal value method is better?</div><div class="a">Neither on its own. Perpetuity growth rests on a long-run assumption; the exit multiple imports today's market mood. Run both and check each against the other's implied input, as on page 4.</div></div>
+</div><div>
+<div class="qa"><div class="q"><span>5</span>What happens if WACC rises by one point?</div><div class="a">Value falls, and the terminal value falls most because it is furthest away and the WACC minus g denominator shrinks the gap. In the page 7 example, enterprise value drops from $1,354m to $1,158m, about 14%.</div></div>
+<div class="qa"><div class="q"><span>6</span>Why is terminal value so large a share of the total?</div><div class="a">It captures every year after the forecast, which is most of the company's life. In the example it is 76% of enterprise value. That is why the growth rate and the multiple deserve the most scrutiny.</div></div>
+<div class="qa"><div class="q"><span>7</span>What is the mid-year convention?</div><div class="a">It assumes cash arrives through the year rather than on the last day, so each flow is discounted half a year less. It raises value modestly: about 4% in the example.</div></div>
+<div class="qa"><div class="q"><span>8</span>When would you not use a DCF?</div><div class="a">When cash flows cannot be forecast with any confidence (early-stage or deeply cyclical companies) and for banks and insurers, where debt is part of operations; there a dividend discount model or price to book is the usual tool.</div></div>
+</div></div>
+<div class="box t"><p><b>How to handle a follow-up you do not know.</b> Say what you do know, reason out loud from the definition
+(cash flow, risk, timing) and give a direction even if you cannot give a number. Interviewers mark the reasoning.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Walk me through a DCF</div>
+<div class="pn">09 / 09</div></div><div class="kick">Keep this page</div><h1>The whole thing on one page<span class="d">.</span></h1>
+<div class="sum two"><div>
+<h2>The answer</h2><ol><li>Project unlevered FCF for five to ten years.</li><li>Terminal value: perpetuity growth or exit multiple.</li>
+<li>Discount both at WACC.</li><li>Sum = enterprise value.</li><li>Less net debt and other claims, divide by diluted shares.</li></ol>
+<h2>Unlevered free cash flow</h2><p>EBIT &times; (1 &minus; t) + D&amp;A &minus; capex &minus; increase in NWC</p>
+<h2>Terminal value</h2><p>UFCF<sub>N</sub> &times; (1 + g) / (WACC &minus; g), or EBITDA<sub>N</sub> &times; multiple. Discount N years. Cross-check each against the other.</p>
+<h2>WACC</h2><p>E/V &times; (r<sub>f</sub> + &beta; &times; ERP) + D/V &times; r<sub>d</sub> &times; (1 &minus; t), market-value weights.</p>
+<p>Unlevered &beta; = &beta;<sub>L</sub> / (1 + (1 &minus; t) D/E)</p>
+</div><div>
+<h2>The bridge</h2><p>EV &minus; debt + cash &minus; preferred &minus; NCI + equity investments = equity value</p>
+<h2>Diluted shares</h2><p>Treasury stock method for in-the-money options; RSUs in full; in-the-money converts as shares, not debt.</p>
+<h2>Numbers to remember from the example</h2><ul><li>Terminal value 76% of EV</li>
+<li>WACC +1 point: EV about &minus;14%</li><li>Mid-year convention: EV about +4%</li></ul>
+<h2>Red flags</h2><ul><li>Unlevered cash flow at the cost of equity</li><li>g at or above WACC</li><li>Book-value equity weights</li><li>Basic share count</li></ul>
+</div></div>
+<div class="box"><p><b>Next step.</b> The Technical Interview Playbook has the full DCF and valuation chapters with model answers.
+Details at ib-interviews.pages.dev.</p></div>
+<p class="fine">For education only. Not investment, legal or career advice. Every company, person and figure in this guide is illustrative unless it says otherwise. Written by the team behind @investmentbankinginterviews. Edition 1, December 2026.</p>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section></body></html>

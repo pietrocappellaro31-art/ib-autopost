@@ -1,0 +1,194 @@
+<!doctype html><html><head><meta charset='utf-8'><title>How the three statements link</title><style>
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif700.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif400i.woff2') format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif600i.woff2') format('woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans400.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans600.woff2') format('woff2');font-weight:600}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#F7F5F2}
+body{font-family:'Sans',sans-serif;color:#0A0A0A;font-size:10pt;line-height:1.48;font-variant-numeric:tabular-nums;
+     -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#F7F5F2;
+      padding:25mm 18mm 22mm}
+.page:last-child{page-break-after:auto}
+.hdr{position:absolute;top:9mm;left:18mm;right:18mm;display:flex;align-items:center;gap:3mm;font-size:7.5pt;
+     letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#555}
+.mark{width:7mm;height:7mm;background:#D93A12;color:#fff;font-family:'Serif';font-weight:700;font-size:8.5pt;
+      display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.mark b{color:#0A0A0A}
+.hdr .pn{margin-left:auto;color:#D93A12;font-weight:600}
+.ftr{position:absolute;bottom:9mm;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#666;
+     border-top:0.3mm solid #d8d4ce;padding-top:2.5mm}
+.kick{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#D93A12;margin-bottom:2mm}
+h1{font-family:'Serif';font-weight:700;font-size:25pt;line-height:1.08;margin-bottom:4mm;letter-spacing:-.01em}
+h1 .d,.d{color:#D93A12}
+h2{font-family:'Serif';font-weight:700;font-size:13pt;line-height:1.2;margin:5mm 0 2mm}
+h3{font-family:'Sans';font-weight:600;font-size:10pt;margin:3.5mm 0 1mm}
+p{margin-bottom:2.4mm}
+.lead{font-size:11.5pt;line-height:1.45;color:#222;margin-bottom:4mm}
+ul,ol{margin:0 0 2.5mm 5mm} li{margin-bottom:1.2mm;padding-left:1mm}
+.t{color:#0F766E;font-weight:600} .r{color:#D93A12;font-weight:600}
+.pill{display:inline-block;font-size:7pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+      padding:.8mm 2.4mm;border-radius:10mm;margin-bottom:2mm}
+.pill.t{background:#0F766E} .pill.r{background:#D93A12} .pill.i{background:#0A0A0A}
+.box{border:0.35mm solid #0A0A0A;padding:4mm 5mm;margin:3mm 0 4mm;background:#fff}
+.box.t{border-color:#0F766E;border-left:2mm solid #0F766E}
+.box.r{border-color:#D93A12;border-left:2mm solid #D93A12;background:#fff}
+.box.r,.box.t{color:#0A0A0A;font-weight:400}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.script{font-family:'Serif';font-style:italic;font-weight:400;font-size:11.5pt;line-height:1.5}
+.script li{margin-bottom:1.8mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt}
+th{text-align:left;font-weight:600;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#555;
+    border-bottom:0.4mm solid #0A0A0A;padding:1.5mm 2mm}
+td{padding:1.5mm 2mm;border-bottom:0.2mm solid #ddd8d0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:0.4mm solid #0A0A0A;border-bottom:none}
+tr.hl td{background:#eaf3f1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.card{background:#fff;border:0.25mm solid #d8d4ce;padding:3.5mm 4mm}
+.card h3{margin-top:0}
+.qa{margin-bottom:3.2mm;break-inside:avoid}
+.qa .q{font-weight:600;margin-bottom:.8mm}
+.qa .q span{color:#D93A12;font-family:'Serif';font-weight:700;margin-right:1.5mm}
+.qa .a{color:#222}
+.fine{font-size:7.5pt;color:#666;line-height:1.4}
+.formula{font-family:'Serif';font-weight:700;font-size:13pt;text-align:center;padding:3mm 0;letter-spacing:.01em}
+.step{display:grid;grid-template-columns:9mm 1fr;gap:2mm;margin-bottom:2.6mm}
+.step .no{font-family:'Serif';font-weight:700;font-size:16pt;color:#D93A12;line-height:1}
+.walk{background:#fff;border:0.25mm solid #d8d4ce;padding:3mm 4mm;margin-bottom:3.4mm;break-inside:avoid}
+.walk h3{margin:0 0 1.5mm;font-size:10pt}
+.walk .row{display:grid;grid-template-columns:30mm 1fr;gap:3mm;font-size:9.5pt;padding:1.1mm 0;border-top:0.2mm solid #eee9e2}
+.walk .row b{font-weight:600;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#555;padding-top:.4mm}
+.walk .chk{color:#0F766E;font-weight:600}
+.lines{border-bottom:0.25mm solid #bbb;height:8mm}
+.ws{background:#fff;border:0.25mm solid #d8d4ce;padding:3mm 4mm;margin-bottom:3.5mm}
+.ws h3{margin-top:0}
+.sum h2{font-size:11pt;margin:3.2mm 0 1.2mm}
+.sum p,.sum li{font-size:9pt;margin-bottom:1mm}
+/* cover */
+.cover{background:#0A0A0A;color:#fff;padding:0}
+.cover .bar{height:6mm;background:#D93A12}
+.cover .in{padding:30mm 20mm 0}
+.cover .mk{width:22mm;height:22mm;background:#D93A12;font-family:'Serif';font-weight:700;font-size:26pt;display:flex;
+           align-items:center;justify-content:center;margin-bottom:38mm}
+.cover .mk b{color:#0A0A0A}
+.cover .k{font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#D93A12;margin-bottom:5mm}
+.cover h1{font-size:44pt;line-height:1.02;color:#fff;margin-bottom:8mm}
+.cover .bl{font-size:13pt;line-height:1.45;color:#d6d2cc;max-width:140mm}
+.cover .toc{position:absolute;left:20mm;right:20mm;bottom:34mm;font-size:8.5pt;color:#bdb8b0;columns:2;column-gap:10mm}
+.cover .toc div{padding:1.2mm 0;border-top:0.2mm solid #333;break-inside:avoid}
+.cover .toc span{color:#D93A12;font-weight:600;margin-right:2mm}
+.cover .foot{position:absolute;left:20mm;right:20mm;bottom:14mm;display:flex;justify-content:space-between;font-size:8pt;color:#8f8a83}
+</style></head><body><section class="page cover"><div class="bar"></div><div class="in"><div class="mk">IB<b>.</b></div>
+<div class="k">Free starter guide · Accounting</div><h1>How the three statements link<span class="d">.</span></h1><p class="bl">Trace one change through the income statement, cash flow statement and balance sheet without losing the thread.</p></div>
+<div class="toc"><div><span>02</span>The sixty-second answer</div><div><span>03</span>The four links, and a method</div><div><span>04</span>Six “what happens if” walk-throughs</div><div><span>06</span>Six follow-up questions</div><div><span>07</span>The whole thing on one page</div></div>
+<div class="foot"><span>@investmentbankinginterviews</span><span>Edition 1, December 2026</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>How the three statements link</div>
+<div class="pn">02 / 07</div></div><div class="kick">The answer</div><h1>The sixty-second answer<span class="d">.</span></h1>
+<p class="lead">"How do the three statements link?" is a first-round staple because every other accounting question
+builds on it. The interviewer wants the links named in order, and a sense that you could trace any change through them.</p>
+<span class="pill t">Say it like this</span>
+<div class="box t"><p class="script">Net income at the bottom of the income statement is the first line of the cash flow
+statement. The cash flow statement adjusts it for non-cash items such as depreciation and for changes in working capital,
+then adds cash from investing and financing. The net change in cash flows into cash on the balance sheet. Net income, less
+any dividends, also flows into retained earnings in shareholders' equity. And every adjustment on the cash flow statement
+mirrors a change in a balance sheet account, so assets still equal liabilities plus equity.</p></div>
+<svg viewBox="0 0 520 170" width="100%" style="margin:2mm 0 3mm" font-family="Sans" font-size="11">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#D93A12"/></marker></defs>
+<rect x="5" y="40" width="140" height="90" fill="#fff" stroke="#0A0A0A" stroke-width="1.3"/>
+<rect x="190" y="40" width="140" height="90" fill="#fff" stroke="#0A0A0A" stroke-width="1.3"/>
+<rect x="375" y="40" width="140" height="90" fill="#fff" stroke="#0A0A0A" stroke-width="1.3"/>
+<text x="75" y="62" text-anchor="middle" font-weight="600">Income statement</text>
+<text x="260" y="62" text-anchor="middle" font-weight="600">Cash flow statement</text>
+<text x="445" y="62" text-anchor="middle" font-weight="600">Balance sheet</text>
+<text x="75" y="118" text-anchor="middle" fill="#555">Net income</text>
+<text x="260" y="84" text-anchor="middle" fill="#555">Net income (top line)</text>
+<text x="260" y="101" text-anchor="middle" fill="#555">Adjustments</text>
+<text x="260" y="118" text-anchor="middle" fill="#555">Net change in cash</text>
+<text x="445" y="84" text-anchor="middle" fill="#555">Cash</text>
+<text x="445" y="101" text-anchor="middle" fill="#555">Other accounts</text>
+<text x="445" y="118" text-anchor="middle" fill="#555">Retained earnings</text>
+<path d="M146,114 C168,114 168,80 188,80" fill="none" stroke="#D93A12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M331,114 C352,114 352,80 373,80" fill="none" stroke="#D93A12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M331,97 L373,97" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M75,130 C75,165 445,165 445,124" fill="none" stroke="#D93A12" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="260" y="22" text-anchor="middle" font-size="10" fill="#555">Four links: net income, adjustments, cash, retained earnings</text></svg>
+<h2>Why it matters</h2>
+<p>Every "what happens if" question on the next pages is the same four links applied to one event. Learn them once and you
+can answer questions you have never seen.</p>
+<span class="pill r">Common mistake</span>
+<div class="box r"><p>Saying "net income goes to the balance sheet" without naming retained earnings, or forgetting tax.
+A $10 expense does not cut net income by $10; at a 25% tax rate it cuts it by $7.50.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>How the three statements link</div>
+<div class="pn">03 / 07</div></div><div class="kick">The mechanics</div><h1>The four links, and a method<span class="d">.</span></h1>
+<div class="two"><div>
+<div class="step"><div class="no">1</div><div><b>Net income to the cash flow statement.</b> It is the starting line of cash from operations.</div></div>
+<div class="step"><div class="no">2</div><div><b>Adjustments to the balance sheet.</b> Each non-cash item and working capital change on the cash flow statement matches a balance sheet account: depreciation reduces PP&amp;E, a rise in receivables increases receivables.</div></div>
+<div class="step"><div class="no">3</div><div><b>Net change in cash to the balance sheet.</b> Ending cash on the cash flow statement is the cash line on the balance sheet.</div></div>
+<div class="step"><div class="no">4</div><div><b>Net income to retained earnings.</b> Retained earnings rise by net income and fall by dividends.</div></div>
+</div><div class="card"><span class="pill i">A method for any question</span>
+<h3>1. Income statement</h3><p>Does the event touch revenue or an expense? If so, change pre-tax income, then multiply by (1 &minus; tax rate) for net income.</p>
+<h3>2. Cash flow statement</h3><p>Start with the change in net income. Reverse anything non-cash. Adjust for working capital. Then add investing and financing flows. Total them for the change in cash.</p>
+<h3>3. Balance sheet</h3><p>Cash moves by the cash flow total. Move the asset or liability the event touched. Retained earnings move by net income.</p>
+<h3>4. Check</h3><p>Change in assets equals change in liabilities plus equity. If it does not, a link is missing; it is almost always tax or working capital.</p></div></div>
+<h2>Working capital, the sign that catches people</h2>
+<table><tr><th>Balance sheet change</th><th>Cash flow effect</th><th>Why</th></tr>
+<tr><td>Asset up (receivables, inventory)</td><td class="r">Cash down</td><td>Cash went into the asset, or was never received.</td></tr>
+<tr><td>Asset down</td><td class="t">Cash up</td><td>The asset turned into cash.</td></tr>
+<tr><td>Liability up (payables, accrued expenses, deferred revenue)</td><td class="t">Cash up</td><td>You kept cash you owe, or were paid early.</td></tr>
+<tr><td>Liability down</td><td class="r">Cash down</td><td>You paid what you owed.</td></tr></table>
+<p class="fine">Assumptions on the next pages: tax at 25% (illustrative) and paid in cash in the same period; no dividends.
+Every walk-through was checked by script to balance.</p>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>How the three statements link</div>
+<div class="pn">04 / 07</div></div><div class="kick">Practice</div><h1>Six walk-throughs, part one<span class="d">.</span></h1>
+<p class="lead">Use the same order every time: income statement, cash flow statement, balance sheet, check. Tax at 25%.</p>
+<div class="walk"><h3>1. Depreciation goes up by $10</h3><div class="row"><b>Income</b><div>Pre-tax income −10.00; net income −7.50</div></div><div class="row"><b>Cash flow</b><div>Net income −7.50, add back depreciation +10.00: cash <span class='chk'>+2.50</span></div></div><div class="row"><b>Balance sheet</b><div>Assets: PP&amp;E −10.00, cash +2.50 = −7.50. Equity: retained earnings −7.50. <span class='chk'>Balances.</span></div></div></div><div class="walk"><h3>2. Buy $100 of inventory with cash</h3><div class="row"><b>Income</b><div>Nothing. Inventory is expensed only when it is sold.</div></div><div class="row"><b>Cash flow</b><div>Increase in inventory: cash from operations <span class='chk'>&minus;100</span></div></div><div class="row"><b>Balance sheet</b><div>Inventory +100, cash &minus;100. Total assets unchanged. <span class='chk'>Balances.</span></div></div></div><div class="walk"><h3>3. Inventory is written down by $20</h3><div class="row"><b>Income</b><div>Pre-tax income &minus;20; net income −15</div></div><div class="row"><b>Cash flow</b><div>Net income −15, add back the non-cash write-down +20: cash <span class='chk'>+5</span></div></div><div class="row"><b>Balance sheet</b><div>Inventory &minus;20, cash +5 = assets −15. Retained earnings −15. <span class='chk'>Balances.</span></div></div></div>
+<span class="pill t">Try it before you turn the page</span>
+<div class="box t"><p><b>Depreciation goes up by $10, but the tax rate is 40%.</b> Work it through, then check:
+net income falls by $6.00, cash rises by $4.00 (the tax saving), PP&amp;E falls by $10, so assets fall by
+$6.00, and retained earnings fall by $6.00. The only thing that changed is the tax rate, and it moved
+every line except PP&amp;E.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>How the three statements link</div>
+<div class="pn">05 / 07</div></div><div class="kick">Practice</div><h1>Six walk-throughs, part two<span class="d">.</span></h1>
+<p class="lead">The last three involve working capital and financing, where the sign of each line matters most.</p>
+<div class="walk"><h3>4. $100 of revenue on credit</h3><div class="row"><b>Income</b><div>Revenue +100; net income +75 after tax</div></div><div class="row"><b>Cash flow</b><div>Net income +75, increase in receivables &minus;100: cash <span class='chk'>−25</span> (the tax was paid, the customer has not)</div></div><div class="row"><b>Balance sheet</b><div>Receivables +100, cash &minus;25 = assets +75. Retained earnings +75. <span class='chk'>Balances.</span></div></div></div><div class="walk"><h3>5. $10 of wages accrued but not yet paid</h3><div class="row"><b>Income</b><div>Pre-tax income &minus;10; net income −7.50</div></div><div class="row"><b>Cash flow</b><div>Net income −7.50, increase in accrued expenses +10.00: cash <span class='chk'>+2.50</span></div></div><div class="row"><b>Balance sheet</b><div>Assets: cash +2.50. Liabilities: accrued expenses +10.00. Equity: retained earnings −7.50. Both sides +2.50. <span class='chk'>Balances.</span></div></div></div><div class="walk"><h3>6. Borrow $100 to buy equipment</h3><div class="row"><b>Income</b><div>Nothing yet. Interest and depreciation start in later periods.</div></div><div class="row"><b>Cash flow</b><div>Investing: capex &minus;100. Financing: new debt +100. Net change in cash <span class='chk'>0</span></div></div><div class="row"><b>Balance sheet</b><div>PP&amp;E +100. Debt +100. <span class='chk'>Balances.</span></div></div></div>
+<div class="box t"><p><b>Year two of question 6.</b> Interviewers often continue: "Now the equipment depreciates by $10 a year
+and the debt carries 10% interest." Pre-tax income falls by $20 (depreciation plus $10 of interest), net income by $15,
+cash rises by $10 &minus; $15 = &minus;$5 after the depreciation add-back, PP&amp;E falls by $10, and retained earnings fall by $15.
+Assets &minus;15, equity &minus;15.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>How the three statements link</div>
+<div class="pn">06 / 07</div></div><div class="kick">What comes next</div><h1>Six follow-up questions<span class="d">.</span></h1>
+<div class="qa"><div class="q"><span>1</span>If you could see only one statement to judge a company, which would you pick?</div><div class="a">The cash flow statement. It shows whether the business actually produces cash, which accounting choices on the income statement can hide. Some interviewers prefer the balance sheet; either works if you give the reason.</div></div>
+<div class="qa"><div class="q"><span>2</span>If you could see two, which two?</div><div class="a">The income statement and the balance sheet, from this year and last. With both balance sheets you can rebuild the cash flow statement from the changes in each account.</div></div>
+<div class="qa"><div class="q"><span>3</span>How does a $20 dividend move through the statements?</div><div class="a">Not on the income statement. Financing cash flow &minus;20, so cash &minus;20. On the balance sheet, cash &minus;20 and retained earnings &minus;20. It balances.</div></div>
+<div class="qa"><div class="q"><span>4</span>Why does more depreciation increase cash?</div><div class="a">Depreciation is non-cash, but it is tax-deductible. A higher expense lowers the tax bill, so cash rises by the tax rate times the depreciation: 25% of $10 is $2.50.</div></div>
+<div class="qa"><div class="q"><span>5</span>Can a profitable company run out of cash?</div><div class="a">Yes. Growth ties cash up in receivables and inventory, capex can exceed depreciation for years, and debt repayments are not on the income statement. Profit and cash part ways most in fast-growing businesses.</div></div>
+<div class="qa"><div class="q"><span>6</span>Where does an impairment or write-down show up?</div><div class="a">As a non-cash expense on the income statement, added back on the cash flow statement, and as a lower asset on the balance sheet. Cash rises only by the tax saving, if the write-down is tax-deductible.</div></div>
+<div class="box r"><p><b>Common mistake on question 6.</b> Saying a write-down "has no cash impact" without qualification.
+If it is deductible for tax, the tax saving is real cash. If it is not, say so; that is a strong answer.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>How the three statements link</div>
+<div class="pn">07 / 07</div></div><div class="kick">Keep this page</div><h1>The whole thing on one page<span class="d">.</span></h1>
+<div class="sum two"><div>
+<h2>The four links</h2><ol><li>Net income starts the cash flow statement.</li><li>Every cash flow adjustment mirrors a balance sheet account.</li>
+<li>Net change in cash goes to balance sheet cash.</li><li>Net income less dividends goes to retained earnings.</li></ol>
+<h2>The method</h2><p>Income statement (after tax), then cash flow statement (reverse non-cash, adjust working capital, investing, financing), then balance sheet, then check that it balances.</p>
+<h2>Working capital</h2><p>Asset up = cash down. Liability up = cash up.</p>
+<h2>The tax shortcut</h2><p>A pre-tax change of X moves net income by X &times; (1 &minus; t). A non-cash expense of X raises cash by X &times; t.</p>
+</div><div>
+<h2>The six walk-throughs (t = 25%)</h2>
+<table><tr><th>Event</th><th class="n">NI</th><th class="n">Cash</th></tr>
+<tr><td>Depreciation +10</td><td class="n">−7.50</td><td class="n">+2.50</td></tr>
+<tr><td>Buy inventory 100</td><td class="n">0</td><td class="n">−100</td></tr>
+<tr><td>Write-down 20</td><td class="n">−15</td><td class="n">+5</td></tr>
+<tr><td>Credit sale 100</td><td class="n">+75</td><td class="n">−25</td></tr>
+<tr><td>Accrued wages 10</td><td class="n">−7.50</td><td class="n">+2.50</td></tr>
+<tr><td>Debt-funded capex 100</td><td class="n">0</td><td class="n">0</td></tr></table>
+<h2>Red flags</h2><ul><li>Forgetting tax</li><li>Working capital with the wrong sign</li><li>Putting capex or debt on the income statement</li></ul>
+</div></div>
+<div class="box"><p><b>Next step.</b> The Technicals crash course takes these links into enterprise value, DCF, merger math and LBOs.
+Details at ib-interviews.pages.dev.</p></div>
+<p class="fine">For education only. Not investment, legal or career advice. Every company, person and figure in this guide is illustrative unless it says otherwise. Written by the team behind @investmentbankinginterviews. Edition 1, December 2026.</p>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section></body></html>

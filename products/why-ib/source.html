@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Why investment banking?</title><style>
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif700.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif400i.woff2') format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'Serif';src:url('file:///home/claude/ib-autopost/build/fonts/serif600i.woff2') format('woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans400.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Sans';src:url('file:///home/claude/ib-autopost/build/fonts/sans600.woff2') format('woff2');font-weight:600}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#F7F5F2}
+body{font-family:'Sans',sans-serif;color:#0A0A0A;font-size:10pt;line-height:1.48;font-variant-numeric:tabular-nums;
+     -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#F7F5F2;
+      padding:25mm 18mm 22mm}
+.page:last-child{page-break-after:auto}
+.hdr{position:absolute;top:9mm;left:18mm;right:18mm;display:flex;align-items:center;gap:3mm;font-size:7.5pt;
+     letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#555}
+.mark{width:7mm;height:7mm;background:#D93A12;color:#fff;font-family:'Serif';font-weight:700;font-size:8.5pt;
+      display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.mark b{color:#0A0A0A}
+.hdr .pn{margin-left:auto;color:#D93A12;font-weight:600}
+.ftr{position:absolute;bottom:9mm;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#666;
+     border-top:0.3mm solid #d8d4ce;padding-top:2.5mm}
+.kick{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#D93A12;margin-bottom:2mm}
+h1{font-family:'Serif';font-weight:700;font-size:25pt;line-height:1.08;margin-bottom:4mm;letter-spacing:-.01em}
+h1 .d,.d{color:#D93A12}
+h2{font-family:'Serif';font-weight:700;font-size:13pt;line-height:1.2;margin:5mm 0 2mm}
+h3{font-family:'Sans';font-weight:600;font-size:10pt;margin:3.5mm 0 1mm}
+p{margin-bottom:2.4mm}
+.lead{font-size:11.5pt;line-height:1.45;color:#222;margin-bottom:4mm}
+ul,ol{margin:0 0 2.5mm 5mm} li{margin-bottom:1.2mm;padding-left:1mm}
+.t{color:#0F766E;font-weight:600} .r{color:#D93A12;font-weight:600}
+.pill{display:inline-block;font-size:7pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+      padding:.8mm 2.4mm;border-radius:10mm;margin-bottom:2mm}
+.pill.t{background:#0F766E} .pill.r{background:#D93A12} .pill.i{background:#0A0A0A}
+.box{border:0.35mm solid #0A0A0A;padding:4mm 5mm;margin:3mm 0 4mm;background:#fff}
+.box.t{border-color:#0F766E;border-left:2mm solid #0F766E}
+.box.r{border-color:#D93A12;border-left:2mm solid #D93A12;background:#fff}
+.box.r,.box.t{color:#0A0A0A;font-weight:400}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.script{font-family:'Serif';font-style:italic;font-weight:400;font-size:11.5pt;line-height:1.5}
+.script li{margin-bottom:1.8mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt}
+th{text-align:left;font-weight:600;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#555;
+    border-bottom:0.4mm solid #0A0A0A;padding:1.5mm 2mm}
+td{padding:1.5mm 2mm;border-bottom:0.2mm solid #ddd8d0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:0.4mm solid #0A0A0A;border-bottom:none}
+tr.hl td{background:#eaf3f1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.card{background:#fff;border:0.25mm solid #d8d4ce;padding:3.5mm 4mm}
+.card h3{margin-top:0}
+.qa{margin-bottom:3.2mm;break-inside:avoid}
+.qa .q{font-weight:600;margin-bottom:.8mm}
+.qa .q span{color:#D93A12;font-family:'Serif';font-weight:700;margin-right:1.5mm}
+.qa .a{color:#222}
+.fine{font-size:7.5pt;color:#666;line-height:1.4}
+.formula{font-family:'Serif';font-weight:700;font-size:13pt;text-align:center;padding:3mm 0;letter-spacing:.01em}
+.step{display:grid;grid-template-columns:9mm 1fr;gap:2mm;margin-bottom:2.6mm}
+.step .no{font-family:'Serif';font-weight:700;font-size:16pt;color:#D93A12;line-height:1}
+.walk{background:#fff;border:0.25mm solid #d8d4ce;padding:3mm 4mm;margin-bottom:3.4mm;break-inside:avoid}
+.walk h3{margin:0 0 1.5mm;font-size:10pt}
+.walk .row{display:grid;grid-template-columns:30mm 1fr;gap:3mm;font-size:9.5pt;padding:1.1mm 0;border-top:0.2mm solid #eee9e2}
+.walk .row b{font-weight:600;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#555;padding-top:.4mm}
+.walk .chk{color:#0F766E;font-weight:600}
+.lines{border-bottom:0.25mm solid #bbb;height:8mm}
+.ws{background:#fff;border:0.25mm solid #d8d4ce;padding:3mm 4mm;margin-bottom:3.5mm}
+.ws h3{margin-top:0}
+.sum h2{font-size:11pt;margin:3.2mm 0 1.2mm}
+.sum p,.sum li{font-size:9pt;margin-bottom:1mm}
+/* cover */
+.cover{background:#0A0A0A;color:#fff;padding:0}
+.cover .bar{height:6mm;background:#D93A12}
+.cover .in{padding:30mm 20mm 0}
+.cover .mk{width:22mm;height:22mm;background:#D93A12;font-family:'Serif';font-weight:700;font-size:26pt;display:flex;
+           align-items:center;justify-content:center;margin-bottom:38mm}
+.cover .mk b{color:#0A0A0A}
+.cover .k{font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#D93A12;margin-bottom:5mm}
+.cover h1{font-size:44pt;line-height:1.02;color:#fff;margin-bottom:8mm}
+.cover .bl{font-size:13pt;line-height:1.45;color:#d6d2cc;max-width:140mm}
+.cover .toc{position:absolute;left:20mm;right:20mm;bottom:34mm;font-size:8.5pt;color:#bdb8b0;columns:2;column-gap:10mm}
+.cover .toc div{padding:1.2mm 0;border-top:0.2mm solid #333;break-inside:avoid}
+.cover .toc span{color:#D93A12;font-weight:600;margin-right:2mm}
+.cover .foot{position:absolute;left:20mm;right:20mm;bottom:14mm;display:flex;justify-content:space-between;font-size:8pt;color:#8f8a83}
+</style></head><body><section class="page cover"><div class="bar"></div><div class="in"><div class="mk">IB<b>.</b></div>
+<div class="k">Free fit starter · Fit</div><h1>Why investment banking<span class="d">?</span></h1><p class="bl">A three-part structure for the question every interview opens with, plus what weak answers have in common.</p></div>
+<div class="toc"><div><span>02</span>What the question is testing</div><div><span>03</span>Origin, fit, proof</div><div><span>04</span>Two worked examples</div><div><span>05</span>Six follow-up questions</div><div><span>06</span>A worksheet for your own answer</div></div>
+<div class="foot"><span>@investmentbankinginterviews</span><span>Edition 1, December 2026</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Why investment banking?</div>
+<div class="pn">02 / 06</div></div><div class="kick">Before you answer</div><h1>What the question is testing<span class="d">.</span></h1>
+<p class="lead">It sounds like small talk. It is the first filter. In about a minute the interviewer decides whether you know
+what the job is, whether you want it for reasons that will last, and whether you can tell a clear story under pressure.</p>
+<div class="two">
+<div class="card"><h3><span class="t">1.</span> A real reason</h3><p>Something specific happened that pointed you here. Not a general love of finance.</p></div>
+<div class="card"><h3><span class="t">2.</span> You know the job</h3><p>Analysts build models, write materials and run processes on live deals. You can say that in plain words.</p></div>
+<div class="card"><h3><span class="t">3.</span> Staying power</h3><p>The hours and the pace are known. They want evidence you have thought about that and still want in.</p></div>
+<div class="card"><h3><span class="t">4.</span> A clear story</h3><p>Sixty to ninety seconds, three parts, one thread. The structure is itself a test of how you will present to a client.</p></div>
+</div>
+<h2>What weak answers have in common</h2>
+<span class="pill r">Avoid</span>
+<div class="box r"><ul>
+<li><b>Money or prestige as the reason.</b> Both are true for many candidates and neither tells the interviewer anything about you.</li>
+<li><b>"I love finance" with nothing behind it.</b> A claim without a moment or an action is the same answer every other candidate gives.</li>
+<li><b>"The steep learning curve" as the whole answer.</b> Fine as one point, weak as the only one. Every demanding job has one.</li>
+<li><b>A tour of your CV.</b> They have it. Pick the one or two moments that explain the choice.</li>
+<li><b>Running past two minutes.</b> Length reads as a lack of judgement about what matters.</li>
+<li><b>Flattering the firm.</b> Praise for the bank belongs in "why us", a different question (page 5).</li>
+</ul></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Why investment banking?</div>
+<div class="pn">03 / 06</div></div><div class="kick">The structure</div><h1>Origin, fit, proof<span class="d">.</span></h1>
+<p class="lead">Three parts, in this order, about a minute in total. Each part answers one thing the interviewer is testing.</p>
+<div class="step"><div class="no">1</div><div><h3 style="margin-top:0">Origin <span class="fine">(about 15 seconds)</span></h3>
+<p>One specific moment that pointed you at finance: a course, a job, a family business, a deal you read about and could not stop
+reading about. Name it. Specific beats impressive.</p><p class="fine">Starter: "I first got interested when ..."</p></div></div>
+<div class="step"><div class="no">2</div><div><h3 style="margin-top:0">Fit <span class="fine">(about 25 seconds)</span></h3>
+<p>Why banking in particular, not finance in general. Connect what the job actually involves (building the analysis behind a
+transaction, working with clients, learning fast across many companies) to what you have found you enjoy and do well.</p>
+<p class="fine">Starter: "What draws me to banking specifically is ..."</p></div></div>
+<div class="step"><div class="no">3</div><div><h3 style="margin-top:0">Proof <span class="fine">(about 20 seconds)</span></h3>
+<p>What you have already done about it. Courses, a model you built, a society you ran, conversations with analysts, an internship.
+This is what separates interest from intent.</p><p class="fine">Starter: "So I have ..." Then close in one line on where it leads: this role.</p></div></div>
+<h2>Four rules that make the structure work</h2>
+<div class="two"><ul><li><b>One thread.</b> The origin, the fit and the proof should be about the same thing.</li>
+<li><b>Verbs, not adjectives.</b> "I built", "I asked", "I led", not "I am passionate".</li></ul>
+<ul><li><b>About 150 words.</b> Write it out, then say it aloud with a timer.</li>
+<li><b>Your own story.</b> The examples on the next page show the shape. Do not borrow their content.</li></ul></div>
+<span class="pill t">Why this order works</span>
+<div class="box t"><p>It mirrors how a good pitch is built: a hook, the argument, the evidence. Ending on proof leaves the
+interviewer with your strongest fact, and it hands them an easy next question about something you have done.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Why investment banking?</div>
+<div class="pn">04 / 06</div></div><div class="kick">Worked examples</div><h1>Two worked examples<span class="d">.</span></h1>
+<p class="lead">Two fictional candidates with different routes in. Both answers are original and illustrative. Read them for
+the shape, then write your own.</p>
+<div class="card" style="margin-bottom:4mm"><span class="pill i">Example A: engineering student, no finance internship</span>
+<p class="script" style="font-size:10.5pt">"I got interested in finance in my second year, when our design team had to justify a
+budget to the faculty and I ended up building the cost model. I liked that the numbers decided the argument. What draws me to
+banking specifically is that it is that work at full scale: you build the analysis behind a decision a company will live with
+for years, and you do it across many companies, so you learn faster than almost anywhere. So I have taken corporate finance as
+an elective, built a DCF of a listed industrial company that I talked through with two analysts at alumni events, and I run
+the valuation sessions for our investment society. This role is the next step on that path."</p>
+<p class="fine"><span class="t">Origin:</span> the cost model. <span class="t">Fit:</span> analysis behind decisions, breadth.
+<span class="t">Proof:</span> elective, own DCF, analyst conversations, society. About 125 words.</p></div>
+<div class="card"><span class="pill i">Example B: two years in audit, moving across</span>
+<p class="script" style="font-size:10.5pt">"Two years into audit I worked on the year-end of a client that was being sold, and I
+spent a month answering the buyer's due diligence questions. I realised I wanted to be on the other side of that table, asking
+the questions and shaping the deal, not checking it after the fact. Banking is where that happens. My audit work gives me a
+head start on reading accounts, and what I want now is the transaction work and the pace. So I have passed the first level of
+a finance qualification, rebuilt the buyer's likely model of that deal from public information to test myself, and spoken with
+four bankers who made the same move. I am ready to make it too."</p>
+<p class="fine"><span class="t">Origin:</span> the sale process. <span class="t">Fit:</span> other side of the table.
+<span class="t">Proof:</span> qualification, practice model, conversations. About 125 words.</p></div>
+<span class="pill r">Common mistake</span>
+<div class="box r"><p>Memorising an answer word for word. It sounds recited. Learn the three beats and the facts in each,
+then say it slightly differently every time you practise.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Why investment banking?</div>
+<div class="pn">05 / 06</div></div><div class="kick">What comes next</div><h1>Six follow-up questions<span class="d">.</span></h1>
+<div class="two"><div>
+<div class="qa"><div class="q"><span>1</span>Why not consulting?</div><div class="a">Name the difference you care about, not a flaw in consulting. Banking is transaction work with a clear outcome and a financial core; consulting is broader operational advice. Tie it back to your origin.</div></div>
+<div class="qa"><div class="q"><span>2</span>Why not go straight to private equity?</div><div class="a">Banking is where most people learn the modelling, the deal process and the sectors that the buy side hires for. Say you want that foundation and the breadth of seeing many deals, rather than investing on day one.</div></div>
+<div class="qa"><div class="q"><span>3</span>Why our firm?</div><div class="a">Two or three specifics you could not say about every bank: a deal or sector focus that matches your story, the size of analyst classes, what people you spoke to told you. Never rankings alone.</div></div>
+</div><div>
+<div class="qa"><div class="q"><span>4</span>Why this group?</div><div class="a">For a coverage group, the sector and why it interests you. For a product group (M&amp;A, leveraged finance, restructuring), the type of work. Link it to your proof: something you built or followed.</div></div>
+<div class="qa"><div class="q"><span>5</span>The hours are long. How do you feel about that?</div><div class="a">Acknowledge them plainly, then give evidence you have sustained heavy workloads before: exams, a job alongside study, a sport. Do not claim you will enjoy every late night; say why the work is worth it to you.</div></div>
+<div class="qa"><div class="q"><span>6</span>Where do you see yourself in five years?</div><div class="a">Honest and in banking or close to it: an associate, or still learning on deals in a sector you care about. Avoid announcing an exit plan; it answers a question they did not ask.</div></div>
+</div></div>
+<div class="box t"><p><b>The pattern behind all six.</b> Each follow-up tests whether your first answer was real. If your origin,
+fit and proof are genuine and specific, every follow-up has an answer already inside them.</p></div>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section><section class="page"><div class="hdr"><div class="mark">IB<b>.</b></div><div>Why investment banking?</div>
+<div class="pn">06 / 06</div></div><div class="kick">Your turn</div><h1>A worksheet for your own answer<span class="d">.</span></h1>
+<p class="lead">Print this page. Fill in each box in plain sentences, then read the whole thing aloud with a timer.</p>
+<div class="ws"><h3>1. Origin: the moment that pointed you at finance</h3><p class="fine">What happened, when, and what you noticed.</p><div class="lines"></div><div class="lines"></div></div>
+<div class="ws"><h3>2. Fit: why banking, not finance in general</h3><p class="fine">What part of the job connects to what you enjoy and do well.</p><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="ws"><h3>3. Proof: what you have already done about it</h3><p class="fine">Two or three actions, each with a verb.</p><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="ws"><h3>Check before you use it</h3>
+<div class="two" style="gap:3mm"><ul style="margin-bottom:0"><li>Under 90 seconds out loud</li><li>One named, specific moment</li><li>No money or prestige as a reason</li></ul>
+<ul style="margin-bottom:0"><li>Ends on proof, then this role</li><li>Same thread from start to end</li><li>Practised aloud at least five times</li></ul></div></div>
+<div class="box"><p><b>Next step.</b> The behavioral question bank covers 120 fit questions with a structure and a worked example for each.
+Details at ib-interviews.pages.dev.</p></div>
+<p class="fine">For education only. Not investment, legal or career advice. Every company, person and figure in this guide is illustrative unless it says otherwise. Written by the team behind @investmentbankinginterviews. Edition 1, December 2026.</p>
+<div class="ftr"><span>@investmentbankinginterviews</span><span>ib-interviews.pages.dev</span></div></section></body></html>
