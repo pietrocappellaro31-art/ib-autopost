@@ -82,7 +82,7 @@ finishes it end to end, tests it, commits, updates the preview, ticks the item a
       outcomes, preview, form, privacy microcopy) plus a /thanks/ page that sets expectations and offers the 30-day plan.
 - [ ] W5 Library and product pages: luxury product presentation, sticky panel with price and notify/buy, preview
       pages, "what's inside" tiles that expand, bundle value framing, comparison table.
-- [ ] W6 Question bank for search: /questions/ index and 40 original question pages (accounting, EV, valuation, DCF,
+- [ ] W6 Question bank for search: render content/questions/*.json (written by the "Question bank writer" task; render whatever exists, re-render as more arrive) into the /questions/ index and question pages (accounting, EV, valuation, DCF,
       M&A, LBO, fit) each with a worked answer checked by script, FAQPage JSON-LD, related questions, the guide CTA.
 - [ ] W7 30-day Superday plan redesign: progress saved in the browser, day cards that open, a progress ring, print view.
 - [ ] W8 Calendar, news, start-here, FAQ, links (Instagram bio page) and legal pages in the new system.
