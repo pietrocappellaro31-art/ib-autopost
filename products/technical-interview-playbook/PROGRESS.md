@@ -33,19 +33,21 @@ Chapter 3 unlevered free cash flow (from 1.41); Chapter 4 deferred tax liability
 | 3 | 13 Dec 2026 06:27 | 2.1 to 2.50 (Chapter 2 complete) | 147 / 605 |
 | 4 | 13 Dec 2026 08:07 | 3.1 to 3.50 (Chapter 3, first half) | 197 / 605 |
 | 5 | 13 Dec 2026 11:27 | 3.51 to 3.88 (Chapter 3 complete) | 235 / 605 |
+| 6 | 13 Dec 2026 16:21 | 4.1 to 4.50 (Chapter 4, first part) | 285 / 605 |
 
-Next batch: Chapter 4, 4.1 to 4.50 (Mergers and acquisitions, 69 on the site). Chapter 3 parts: The valuation
-methods (3.1 to 3.9), Trading comparables (3.10 to 3.22), Precedent transactions (3.23 to 3.27), Unlevered free cash
-flow (3.28 to 3.31), The DCF, step by step (3.32 to 3.42), Terminal value (3.43 to 3.50), What moves a DCF (3.51 to
-3.61), WACC and its inputs (3.62 to 3.80; 3.70 keeps the sample wording), Putting the valuation together (3.81 to 3.88).
-Fixed by the free sample in Chapter 4: 4.11 all-stock deal (buyer net income $100, 50 shares at $20, target net income
-$20, $300 in new stock: 15 new shares, pro forma EPS $1.846 vs $2.00, dilutive about 7.7%; the sample's reason text on
-10x vs 15x earnings yields) and its promised follow-up 4.15 breakeven synergies (after-tax synergies of $10 bring EPS
-back to $2.00, about $13.33 pre-tax at 25%). Also promised: Chapter 4 covers the deferred tax liability on asset
-write-ups and goodwill (from 1.35 and 1.48). Suggested parts: why companies buy, deal process and structures, accretion
-and dilution (4.11 sits here), synergies, purchase accounting (goodwill, write-ups, DTL), deal financing and
-consideration mix, tax structures (stock vs asset deals, 338(h)(10), UK notes).
+Next batch: Chapter 4, 4.51 to 4.69 (19 questions, Chapter 4 complete). Chapter 4 parts so far: Why companies buy
+and sell (4.1 to 4.5), The deal process (4.6 to 4.9), Accretion and dilution (4.10 to 4.22; 4.11 keeps the sample
+wording, 4.15 the promised breakeven synergies), Synergies (4.23 to 4.28), Purchase accounting (4.29 to 4.40; 4.31 is
+the deferred tax liability on write-ups promised by 1.35 and 1.48), Paying for the deal (4.41 to 4.50).
+Suggested for 4.51 to 4.69: tax structures (stock vs asset deals, 338(h)(10) and 336(e), goodwill tax deduction,
+NOL limits after a deal, UK share vs asset sales and SDLT/stamp duty notes), building the merger model step by step
+(pro forma share count, interest, fees, synergies, the full accretion test on two years), contribution analysis and
+exchange ratio negotiation in a merger of equals, spin-offs and carve-outs (stranded costs, TSAs), minority stakes
+and joint ventures, and M&A for private equity buyers vs strategics. 4.31 already says an asset deal steps up tax
+basis; the tax part should give the worked numbers.
+Fixed by the free sample in Chapter 5: 5.25 paper LBO (3.0x, about 24.6%) and its promised follow-up 5.32 (the same LBO
+at a 9.0x exit).
 Powers are written 1.08^5 in the source; build.py sets them as superscripts (the brand fonts lack superscript digits).
-Page count: 63 pages for 235 questions (Chapter 3's 88 took about 23 pages). At that density the full book runs to
+Page count: 77 pages for 285 questions (Chapter 4's first 50 took 14 pages). At that density the full book runs to
 about 160 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with
 Pietro's yes.
