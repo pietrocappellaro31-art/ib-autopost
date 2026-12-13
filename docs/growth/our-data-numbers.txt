@@ -1,0 +1,97 @@
+DATA: 40 media in performance.json, updated 2026-12-12T10:50:13+00:00
+Reels 30 (mature >=24h: 26 ; younger: 4 ) carousels 10
+Reels in posts.json but missing from performance.json: ['reel-w4-money-forms', 'reel-w5-dcf-30s']
+
+1. REACH DISTRIBUTION (mature Reels)
+stalled (<300): 8 of 26 = 31%
+stalled reach: min 65 median 124 max 147
+broke out reach: min 1055 median 1217 max 1512
+Reels with reach between 300 and 999 after 24h: 0
+max reach of any Reel: 1512
+views per reach, broke out: median 1.15
+followers {'2026-12-11': 491, '2026-12-12': 494}
+
+2. POSTING TIME (mature Reels)
+12:30                      n=8 stalled=5 (62%) median reach 138
+18:00                      n=9 stalled=1 (11%) median reach 1415
+21:00-22:30                n=6 stalled=2 (33%) median reach 1136
+23:28-23:51 (late 6 Dec)   n=3 stalled=0 (0%) median reach 1180
+12:30 vs other times, stalled/broke out: [[5, 3], [3, 15]] Fisher exact p = 0.060
+same, main (non-trial) Reels only: [[4, 3], [1, 10]] Fisher p = 0.047
+12:30 Reels younger than 24h (not counted): [('w8-stock-pay', 811, 17.3)]
+
+3. AVERAGE WATCH TIME
+stalled: median 6.7 s (range 4.2-12.2)
+broke out: median 11.9 s (range 9.0-21.4)
+Mann-Whitney p = 0.0021
+stalled MAIN Reels watch: [4.9, 5.2, 6.6, 6.8, 7.1] stalled TRIALS watch: [4.2, 11.9, 12.2]
+among broke-out Reels, Spearman reach vs avg watch: rho 0.80 p 0.000 (n=18)
+among broke-out Reels, Spearman reach vs shares: rho 0.16 p 0.516; vs saves: rho 0.14 p 0.574
+watch as share of length, broke out: median 28%; top 4 by reach: [('w7-nol-tax', 1512, 21.4, '48%'), ('w3-perpetuity', 1442, 18.4, '42%'), ('w6-lbo-price', 1438, 10.5, '27%'), ('w5-ni-ebitda', 1420, 16.3, '38%')]
+bottom 4 broke out by reach: [('w6-lbo-price-hk1', 1055, 9.7, '27%'), ('w7-who-gets-paid', 1079, 9.0, '23%'), ('w6-lbo-price (duplicate)', 1083, 10.4, '27%'), ('w7-cost-sales', 1091, 10.4, '30%')]
+broke out with avg watch >=15 s: n=5 median reach 1420; <15 s: n=13 median reach 1165
+
+4. LENGTH
+broke out, Spearman length vs avg watch s: rho 0.73 p 0.001; lengths 35.1-46.2 s
+broke out, Spearman length vs watch as share of length: rho 0.29 p 0.243 (longer Reels do not lose share)
+length 35-40 s: n=7 stalled=2 median watch 9.7 s median reach 1079
+length 40-43 s: n=8 stalled=3 median watch 10.1 s median reach 1145
+length 43-47 s: n=11 stalled=3 median watch 12.5 s median reach 1402
+
+5. VOICE (main Reels of the EMMA vs HEART test, 4 Dec on, mature, duplicate excluded)
+EMMA n=7 stalled=3 median reach 1091 median watch 9.6 s; saves/1k 8.0 shares/1k 3.2
+HEART n=7 stalled=1 median reach 1216 median watch 11.7 s; saves/1k 9.3 shares/1k 2.8
+Fisher p EMMA vs HEART stall = 0.559
+voice x time: [('EMMA', '12:30', 'w7-pik-note', 129), ('EMMA', '12:30', 'w7-cost-sales', 1091), ('EMMA', '12:30', 'w5-exchange-ratio', 147), ('EMMA', '18:00', 'w7-liq-pref', 129), ('EMMA', '18:00', 'w7-covenant', 1147), ('EMMA', '18:00', 'w6-lbo-price', 1438), ('EMMA', '23:28-23:51 (late 6 Dec)', 'w6-comps-deals', 1165), ('HEART', '12:30', 'w7-who-gets-paid', 1079), ('HEART', '12:30', 'w7-pre-post', 1216), ('HEART', '12:30', 'w6-capex-value', 65), ('HEART', '18:00', 'w7-nol-tax', 1512), ('HEART', '18:00', 'w7-convertible', 1143), ('HEART', '18:00', 'w5-ni-ebitda', 1420), ('HEART', '23:28-23:51 (late 6 Dec)', 'w6-ev-raise', 1410)]
+
+6. HOOK FORM AND LENGTH (mature Reels; opening line = caption first line without the series prefix)
+news first                     n=1 stalled=1 median reach 147 median watch 4.9 s
+other question                 n=11 stalled=3 median reach 1083 median watch 10.4 s
+paradox + Why?/How?            n=6 stalled=2 median reach 1172 median watch 10.9 s
+two-answer choice (X or Y?)    n=8 stalled=2 median reach 1283 median watch 13.0 s
+broke out, Spearman opening-line words vs avg watch: rho -0.35 p 0.156
+hook trials vs their source Reel (reach / avg watch):
+  w3-perpetuity-hk1    source 1442 / 18.4 s   trial 1348 / 13.8 s   reach -7%
+  w3-ipo-pop-hk1       source 1415 / 15.8 s   trial  114 / 12.2 s   reach -92%
+  w5-ni-ebitda-hk1     source 1420 / 16.3 s   trial 1180 / 12.2 s   reach -17%
+  w6-lbo-price-hk1     source 1438 / 10.5 s   trial 1055 / 9.7 s   reach -27%
+  w3-perpetuity-hk2    source 1442 / 18.4 s   trial 1218 / 15.6 s   reach -16%
+  w6-ev-raise-hk1      source 1410 / 12.5 s   trial 1402 / 12.2 s   reach -1%
+  w7-pre-post-hk1      source 1216 / 10.6 s   trial  109 / 11.9 s   reach -91%
+trials beating their source on reach: 0 of 7
+
+7. TOPIC FAMILY (mature Reels)
+LBO and debt         n=7 stalled=1 median reach 1083 median watch 10.4 s saves/1k 9.0
+M&A                  n=2 stalled=2 median reach 133 median watch 4.6 s saves/1k 3.7
+accounting and tax   n=3 stalled=0 median reach 1420 median watch 16.3 s saves/1k 7.8
+capital markets      n=2 stalled=1 median reach 764 median watch 14.0 s saves/1k 5.2
+everyday maths       n=1 stalled=1 median reach 129 median watch 6.6 s saves/1k 0.0
+startups and VC      n=3 stalled=2 median reach 129 median watch 10.6 s saves/1k 9.6
+valuation            n=8 stalled=1 median reach 1283 median watch 12.3 s saves/1k 4.8
+
+8. SET (mature Reels)
+deal room              n=9 stalled=2 median reach 1180 median watch 12.2 s
+factory                n=3 stalled=2 median reach 129 median watch 7.1 s
+home desk              n=1 stalled=1 median reach 129 median watch 6.6 s
+trading floor          n=3 stalled=2 median reach 147 median watch 4.9 s
+vault                  n=10 stalled=1 median reach 1283 median watch 11.9 s
+
+9. SENDS, SAVES, COMMENTS, FOLLOWS
+mature Reels total reach 23706 (not unique people)
+shares per 1,000 reached 2.3; saves per 1,000 6.9; likes per 1,000 10.8
+broke out only: shares/1k 2.4 saves/1k 7.0
+organic comments (total minus our own first comment), all Reels: 9 over 30 Reels; Reels with any: [('w7-who-gets-paid', 2), ('w3-perpetuity-hk2', 1), ('w7-covenant', 2), ('w3-perpetuity', 4)]
+Reels with 0 shares: 9 of 26 mature
+11 Dec Reels' reach by the 12 Dec read: 1342 ([('w3-real-return-hk1', 2), ('w8-option-pool', 419), ('trial-pov-loss-value', 110), ('w8-stock-pay', 811)]); follower change 11->12 Dec: +3 -> at most 2.2 follows per 1,000 reached
+
+10. CAROUSELS
+n=10 reach median 40 (range 21-87) = 8% of 491 followers; views median 131; shares total 6; saves total 10; organic comments total 1
+carousel median reach / broke-out Reel median reach = 3%
+
+11. MATHS BEHIND THE RANKED CHANGES
+12:30 stall rate 0.625 vs other times 0.167; x (median broke-out 1217 - median stalled 124) = about 501 more accounts reached a day if the 12:30 Reel stalled like the rest
+hook trials median reach change -17%
+broke-out Reels with avg watch >=15 s vs <15 s: median reach +22%
+two-answer choice vs all other openings: median watch 13.0 vs 10.4 s, median reach 1283 vs 1087
+
+younger than 24h (left out of the counts): [('w3-real-return-hk1', '21:00-22:30', 2, 8.8), ('w8-option-pool', '18:00', 419, 11.8), ('trial-pov-loss-value', '15:30', 110, 14.3), ('w8-stock-pay', '12:30', 811, 17.3)]

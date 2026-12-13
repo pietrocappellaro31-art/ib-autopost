@@ -6,7 +6,7 @@ habits. No contacting anyone, no posting, no sign-ups. Web sources opened in the
 Goal (Pietro, 10 Dec): views stuck at 1,000 to 2,000 and too few followers; the channel must make money.
 
 ## Backlog
-- [ ] G1 Our own data: deep analysis of docs/daily/performance.json and performance.md (every Reel and carousel: reach,
+- [x] G1 Our own data: deep analysis of docs/daily/performance.json and performance.md (every Reel and carousel: reach,
       watch time, shares, saves by topic, hook style, length, voice, slot, cover). Findings with numbers and charts
       (PNG) in docs/growth/our-data.md; 10 concrete changes ranked by expected impact.
 - [ ] G2 The niche: who teaches IB interviews on Instagram, TikTok and YouTube (public pages only), what formats and
@@ -25,3 +25,4 @@ Goal (Pietro, 10 Dec): views stuck at 1,000 to 2,000 and too few followers; the 
 ## Run log
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
+| 2026-12-13 01:21 | G1 | docs/growth/our-data.md: 30 Reels and 10 carousels (30 Nov to 11 Dec) analysed; two-floor reach (8 of 26 stalled at 65 to 147, the rest 1,055 to 1,512), watch time as the main driver (Spearman 0.80 with reach among breakouts), 12:30 ET stalls 5 of 8, hook re-cuts 0 of 7, at most about 2 follows per 1,000 reached; 4 PNG charts; 10 ranked changes | every number printed by docs/growth/our_data.py (output our-data-numbers.txt, table our-data-table.csv); charts looked at; claims re-checked against the table; no em dashes | G2 the niche |
