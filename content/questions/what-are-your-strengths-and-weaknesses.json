@@ -1,0 +1,52 @@
+{
+  "slug": "what-are-your-strengths-and-weaknesses",
+  "category": "fit",
+  "question": "What are your strengths and weaknesses?",
+  "short_answer": "Pick strengths that matter in the job, like attention to detail, working hard under deadlines or picking things up fast, and back each with a short example. For the weakness, choose a real one that won't sink you as an analyst, and explain what you're doing about it. The interviewer is checking self-awareness, not looking for a flawless person.",
+  "full_answer": [
+    "For strengths, think about what an analyst needs: accuracy, stamina, a fast learning curve, being easy to work with and taking ownership. Choose two that are honestly yours and prove each one with a specific moment, something you did and what came of it.",
+    "The weakness is where most candidates go wrong. \"I'm a perfectionist\" or \"I work too hard\" sound rehearsed, and the interviewer has heard them many times. A better answer is a real weakness that isn't central to the role, followed by what you've done to improve it.",
+    "Avoid weaknesses that hit the core of the job, like being careless with numbers or struggling with long hours. Something like finding it hard to delegate, being too quiet in large group discussions, or taking on too much at once is honest and workable.",
+    "Keep the weakness part short and finish on the progress you've made. The structure is: here's the weakness, here's an example of it, here's what I changed, here's how it's going."
+  ],
+  "worked_example": {
+    "inputs": [
+      "An example candidate whose honest weakness is not speaking up in big meetings"
+    ],
+    "steps": [
+      "Name it plainly: in larger groups I tend to hold back my view until I'm sure it's right",
+      "Example: in a group project, waited too long to raise a flaw in the team's numbers",
+      "What changed: now makes a point of saying something early in each meeting and volunteered to present the club's pitches",
+      "Where it stands: more comfortable now, still working on it"
+    ],
+    "result": "A real weakness, one example, a concrete fix and an honest status, all in under a minute."
+  },
+  "follow_ups": [
+    {
+      "question": "What would your last manager say you need to work on?",
+      "answer": "Give a real, specific point, ideally one they actually told you, and what you did about it."
+    },
+    {
+      "question": "Tell me about a time you made a mistake.",
+      "answer": "Own it, show how you fixed it and say what you do differently now."
+    },
+    {
+      "question": "What's your biggest strength?",
+      "answer": "One trait with a concrete example that shows it in action."
+    }
+  ],
+  "mistakes": [
+    "A fake weakness like perfectionism.",
+    "A weakness that is core to the job, like poor attention to detail.",
+    "Strengths with no example behind them."
+  ],
+  "related": [
+    "tell-me-about-a-time-you-worked-in-a-team",
+    "walk-me-through-your-resume",
+    "why-investment-banking"
+  ],
+  "guide": "why",
+  "checked_by": null,
+  "seo_title": "Strengths and Weaknesses: IB Interview Answer Guide",
+  "meta_description": "How to answer strengths and weaknesses in an investment banking interview: job-relevant strengths with proof and a real weakness you're fixing."
+}

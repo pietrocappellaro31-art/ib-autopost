@@ -1,0 +1,40 @@
+{
+  "slug": "pitch-me-a-stock",
+  "category": "markets",
+  "question": "Pitch me a stock.",
+  "short_answer": "Give the company, your recommendation and the core reason in one sentence, then back it with two or three specific arguments: why the market is wrong, what the valuation says, and what will make the price move. Finish with the main risk and what would change your mind. Choose a company you know well, not the most famous one.",
+  "full_answer": [
+    "This is more common in sales and trading, research and asset management interviews, but banking interviewers ask it too, especially to test how you think about value. The format is a short investment case, not a company history.",
+    "Open with the conclusion: the stock, buy or sell, and the one-line thesis. Then the reasons. The best pitches explain what the market is missing, show it with numbers such as growth, margins and a multiple compared with peers, and name a catalyst, an event like an earnings report or a product launch that could close the gap.",
+    "Then the risks. Name the biggest one and say what evidence would prove you wrong. That shows you've thought about the other side, which interviewers value more than confidence.",
+    "Pick a mid-sized company you've actually followed, so you can handle follow-up questions on its business, competitors and valuation. Avoid the very largest companies unless you have a genuinely original angle, because the interviewer will know them better than you. Check the latest price and multiple the day before."
+  ],
+  "follow_ups": [
+    {
+      "question": "What multiple does it trade at compared with peers?",
+      "answer": "Know the main multiple for the sector and the peer range, and why your company deserves more or less."
+    },
+    {
+      "question": "What would make you sell?",
+      "answer": "Name the specific evidence that would break your thesis."
+    },
+    {
+      "question": "How would you value it?",
+      "answer": "Comparable companies plus a simple DCF, and say which you trust more for this business."
+    }
+  ],
+  "mistakes": [
+    "Telling the company's history instead of an investment case.",
+    "Pitching a famous stock with no original angle.",
+    "Having no catalyst or no risk."
+  ],
+  "related": [
+    "what-is-going-on-in-the-markets",
+    "walk-me-through-comparable-companies-analysis",
+    "how-do-you-value-a-company"
+  ],
+  "guide": "why",
+  "checked_by": null,
+  "seo_title": "Pitch Me a Stock: How to Answer in a Finance Interview",
+  "meta_description": "How to pitch a stock in a banking or markets interview: thesis first, then valuation, a catalyst, the main risk and what would change your mind."
+}

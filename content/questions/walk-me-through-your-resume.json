@@ -1,0 +1,52 @@
+{
+  "slug": "walk-me-through-your-resume",
+  "category": "fit",
+  "question": "Walk me through your resume.",
+  "short_answer": "Tell it as a short story in time order: where you started, the choices you made and what each one taught you, ending on why banking is the obvious next step. Keep it under two minutes and pick the two or three moments that matter instead of reading every line. The interviewer has the page in front of them, so give them the reasons behind it.",
+  "full_answer": [
+    "This is almost always the first question, and it sets the tone for everything after it. The interviewer isn't testing your memory of your own resume. They want to see whether you can tell a clear story about yourself, whether your choices hang together, and whether banking looks like a decision you made rather than a default.",
+    "A simple structure works: a sentence on where you're from or what got you interested in business, then your university and why you picked your major, then the experiences that moved you toward finance, each with one line on what you did and what you learned. Close with why you're sitting in this interview now.",
+    "Choose what to cut. If you've had several jobs, clubs and projects, talk about the ones that show analytical work, responsibility or a real interest in deals. The rest is on the page if they want it.",
+    "Rehearse it out loud until it sounds like you talking, not a script. Then prepare to go deeper on any line, because the follow-up questions usually come from whatever you mention. Outside the US, the same question comes as \"talk me through your CV\", and UK interviewers often expect a bit more on your degree and any insight programmes or spring weeks you've done."
+  ],
+  "worked_example": {
+    "inputs": [
+      "An example candidate: an economics student who ran the student investment club and did a summer internship at a small corporate finance advisory firm"
+    ],
+    "steps": [
+      "Opening: grew up around a family business and got curious about how companies get bought and sold",
+      "University: chose economics for the mix of numbers and real-world decisions; joined the investment club and later ran it",
+      "Internship: worked on a sell-side process for a manufacturing client, building the comps and parts of the teaser; learned how much detail sits behind a single valuation range",
+      "Close: wants more of that work at a larger scale, with more deals and more training, which is why investment banking and why this interview"
+    ],
+    "result": "A story where every step points to the next one, ending on banking, said in well under two minutes."
+  },
+  "follow_ups": [
+    {
+      "question": "Which experience on your resume are you most proud of?",
+      "answer": "Pick one where you owned a result, and say what you did, not what the team did."
+    },
+    {
+      "question": "Why did you choose your major?",
+      "answer": "Give an honest reason, then link it to the skills banking uses."
+    },
+    {
+      "question": "Is there anything not on your resume you'd like us to know?",
+      "answer": "Have one short, human thing ready, like a sport, a language or a project you built."
+    }
+  ],
+  "mistakes": [
+    "Reading the resume line by line instead of telling a story.",
+    "Going on for five minutes; the interviewer stops listening long before that.",
+    "Ending without saying why banking is the next step."
+  ],
+  "related": [
+    "why-investment-banking",
+    "what-are-your-strengths-and-weaknesses",
+    "tell-me-about-a-time-you-worked-in-a-team"
+  ],
+  "guide": "why",
+  "checked_by": null,
+  "seo_title": "Walk Me Through Your Resume: IB Interview Answer",
+  "meta_description": "How to answer walk me through your resume in an investment banking interview: a short story structure, what to cut and how to land on banking."
+}
