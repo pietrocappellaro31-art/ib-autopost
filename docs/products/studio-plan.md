@@ -27,6 +27,11 @@ sale and nothing is uploaded to Payhip without Pietro's explicit yes.
       products/why-ib; builder and checks in products/_guides/).
 - [ ] P2 400 technical questions (PDF): accounting 90, EV/equity value 60, valuation and comps 70, DCF 70, M&A 60,
       LBO 50; model answer for each; built in batches of 50 per run (this item spans several runs; keep a counter).
+      Building to the site's spec instead (reading taken 12 Dec): 605 questions in the site's ten chapters (97, 50,
+      88, 69, 61, 50, 47, 42, 40, 61), ids consistent with the published free sample. Source, checks, builder and
+      the batch counter: products/technical-interview-playbook/ (PROGRESS.md). Previews, price and listing.md
+      come with the final batch.
+      COUNTER: 50 / 605 (batch 1: 1.1 to 1.50). Next: 1.51 to 1.97.
 - [ ] P3 The behavioral question bank (PDF): 120 questions in 5 parts, each with a structure and an original worked
       example answer.
 - [ ] P4 LBO model template (xlsx + PDF walk-through): 6 tabs, blank practice and solved versions, live formulas,
@@ -43,3 +48,4 @@ sale and nothing is uploaded to Payhip without Pietro's explicit yes.
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
 | 12 Dec 2026 21:33 | P1 free guides | Built all three free PDFs to the site's page lists: DCF 9 pp, three statements 7 pp, why IB 6 pp (A4, brand fonts), 3 previews each, listing.md each (sales copy, $0 email-gated recommendation with 4 sourced benchmarks, Kit and Payhip steps). Reading taken: guides go to Kit form incentives on Pietro's yes, not to site/static/downloads, because the site gates them behind an email. | guide_numbers.py ALL OK (every figure asserted, DCF EV by two code paths, every walk-through balances); check_text.py OK (no em dashes, word counts, no banker claim); Chromium overflow check clear on all 22 pages; all pages viewed as images (fixed box colour and diagram arrows); ig-human PASS 84.9 / 91.6 / 85.4. | P2. Note: the site sells a 605-question Playbook and VP HQ holds a 400-question guide (files lost 5 Dec); P2 should match the site's 10 chapters or flag the mismatch. VP HQ also has a verified LBO in Drive folder IB-VP for P4. |
+| 12 Dec 2026 21:48 | P2 Technical Interview Playbook, batch 1 | Chapter 1 questions 1.1 to 1.50 (statements, 22 walk-throughs, taxes, metrics, goodwill and buybacks), each with a say-it-out-loud answer and follow-up, trap or US vs UK/EU note; builder for the whole book (cover, how to use, contents, chapter openers, statement-by-statement walk-through tables) and a draft PDF (16 pp, marked "Draft, 50 of 605"). Readings taken: build to the site's 605 questions / ten chapters, not the plan's 400 / six; VP HQ's 400-question guide is lost (only a 10-question sample survives), so written fresh; ids 1.2 and 1.13 match the published free sample. | check_ch01.py ALL OK: 34 numeric answers computed and matched to the printed text, every walk-through balances, no unchecked $ or % figure, ids, levels, cross-references, no em dashes, no banker claim; all 16 pages viewed as images (no overflow, fonts embedded: Source Serif 4, IBM Plex Sans). | P2 batch 2: 1.51 to 1.97. Flag for the end: 16 pp per 50 questions puts the book past the site's "143 pages". |
