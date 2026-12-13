@@ -68,10 +68,20 @@ finishes it end to end, tests it, commits, updates the preview, ticks the item a
 
 ## Backlog (tick when done; first open item is the next run's job)
 
-- [ ] W1 Design system and motion engine: tokens, type scale, grain texture, light and night sections, reveal and
+- [x] W1 Design system and motion engine: tokens, type scale, grain texture, light and night sections, reveal and
       split-line engine, count-ups, marquee, magnetic buttons, desktop cursor, View Transitions, reduced motion, header
       that hides on scroll down and returns on scroll up, mobile menu, sticky mobile CTA. Write `site/static/site.css`
       and `site/static/site.js`; refactor gen.py to use them.
+      Done 12 Dec. Building blocks for the next items: in gen.py `s_head(idx, title, lead, label)` (hairline bar with
+      [01] and a label, headline with one `<em>` word), `cta_band(form, idx)` (the night closing band), `marquee(items)`,
+      `kit_form(form, label)` (pill form, `data-kit` id), `CTA_LABEL`/`CTA_HREF` (one primary action everywhere),
+      `page(..., progress=True)` for a reading bar. In HTML: `data-split` on a headline, `data-reveal` (sections,
+      grids and lists get it automatically; `data-noreveal` opts out), `data-count="605"` (real number stays in the
+      HTML), `data-parallax="0.08"`. Classes: `.s--night`, `.alt`, `.s--paper2`, `.stats/.stat/.num`, `.ix`, `.tag.free`,
+      `.btn/.ghost/.btn--sm`, `.link`, `details` tiles, `.counter`. Fonts are self-hosted OFL files in
+      `site/static/fonts/` (Google Fonts is also blocked from the build sandbox). Reference page: `/system/` (noindex).
+      QA: `python3 site/gen.py && python3 site/qa.py --shots DIR` (all pages at 390 and 1440, console, overflow, links,
+      Kit ids, weight, em dashes, reduced motion; exit 1 on any failure).
 - [ ] W2 Home page, cinematic: full-bleed hero with a signature animated scene (an SVG/canvas "deal room": a question
       types itself, numbers tick, a DCF bar chart draws), the [01] to [06] indexed sections, question of the day,
       free guide capture with the strongest offer, the 30-day plan teaser, products, FAQ, closing CTA band.
@@ -100,3 +110,4 @@ finishes it end to end, tests it, commits, updates the preview, ticks the item a
 
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
+| 12 Dec 21:36 | W1 | Design system v2 (`site/static/site.css` 26 KB, `site.js` 13 KB): tokens, self-hosted Source Serif 4 / Plex Sans / Plex Mono, grain, paper/white/night sections, numbered nav, header that hides on scroll down, full-screen menu (works without JS), sticky mobile CTA that steps aside near forms, split-line headlines, reveals, count-ups, question marquee, magnetic buttons, cursor dot, View Transitions, reading bar, reduced motion. gen.py refactored: every page on the new shell, footer, closing band; home restyled with real-number stats; `/system/` reference page; `site/qa.py`. | qa.py: 26 pages x 390/1440, 0 console errors, 0 broken links, Kit ids OK, max page 66 KB of 150, no overflow, reduced motion and no-JS checked; menu, header, sticky, count-ups tested in Playwright. Reading: took "luxury" as light serif display + ink buttons, red kept to dots and accents. Open for Pietro: legal pages still say Italy (business in Winter Park?). | W2 cinematic home |
