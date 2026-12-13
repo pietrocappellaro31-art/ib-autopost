@@ -30,12 +30,14 @@ Chapter 3 unlevered free cash flow (from 1.41); Chapter 4 deferred tax liability
 |---|---|---|---|
 | 1 | 12 Dec 2026 21:48 | 1.1 to 1.50 | 50 / 605 |
 | 2 | 13 Dec 2026 01:21 | 1.51 to 1.97 (Chapter 1 complete) | 97 / 605 |
+| 3 | 13 Dec 2026 06:27 | 2.1 to 2.50 (Chapter 2 complete) | 147 / 605 |
 
-Next batch: Chapter 2, 2.1 to 2.50 (enterprise value and equity value, the whole chapter). Keep 2.1 (EV vs equity
-value) and 2.17 (options, treasury stock method: $50, 100 shares, 10 options at $30: 104 shares, $5,200, with the $60
-strike follow-up) exactly as the free sample prints them. Topics: the bridge and each item in it (cash, debt,
-preferred, noncontrolling interest from 1.66, associates from 1.65, pension deficits from 1.68, leases from 1.43 and
-1.62, convertibles from 1.69), which multiples go with which value, transactions that move EV vs equity value,
-negative EV, RSUs and the TSM variants, diluted shares with several tranches.
-Page count: 28 pages for 97 questions (Chapter 1 complete). At that density the full book runs to about 175 pages,
-not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with Pietro's yes.
+Next batch: Chapter 3, 3.1 to 3.50 (valuation: comps, precedents, DCF and WACC; 88 questions, so two batches:
+3.1 to 3.50 this time, 3.51 to 3.88 next). Fixed by the free sample: 3.32 walk me through a DCF, 3.46 perpetuity TV
+($100, 8%, 2%: $1,700, PV about $1,157 at year 5; 3% growth variant $2,060, 21% higher), 3.70 WACC (60/40, 10%, 6%,
+25%: 7.8%; variant 70/30, 11%, 5%: 8.825%). Promised by earlier chapters: unlevered free cash flow (1.41); 2.32 points
+to EV/EBIT and EV/(EBITDA − capex) for capital-heavy companies; 2.49 says precedents carry a control premium.
+Suggested parts for 3.1 to 3.50: valuation methods overview, trading comps (choosing peers, calendarisation, LTM,
+using the range), precedent transactions, unlevered free cash flow build, DCF walk-through (3.32 sits here).
+Page count: 40 pages for 147 questions (Chapter 2 took 12 pages for 50). At that density the full book runs to about
+165 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with Pietro's yes.
