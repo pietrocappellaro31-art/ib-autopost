@@ -1,0 +1,579 @@
+{
+  "_about": "G4 collab plan data (Growth research, 13 Dec 2026). Every background and audience line is as stated by the source named in source_ids, opened in this run (collabs-sources.csv). Scores are our judgement, 1 to 3: audience = overlap with students preparing for IB interviews; format = how well their format complements ours (animated, number-led technical explainers); odds = chance of a yes for a page of about 500 followers. DMs are DRAFTS: nothing is sent. Every DM holds a [bracketed slot] that Pietro must fill with a post he actually watched, so none can go out as written. collabs_check.py validates this file and writes collabs.md.",
+  "our_followers": {
+    "value": 506,
+    "date": "2026-12-13",
+    "source": "docs/daily/performance.json followers_by_day_et"
+  },
+  "creators": [
+    {
+      "id": "notbadjuju",
+      "name": "Juliet Mackay",
+      "handle": "@notbadjuju (TikTok); julietmackayy (Instagram)",
+      "platforms": "TikTok, Instagram",
+      "tier": "A",
+      "background": "FINRA records list her at BofA Securities from 2020 (after a 2019 internship); broker registration ended May 2025; captions have moved between \"investment banker\" and \"worked in finance at an investment bank\" (eFinancialCareers, 18 Feb 2026).",
+      "audience": "\"hundreds of videos\"; no follower figure in the source.",
+      "content": "Long hours in IB and how to break into investment banking.",
+      "why": "Same viewer as ours (students trying to break in), but she shows the life and we show the technicals: no overlap in what we make.",
+      "idea": "\"The question behind the day\": one Collab Reel per week where she names a technical question students dread and our animation answers it with the numbers on screen. Her part can be a 10 to 20 second clip, or just the question in text.",
+      "gives": "A finished, animated Reel on her grid at no cost to her, credited to her, with a link back to her break-in content.",
+      "needs": "Her OK to co-author, one question she hears often, optionally a short clip.",
+      "caution": "eFinancialCareers reports banks discourage day-in-the-life content and that her current role is unclear. Keep every collab off any employer: generic technicals only, no bank names, no claims about her job.",
+      "scores": {
+        "audience": 3,
+        "format": 3,
+        "odds": 2
+      },
+      "source_ids": [
+        "S2",
+        "S1",
+        "S18"
+      ],
+      "dm": "Juliet, I watched your [name the break-in video you watched] and [one specific thing you noticed in it].\nIdea: a Collab Reel where you pick one interview question your followers dread, and we answer it in a 40 second animation with the numbers on screen.\nYou get a finished Reel on your grid, credited to you, at zero work beyond the question.\nI'll make it first and you only post it if you like it. Would you send me one question you get asked a lot?",
+      "fu4_new": "Send the rough cut of the animation (made by us, not posted).",
+      "contact": "Instagram DM"
+    },
+    {
+      "id": "claudette-mae",
+      "name": "Claudette Mae",
+      "handle": "confirm in the app (the source gives no handle)",
+      "platforms": "TikTok",
+      "tier": "A",
+      "background": "Engagement manager at Oliver Wyman; before that over four years on JPMorgan's payments team (eFinancialCareers, 5 Mar 2026).",
+      "audience": "\"over 20k TikTok followers\" (eFinancialCareers, 5 Mar 2026).",
+      "content": "Her career, including title, company and bonus.",
+      "why": "Small enough to say yes, and her own path (JPMorgan, then consulting) is the banking-or-consulting fork many of our viewers face.",
+      "idea": "\"Same company, two interviews\": one company, the consulting case question she would ask and the IB technical question we would ask, side by side, each answered in under 20 seconds.",
+      "gives": "A Reel that sits squarely in her banking-versus-consulting lane, made by us.",
+      "needs": "Her case question (text is enough) and her OK to co-author.",
+      "caution": "She is at a consulting firm: no firm names, no internal material, generic case only.",
+      "scores": {
+        "audience": 2,
+        "format": 3,
+        "odds": 3
+      },
+      "source_ids": [
+        "S1",
+        "S18"
+      ],
+      "dm": "Claudette, I watched your [name the post you watched] on banking and consulting, and [one specific thing you noticed in it].\nIdea: one company, two interviews. You give the consulting case question, we give the IB technical one, and both get answered on screen in under 20 seconds each.\nWe build the whole animation and it goes on both our grids as a Collab.\nUp for it if I send you a draft first?",
+      "fu4_new": "Send a one-line outline of the company and both questions.",
+      "contact": "TikTok or Instagram DM, whichever she is active on"
+    },
+    {
+      "id": "rachel-wiseman",
+      "name": "Rachel Wiseman",
+      "handle": "confirm in the app (the source gives no handle)",
+      "platforms": "TikTok",
+      "tier": "A",
+      "background": "Formerly a TMT banking analyst at Goldman Sachs (eFinancialCareers, 5 Mar 2026).",
+      "audience": "No figure in the source.",
+      "content": "Commentary on finance careers and on social media in banking.",
+      "why": "A former TMT analyst gives the sector frame; we give the animated maths. TMT valuation questions are a natural pair.",
+      "idea": "\"Why does this company trade on revenue?\": a TMT valuation puzzle she poses on camera, answered by our animation, ending on the question for viewers.",
+      "gives": "A sector explainer on her profile with no editing work for her.",
+      "needs": "A short clip or voice line posing the question, and her OK to co-author.",
+      "caution": "Former employee: no Goldman material or anecdotes about the firm in our part.",
+      "scores": {
+        "audience": 3,
+        "format": 3,
+        "odds": 2
+      },
+      "source_ids": [
+        "S1",
+        "S18"
+      ],
+      "dm": "Rachel, I watched your [name the post you watched] on what analysts can post, and [one specific thing you noticed in it].\nIdea: a TMT valuation puzzle as a Collab. You pose it in one line, we answer it in a 40 second animation with the numbers worked on screen.\nYou get a sector explainer on your grid and we do all the editing.\nWant me to draft one and send it over before you decide?",
+      "fu4_new": "Send the draft script of the TMT puzzle (numbers checked by our script).",
+      "contact": "TikTok or Instagram DM"
+    },
+    {
+      "id": "canary-wharfian",
+      "name": "Canary Wharfian (Richard Demeny, co-founder)",
+      "handle": "canarywharfian.co.uk",
+      "platforms": "Website community, weekly newsletter",
+      "tier": "A",
+      "background": "Online community for IB and high-finance careers, co-founded 2014 by students, relaunched about a year before Dec 2024; content written by working finance professionals (City, University of London alumni blog, 2 Dec 2024).",
+      "audience": "\"2000+ members to date\" (2 Dec 2024).",
+      "content": "Career content, a weekly markets newsletter, HireVue and psychometric practice; an IB and trading course planned.",
+      "why": "A UK student audience we do not reach, a newsletter that needs content, and a side project that will welcome free, checked material.",
+      "idea": "A monthly \"interview puzzle\" slot in their newsletter: one technical question, our animated answer embedded or linked, plus our recruiting calendar (G3) offered as a free resource for their members.",
+      "gives": "Free monthly content and a maintained recruiting calendar for their members.",
+      "needs": "A slot in the newsletter and a link back to the Reel.",
+      "caution": "Not an Instagram collab: contact through the site's own contact route, never by scraping member data.",
+      "scores": {
+        "audience": 3,
+        "format": 2,
+        "odds": 3
+      },
+      "source_ids": [
+        "S11"
+      ],
+      "dm": "Hi Richard, I read [name the Canary Wharfian article or issue you read] and [one specific thing you noticed in it].\nIdea: a monthly interview puzzle for your newsletter. We supply one technical question with an animated answer, plus a recruiting calendar of 20 banks and firms we keep up to date.\nYour members get free, checked content each month and you get one less issue to fill.\nI can send a first one this week. Would a January puzzle be useful?",
+      "fu4_new": "Send the January puzzle itself, ready to paste.",
+      "contact": "The site's contact form or email (not Instagram)"
+    },
+    {
+      "id": "elite-finance-kaushik",
+      "name": "Elite Finance with Kaushik (Onefinnet Media)",
+      "handle": "podcast; confirm social handles in the app",
+      "platforms": "Podcast",
+      "tier": "A",
+      "background": "Host Kaushik: 10+ years in private equity, investment banking and consulting, including Goldman Sachs; founder of Onefinnet, a finance training and networking platform (Apple Podcasts page).",
+      "audience": "38 episodes, rated 5.0 from 7 ratings (Apple Podcasts page, read 13 Dec 2026).",
+      "content": "Interviews with PE, VC, hedge fund and IB professionals: day to day, deals, recruiting advice.",
+      "why": "Long-form guest interviews with no short-form visual layer; we can supply exactly that, which also sends our viewers to the episode.",
+      "idea": "\"Episode in 40 seconds\": we animate one concept from a recent episode (for example private credit versus private equity) as a Collab Reel that ends on the episode link.",
+      "gives": "A visual clip that promotes each chosen episode, at no cost.",
+      "needs": "Permission to quote one line from the episode and an OK to co-author or share.",
+      "caution": "Quote only with written permission; the content-compliance gate checks the quote against the episode.",
+      "scores": {
+        "audience": 2,
+        "format": 3,
+        "odds": 2
+      },
+      "source_ids": [
+        "S12"
+      ],
+      "dm": "Kaushik, I listened to [name the episode you listened to] and [the one idea in it that stuck with you].\nIdea: we turn one concept per episode into a 40 second animated Reel that ends on your episode link.\nYou get a visual clip for the episode without any editing on your side.\nCan I make the first one and send it for your OK before anything goes out?",
+      "fu4_new": "Send the storyboard for the chosen concept.",
+      "contact": "The podcast's listed contact or Onefinnet's site"
+    },
+    {
+      "id": "jonathan-tristan",
+      "name": "Jonathan Tristan",
+      "handle": "confirm in the app (the source gives no handle)",
+      "platforms": "TikTok",
+      "tier": "A",
+      "background": "Formerly of Deutsche Bank; left the industry in 2021 (eFinancialCareers, 5 Mar 2026).",
+      "audience": "\"a 250k+ follower base\" (eFinancialCareers, 5 Mar 2026).",
+      "content": "Finance careers.",
+      "why": "Large finance-careers audience on TikTok, where we do not post; a collab is our cheapest test of that audience.",
+      "idea": "\"Answer it before I do\": he asks a classic technical question to camera, viewers pause and answer, our animation reveals the working.",
+      "gives": "An interactive format that drives comments, made by us.",
+      "needs": "A 10 second clip asking the question and his OK.",
+      "caution": "Big gap in size: pitch only after our first two Tier A collabs are live, so the DM can point at them.",
+      "scores": {
+        "audience": 3,
+        "format": 2,
+        "odds": 1
+      },
+      "source_ids": [
+        "S1",
+        "S18"
+      ],
+      "dm": "Jonathan, I watched your [name the post you watched] on finance careers, and [one specific thing you noticed in it].\nIdea: \"answer it before I do\". You ask one classic interview question to camera, viewers pause and guess, and our animation reveals the working.\nWe do all the animation and you get a comment-heavy post on both grids.\nIf I send a finished example first, would you look at it?",
+      "fu4_new": "Link the first live Collab we did with someone else as proof.",
+      "contact": "TikTok or Instagram DM"
+    },
+    {
+      "id": "dilan-abeya",
+      "name": "Dilan Abeya",
+      "handle": "confirm in the app (the source gives no handle)",
+      "platforms": "Instagram, podcast",
+      "tier": "A",
+      "background": "Former sales trader across various banks (eFinancialCareers, 5 Mar 2026).",
+      "audience": "No figure in the source; his Instagram was big enough that a former employer held conference calls about it.",
+      "content": "Instagram account and a podcast.",
+      "why": "Many of our viewers are choosing between IB and sales and trading; he covers the other side of that choice.",
+      "idea": "\"Banking or trading: same market, two questions\": one market event, the question a trading interviewer asks and the one a banking interviewer asks, both answered.",
+      "gives": "A Collab Reel that frames his side of the floor, made by us.",
+      "needs": "The trading question (text or clip) and his OK.",
+      "caution": "No bank names or employer anecdotes.",
+      "scores": {
+        "audience": 2,
+        "format": 2,
+        "odds": 2
+      },
+      "source_ids": [
+        "S1",
+        "S18"
+      ],
+      "dm": "Dilan, I watched [name the post or episode you watched] and [one specific thing you noticed in it].\nIdea: one market event, two interview questions, one from a trading desk and one from a banking team, both answered in a 40 second animation.\nWe make it and it lands on both grids as a Collab.\nI'll send the draft before anything goes up. Would you give me the trading question?",
+      "fu4_new": "Send the banking half already animated.",
+      "contact": "Instagram DM"
+    },
+    {
+      "id": "hu-knows",
+      "name": "Kristina Hu (Hu Knows newsletter)",
+      "handle": "kristina.substack.com",
+      "platforms": "Substack newsletter",
+      "tier": "A",
+      "background": "Harvard graduate, worked in investment banking at Morgan Stanley, then roles at Uber, then Harvard Business School (her own welcome post, 18 Jun 2020).",
+      "audience": "Students and recent graduates; no subscriber figure on the page.",
+      "content": "Early-career advice: networking, resumes, interview prep, breaking into finance.",
+      "why": "Interview prep for exactly our viewer, in writing; we bring the visual technical layer.",
+      "idea": "A guest issue: \"five technical questions, each with a 40 second animated answer\", linked from the newsletter.",
+      "gives": "A ready guest issue on interview prep.",
+      "needs": "A guest slot and a link back.",
+      "caution": "The welcome post dates from 2020 (last modified Jan 2023): check that the newsletter is still active before writing. If it is not, drop her and promote the next creator.",
+      "scores": {
+        "audience": 2,
+        "format": 2,
+        "odds": 2
+      },
+      "source_ids": [
+        "S13"
+      ],
+      "dm": "Hi Kristina, I read [name the Hu Knows issue you read] and [one specific thing you noticed in it].\nIdea: a guest issue with five technical interview questions, each linked to a 40 second animated answer we make.\nYou get a finished issue on a topic your readers ask about.\nWould that fit your schedule in the new year?",
+      "fu4_new": "Send the five questions and one finished animation.",
+      "contact": "Substack reply or listed email (check activity first)"
+    },
+    {
+      "id": "kenji-explains",
+      "name": "Kenji Explains",
+      "handle": "Kenji Explains (YouTube); confirm Instagram in the app",
+      "platforms": "YouTube",
+      "tier": "B",
+      "background": "Excel in business, finance and analyst roles, plus Power BI, automation and career guidance in finance (Wall Street Oasis list, updated 23 Oct 2024; ExcelDemy list, 9 Jul 2026).",
+      "audience": "No figure in either source.",
+      "content": "Excel for finance and analyst work.",
+      "why": "His viewers learn the tool; ours learn the question. Every IB technical has an Excel half.",
+      "idea": "\"Build it, then see it\": one puzzle, his part builds it in Excel, ours animates why the answer surprises people (for example, how a company can show a profit and still run out of cash).",
+      "gives": "A paired piece that sends finance-career viewers his way.",
+      "needs": "His Excel segment (or just his OK to link one he already made) and a co-author OK.",
+      "caution": "Big gap in size: pitch after the first Tier A collabs are live.",
+      "scores": {
+        "audience": 3,
+        "format": 3,
+        "odds": 1
+      },
+      "source_ids": [
+        "S3",
+        "S6",
+        "S18"
+      ],
+      "dm": "Kenji, I watched your [name the Excel video you watched] and [one specific thing you noticed in it].\nIdea: one interview puzzle, two halves. You show it in Excel, we animate why the answer surprises people, like a company showing a profit and still running out of cash.\nYour Excel side gets in front of students who are about to need it.\nI'll make our half first. Would you be open to a draft?",
+      "fu4_new": "Send our animated half, finished.",
+      "contact": "Instagram DM or the business email on his YouTube About page"
+    },
+    {
+      "id": "excel-with-grant",
+      "name": "Grant Huang (Excel With Grant)",
+      "handle": "@excel.withgrant (Instagram)",
+      "platforms": "TikTok, Instagram, YouTube",
+      "tier": "B",
+      "background": "Studied neuroscience, then actuarial science; actuarial analyst internships; left in his fifth year (Manychat, updated 31 Oct 2025).",
+      "audience": "\"over 2.5 million followers\" across platforms (Manychat, 31 Oct 2025).",
+      "content": "Very short Excel tutorials; courses and a newsletter.",
+      "why": "Short, fast Excel lessons pair with our short, fast technical explainers; finance students are a slice of his audience.",
+      "idea": "\"The formula behind the interview answer\": one finance function (for example discounting cash flows) shown in his style, then our animation shows what the number means in an interview.",
+      "gives": "A finance-angle Reel for the slice of his audience heading into analyst jobs.",
+      "needs": "A short Excel clip and his OK.",
+      "caution": "Stretch on size; low odds until we have live collabs to show.",
+      "scores": {
+        "audience": 2,
+        "format": 3,
+        "odds": 1
+      },
+      "source_ids": [
+        "S7",
+        "S18"
+      ],
+      "dm": "Grant, I watched your [name the Reel you watched] and [one specific thing you noticed in it].\nIdea: you show one finance formula in Excel the way you do, and our animation shows what that number means in an IB interview.\nYour audience heading into analyst jobs gets the why behind the formula, and we do the animation.\nWould you want to see a draft?",
+      "fu4_new": "Send our half, finished, with a placeholder for his clip.",
+      "contact": "Instagram DM"
+    },
+    {
+      "id": "hacking-the-case",
+      "name": "Hacking the Case Interview (Taylor Warfield)",
+      "handle": "confirm handles in the app; site hackingthecaseinterview.com",
+      "platforms": "YouTube, Instagram, website, books",
+      "tier": "B",
+      "background": "Founded 2017 by Taylor Warfield, described as a former Bain manager, interviewer and recruiter with over 10 years of experience (site About page).",
+      "audience": "\"Over 50,000 YouTube subscribers and 3 million YouTube views\"; \"over 500,000 unique visitors per year\" (site About page, read 13 Dec 2026).",
+      "content": "Case interview courses, fit interview course, coaching, books.",
+      "why": "Consulting candidates often apply to banking too; a case-versus-technical pair is useful to both audiences and competes with neither.",
+      "idea": "\"Market sizing meets valuation\": the same company sized as a consulting case, then valued as an IB technical, in one Reel.",
+      "gives": "A cross-over piece that reaches finance students for his course funnel.",
+      "needs": "His case question and an OK to co-author.",
+      "caution": "Contact through the site's contact page (the About page gives no partnership route).",
+      "scores": {
+        "audience": 2,
+        "format": 3,
+        "odds": 2
+      },
+      "source_ids": [
+        "S8",
+        "S18"
+      ],
+      "dm": "Hi Taylor, I watched [name the case video you watched] and [one specific thing you noticed in it].\nIdea: one company, sized as a consulting case and then valued as an IB technical, in a single 40 second animation.\nYou reach finance students who are also casing, and we make the whole piece.\nCould I send you a draft to look at?",
+      "fu4_new": "Send the draft with both halves.",
+      "contact": "Site contact page or Instagram DM"
+    },
+    {
+      "id": "farhat-accounting",
+      "name": "Farhat Accounting Lecture (Mansour Farhat)",
+      "handle": "confirm in the app",
+      "platforms": "YouTube",
+      "tier": "B",
+      "background": "Runs the Farhat Accounting Lecture channel; best known for CPA exam prep (Accounting Today, 6 Sep 2022).",
+      "audience": "No figure in the source.",
+      "content": "Lecture-style accounting lessons (slides and voice-over): auditing, income taxes, nonprofit accounting.",
+      "why": "Accounting is the first thing IB technicals test (how the three statements link); his students are one step from our viewer.",
+      "idea": "\"The accounting question bankers ask\": he explains the rule, we animate it as an interview question (for example, a depreciation change through the three statements).",
+      "gives": "A route for his accounting students into finance-interview content, at no cost.",
+      "needs": "An OK to reference one of his lessons and link it.",
+      "caution": "The source is from 2022: confirm the channel is still active.",
+      "scores": {
+        "audience": 2,
+        "format": 3,
+        "odds": 2
+      },
+      "source_ids": [
+        "S10"
+      ],
+      "dm": "Hi Mansour, I watched your [name the lecture you watched] and [one specific thing you noticed in it].\nIdea: we animate one accounting rule as the interview question bankers ask about it, and link your full lecture at the end.\nYour accounting students see where the topic leads, and your lecture gets the link.\nWould you be happy for us to reference one lecture?",
+      "fu4_new": "Send the 40 second animation with his lecture linked.",
+      "contact": "YouTube About page contact"
+    },
+    {
+      "id": "management-consulted",
+      "name": "Management Consulted (Jenny Rae Le Roux, CEO)",
+      "handle": "managementconsulted.com; confirm social handles in the app",
+      "platforms": "Website, podcast",
+      "tier": "B",
+      "background": "Consulting-skills company; Jenny Rae Le Roux listed as CEO (Management Consulted welcome page).",
+      "audience": "\"4M-member community\", \"over 350,000 website visitors per month\" (as stated on its own page).",
+      "content": "Consulting recruiting resources, a podcast, team training.",
+      "why": "Same overlap as Hacking the Case: candidates who apply to both; a podcast that may want an IB-technicals angle.",
+      "idea": "A podcast segment or article on \"what banks test that consultancies don't\", with our animations linked as the visual examples.",
+      "gives": "A banking-angle episode or article for candidates who apply to both.",
+      "needs": "A guest slot or article slot.",
+      "caution": "Pietro speaks as the maker of an IB interview-prep page; Pietro is not a banker and the pitch never suggests it.",
+      "scores": {
+        "audience": 2,
+        "format": 2,
+        "odds": 2
+      },
+      "source_ids": [
+        "S9"
+      ],
+      "dm": "Hi Jenny Rae, I listened to [name the podcast episode you listened to] and [one specific thing you noticed in it].\nIdea: an episode or article on what banks test that consultancies don't, with our animated technical explainers as the examples.\nYour candidates get the banking side without you building it.\nWould that be useful for the podcast?",
+      "fu4_new": "Send three animated examples and a one-paragraph outline.",
+      "contact": "The site's listed email"
+    },
+    {
+      "id": "rareliquid",
+      "name": "rareliquid (Ben Chon)",
+      "handle": "@rareliquid (YouTube); Instagram and TikTok listed by name in the show notes",
+      "platforms": "YouTube, podcast, Instagram, TikTok, LinkedIn",
+      "tier": "C",
+      "background": "Former IB analyst at J.P. Morgan (Wall Street Oasis list; The Tilt, 2021).",
+      "audience": "44K YouTube subscribers in Sep 2021 (The Tilt); no current figure opened in this run.",
+      "content": "Finance careers, IB and PE, interview series with bankers; sells courses; carries a Wall Street Prep code.",
+      "why": "The closest fit in the whole list: IB recruiting for students. Low odds because he sells competing courses.",
+      "idea": "We animate one concept from a rareliquid interview episode as a Short for his channel, credited, ending on his episode.",
+      "gives": "A free Short that promotes his episode.",
+      "needs": "Permission to quote the episode.",
+      "caution": "He sells courses: pitch a pure content swap, never a joint product. Pitch only with live collabs to show.",
+      "scores": {
+        "audience": 3,
+        "format": 3,
+        "odds": 1
+      },
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "dm": "Ben, I watched [name the rareliquid episode you watched] and [the answer in it that stuck with you].\nIdea: we turn that answer into a 40 second animated Short, credited to the episode and ending on its link.\nYou get a clip that sends people to the full interview, and we do all the work.\nCould I send it for your OK before it goes anywhere?",
+      "fu4_new": "Send the finished Short (unpublished).",
+      "contact": "The business inquiries address in the rareliquid show notes"
+    },
+    {
+      "id": "peak-frameworks",
+      "name": "Peak Frameworks",
+      "handle": "confirm Instagram in the app; site peakframeworks.com",
+      "platforms": "YouTube, blog, Instagram, LinkedIn",
+      "tier": "C",
+      "background": "Course director Matt Ting says he worked at Silver Lake, Providence Equity and Evercore; content lead says he is an IB analyst at Moelis (team page).",
+      "audience": "Free videos and posts viewed by \"millions\" (team page).",
+      "content": "IB and PE recruiting courses, free YouTube lessons.",
+      "why": "Same audience; a seller that may prefer an affiliate deal (input for G6) over a content swap.",
+      "idea": "A technical puzzle swap: they give a question from their course, we animate the answer and link their free lesson.",
+      "gives": "A visual hook for their free lesson.",
+      "needs": "One question and an OK.",
+      "caution": "Competitor in courses: treat as an affiliate conversation for G6 rather than an Instagram collab.",
+      "scores": {
+        "audience": 3,
+        "format": 2,
+        "odds": 1
+      },
+      "source_ids": [
+        "S14"
+      ],
+      "dm": "Hi Matt, I watched [name the Peak Frameworks video you watched] and [one specific thing you noticed in it].\nIdea: you pick one interview question from a free lesson, we animate the answer in 40 seconds and link the lesson.\nYour free lesson gets a visual hook in front of students preparing now.\nWorth a look at a draft?",
+      "fu4_new": "Send the draft animation.",
+      "contact": "The site's contact route"
+    },
+    {
+      "id": "leila-gharani",
+      "name": "Leila Gharani (XelPlus)",
+      "handle": "XelPlus (YouTube); confirm Instagram in the app",
+      "platforms": "YouTube",
+      "tier": "C",
+      "background": "Excel, Power BI, Power Query, Python in Excel and finance (ExcelDemy list, 9 Jul 2026).",
+      "audience": "About 3.05 million YouTube subscribers (ExcelDemy, 9 Jul 2026).",
+      "content": "Excel and finance tutorials.",
+      "why": "Finance slice of a very large Excel audience.",
+      "idea": "Same pairing as Kenji: the Excel build plus our animated interview meaning.",
+      "gives": "A finance-careers angle for her finance viewers.",
+      "needs": "An OK to link one tutorial.",
+      "caution": "Very low odds at our size; keep for 2027.",
+      "scores": {
+        "audience": 2,
+        "format": 2,
+        "odds": 1
+      },
+      "source_ids": [
+        "S6"
+      ],
+      "dm": "Hi Leila, I watched your [name the tutorial you watched] and [one specific thing you noticed in it].\nIdea: we animate the interview question that tutorial answers and link your tutorial at the end.\nYour finance viewers see where the skill gets tested.\nWould you be happy for us to link it?",
+      "fu4_new": "Send the animation with her tutorial linked.",
+      "contact": "Business email on her YouTube About page"
+    },
+    {
+      "id": "litquidity",
+      "name": "Litquidity / Exec Sum",
+      "handle": "confirm in the app",
+      "platforms": "Instagram, newsletter (beehiiv)",
+      "tier": "C",
+      "background": "Finance meme account behind the Exec Sum newsletter (beehiiv case study, 7 Apr 2025).",
+      "audience": "Finance professionals and \"college students recruiting into finance\"; \"specific metrics aren't publicly disclosed\" (beehiiv, 7 Apr 2025).",
+      "content": "Memes and a markets newsletter.",
+      "why": "Reaches students recruiting into finance; the newsletter sells sponsorships, so this is a paid route, not a swap.",
+      "idea": "Hold for G6: a sponsored newsletter slot for a free guide once the email funnel is live. No DM now.",
+      "gives": "Paid placement (G6 decides if it is worth it).",
+      "needs": "Budget; nothing for now.",
+      "caution": "Not a collab target at our size. No message drafted beyond a holding note.",
+      "scores": {
+        "audience": 3,
+        "format": 1,
+        "odds": 1
+      },
+      "source_ids": [
+        "S15"
+      ],
+      "dm": "HOLD, no DM. If G6 approves a sponsorship budget: ask Exec Sum for their [current sponsorship rate card] through the newsletter's sponsor page.",
+      "fu4_new": "None.",
+      "contact": "Newsletter sponsor page (later, if G6 approves)"
+    },
+    {
+      "id": "mrs-dow-jones",
+      "name": "Haley Sacks (Mrs. Dow Jones)",
+      "handle": "Mrs. Dow Jones (Instagram); confirm handle in the app",
+      "platforms": "Instagram",
+      "tier": "C",
+      "background": "Began in comedy; explains finance through pop culture (Bloomberg Linea, 2021, modified 2022).",
+      "audience": "215,000 Instagram followers (Bloomberg Linea, 2021/2022).",
+      "content": "Finance explained through pop culture; brand deals; a course.",
+      "why": "Her format (pop culture made into finance) is the nearest to our \"explained with numbers\" lane; audience is broader than IB.",
+      "idea": "\"The deal behind the headline\": a well-known acquisition explained as an interview question, her pop-culture framing plus our numbers.",
+      "gives": "A finance-careers piece in her style, animated by us.",
+      "needs": "Her OK and a framing line.",
+      "caution": "Low odds and dated figures; brand-deal led account.",
+      "scores": {
+        "audience": 1,
+        "format": 3,
+        "odds": 1
+      },
+      "source_ids": [
+        "S17"
+      ],
+      "dm": "Haley, I watched your [name the post you watched] and [one specific thing you noticed in it].\nIdea: one famous acquisition, your pop-culture framing, and our animation working out the price the way an interviewer would ask it.\nYour audience gets a career angle on a story they already know, and we do the animation.\nWould you look at a draft?",
+      "fu4_new": "Send the draft with the deal's numbers checked by our script.",
+      "contact": "Instagram DM"
+    },
+    {
+      "id": "miss-excel",
+      "name": "Kat Norton (Miss Excel)",
+      "handle": "confirm in the app",
+      "platforms": "Instagram, TikTok, YouTube",
+      "tier": "C",
+      "background": "Excel tips in short, energetic videos (ExcelDemy list, 9 Jul 2026).",
+      "audience": "1.1 million on Instagram and 990,800 on TikTok (ExcelDemy, 9 Jul 2026).",
+      "content": "Excel tips.",
+      "why": "Huge short-form Excel audience; finance students are a small slice.",
+      "idea": "One finance function in her style, with our interview-question payoff.",
+      "gives": "A finance-careers angle.",
+      "needs": "Her OK.",
+      "caution": "Very low odds; keep for later.",
+      "scores": {
+        "audience": 1,
+        "format": 2,
+        "odds": 1
+      },
+      "source_ids": [
+        "S6"
+      ],
+      "dm": "Kat, I watched your [name the Reel you watched] and [one specific thing you noticed in it].\nIdea: one finance formula in your style, then our animation shows the interview question it answers.\nYour viewers heading into finance jobs see why the formula matters.\nWould you want to see a draft?",
+      "fu4_new": "Send the draft.",
+      "contact": "Instagram DM"
+    },
+    {
+      "id": "nischa",
+      "name": "Nischa Shah",
+      "handle": "youtube.com/@nischa",
+      "platforms": "YouTube",
+      "tier": "C",
+      "background": "About a decade in investment banking; associate director at Credit Agricole in London in 2022; accountancy qualifications (NBC/CNBC, 10 Jul 2024).",
+      "audience": "\"Over 1 million YouTube subscribers\" (10 Jul 2024).",
+      "content": "Personal finance and self-development.",
+      "why": "Ex-banker with a huge audience, but personal finance, not interviews: low overlap.",
+      "idea": "A Short on \"what an IB interview teaches you about your own money\" (for example, discounting) with her framing.",
+      "gives": "A career-flavoured Short for her audience.",
+      "needs": "Her OK.",
+      "caution": "Lowest audience fit; keep for later.",
+      "scores": {
+        "audience": 1,
+        "format": 2,
+        "odds": 1
+      },
+      "source_ids": [
+        "S16"
+      ],
+      "dm": "Hi Nischa, I watched [name the video you watched] and [one specific thing you noticed in it].\nIdea: a Short on one interview concept, like discounting, applied to your viewers' own money, animated by us.\nYour viewers get a fresh angle and we do all the animation.\nWould you look at a draft?",
+      "fu4_new": "Send the draft.",
+      "contact": "Business email on her YouTube About page"
+    }
+  ],
+  "left_out": [
+    {
+      "name": "Vivian Tu (Your Rich BFF)",
+      "why": "Personal finance, very large; former JPMorgan trader but no interview angle (Bloomberg Linea).",
+      "source_ids": [
+        "S17"
+      ]
+    },
+    {
+      "name": "Austin Hankwitz",
+      "why": "Investing content and paid posts; no interview angle (Bloomberg Linea).",
+      "source_ids": [
+        "S17"
+      ]
+    },
+    {
+      "name": "Christine Elizabeth (The Finance Baddie)",
+      "why": "Personal finance mixed with beauty and lifestyle; low overlap (HubSpot, Feb 2026).",
+      "source_ids": [
+        "S19"
+      ]
+    },
+    {
+      "name": "Mergers & Inquisitions / BIWS, Wall Street Prep, Wall Street Oasis",
+      "why": "Sellers of the same product at large scale: affiliate partners at most (G6), not collab targets.",
+      "source_ids": [
+        "S3"
+      ]
+    },
+    {
+      "name": "Aswath Damodaran",
+      "why": "Professor with free valuation lectures: cite and credit, no collab ask.",
+      "source_ids": [
+        "S3"
+      ]
+    }
+  ]
+}
