@@ -21,10 +21,11 @@ never present Pietro as a banker; US recruiting first, note UK/EU differences wh
       stock-based compensation, deferred revenue), working capital, cash vs accrual, goodwill
 - [x] Q2 EV and equity value (12): bridge, why subtract cash, dilution (treasury stock method), which multiples
       match, effect of transactions on EV
-- [ ] Q3 Valuation (12): comps, precedents, control premium, which method gives the highest value, P/E vs EV/EBITDA,
+- [x] Q3 Valuation (12): comps, precedents, control premium, which method gives the highest value, P/E vs EV/EBITDA,
       negative EBITDA companies, sum of the parts
 - [ ] Q4 DCF (14): walk-through, UFCF, WACC, CAPM, beta relevering, terminal value methods, mid-year convention,
-      sensitivity, discount rate effects, cash flow sign checks
+      sensitivity, discount rate effects, cash flow sign checks (the walk-through MUST use slug walk-me-through-a-dcf:
+      Q3 pages already link to it via PLANNED in checks/_validate.py; remove it from PLANNED once the file exists)
 - [ ] Q5 M&A (12): accretion/dilution, cash vs stock, synergies, purchase price allocation, why deals fail
 - [ ] Q6 LBO (12): walk-through, returns drivers, paper LBO, debt tranches, IRR vs MOIC, dividend recap
 - [ ] Q7 Fit and markets (12): walk me through your resume, why IB, why this firm, strengths and weaknesses, a
@@ -37,6 +38,9 @@ never present Pietro as a banker; US recruiting first, note UK/EU differences wh
 |---|---|---|---|---|
 | 12 Dec 21:24 | Q1 Accounting | 12 json (three statements, links, depreciation, inventory, debt raise, write-down, SBC, deferred revenue, working capital, cash vs accrual, goodwill, one statement) + 9 checks, shared checks/_bs.py, validator checks/_validate.py | 9/9 checks pass, validator clean; ig-human 69.9 (only hit: 'leverage' as the finance term, kept) | Q2 EV and equity value |
 | 12 Dec 21:41 | Q2 EV and equity value | 12 json (EV vs equity value, bridge, why subtract cash, treasury stock method, convertibles, which multiples match, noncontrolling interest, equity vs book value, negative EV, stock issue / debt raise / buyback and dividend effects on EV) + 12 checks | 12/12 checks pass, validator clean (24 files); ig-human 69.2 (burstiness 48, numbers-heavy reference prose, same band as Q1) | Q3 Valuation |
+| 13 Dec 01:26 | Q3 Valuation | 12 json (how to value a company, comps walk-through, choosing comps, precedents walk-through, control premium, highest method, P/E vs EV/EBITDA, negative EBITDA, sum of the parts, football field, LTM vs forward, why similar companies trade differently) + 10 checks, shared checks/_val.py | 10/10 checks pass, validator clean (36 files); ig-human 69.6 (voice 44, reference prose, same band as Q1 and Q2) | Q4 DCF |
+
+Run notes, 13 Dec 01:26 (Pietro away, readings taken): Q3 pages use category "valuation" and guide "dcf"; comps, precedents, control premium, highest-method and football-field pages share one target (LTM EBITDA $50, net debt $100, 20 diluted shares) so they read as a set; percentiles use linear interpolation (checks/_val.py); one forward link, walk-me-through-a-dcf, added to PLANNED for Q4; no control premium "typical range" quoted, since no source was checked.
 
 Run notes, 12 Dec (first run, Pietro away, readings taken): tax rate 25% in every walk-through; worked_example is {inputs: [str], steps: [str], result: str}; follow_ups are [{question, answer}]; checked_by is null only on pages with no numbers; related links only to existing slugs (add any forward link to PLANNED in checks/_validate.py); run `python3 content/questions/checks/_validate.py` from the repo root before every push.
 

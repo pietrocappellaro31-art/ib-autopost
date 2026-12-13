@@ -1,0 +1,53 @@
+{
+  "slug": "walk-me-through-precedent-transactions-analysis",
+  "category": "valuation",
+  "question": "Walk me through a precedent transactions analysis.",
+  "short_answer": "You find past acquisitions of companies similar to the target, work out what each buyer paid as a multiple of the target's numbers at the time, such as EV/EBITDA, and apply that range to the company you're valuing. It usually gives a higher value than trading comps because the prices include a premium for control.",
+  "full_answer": [
+    "Screen for deals in the same sector, of a similar size, and recent enough that market conditions still apply. Prices struck in a boom or a crash can mislead if the market has moved since.",
+    "For each deal, work out the enterprise value implied by the offer: the offer price per share times diluted shares, plus the debt and other claims the buyer takes on, minus cash. Divide by the target's last twelve months of revenue or EBITDA at announcement, since forecasts for private targets are rarely public.",
+    "Set out the range, the median and the quartiles, then apply them to your target as you'd do with comps. Look closely at deals that stand out, like a distressed sale or a bidding war, and decide whether they belong in the range.",
+    "The weakness is data. Many targets are private and disclose little, and every deal comes with its own synergies, competition and timing, so precedents often show a wider spread than trading comps."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Target LTM EBITDA: $50",
+      "Deal EV/EBITDA: 9.0x, 10.0x, 11.0x, 12.0x, 13.0x",
+      "Net debt: $100; diluted shares: 20"
+    ],
+    "steps": [
+      "25th percentile 10.0x, median 11.0x, 75th percentile 12.0x",
+      "Implied enterprise value: $500 to $600, midpoint $550",
+      "Equity value: $400 to $500; per share $20.00 to $25.00"
+    ],
+    "result": "Implied share price of $20.00 to $25.00, above the $17.50 to $22.50 that trading comps give the same target."
+  },
+  "follow_ups": [
+    {
+      "question": "Why are precedent multiples usually higher?",
+      "answer": "Buyers pay a control premium, and strategic buyers often pay for synergies on top."
+    },
+    {
+      "question": "Why use LTM and not forward numbers?",
+      "answer": "Forecasts for a target at the time of the deal are rarely published; LTM figures are."
+    },
+    {
+      "question": "Can precedents come out below comps?",
+      "answer": "Yes, if the deals happened in a weaker market or the sellers were under pressure."
+    }
+  ],
+  "mistakes": [
+    "Using deals from a very different market without saying so.",
+    "Calculating the multiple on the equity price instead of the implied enterprise value."
+  ],
+  "related": [
+    "walk-me-through-comparable-companies-analysis",
+    "what-is-a-control-premium",
+    "which-valuation-method-gives-the-highest-value",
+    "how-do-you-value-a-company"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/walk-me-through-precedent-transactions-analysis.py",
+  "seo_title": "Precedent Transactions Analysis: Interview Answer",
+  "meta_description": "How to walk through precedent transactions in an IB interview, why they usually beat trading comps, and a worked example to a share price."
+}

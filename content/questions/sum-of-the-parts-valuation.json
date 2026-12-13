@@ -1,0 +1,54 @@
+{
+  "slug": "sum-of-the-parts-valuation",
+  "category": "valuation",
+  "question": "What is a sum of the parts valuation and when would you use it?",
+  "short_answer": "You value each division of a company on its own, with the multiples or DCF that suit that business, add the pieces together and then subtract net debt and other claims. It's used for groups whose divisions would trade at very different multiples, and to test whether a breakup or spin-off would be worth more than the group as it stands.",
+  "full_answer": [
+    "One multiple for a company that runs, say, a slow-growing industrial unit and a fast-growing software unit undervalues the software and overvalues the industrial side, and the net result is often too low. The market's habit of pricing mixed groups below the sum of their divisions is usually called a conglomerate discount.",
+    "For each segment, choose peers and a multiple that fit that business, apply it to the segment's EBITDA and add up the results. Then deal with costs that belong to no segment, like head office. A common approach is to capitalise them at the blended multiple and subtract them.",
+    "Add anything else the company owns that isn't in segment EBITDA, such as stakes in other companies, at its own value. Then bridge from enterprise value to equity value as usual.",
+    "Be careful using it to argue for a breakup. Separating businesses costs money, can trigger tax, and each new company needs its own head office, so the sum of the parts is a ceiling on what a split could achieve, not a promise."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Segment A: EBITDA $60, peers trade at 8.0x",
+      "Segment B: EBITDA $40, peers trade at 15.0x",
+      "Head office costs: $10 a year; net debt $200; diluted shares 40",
+      "Whole company on one multiple: 9.0x"
+    ],
+    "steps": [
+      "A: $60 x 8.0 = $480; B: $40 x 15.0 = $600",
+      "Blended multiple: $1,080 / $100 = 10.8x; head office: -$10 x 10.8 = -$108",
+      "Enterprise value: $480 + $600 - $108 = $972; equity value $772; per share $19.30",
+      "One multiple: ($100 - $10) x 9.0 = $810"
+    ],
+    "result": "The sum of the parts gives $972 against $810 on a single multiple, 20% higher."
+  },
+  "follow_ups": [
+    {
+      "question": "Why would the market apply a conglomerate discount?",
+      "answer": "Investors can diversify on their own, and management may prop up weaker divisions with cash from stronger ones."
+    },
+    {
+      "question": "Could you use a DCF for each segment?",
+      "answer": "Yes, if the company discloses segment cash flows and capex in enough detail."
+    },
+    {
+      "question": "Where else does it come up?",
+      "answer": "For companies with large stakes in other businesses, and in activist campaigns pushing for a split."
+    }
+  ],
+  "mistakes": [
+    "Forgetting to subtract head office costs.",
+    "Presenting the sum of the parts as what a breakup would definitely achieve."
+  ],
+  "related": [
+    "how-do-you-value-a-company",
+    "why-do-similar-companies-trade-at-different-multiples",
+    "how-do-you-get-from-equity-value-to-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/sum-of-the-parts-valuation.py",
+  "seo_title": "Sum of the Parts Valuation: Interview Answer",
+  "meta_description": "What a sum of the parts valuation is, when bankers use it, and a worked example showing how it can beat a single multiple by 20%."
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "pe-vs-ev-ebitda",
+  "category": "valuation",
+  "question": "P/E or EV/EBITDA: which multiple is better, and when would you use each?",
+  "short_answer": "EV/EBITDA is usually better for comparing companies because it isn't affected by capital structure, tax rates or depreciation policy. P/E is still the right tool where net income is what matters, as with banks and insurers, and investors quote it everywhere, but it moves with debt, tax and non-cash charges.",
+  "full_answer": [
+    "EV/EBITDA compares the value of the whole business with profit before interest, tax, depreciation and amortisation. Companies with different debt levels or tax rates can be compared directly, which is why it's the default in comps for most industrial and services businesses and in leveraged deals.",
+    "Its blind spot is capital intensity. EBITDA ignores the cost of replacing equipment, so a company that has to spend heavily on capex looks as cheap as one that doesn't. EV/EBIT, or EV/(EBITDA - capex), corrects for that.",
+    "P/E captures everything that reaches shareholders, which makes it the natural measure where interest is part of the business, like banks and insurers, and for mature companies with steady earnings. It's distorted by debt, one-off gains and losses, and differences in tax and accounting choices.",
+    "In the room, say you'd look at both and explain any gap between them. A big difference usually points to debt, D&A or tax, and it's worth understanding before trusting either number."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Both companies: EBITDA $100, enterprise value $1,000, no debt or cash, tax 25%",
+      "Company A: D&A $10",
+      "Company B: D&A $40"
+    ],
+    "steps": [
+      "EV/EBITDA: $1,000 / $100 = 10.0x for both",
+      "A: EBIT $90, net income $67.50, P/E $1,000 / $67.50 = 14.8x, EV/EBIT 11.1x",
+      "B: EBIT $60, net income $45, P/E $1,000 / $45 = 22.2x, EV/EBIT 16.7x"
+    ],
+    "result": "Same EV/EBITDA, very different P/E and EV/EBIT, because B's assets cost more to keep running and EBITDA ignores that."
+  },
+  "follow_ups": [
+    {
+      "question": "Why not use EV/EBITDA for a bank?",
+      "answer": "Interest is a bank's main revenue and cost, so EBITDA means little; use P/E or price to book."
+    },
+    {
+      "question": "What if earnings are negative?",
+      "answer": "P/E stops meaning anything, so move to EV/Revenue or forward multiples."
+    },
+    {
+      "question": "What is a PEG ratio?",
+      "answer": "P/E divided by expected earnings growth, a rough way to compare companies growing at different speeds."
+    }
+  ],
+  "mistakes": [
+    "Calling EV/EBITDA a cash flow multiple; it ignores capex, tax and working capital.",
+    "Comparing P/E across companies with very different debt without adjusting."
+  ],
+  "related": [
+    "which-multiples-use-enterprise-value",
+    "walk-me-through-comparable-companies-analysis",
+    "why-do-similar-companies-trade-at-different-multiples",
+    "depreciation-goes-up-by-10"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/pe-vs-ev-ebitda.py",
+  "seo_title": "P/E vs EV/EBITDA: Which Is Better? Interview Answer",
+  "meta_description": "When to use P/E and when to use EV/EBITDA in an IB interview, with a worked example of how D&A makes the two multiples disagree."
+}

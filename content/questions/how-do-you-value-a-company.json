@@ -1,0 +1,41 @@
+{
+  "slug": "how-do-you-value-a-company",
+  "category": "valuation",
+  "question": "How do you value a company?",
+  "short_answer": "There are two broad families. Relative valuation prices the company off what similar businesses are worth, using trading comparables and precedent transactions, while intrinsic valuation, usually a DCF, values the cash the business itself will produce. In practice you run several methods, put the ranges side by side and explain why they differ.",
+  "full_answer": [
+    "Start with the split between relative and intrinsic value. Comparable companies tell you what the market pays today for similar listed businesses. Precedent transactions tell you what buyers actually paid to take control of similar companies. A DCF ignores market prices and asks what the future cash flows are worth today, at a rate that reflects their risk.",
+    "Bankers rarely trust one number. Each method gives a range, and the ranges go on one chart so the team can see where they overlap and where one sits far from the rest. That chart is usually called a football field.",
+    "Other methods come up depending on the situation. An LBO analysis shows what a private equity buyer could pay and still hit its target return, which is a useful floor in a sale process. A sum of the parts values each division on its own when a company runs very different businesses. A liquidation analysis matters when the company is in trouble and the real question is what the assets would fetch.",
+    "Then say which method you'd lean on and why. A mature business with plenty of listed peers suits comps. A young company with no profits yet leans on a DCF or revenue multiples. In a sale process, precedents and the LBO carry more weight."
+  ],
+  "follow_ups": [
+    {
+      "question": "Which method is the most reliable?",
+      "answer": "None on its own; comps reflect today's market, a DCF reflects your assumptions, and the best answer uses both."
+    },
+    {
+      "question": "When wouldn't you use a DCF?",
+      "answer": "When cash flows can't be forecast with any confidence, or for banks, where you'd look at a dividend model or price to book instead."
+    },
+    {
+      "question": "What does intrinsic value mean?",
+      "answer": "The value of the cash a business will generate, discounted for time and risk, whatever the market says today."
+    }
+  ],
+  "mistakes": [
+    "Listing the methods without saying when each one fits.",
+    "Treating a single DCF output as the answer instead of a range."
+  ],
+  "related": [
+    "walk-me-through-comparable-companies-analysis",
+    "walk-me-through-precedent-transactions-analysis",
+    "walk-me-through-a-dcf",
+    "what-is-a-football-field-chart",
+    "which-valuation-method-gives-the-highest-value"
+  ],
+  "guide": "dcf",
+  "checked_by": null,
+  "seo_title": "How Do You Value a Company? Interview Answer",
+  "meta_description": "The main ways to value a company in an IB interview: comps, precedent transactions and a DCF, plus when an LBO or sum of the parts fits."
+}

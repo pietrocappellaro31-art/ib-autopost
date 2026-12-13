@@ -1,0 +1,52 @@
+{
+  "slug": "why-do-similar-companies-trade-at-different-multiples",
+  "category": "valuation",
+  "question": "Why would two similar companies trade at different multiples?",
+  "short_answer": "Because a multiple is a shortcut for expected growth, returns and risk. A company that grows faster, earns more on the capital it invests, needs less reinvestment or carries less risk deserves a higher multiple, even if today's earnings look the same.",
+  "full_answer": [
+    "A multiple squeezes a whole DCF into one number. Write value as next year's free cash flow divided by the discount rate minus the growth rate, and every driver shows up: growth raises the multiple, risk raises the discount rate and pulls it down, and heavy reinvestment cuts the cash flow.",
+    "Growth only adds value when the company earns more on new investment than its cost of capital. A business that has to pour most of its profit back in to grow may deserve a lower multiple than a slower one that throws off cash.",
+    "Risk shows up through the discount rate. A cyclical business, one that depends on a few customers or one carrying heavy debt usually trades lower than a steady peer.",
+    "Other factors: size and how easily the shares trade, market position, how predictable earnings are, and sometimes simply that the market expects one of the two to receive a takeover offer. In an interview, pick one or two drivers and tie them to the numbers rather than listing everything."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Both companies: free cash flow next year $100; discount rate 9%",
+      "Company A grows 3% a year forever",
+      "Company B grows 5% a year forever"
+    ],
+    "steps": [
+      "A: $100 / (9% - 3%) = about $1,667, or 16.7x next year's cash flow",
+      "B: $100 / (9% - 5%) = $2,500, or 25.0x"
+    ],
+    "result": "Two points of extra growth lift the multiple from 16.7x to 25.0x with identical cash flow next year."
+  },
+  "follow_ups": [
+    {
+      "question": "Can a fast-growing company deserve a low multiple?",
+      "answer": "Yes, if growth eats so much reinvestment that little cash reaches investors, or if it's very risky."
+    },
+    {
+      "question": "Why does growth matter less when returns are low?",
+      "answer": "If new investment only earns its cost of capital, growing faster adds no value."
+    },
+    {
+      "question": "Does the formula work if growth is above the discount rate?",
+      "answer": "No; it only holds when long-run growth stays below the discount rate."
+    }
+  ],
+  "mistakes": [
+    "Saying the cheaper company is automatically the better buy.",
+    "Naming growth without linking it to returns and risk."
+  ],
+  "related": [
+    "how-do-you-choose-comparable-companies",
+    "pe-vs-ev-ebitda",
+    "walk-me-through-comparable-companies-analysis",
+    "walk-me-through-a-dcf"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/why-do-similar-companies-trade-at-different-multiples.py",
+  "seo_title": "Why Do Similar Companies Trade at Different Multiples?",
+  "meta_description": "Why two similar companies can trade at different multiples: growth, returns on capital and risk, with a worked example of growth lifting EV/FCF."
+}

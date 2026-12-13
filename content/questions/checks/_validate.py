@@ -7,7 +7,7 @@ CATS = {"accounting", "ev", "valuation", "dcf", "ma", "lbo", "fit", "markets"}
 GUIDES = {"dcf", "statements", "why"}
 REQ = ["slug", "category", "question", "short_answer", "full_answer", "follow_ups", "mistakes", "related", "guide",
        "checked_by", "seo_title", "meta_description"]
-PLANNED = set()  # slugs announced for later runs; add here if a page links ahead
+PLANNED = {"walk-me-through-a-dcf"}  # slugs announced for later runs (Q4 must use this slug); add here if a page links ahead
 BAD = ["—", "–", "“", "”", "‘", "’", "​"]
 
 files = sorted(glob.glob(f"{ROOT}/*.json"))
