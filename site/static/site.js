@@ -35,7 +35,7 @@
       es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
       blockers = seen.size; onScroll();
     });
-    $$("form.sub, .cta-band, footer.ftr").forEach(function (el) { so.observe(el); });
+    $$("form.sub, .cta-band, footer.ftr, .bd").forEach(function (el) { so.observe(el); });
   }
 
   /* ---------- menu ---------- */
@@ -297,6 +297,124 @@
       t.addEventListener("click", function (e) { if (ptr !== "mouse" && t !== cur) { e.preventDefault(); show(t); } ptr = "mouse"; });
     });
     if (tiles[0]) { tiles[0].classList.add("is-on"); cur = tiles[0]; }
+  })();
+
+  /* ---------- build a DCF in six scrolls (W3): chapters drive the stage, the levers re-run the model.
+     The same model and the same strings as site/dcf.py; qa.py checks they agree for every step and lever position. ---------- */
+  var bd = $("[data-bd]");
+  if (bd) (function () {
+    var D = JSON.parse(bd.getAttribute("data-bd")), F = D.fcf, ND = D.nd, SH = D.sh, MINUS = "−", DOT = " · ";
+    var cols = $$(".bd__c", bd), Y = cols.slice(0, 5), TV = cols[5], EV = cols[6], DEBT = cols[7], EQ = cols[8];
+    var chs = $$(".bd__ch", bd), stageEl = $(".bd__stage", bd), rail = $$("[data-bd-rail] i", bd);
+    var fEl = $("[data-bd-f]", bd), lEl = $("[data-bd-l]", bd), vEl = $("[data-bd-v]", bd), nEl = $("[data-bd-n]", bd), axis = $("[data-bd-axis]", bd);
+    var inW = $('[data-lever="w"]', bd), inG = $('[data-lever="g"]', bd), sens = $("[data-sens]");
+    var st = { s: 0, w: D.w, g: D.g }, shownV = null, vf = 0;
+    function fm(x) { return Math.round(x).toLocaleString("en-US"); }
+    function pc(x) { return (x * 100).toFixed(1) + "%"; }
+    function model(wa, gr) {
+      var pv = [], df = [], s = 0, i;
+      for (i = 0; i < F.length; i++) { df.push(1 / Math.pow(1 + wa, i + 1)); pv.push(F[i] / Math.pow(1 + wa, i + 1)); }
+      for (i = 0; i < pv.length; i++) s += pv[i];
+      var tv = F[F.length - 1] * (1 + gr) / (wa - gr), ptv = tv / Math.pow(1 + wa, F.length), ev = s + ptv, eq = ev - ND;
+      return { pv: pv, df: df, tv: tv, ptv: ptv, spv: s, ev: ev, eq: eq, px: eq / SH, share: ptv / ev };
+    }
+    function lines(s, m, wa, gr) {
+      var sum = 0; F.forEach(function (x) { sum += x; });
+      switch (s) {
+        case 1: return ["FCF " + F.join(DOT) + " = " + fm(sum) + " over five years", "Five years of cash flow", "$" + fm(sum) + "m"];
+        case 2: return ["TV = " + F[F.length - 1] + " × (1 + " + pc(gr) + ") ÷ (" + pc(wa) + " " + MINUS + " " + pc(gr) + ") = " + fm(m.tv), "Terminal value", "$" + fm(m.tv) + "m"];
+        case 3: return ["PV = FCF ÷ (1 + " + pc(wa) + ")^t" + DOT + "TV today = " + fm(m.tv) + " × " + m.df[4].toFixed(3) + " = " + fm(m.ptv), "Terminal value today", "$" + fm(m.ptv) + "m"];
+        case 4: return ["EV = " + fm(m.spv) + " + " + fm(m.ptv) + " = " + fm(m.ev) + DOT + "terminal value " + Math.round(m.share * 100) + "% of EV", "Enterprise value", "$" + fm(m.ev) + "m"];
+        case 5: return ["Equity = " + fm(m.ev) + " " + MINUS + " " + ND + " = " + fm(m.eq) + DOT + "÷ " + SH + "m shares = $" + m.px.toFixed(2), "Value per share", "$" + m.px.toFixed(2)];
+        default: return ["WACC " + pc(wa) + DOT + "g " + pc(gr) + DOT + "EV " + fm(m.ev) + DOT + "equity " + fm(m.eq) + DOT + "TV " + Math.round(m.share * 100) + "% of EV", "Value per share", "$" + m.px.toFixed(2)];
+      }
+    }
+    function bar(c, base, h, S, delay, raw) {
+      var b = $(".bar", c), gh = $(".gh", c);
+      b.style.setProperty("--d", (delay || 0) + "ms"); b.style.setProperty("--b", (base / S * 100).toFixed(2)); b.style.setProperty("--h", (h / S * 100).toFixed(2));
+      if (gh) gh.style.setProperty("--h", ((raw || 0) / S * 100).toFixed(2));
+      c.classList.toggle("is-off", !(h > 0));
+    }
+    function lab(c, v, minus) { $(".v", c).textContent = (minus ? MINUS : "") + fm(v); }
+    function setV(txt, instant) {
+      var m = /^\$([\d,.]+)(m?)$/.exec(txt), to = m ? parseFloat(m[1].replace(/,/g, "")) : 0, dec = m && !m[2] ? 2 : 0, from = shownV;
+      shownV = to; w.cancelAnimationFrame(vf);
+      if (instant || RM || from === null || !m) { vEl.textContent = txt; return; }
+      var t0 = null;
+      (function f(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / 800, 1), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e;
+        vEl.textContent = p < 1 ? "$" + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[2] : txt;
+        if (p < 1) vf = w.requestAnimationFrame(f);
+      })(performance.now());
+    }
+    function render(instant, quick) {
+      var s = st.s || 1, live = s === 6, wa = live ? st.w : D.w, gr = live ? st.g : D.g, m = model(wa, gr), i, base = 0;
+      var S = s === 1 ? 200 : !live ? D.scale : Math.max(D.scale, Math.ceil(m.ev * 1.12 / 250) * 250);
+      if (instant) bd.classList.add("is-instant");
+      bd.setAttribute("data-s", s);
+      for (i = 0; i < 5; i++) {
+        if (s <= 2) { bar(Y[i], 0, F[i], S, i * 70); lab(Y[i], F[i]); }
+        else { bar(Y[i], s === 3 ? 0 : base, m.pv[i], S, i * 70, F[i]); lab(Y[i], m.pv[i]); }
+        $(".bd__df", Y[i]).textContent = "×" + m.df[i].toFixed(3);
+        base += m.pv[i];
+      }
+      $(".bd__df", TV).textContent = "×" + m.df[4].toFixed(3);
+      if (s < 2) bar(TV, 0, 0, S, 0, 0);
+      else if (s === 2) { bar(TV, 0, m.tv, S, 380); lab(TV, m.tv); }
+      else { bar(TV, s === 3 ? 0 : m.spv, m.ptv, S, 380, m.tv); lab(TV, m.ptv); }
+      if (s >= 4) { bar(EV, 0, m.ev, S, live ? 0 : 650); lab(EV, m.ev); } else bar(EV, 0, 0, S, 0);
+      if (s >= 5) { bar(DEBT, m.eq, ND, S, live ? 0 : 300); lab(DEBT, ND, true); bar(EQ, 0, m.eq, S, live ? 0 : 750); lab(EQ, m.eq); }
+      else { bar(DEBT, m.ev, 0, S, 0); bar(EQ, 0, 0, S, 0); }
+      var L = lines(s, m, wa, gr);
+      fEl.textContent = L[0]; lEl.textContent = L[1]; setV(L[2], instant || quick);
+      nEl.textContent = "0" + s; axis.textContent = S.toLocaleString("en-US");
+      rail.forEach(function (r, k) { r.style.setProperty("--on", k < s ? 1 : 0); });
+      chs.forEach(function (c, k) { c.classList.toggle("is-on", k === s - 1); });
+      if (instant) { void bd.offsetWidth; bd.classList.remove("is-instant"); }
+    }
+    /* the active chapter is the last card whose top has crossed the reading line */
+    var tk = false;
+    function pick() {
+      tk = false;
+      var vh = w.innerHeight, line, s = 1;
+      if (w.innerWidth <= 900) { var sb = stageEl.getBoundingClientRect().bottom; line = sb + (vh - sb) * 0.5; } else line = vh * 0.62;
+      chs.forEach(function (c, k) { if ($(".bd__card", c).getBoundingClientRect().top <= line) s = k + 1; });
+      if (s !== st.s) { st.s = s; render(false); }
+    }
+    w.addEventListener("scroll", function () { if (!tk) { tk = true; w.requestAnimationFrame(pick); } }, { passive: true });
+    w.addEventListener("resize", function () { if (!tk) { tk = true; w.requestAnimationFrame(pick); } });
+    /* levers and the sensitivity table share one state */
+    function fill(inp) { inp.style.setProperty("--p", ((inp.value - inp.min) / (inp.max - inp.min) * 100) + "%"); }
+    function mark() {
+      if (!sens) return;
+      var kw = String(Math.round(st.w * 1000) / 10), kg = String(Math.round(st.g * 1000) / 10);
+      $$("td", sens).forEach(function (td) { var b = $("button", td); td.classList.toggle("is-cur", b.getAttribute("data-w") === kw && b.getAttribute("data-g") === kg); });
+      $$("tbody tr", sens).forEach(function (tr) { tr.classList.toggle("is-row", !!$("td.is-cur", tr)); });
+      var gi = -1; $$("tbody tr:first-child td", sens).forEach(function (td, k) { if ($("button", td).getAttribute("data-g") === kg) gi = k; });
+      $$("thead th", sens).forEach(function (th, k) { th.classList.toggle("is-col", k === gi + 1); });
+    }
+    function setLevers(wv, gv, drag) {
+      st.w = parseFloat(wv) / 100; st.g = parseFloat(gv) / 100;
+      [[inW, wv, st.w], [inG, gv, st.g]].forEach(function (x) {
+        if (!x[0]) return;
+        x[0].value = x[1]; x[0].setAttribute("aria-valuetext", pc(x[2])); fill(x[0]);
+        var o = $('[data-o="' + x[0].getAttribute("data-lever") + '"]', bd); if (o) o.textContent = pc(x[2]);
+      });
+      mark();
+      if (st.s === 6 || drag) { st.s = 6; render(false, !!drag); }
+    }
+    var dt;
+    [inW, inG].forEach(function (inp) {
+      if (!inp) return;
+      fill(inp);
+      inp.addEventListener("input", function () { bd.classList.add("is-drag"); clearTimeout(dt); dt = setTimeout(function () { bd.classList.remove("is-drag"); }, 500); setLevers(inW.value, inG.value, true); });
+    });
+    var rs = $("[data-reset]", bd);
+    if (rs) rs.addEventListener("click", function () { setLevers(String(D.w * 100), String(D.g * 100), false); st.s = 6; render(false); });
+    if (sens) $$("button", sens).forEach(function (b) { b.addEventListener("click", function () { setLevers(b.getAttribute("data-w"), b.getAttribute("data-g"), false); }); });
+    st.s = 1; render(true); mark(); pick();
+    w.__bd = { go: function (s) { st.s = s; render(true); }, state: st };
   })();
 
   /* ---------- forms: a sending state, then the normal post to Kit ---------- */

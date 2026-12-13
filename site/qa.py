@@ -10,6 +10,7 @@ ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 from content import FORMS, GUIDES  # noqa: E402
+import dcf  # noqa: E402
 
 BUDGET = 150 * 1024
 VIEWPORTS = [(390, 844), (1440, 900)]
@@ -106,10 +107,47 @@ def main():
                     pg.screenshot(path=str(shots / f"{name}-{vw}.png"), full_page=True)
                 ctx.close()
             report[path] = weight
+        # W3: the JS model on /build-a-dcf/ must print exactly what site/dcf.py computes, for every step and lever position
+        if "/build-a-dcf/" in todo:
+            for vw, vh in VIEWPORTS:
+                ctx = br.new_context(viewport={"width": vw, "height": vh})
+                pg = ctx.new_page()
+                pg.goto(base + "/build-a-dcf/", wait_until="load")
+                pg.wait_for_timeout(300)
+                get = "() => [document.querySelector('[data-bd-f]').textContent, document.querySelector('[data-bd-l]').textContent, document.querySelector('[data-bd-v]').textContent]"
+                for s_, exp in dcf.expected_steps().items():
+                    pg.evaluate(f"window.__bd.go({s_})")
+                    got = tuple(pg.evaluate(get))
+                    if got != exp:
+                        fails.append(f"/build-a-dcf/ @{vw} step {s_}: {got} != {exp}")
+                # real scrolling: each chapter card at mid-screen activates its step
+                for i in range(1, 7):
+                    pg.evaluate(f"document.querySelector('#ch-{i} .bd__card').scrollIntoView({{block: 'center'}})")
+                    pg.wait_for_timeout(250)
+                    pg.evaluate("scrollBy(0, 2)")
+                    pg.wait_for_timeout(250)
+                    s_ = pg.evaluate("document.querySelector('.bd').getAttribute('data-s')")
+                    if s_ != str(i):
+                        fails.append(f"/build-a-dcf/ @{vw}: chapter {i} on screen but stage shows step {s_}")
+                gd = dcf.grid()
+                for (wa, gr), px in gd.items():
+                    for key, val in (("w", wa), ("g", gr)):
+                        pg.evaluate(f"(() => {{ const i = document.querySelector('[data-lever=\"{key}\"]'); i.value = '{val * 100:g}'; i.dispatchEvent(new Event('input', {{bubbles: true}})); }})()")
+                    got = pg.evaluate(get)
+                    cell = pg.evaluate("(document.querySelector('[data-sens] td.is-cur button') || {}).textContent")
+                    exp = dcf.expected_steps(wa, gr)[6]
+                    if tuple(got) != exp or cell != px or got[2] != "$" + px:
+                        fails.append(f"/build-a-dcf/ @{vw} levers {wa}/{gr}: {got} cell {cell} != {exp} {px}")
+                        break
+                pg.click("[data-sens] button[data-w='9'][data-g='3']")
+                st = pg.evaluate("[document.querySelector('[data-lever=w]').value, document.querySelector('[data-lever=g]').value, document.querySelector('[data-bd-v]').textContent]")
+                if st[:2] != ["9", "3"]:
+                    fails.append(f"/build-a-dcf/ @{vw}: table click did not set the levers {st}")
+                ctx.close()
         # reduced motion: nothing hidden on load, marquee still, words not split
         ctx = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         pg = ctx.new_page()
-        for path in [x for x in ("/", "/system/") if x in todo]:
+        for path in [x for x in ("/", "/system/", "/build-a-dcf/") if x in todo]:
             pg.goto(base + path, wait_until="load")
             pg.wait_for_timeout(300)
             r = pg.evaluate("""({hidden:[...document.querySelectorAll('[data-reveal],[data-split]')].filter(e=>getComputedStyle(e).opacity<0.99||getComputedStyle(e).visibility==='hidden').length,
