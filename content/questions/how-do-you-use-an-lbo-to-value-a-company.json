@@ -1,0 +1,53 @@
+{
+  "slug": "how-do-you-use-an-lbo-to-value-a-company",
+  "category": "lbo",
+  "question": "How do you use an LBO analysis to value a company?",
+  "short_answer": "You fix the sponsor's target IRR and solve backwards for the highest price it could pay. Work out the equity value at exit, discount it at the target IRR to get the most equity the sponsor can invest today, then add the debt it can raise. The result is usually the low end of a valuation range, a floor for what a financial buyer would bid.",
+  "full_answer": [
+    "A normal LBO asks what return a given price produces. For valuation you flip it: given the return the fund needs, what price works?",
+    "The debt side is set by lenders, mostly as a multiple of EBITDA, so it doesn't rise with the price. Any extra price has to come from more equity, which is why the return falls quickly as the price goes up.",
+    "Discount the exit equity at the target IRR over the holding period to get the maximum equity cheque, add the debt, and that's the maximum enterprise value. In Excel you'd usually use Goal Seek or a data table across a range of prices and returns.",
+    "On a football field you'll usually see the LBO bar sit low, because sponsors need high returns and can't count on synergies. It's most useful in a sale process, where it shows the seller what financial buyers can afford."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBITDA $50; debt $250 regardless of price",
+      "Exit equity after 5 years: $570 (exit at 10.0x, debt down to $130)"
+    ],
+    "steps": [
+      "20% target: $570 / 1.2 to the power 5 = $229 of equity; plus $250 of debt = $479, or 9.6x EBITDA",
+      "15% target: $570 / 1.15 to the power 5 = $283 of equity; enterprise value $533, or 10.7x",
+      "25% target: $570 / 1.25 to the power 5 = $187 of equity; enterprise value $437, or 8.7x"
+    ],
+    "result": "A sponsor needing 20% could pay up to about $479, just under the $500 base price; each 5 points of required return moves the price by roughly $40 to $55."
+  },
+  "follow_ups": [
+    {
+      "question": "Why does the LBO usually value a company below a strategic buyer's price?",
+      "answer": "Sponsors need high returns on equity and usually can't count on the cost and revenue synergies a strategic buyer has."
+    },
+    {
+      "question": "What happens if lenders allow more leverage?",
+      "answer": "The sponsor can pay more for the same return, which is why credit markets move private equity prices."
+    },
+    {
+      "question": "What target IRR should you assume?",
+      "answer": "Use what the prompt gives you; otherwise state an assumption and show a range."
+    }
+  ],
+  "mistakes": [
+    "Adding extra debt as the price rises, when leverage is set on EBITDA.",
+    "Discounting the exit enterprise value instead of the exit equity.",
+    "Presenting the LBO value as what the company is worth to every buyer."
+  ],
+  "related": [
+    "which-valuation-method-gives-the-highest-value",
+    "what-is-a-football-field-chart",
+    "strategic-buyer-vs-financial-sponsor",
+    "walk-me-through-a-paper-lbo"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-use-an-lbo-to-value-a-company.py",
+  "seo_title": "How to Use an LBO to Value a Company: Interview Answer",
+  "meta_description": "Using an LBO as a valuation method: solve backwards from a target IRR for the maximum price, with worked examples at 15%, 20% and 25% returns."
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "walk-me-through-an-lbo-model",
+  "category": "lbo",
+  "question": "Walk me through an LBO model.",
+  "short_answer": "A private equity firm buys a company using a lot of debt and a smaller equity cheque, runs it for a few years while its cash flow pays the debt down, then sells it. The model sets the purchase price and the funding, forecasts cash flow to build a debt schedule, picks an exit value and works out the sponsor's IRR and multiple of money. The question it answers is whether the deal clears the fund's target return.",
+  "full_answer": [
+    "Start with the entry. You take an EBITDA figure, apply a purchase multiple to get enterprise value and lay out a sources and uses table: debt raised, sponsor equity, and what the money pays for, which is the equity bought from the sellers, any existing debt refinanced and the fees.",
+    "Next comes the operating forecast, usually five years: revenue, EBITDA, D&A, capex and working capital. From that you get free cash flow after interest and tax, which is the cash available to repay debt.",
+    "The debt schedule sits in the middle. Each tranche has its own rate, its required amortization and its place in the queue for optional repayment. Interest feeds back into net income, which feeds the cash available to repay debt, so most models have a circular reference that Excel handles with iterative calculation.",
+    "Then the exit. Apply an exit multiple to final-year EBITDA, take off the remaining net debt and you have the sponsor's equity at exit. Compare that with the equity it put in to get the multiple of money, and use the timing of the cash flows to get the IRR.",
+    "Finish by saying what you'd sensitize: purchase multiple, exit multiple, leverage and EBITDA growth. Interviewers like hearing that the exit multiple is usually set at or below the entry multiple, so the returns don't rely on the market paying more later."
+  ],
+  "worked_example": {
+    "inputs": [
+      "LTM EBITDA $50, bought at 10.0x for $500, cash-free and debt-free",
+      "Debt $250 (5.0x EBITDA) at 8%; sponsor equity $250",
+      "EBITDA grows $4 a year to $70 in year 5; D&A equals capex at $10; tax 25%",
+      "Exit after 5 years at 10.0x"
+    ],
+    "steps": [
+      "Interest on the entry debt: $250 x 8% = $20 a year",
+      "Free cash flow (all used to repay debt): $18, $21, $24, $27, $30, so $120 in total",
+      "Debt at exit: $250 - $120 = $130",
+      "Exit enterprise value: $70 x 10.0 = $700; equity: $700 - $130 = $570",
+      "Multiple of money: $570 / $250 = 2.28x; IRR: 2.28 to the power 1/5, minus 1 = 17.9%"
+    ],
+    "result": "The sponsor makes 2.28x and about 17.9% a year. Charging interest on each year's falling balance instead lifts this to about 2.33x and 18.5%."
+  },
+  "follow_ups": [
+    {
+      "question": "Why is there a circular reference in an LBO model?",
+      "answer": "Interest depends on the debt balance, the balance depends on cash flow, and cash flow depends on interest."
+    },
+    {
+      "question": "What's the difference between an LBO model and a merger model?",
+      "answer": "An LBO asks what return the sponsor earns on its equity; a merger model asks what the deal does to the buyer's EPS."
+    },
+    {
+      "question": "Why does the sponsor not just pay cash?",
+      "answer": "Debt shrinks the equity cheque, so the same gain in value is a bigger return on the money the fund puts in."
+    }
+  ],
+  "mistakes": [
+    "Forgetting that interest is paid before any debt can be repaid.",
+    "Assuming a higher exit multiple than the entry multiple without saying why.",
+    "Leaving fees out of uses, which understates the sponsor's equity cheque."
+  ],
+  "related": [
+    "walk-me-through-a-paper-lbo",
+    "what-drives-returns-in-an-lbo",
+    "what-is-a-sources-and-uses-table",
+    "walk-me-through-a-merger-model"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/walk-me-through-an-lbo-model.py",
+  "seo_title": "Walk Me Through an LBO Model: IB Interview Answer",
+  "meta_description": "How to walk through an LBO model in an investment banking interview: entry, debt schedule, exit and returns, with a five-year worked example."
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "why-do-private-equity-firms-use-debt-in-an-lbo",
+  "category": "lbo",
+  "question": "Why do private equity firms use so much debt in an LBO?",
+  "short_answer": "Debt means the fund puts in less of its own money, so the same increase in value is a bigger return on that money. Interest is also tax deductible in most cases, and the repayment schedule pushes management to run the business tightly. The cost is risk: if cash flow falls short, the equity can be wiped out.",
+  "full_answer": [
+    "Think of it as a smaller cheque for the same company: you own all of it, but you've paid for only half. If the business gains value, almost all of that gain goes to the equity, because the lenders only get back what they lent plus interest.",
+    "Interest costs money, so borrowing cuts the dollar profit. It raises the return only because it cuts the equity needed by even more. That works while the business earns more than the after-tax cost of the debt.",
+    "Tax helps. Interest reduces taxable income, so the after-tax cost of debt is below the rate on the loan. In the US the deduction for net interest is capped at a percentage of adjusted taxable income under Section 163(j), and many European countries have a similar cap, so very heavy borrowing loses part of the benefit.",
+    "Debt also brings discipline. With fixed payments due, there's less room for spending that doesn't earn its keep.",
+    "The downside is that more debt leaves less room for a bad year. A covenant breach or a missed payment can hand the company to the lenders. That's why sponsors look for steady cash flow before they borrow heavily."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Company bought for $500 (10.0x EBITDA of $50), sold after 5 years for $700",
+      "Levered: $250 of debt at 8%, $250 of equity",
+      "Unlevered: $500 of equity, no debt; cash builds up on the balance sheet",
+      "D&A equals capex; tax 25%"
+    ],
+    "steps": [
+      "Unlevered cash generated: $33, $36, $39, $42, $45, so $195; exit equity $700 + $195 = $895",
+      "Unlevered: $895 / $500 = 1.79x, an IRR of 12.3%",
+      "Levered: exit equity $570 on $250, 2.28x, an IRR of 17.9%",
+      "Dollar gain: $395 unlevered against $320 levered; the $75 gap is the after-tax interest, $20 x 5 x 75%"
+    ],
+    "result": "Debt lowers the dollar profit by $75 but halves the cheque, so the IRR rises from about 12% to about 18%."
+  },
+  "follow_ups": [
+    {
+      "question": "When does more debt lower returns?",
+      "answer": "When the business earns less than the after-tax cost of the debt, or when the extra risk leads to distress."
+    },
+    {
+      "question": "What limits how much debt a sponsor can raise?",
+      "answer": "Lenders size debt on cash flow: leverage multiples, interest coverage and how steady the business is."
+    },
+    {
+      "question": "Is this the same as saying debt lowers WACC?",
+      "answer": "Related but different: here the point is a higher return on a smaller equity cheque, not a lower discount rate."
+    }
+  ],
+  "mistakes": [
+    "Saying debt increases the profit in dollars; it raises the return on equity, not the profit.",
+    "Forgetting that the interest tax deduction has limits.",
+    "Ignoring the risk that comes with the debt."
+  ],
+  "related": [
+    "what-drives-returns-in-an-lbo",
+    "what-are-the-debt-tranches-in-an-lbo",
+    "does-adding-debt-lower-wacc",
+    "what-makes-a-good-lbo-candidate"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/why-do-private-equity-firms-use-debt-in-an-lbo.py",
+  "seo_title": "Why Do PE Firms Use Debt in an LBO? Interview Answer",
+  "meta_description": "Why leverage raises private equity returns, shown with a levered vs all-equity example, plus the tax, discipline and risk points interviewers want."
+}

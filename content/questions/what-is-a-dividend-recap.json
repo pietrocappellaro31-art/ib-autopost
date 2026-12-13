@@ -1,0 +1,56 @@
+{
+  "slug": "what-is-a-dividend-recap",
+  "category": "lbo",
+  "question": "What is a dividend recap and why would a sponsor do one?",
+  "short_answer": "A dividend recapitalization is when a sponsor has its portfolio company borrow new debt and pay the money out as a dividend. It returns cash to the fund before any sale, which raises the IRR and takes some risk off the table. The cost is a company carrying more debt and, usually, a slightly smaller final payout.",
+  "full_answer": [
+    "Recaps tend to happen once the company has paid down debt and grown EBITDA, so lenders will lend against it again at the original leverage. The new money goes straight to shareholders.",
+    "On the income statement nothing happens until the extra interest starts. On the balance sheet, debt goes up and equity goes down by the dividend, and cash is unchanged because the borrowing went out the door. On the cash flow statement, the debt raised shows in financing, and so does the dividend paid.",
+    "For the sponsor, getting cash back early lifts the IRR because of the time value of money. The multiple usually dips a little, since the extra interest reduces how much debt the company repays before exit.",
+    "The risks fall on the company and its lenders: less room for a downturn, and, in some jurisdictions, a challenge to the dividend if the company later fails and the payout is judged to have left it insolvent. Expect an interviewer to ask whether a recap creates value. The fair answer is that it mostly moves the timing of the return."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Base deal: $250 equity in, debt $250 at 8%, exit equity $570 after 5 years (2.28x, 17.9%)",
+      "End of year 2: debt $211, EBITDA $58",
+      "Recap: borrow back up to 5.0x, the original leverage, at 8%"
+    ],
+    "steps": [
+      "New debt: 5.0 x $58 = $290; dividend: $290 - $211 = $79",
+      "Interest from year 3: $290 x 8% = $23.20; free cash flow $21.60, $24.60, $27.60",
+      "Debt at exit: $290 - $73.80 = $216.20; exit equity: $700 - $216.20 = $483.80",
+      "Total to the sponsor: $79 + $483.80 = $562.80, or 2.25x",
+      "IRR on -$250 now, +$79 in year 2, +$483.80 in year 5: 19.9%"
+    ],
+    "result": "The recap lifts the IRR from 17.9% to 19.9% while the multiple slips from 2.28x to 2.25x."
+  },
+  "follow_ups": [
+    {
+      "question": "Why does the multiple fall?",
+      "answer": "The extra $3.20 a year of interest, $2.40 after tax, means $7.20 less debt repaid by exit."
+    },
+    {
+      "question": "What does a recap signal to buyers?",
+      "answer": "That the business generates enough cash to carry more debt, though some see it as the sponsor taking money off the table."
+    },
+    {
+      "question": "Could the company pay a dividend from cash instead?",
+      "answer": "Yes, if it has spare cash and the debt terms allow it; a recap is the version funded by new borrowing."
+    }
+  ],
+  "mistakes": [
+    "Saying the dividend reduces cash on the balance sheet when it was funded by new debt.",
+    "Claiming the recap creates value rather than shifting timing and risk.",
+    "Using the simple multiple formula for IRR when there's an interim cash flow."
+  ],
+  "related": [
+    "irr-vs-moic",
+    "what-drives-returns-in-an-lbo",
+    "what-are-the-debt-tranches-in-an-lbo",
+    "company-raises-100-of-debt"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-is-a-dividend-recap.py",
+  "seo_title": "What Is a Dividend Recap? LBO Interview Answer",
+  "meta_description": "How a dividend recap works, its effect on the three statements, and a worked example showing why IRR rises while the multiple of money dips."
+}

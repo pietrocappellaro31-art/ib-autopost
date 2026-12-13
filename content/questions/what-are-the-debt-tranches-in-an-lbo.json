@@ -1,0 +1,55 @@
+{
+  "slug": "what-are-the-debt-tranches-in-an-lbo",
+  "category": "lbo",
+  "question": "What types of debt are used in an LBO?",
+  "short_answer": "From safest to riskiest: a revolving credit facility, senior secured term loans, secured or unsecured bonds, then mezzanine or PIK debt. Higher in the stack means lower interest, more security and tighter terms; lower means higher cost, less security and more flexibility. The sponsor's equity sits under all of it and takes the first loss.",
+  "full_answer": [
+    "The revolver is a credit line the company draws on for working capital. It's often undrawn at closing, ranks at the top, and is usually provided by banks.",
+    "Term loans are the core of most deals. Term Loan A amortizes steadily and is held by banks; Term Loan B is held by institutional investors, has small required repayments, often 1% a year, and pays the rest at maturity. Both are usually floating rate and secured on the company's assets.",
+    "Bonds, often called high-yield notes, pay a fixed coupon, have no amortization and normally can't be repaid early without a premium during a non-call period. They can be secured or unsecured.",
+    "Mezzanine and PIK notes sit lower. PIK means paid in kind: the interest is added to the balance instead of being paid in cash, which protects cash flow but compounds the debt. Some mezzanine comes with warrants.",
+    "You'll also get asked about covenants. Bank loans often have maintenance covenants tested every quarter, while bonds and many Term Loan B deals only have incurrence covenants, tested when the company tries to borrow more or pay out cash. In the mid-market on both sides of the Atlantic, a single unitranche loan from a direct lender often replaces the senior and junior layers."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBITDA $50; total debt $250 (5.0x)",
+      "Term Loan B $150 at 7% and senior notes $100 at 9.5% (illustrative rates)"
+    ],
+    "steps": [
+      "Senior secured leverage: $150 / $50 = 3.0x",
+      "Interest: $150 x 7% + $100 x 9.5% = $10.50 + $9.50 = $20",
+      "Blended rate: $20 / $250 = 8.0%",
+      "Interest coverage: $50 / $20 = 2.5x EBITDA to interest"
+    ],
+    "result": "Two tranches give 5.0x total leverage at a blended 8%, with EBITDA covering interest 2.5 times."
+  },
+  "follow_ups": [
+    {
+      "question": "Why would a sponsor use PIK debt?",
+      "answer": "It adds leverage without draining cash, which helps a business that needs its cash to grow; the cost is a balance that compounds."
+    },
+    {
+      "question": "Which tranche gets repaid first from a cash sweep?",
+      "answer": "Usually the prepayable senior term loans, since bonds carry call protection."
+    },
+    {
+      "question": "What's covenant-lite?",
+      "answer": "A loan with no maintenance covenants, only incurrence tests."
+    }
+  ],
+  "mistakes": [
+    "Calling all LBO debt bank debt; much of it sits with institutional investors.",
+    "Forgetting that PIK interest still hits the income statement even though no cash leaves.",
+    "Assuming bonds can be repaid whenever the company has spare cash."
+  ],
+  "related": [
+    "why-do-private-equity-firms-use-debt-in-an-lbo",
+    "what-is-a-sources-and-uses-table",
+    "what-is-a-dividend-recap",
+    "walk-me-through-an-lbo-model"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-are-the-debt-tranches-in-an-lbo.py",
+  "seo_title": "Types of Debt in an LBO: Tranches Explained",
+  "meta_description": "The LBO debt stack for interviews: revolver, term loans, high-yield bonds, mezzanine and PIK, with leverage, blended rate and coverage worked out."
+}

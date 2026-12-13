@@ -1,0 +1,55 @@
+{
+  "slug": "what-is-a-sources-and-uses-table",
+  "category": "lbo",
+  "question": "What is a sources and uses table?",
+  "short_answer": "It's the table that shows where the money for a deal comes from and where it goes. Uses are the equity bought, any debt refinanced, fees and any cash left on the balance sheet; sources are the new debt tranches, the sponsor's equity and any cash or rollover equity. The two sides must match, and the sponsor's equity is usually the plug.",
+  "full_answer": [
+    "Uses come first, because they set how much money is needed. In a buyout that's the price paid to the sellers for their equity, the target's existing debt that must be repaid, advisory and financing fees, and sometimes a minimum cash balance for the business.",
+    "Sources list each financing piece: revolver draw, term loans, bonds, any seller note or rollover equity from management, and the sponsor's cash. Debt is sized first from what lenders will provide, then equity fills the gap.",
+    "Fees matter because they raise the equity cheque without adding value. Under US GAAP, financing fees are netted against the debt and amortized over its life, while deal advisory fees are expensed. Either way the sponsor pays them on day one.",
+    "The same table appears in merger models and recapitalizations. Build it first and you'll catch any dollar of the deal that isn't accounted for."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Enterprise value $500: $400 to the sellers for their equity plus $100 of their debt repaid",
+      "Fees $10 (illustrative)",
+      "Debt: Term Loan B $150 and senior notes $100"
+    ],
+    "steps": [
+      "Uses: $400 + $100 + $10 = $510",
+      "Debt sources: $150 + $100 = $250",
+      "Sponsor equity (the plug): $510 - $250 = $260",
+      "Same $570 exit equity: $570 / $260 = 2.19x, an IRR of 17.0%, against 2.28x and 17.9% with no fees"
+    ],
+    "result": "Total sources equal total uses at $510, and $10 of fees costs the sponsor about 0.9 points of IRR."
+  },
+  "follow_ups": [
+    {
+      "question": "What is rollover equity?",
+      "answer": "Shares that the sellers or management keep in the new company instead of taking cash, which reduces the cash the sponsor needs."
+    },
+    {
+      "question": "Why is equity the plug rather than debt?",
+      "answer": "Lenders cap debt at what the cash flow can support, so equity covers whatever is left."
+    },
+    {
+      "question": "Where does excess cash on the target's balance sheet go?",
+      "answer": "It can be listed as a source, reducing the new money needed, if the deal isn't priced cash-free."
+    }
+  ],
+  "mistakes": [
+    "Forgetting to refinance the target's existing debt in uses.",
+    "Leaving fees out, which overstates returns.",
+    "Making debt the plug instead of sizing it to what lenders will provide."
+  ],
+  "related": [
+    "walk-me-through-an-lbo-model",
+    "what-are-the-debt-tranches-in-an-lbo",
+    "how-are-transaction-fees-treated-in-a-merger-model",
+    "how-do-you-get-from-equity-value-to-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-is-a-sources-and-uses-table.py",
+  "seo_title": "What Is a Sources and Uses Table? LBO Interview Answer",
+  "meta_description": "Sources and uses in an LBO: what goes on each side, why equity is the plug and how fees change the sponsor's return, with a worked example."
+}

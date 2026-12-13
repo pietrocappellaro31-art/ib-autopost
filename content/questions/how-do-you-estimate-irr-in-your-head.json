@@ -1,0 +1,53 @@
+{
+  "slug": "how-do-you-estimate-irr-in-your-head",
+  "category": "lbo",
+  "question": "How do you estimate IRR in your head?",
+  "short_answer": "Memorize a few anchor points, like 2x in 3 years being about 26% and 2x in 5 years about 15%, and interpolate between them. For doubling, the rule of 72 works: 72 divided by the years gives a rough IRR. Then say whether your estimate is a little high or low.",
+  "full_answer": [
+    "When all the money comes back at the end, IRR depends only on the multiple and the number of years. That means a small grid covers most interview questions.",
+    "Useful anchors: 2x in 3 years is about 26%, 2x in 5 years about 15%, 2.5x in 5 years about 20%, 3x in 3 years about 44% and 3x in 5 years about 25%.",
+    "The rule of 72 says money doubles in roughly 72 divided by the rate in years, so a double in 5 years is roughly 72 / 5 = 14.4%. The true figure is 14.9%, close enough for an interview.",
+    "For anything between anchors, interpolate in a straight line. It slightly understates the IRR in the middle of a range, so nudge your answer up a fraction if you want to be precise.",
+    "If there's a dividend or a partial exit along the way, these shortcuts no longer work exactly. Say so, give a rough estimate and explain which way the early cash pushes the IRR."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Equity in $250, out $570 after 5 years: 2.28x"
+    ],
+    "steps": [
+      "Anchors: 2.0x in 5 years = 14.9%; 2.5x in 5 years = 20.1%",
+      "2.28x is 56% of the way from 2.0x to 2.5x",
+      "Interpolate: 14.9% + 56% x 5.2 points = about 17.8%",
+      "Exact: 2.28 to the power 1/5, minus 1 = 17.9%"
+    ],
+    "result": "The quick estimate of about 18% is within a fraction of a point of the exact answer."
+  },
+  "follow_ups": [
+    {
+      "question": "What's the IRR on 3x in 4 years?",
+      "answer": "About 32%: 3 to the power one quarter is about 1.32."
+    },
+    {
+      "question": "Why does the rule of 72 work?",
+      "answer": "It approximates the natural log of 2 adjusted for annual compounding, and it's most accurate at rates near 8%."
+    },
+    {
+      "question": "Should you quote IRR to a decimal place in an interview?",
+      "answer": "No; a rounded figure with the right direction of error is what they want."
+    }
+  ],
+  "mistakes": [
+    "Dividing the total gain by the years, which ignores compounding: 2x over 5 years isn't 20% a year.",
+    "Using the shortcuts when there are interim cash flows.",
+    "Mixing up multiple and percentage gain: 2.28x is a 128% gain."
+  ],
+  "related": [
+    "irr-vs-moic",
+    "walk-me-through-a-paper-lbo",
+    "what-drives-returns-in-an-lbo"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-estimate-irr-in-your-head.py",
+  "seo_title": "How to Estimate IRR in Your Head: LBO Interview Tips",
+  "meta_description": "Quick ways to estimate IRR without a calculator in a PE or IB interview: anchor multiples, the rule of 72 and interpolation, with a worked check."
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "what-drives-returns-in-an-lbo",
+  "category": "lbo",
+  "question": "What drives returns in an LBO?",
+  "short_answer": "Three things: EBITDA growth, a change between the entry and exit multiples, and paying down debt with the company's cash flow. On top of those, using less equity at the start raises the return on every dollar of value created, and a lower purchase price helps most of all.",
+  "full_answer": [
+    "EBITDA growth comes from revenue growth and margin improvement. It's the driver you want to lead with, because it doesn't rely on the market or on luck at exit.",
+    "Multiple expansion means selling at a higher EBITDA multiple than you paid. It can come from a stronger business, a bigger company that trades at a higher multiple, or a better market. Most cases assume none, and a careful one assumes some multiple contraction.",
+    "Debt paydown moves value from lenders to the sponsor. Every dollar of debt repaid is a dollar more of equity at exit, even if the enterprise value doesn't move.",
+    "Entry price and the amount of debt set how big these gains look as a return. Paying less or putting in less equity means the same dollar gain is a larger multiple of the cheque. Timing matters too: the same gain over three years is a higher IRR than over five."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Entry: EBITDA $50 at 10.0x, enterprise value $500, debt $250, equity $250",
+      "Exit after 5 years: EBITDA $70, debt $130"
+    ],
+    "steps": [
+      "Equity gain: $570 at exit - $250 in = $320",
+      "EBITDA growth: ($70 - $50) x 10.0 = $200",
+      "Multiple change: (10.0 - 10.0) x $70 = $0",
+      "Debt paydown: $250 - $130 = $120",
+      "Check: $200 + $0 + $120 = $320",
+      "Exit at 11.0x instead: equity $640, 2.56x, 20.7% IRR; at 9.0x: equity $500, 2.00x, 14.9%"
+    ],
+    "result": "EBITDA growth explains 62.5% of the gain and debt paydown 37.5%; one turn of exit multiple moves the IRR by roughly 3 points either way."
+  },
+  "follow_ups": [
+    {
+      "question": "Which driver do investors trust least?",
+      "answer": "Multiple expansion, because it depends on the market at the time of sale."
+    },
+    {
+      "question": "Does more leverage always raise returns?",
+      "answer": "Only while the business earns more than the after-tax cost of the debt, and it raises the risk of losing the equity."
+    },
+    {
+      "question": "How else can the sponsor raise its IRR?",
+      "answer": "By getting cash out earlier, for example through a dividend recap or a quicker sale."
+    }
+  ],
+  "mistakes": [
+    "Counting multiple expansion as a base-case driver.",
+    "Treating debt paydown as value creation for the company rather than a transfer to the equity.",
+    "Ignoring the entry price, which is the driver the sponsor controls most directly."
+  ],
+  "related": [
+    "walk-me-through-an-lbo-model",
+    "why-do-private-equity-firms-use-debt-in-an-lbo",
+    "what-is-a-dividend-recap",
+    "irr-vs-moic"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-drives-returns-in-an-lbo.py",
+  "seo_title": "What Drives Returns in an LBO? Interview Answer",
+  "meta_description": "The three LBO return drivers, EBITDA growth, multiple change and debt paydown, split out in a worked example with exit multiple sensitivity."
+}
