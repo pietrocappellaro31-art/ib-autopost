@@ -1,0 +1,108 @@
+OK   name A 'Investment Banking Interviews': 29 chars (limit 30)
+OK   profile.md contains '| 29 |'
+OK   name B 'IB Interview Prep | DCF, LBO': 28 chars (limit 30)
+OK   profile.md contains '| 28 |'
+OK   name C 'Investment Banking Prep | DCF': 29 chars (limit 30)
+OK   profile.md contains '| 29 |'
+OK   recommended bio 142 chars (limit 150)
+OK   alternative bio 134 chars (limit 150)
+OK   both bios end on the link line
+OK   N6 bio A says 'One technical question a day' (the line this file corrects)
+OK   brand-system bio still says 'Two questions a day'
+OK   30 Reels in performance.json
+OK   performance.json updated 2026-12-13T13:05:10+00:00
+OK   #14 NOL reach 1522 = max
+OK   #14 avg watch 21.2 s = max
+OK   perpetuity 1,348 / 13.8 s
+OK   #7 9 shares (max) from 1,216
+OK   profile.md contains '(1,522)'
+OK   profile.md contains '(21.2 s)'
+OK   profile.md contains '1,348 reached, 13.8 s'
+OK   profile.md contains '(9 from 1,216 reached)'
+OK   profile.md contains '(30 Reels, updated 13 Dec 13:05 UTC)'
+OK   pin w7-nol-tax is not a Trial Reel
+OK   pin w3-perpetuity is not a Trial Reel
+OK   pin w7-pre-post is not a Trial Reel
+OK   all 11 slot C and D Reels since 4 Dec are Trial Reels
+OK   rubric points sum to 100
+OK   table points column [12, 12, 8, 10, 8, 8, 8, 6, 6, 6, 10, 6]
+OK   table before column matches
+OK   table after column matches
+OK   no score above its points
+OK   totals before 50, after 85
+OK   profile.md contains '**50 (floor)** | **85**'
+OK   with the two habits: 88
+OK   largest losses [10, 8, 8, 8, 5]
+OK   37 Stories published
+OK   Stories on each of the last 7 days ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']
+OK   profile.md contains '37 published, last 7 days all present'
+OK   reel_cover sizes 132/116 px, x0.82 over art
+OK   tile 129.3 pt, type 13.0 / 11.4 pt
+OK   cover title on record: 'Lost $100M, made $100M. Tax: $0 or $21M?' (40 chars)
+OK   cover title on record: 'Paid $10M in stock. Cost: $0 or $10M?' (37 chars)
+OK   cover title on record: 'Your startup: $80M. Your stake: $80M or $70M?' (45 chars)
+OK   cover title on record: 'Unpaid 5 years: $150M or $161M?' (31 chars)
+OK   one of four over 40 chars (45)
+OK   quality log open item on cover title length
+OK   last 12 logged Reel lengths 38.4 to 46.2 s
+OK   profile.md contains '38.4 to 46.2 s'
+OK   profile.md contains '`https://ib-interviews.pages.dev/go/dcf/?utm_source=instagram&utm_medi'
+OK   site: /dcf is a 301 to /go/dcf/
+OK   Kit form 10238361 for the DCF guide
+OK   site.js line 440 posts only the form data
+OK   no referrer policy or referrer field in the site
+OK   site calendar checked 5 Dec
+OK   site says GS 2028 not announced; G3 has opens 1 Jan 2027
+OK   docs/email/email-calendar.md exists
+OK   Deadlines row Wells Fargo closes_iso=2027-01-24: dated, verify=false, open
+OK   Deadlines row Citi closes_iso=2027-02-01: dated, verify=false, open
+OK   Deadlines row Deutsche Bank closes_iso=2027-01-16: dated, verify=false, upcoming
+OK   Deadlines row Goldman Sachs opens_iso=2027-01-01: dated, verify=false, upcoming
+OK   Deadlines row Perella Weinberg Partners closes_iso=2027-01-05: dated, verify=false, open
+OK   DB early recruitment opens 15 December 2026
+OK   calendar checked 13 Dec 2026
+OK   profile.md contains 'deadline 5 Jan 2027'
+OK   profile.md contains '15 Dec 2026 to 16 Jan 2027'
+OK   profile.md contains 'opens 1 Jan 2027'
+OK   profile.md contains 'ends\n   24 Jan 2027'
+OK   profile.md contains 'anticipated close 1 Feb 2027'
+OK   followers {'2026-12-11': 491, '2026-12-12': 494, '2026-12-13': 506}
+OK   +3 and +12
+OK   6 highlight covers
+OK   highlight-1-start-here.png is 1080 x 1920
+OK   highlight-2-free-guide.png is 1080 x 1920
+OK   highlight-3-deadlines.png is 1080 x 1920
+OK   highlight-4-accounting.png is 1080 x 1920
+OK   highlight-5-valuation.png is 1080 x 1920
+OK   highlight-6-fit.png is 1080 x 1920
+OK   highlights preview exists
+OK   8 sources
+OK   source S1 cited
+OK   source S1 opened this run
+OK   source S2 cited
+OK   source S2 opened this run
+OK   source S3 cited
+OK   source S3 opened this run
+OK   source S4 cited
+OK   source S4 opened this run
+OK   source S5 cited
+OK   source S5 opened this run
+OK   source S6 cited
+OK   source S6 opened this run
+OK   source S7 cited
+OK   source S7 opened this run
+OK   source S8 cited
+OK   source S8 opened this run
+OK   profile.md: no em or en dashes
+OK   profile-sources.csv: no em or en dashes
+OK   profile_covers.py: no em or en dashes
+OK   profile_check.py: no em or en dashes
+OK   never presents Pietro as a banker
+OK   no 'delve'
+OK   no 'leverage the'
+OK   no 'game-changer'
+OK   no 'unlock'
+OK   no 'seamless'
+OK   no 'elevate'
+
+106 checks, 0 errors

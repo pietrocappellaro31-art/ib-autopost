@@ -1,0 +1,9 @@
+id,url,what it supports,opened
+S1,https://about.instagram.com/blog/announcements/break-down-how-instagram-search-works/,"Search matches text in usernames, bios, captions, hashtags and places; a handle or profile name related to the posts is the 'best bet'; keywords in the bio",2026-12-13
+S2,https://www.sendible.com/insights/instagram-character-limit?hs_amp=true,"Display name 30 characters, username 30, bio 150, captions cut at 125 before 'more'",2026-12-13
+S3,https://bitly.com/blog/instagram-character-limit/,"Bio 150 characters; captions truncate at 125",2026-12-13
+S4,https://creators.instagram.com/blog/instagram-trial-reels,"Trial Reels do not appear on the main grid or the profile's Reels tab unless shared to everyone",2026-12-13
+S5,https://macrumors.com/2026/06/09/instagram-now-lets-users-reorder-posts,"Since 8 Jun 2026 posts can be reordered on the grid (long-press, 'reorder grid'); up to three pinned posts stay at the top",2026-12-13
+S6,https://help.kit.com/en/articles/9904027-subscriber-attribution,"Kit records Referrer, UTM Source, UTM Medium and UTM Campaign for subscribers who sign up through a Kit Form or Landing Page",2026-12-13
+S7,https://developers.cloudflare.com/pages/configuration/redirects/index.md,"Pages _redirects: query strings allowed in the destination; query-parameter matching not supported; nothing said on passing an incoming query string through",2026-12-13
+S8,https://developer.mozilla.org/docs/Web/HTTP/Headers/Referrer-Policy,"Default referrer policy strict-origin-when-cross-origin: a cross-origin HTTPS request sends the origin only",2026-12-13
