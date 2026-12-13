@@ -1,0 +1,57 @@
+{
+  "slug": "walk-me-through-a-paper-lbo",
+  "category": "lbo",
+  "question": "Walk me through a paper LBO.",
+  "short_answer": "A paper LBO is the same deal done with a pen in a few minutes: entry price, debt and equity, a rough yearly cash flow, the debt left at exit, the exit equity and the return. You keep the numbers round and simplify where it won't change the answer much, for example charging interest on the opening debt every year. The interviewer is testing whether you know the mechanics and can do the arithmetic calmly.",
+  "full_answer": [
+    "Write the setup down before you calculate anything: EBITDA, entry multiple, leverage, interest rate, tax rate, growth, holding period and exit multiple. Most of the mistakes in a paper LBO come from mishearing one of these.",
+    "Work out the entry: enterprise value, debt, and the equity as the difference. Add fees to the equity if the prompt gives any.",
+    "Then go year by year. EBITDA minus D&A minus interest gives pre-tax income; take tax off to get net income; add back D&A, take off capex and any working capital increase to get free cash flow. If D&A equals capex, free cash flow is just net income, which saves time.",
+    "Add up the free cash flow, take it off the opening debt, value the company at exit and subtract the remaining debt. Divide by the equity invested for the multiple, then estimate the IRR from the multiple and the years.",
+    "Say your simplifications out loud. Charging interest on the opening balance slightly overstates interest, so the real return would be a little higher."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBITDA $50, entry at 10.0x, debt 5.0x at 8%, tax 25%, 5-year hold, exit at 10.0x",
+      "EBITDA $54, $58, $62, $66, $70; D&A and capex both $10 a year; no working capital change"
+    ],
+    "steps": [
+      "Entry: enterprise value $500, debt $250, equity $250",
+      "Interest: $250 x 8% = $20 a year",
+      "Year 1 net income: ($54 - $10 - $20) x 75% = $18; then $21, $24, $27, $30, rising $3 a year because EBITDA rises $4",
+      "Cumulative free cash flow $120, so debt at exit is $130",
+      "Exit equity: $700 - $130 = $570; 2.28x on $250",
+      "2x in 5 years is about 14.9% and 2.5x is about 20.1%; 2.28x lands near 18%"
+    ],
+    "result": "About 2.3x and 18%. The exact IRR is 17.9%."
+  },
+  "follow_ups": [
+    {
+      "question": "What would you do if D&A and capex were different?",
+      "answer": "Add D&A back to net income and take capex off; the gap changes free cash flow every year."
+    },
+    {
+      "question": "What if the prompt asks what you can pay for a 20% IRR?",
+      "answer": "Work back from the exit equity: divide it by 1.2 to the power of the years held, then add the debt."
+    },
+    {
+      "question": "Do you need a calculator?",
+      "answer": "No; round the numbers and use a short table of multiples and IRRs you've memorized."
+    }
+  ],
+  "mistakes": [
+    "Taking tax off EBITDA instead of off income after D&A and interest.",
+    "Forgetting to subtract the remaining debt at exit.",
+    "Quoting the multiple of money when asked for the IRR."
+  ],
+  "related": [
+    "walk-me-through-an-lbo-model",
+    "how-do-you-estimate-irr-in-your-head",
+    "irr-vs-moic",
+    "how-do-you-use-an-lbo-to-value-a-company"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/walk-me-through-a-paper-lbo.py",
+  "seo_title": "Walk Me Through a Paper LBO: Step-by-Step Answer",
+  "meta_description": "How to do a paper LBO in an interview without a calculator: setup, yearly cash flow, debt paydown, exit equity and a quick IRR estimate."
+}

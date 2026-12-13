@@ -1,0 +1,55 @@
+{
+  "slug": "strategic-buyer-vs-financial-sponsor",
+  "category": "lbo",
+  "question": "Why can a strategic buyer usually pay more than a private equity firm?",
+  "short_answer": "A strategic buyer can count on synergies, cost savings or extra revenue from combining the target with its own business, and those are worth paying for. It also tends to have a lower cost of capital than the high return a private equity fund needs on its equity. So the strategic's ceiling is usually higher, unless the sponsor can borrow a lot or owns a business to merge it with.",
+  "full_answer": [
+    "A strategic buyer is a company in the same or a related industry. It values the target as part of its own business, so the price can include part of the synergies it expects.",
+    "A financial sponsor has no existing business to combine with, in most cases. Its ceiling is the price that still lets it hit its target return, often well above a strategic buyer's cost of capital.",
+    "Sponsors win auctions in other ways. They can move fast, offer management a meaningful equity stake, use high leverage when credit is cheap, or buy the company as an add-on to a portfolio company, which gives them synergies too.",
+    "If you're advising the seller, remember they weigh more than price: certainty of closing, antitrust risk, which is a bigger issue for strategic buyers in the same industry, and what happens to management and staff."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Target EBITDA $50",
+      "Strategic buyer values the business at 10.0x and expects $8 of yearly cost savings, also valued at 10.0x",
+      "Sponsor needs a 20% IRR over 5 years with $250 of debt and $570 of exit equity"
+    ],
+    "steps": [
+      "Strategic standalone value: $50 x 10.0 = $500",
+      "Value of savings: $8 x 10.0 = $80, so up to $580 if it gives all of them away",
+      "Sponsor ceiling: $570 / 1.2 to the power 5 = $229 of equity, plus $250 of debt = $479",
+      "Gap: $580 - $479 = $101"
+    ],
+    "result": "The strategic buyer could outbid the sponsor by about $100 and still not overpay, though it would rarely hand all the savings to the seller."
+  },
+  "follow_ups": [
+    {
+      "question": "When does a sponsor beat a strategic buyer?",
+      "answer": "When credit is cheap, when it has a portfolio company to merge with, or when strategic buyers face antitrust problems."
+    },
+    {
+      "question": "Should a strategic buyer pay for all the synergies?",
+      "answer": "No; paying it all away leaves the buyer's shareholders with no gain for the risk of delivering them."
+    },
+    {
+      "question": "What's a sponsor-to-sponsor deal?",
+      "answer": "A secondary buyout, where one private equity firm sells a company to another."
+    }
+  ],
+  "mistakes": [
+    "Saying sponsors always pay less; add-on deals and cheap debt can close the gap.",
+    "Ignoring certainty of closing and antitrust risk when comparing bids.",
+    "Assuming the strategic will pay away all of its synergies."
+  ],
+  "related": [
+    "how-do-you-use-an-lbo-to-value-a-company",
+    "what-are-synergies-in-m-and-a",
+    "what-is-a-control-premium",
+    "what-makes-a-good-lbo-candidate"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/strategic-buyer-vs-financial-sponsor.py",
+  "seo_title": "Strategic Buyer vs Financial Sponsor: Interview Answer",
+  "meta_description": "Why strategic buyers can usually outbid private equity, when sponsors win anyway, and a worked comparison of each buyer's maximum price."
+}

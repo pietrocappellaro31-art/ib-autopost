@@ -1,0 +1,55 @@
+{
+  "slug": "irr-vs-moic",
+  "category": "lbo",
+  "question": "What's the difference between IRR and MOIC?",
+  "short_answer": "MOIC, the multiple on invested capital, is what you get back divided by what you put in, and it ignores time. IRR is the annual rate of return that sets the present value of all the cash flows to zero, so it rewards getting money back sooner. Sponsors look at both, because a high IRR on a quick deal can still be a small gain in dollars.",
+  "full_answer": [
+    "MOIC is simple: total cash returned to the equity over total equity invested. 2.0x means you doubled the money, whether that took two years or ten.",
+    "IRR folds in timing. It's the discount rate at which the money in and the money out have the same present value. If all the money comes back at one exit, IRR is the multiple raised to the power of one over the years, minus one.",
+    "The two can point different ways. A quick sale at a modest multiple can show a very high IRR, while a long hold at a high multiple shows a lower IRR but makes more money. Getting cash out early, through a dividend recap for example, lifts the IRR even if the multiple barely moves.",
+    "Funds care about both. IRR drives the headline performance and the carried interest hurdle, but limited partners need multiples too, because a high IRR on a small, short deal doesn't put much money to work."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Equity in: $250; equity out: $570, so 2.28x",
+      "Deal A: 2.0x in 2 years; Deal B: 3.0x in 6 years"
+    ],
+    "steps": [
+      "2.28x over 5 years: IRR 17.9%",
+      "Same 2.28x over 3 years: IRR 31.6%",
+      "Deal A: 2.0 to the power 1/2, minus 1 = 41.4%",
+      "Deal B: 3.0 to the power 1/6, minus 1 = 20.1%",
+      "A quick flip at 1.2x in six months: 1.2 squared, minus 1 = 44% a year"
+    ],
+    "result": "Deal A has the higher IRR, Deal B makes more money. Which is better depends on what the fund could earn on the cash returned early."
+  },
+  "follow_ups": [
+    {
+      "question": "What's another name for MOIC?",
+      "answer": "Cash-on-cash return or multiple of money; some funds say MOM."
+    },
+    {
+      "question": "Why can IRR be misleading on its own?",
+      "answer": "It assumes the money returned early can be reinvested at a similar rate, which often isn't true."
+    },
+    {
+      "question": "How does a dividend recap affect each?",
+      "answer": "It usually lifts the IRR because cash comes back sooner, while the multiple stays about the same or dips."
+    }
+  ],
+  "mistakes": [
+    "Treating a high IRR as proof the deal made a lot of money.",
+    "Using the multiple formula for IRR when there are interim cash flows; then you need a proper IRR calculation.",
+    "Forgetting fees and later equity injections in the money put in."
+  ],
+  "related": [
+    "how-do-you-estimate-irr-in-your-head",
+    "what-is-a-dividend-recap",
+    "walk-me-through-a-paper-lbo",
+    "what-drives-returns-in-an-lbo"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/irr-vs-moic.py",
+  "seo_title": "IRR vs MOIC: Private Equity Interview Answer",
+  "meta_description": "IRR vs MOIC explained for PE and IB interviews: what each measures, why they disagree, and worked examples comparing quick and long holds."
+}

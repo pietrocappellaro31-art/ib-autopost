@@ -1,0 +1,41 @@
+{
+  "slug": "what-makes-a-good-lbo-candidate",
+  "category": "lbo",
+  "question": "What makes a company a good LBO candidate?",
+  "short_answer": "Steady, predictable cash flow that can carry debt is the main thing, along with low capital spending needs and a strong position in its market. Sponsors also want a sensible entry price, room to improve the business, a capable management team and a clear way to sell at the end.",
+  "full_answer": [
+    "Cash flow comes first because it services the debt. Recurring revenue, long customer contracts and products people keep buying all help. A business whose profits swing with the economy can still be bought, but with less debt.",
+    "Low capex and modest working capital needs leave more of EBITDA free for paying down debt. A company that has to keep reinvesting heavily to stand still is a poor fit.",
+    "A defensible market position protects margins over the holding period. Sponsors look for brands, switching costs, scale or a niche that larger rivals ignore.",
+    "There should be a plan for creating value: cost savings, pricing, better working capital management, add-on acquisitions or selling non-core divisions. Hard assets or receivables that lenders can lend against make the financing easier.",
+    "Finally, the exit. The sponsor needs to picture who buys the company in a few years: a strategic buyer, another sponsor or the public markets. A great business bought at too high a price still fails the test."
+  ],
+  "follow_ups": [
+    {
+      "question": "Would a fast-growing tech start-up be a good LBO candidate?",
+      "answer": "Usually not: cash flow is negative or unpredictable, so it can't support much debt, though mature software businesses with recurring revenue often are."
+    },
+    {
+      "question": "Is a cyclical company ever a good candidate?",
+      "answer": "Yes, if bought near the bottom of the cycle with less debt than usual."
+    },
+    {
+      "question": "Why do sponsors like a strong management team?",
+      "answer": "Management runs the plan, and sponsors usually give them equity so their interests match."
+    }
+  ],
+  "mistakes": [
+    "Listing high growth as the first trait; cash flow stability matters more.",
+    "Ignoring the purchase price.",
+    "Forgetting the exit."
+  ],
+  "related": [
+    "why-do-private-equity-firms-use-debt-in-an-lbo",
+    "what-drives-returns-in-an-lbo",
+    "strategic-buyer-vs-financial-sponsor"
+  ],
+  "guide": "dcf",
+  "checked_by": null,
+  "seo_title": "What Makes a Good LBO Candidate? Interview Answer",
+  "meta_description": "The traits private equity looks for in an LBO target: stable cash flow, low capex, a strong market position, room to improve and a clear exit."
+}
