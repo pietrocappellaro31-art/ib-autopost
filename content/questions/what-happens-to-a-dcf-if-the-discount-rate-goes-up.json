@@ -1,0 +1,51 @@
+{
+  "slug": "what-happens-to-a-dcf-if-the-discount-rate-goes-up",
+  "category": "dcf",
+  "question": "What happens to a DCF if the discount rate goes up?",
+  "short_answer": "Value goes down, because every future cash flow, and the terminal value, is worth less today. The terminal value falls most, since a higher WACC both discounts it more heavily and, under the perpetuity method, shrinks it through the WACC minus growth denominator, and equity value falls by a bigger percentage than enterprise value when the company has net debt.",
+  "full_answer": [
+    "Each cash flow is divided by (1 + WACC) raised to the number of years until it arrives, so a higher rate cuts far-off cash flows more than near ones.",
+    "Under the perpetuity growth method a higher WACC also lowers the terminal value itself, because the gap between WACC and growth widens. That double effect is why the terminal value is the most rate-sensitive part of the model.",
+    "Net debt doesn't change with the discount rate, so any fall in enterprise value comes out of equity in full. The more debt the company carries, the bigger the percentage hit to the share price.",
+    "Why the rate might rise: higher government bond yields, a higher beta, more debt pushing up the cost of both debt and equity, or a higher equity risk premium. A good answer names the cause, not just the direction."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBIT for years 1 to 5: $40, $44, $48, $52, $56; tax rate 25%",
+      "Every year: D&A $10, capex $12, increase in net working capital $2",
+      "WACC 10%; terminal growth 3%",
+      "Net debt $100; 20 diluted shares",
+      "The WACC rises from 10% to 11%"
+    ],
+    "steps": [
+      "At 10%: enterprise value $466.3; per share $18.32",
+      "At 11%: enterprise value $406.3; per share ($406.3 - $100) / 20 = $15.32",
+      "Enterprise value: -12.9%; value per share: -16.4%"
+    ],
+    "result": "A one point rise in WACC cuts enterprise value by about 13% and value per share by about 16%."
+  },
+  "follow_ups": [
+    {
+      "question": "What if the growth rate rises instead?",
+      "answer": "Value goes up, mostly through the terminal value."
+    },
+    {
+      "question": "Which companies are hurt most by higher rates?",
+      "answer": "Those whose value sits far in the future, such as fast-growing companies with little cash flow today."
+    }
+  ],
+  "mistakes": [
+    "Saying only that value falls, without explaining the terminal value effect.",
+    "Forgetting that net debt makes equity value move more in percentage terms than enterprise value."
+  ],
+  "related": [
+    "how-do-you-use-sensitivity-tables-in-a-dcf",
+    "how-do-you-calculate-wacc",
+    "how-much-of-a-dcf-comes-from-terminal-value",
+    "does-adding-debt-lower-wacc"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-happens-to-a-dcf-if-the-discount-rate-goes-up.py",
+  "seo_title": "What If the Discount Rate Goes Up in a DCF?",
+  "meta_description": "What happens to a DCF when WACC rises: why the terminal value falls most, why equity falls faster, and a worked 10% to 11% example."
+}

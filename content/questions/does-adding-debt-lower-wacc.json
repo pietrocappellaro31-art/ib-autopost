@@ -1,0 +1,48 @@
+{
+  "slug": "does-adding-debt-lower-wacc",
+  "category": "dcf",
+  "question": "Does adding debt lower a company's WACC?",
+  "short_answer": "Up to a point. Debt is cheaper than equity and its interest is tax-deductible, so replacing some equity with debt usually lowers WACC at first, but each extra dollar of debt makes the equity riskier and eventually raises the cost of debt too. Past a certain level WACC starts to rise again, so the curve is roughly U-shaped.",
+  "full_answer": [
+    "Two forces pull in opposite directions. Debt costs less than equity, and the tax shield makes its after-tax cost lower still. But more debt raises the levered beta, so the cost of equity climbs, and lenders charge more as default risk grows.",
+    "At modest debt levels the cheaper debt wins and WACC falls. At high levels the rising costs of debt and equity win and WACC goes up. Costs of financial distress, like lost customers or forced asset sales, make high debt even less attractive.",
+    "This is why bankers use a target capital structure in the WACC, often in line with peers, rather than assuming more debt always creates value."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Unlevered beta 1.0; risk-free rate 4%; equity risk premium 5%; tax rate 25%",
+      "Debt / equity 0.5: pre-tax cost of debt 6%",
+      "Debt / equity 1.5: pre-tax cost of debt 9%"
+    ],
+    "steps": [
+      "No debt: cost of equity 4% + 1.0 x 5% = 9.0%, so WACC 9.0%",
+      "Debt / equity 0.5: beta 1.0 x (1 + 0.75 x 0.5) = 1.375; cost of equity 10.875%; WACC 2/3 x 10.875% + 1/3 x 4.5% = 8.75%",
+      "Debt / equity 1.5: beta 2.125; cost of equity 14.625%; WACC 40% x 14.625% + 60% x 6.75% = 9.9%"
+    ],
+    "result": "WACC falls from 9.0% to 8.75% with some debt, then rises to 9.9% with a lot."
+  },
+  "follow_ups": [
+    {
+      "question": "Why is debt cheaper than equity?",
+      "answer": "Lenders are paid first and get a fixed return, and interest saves tax."
+    },
+    {
+      "question": "What would happen with no tax?",
+      "answer": "In the simplest theory the cost of equity rises just enough to offset cheaper debt, and WACC stays the same."
+    }
+  ],
+  "mistakes": [
+    "Assuming the cost of equity stays fixed as debt rises.",
+    "Saying more debt always lowers WACC."
+  ],
+  "related": [
+    "how-do-you-calculate-wacc",
+    "how-do-you-unlever-and-relever-beta",
+    "how-do-you-calculate-cost-of-equity",
+    "company-raises-100-of-debt-effect-on-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/does-adding-debt-lower-wacc.py",
+  "seo_title": "Does Adding Debt Lower WACC? Interview Answer",
+  "meta_description": "Why adding debt lowers WACC at first and raises it later, with a worked example at three debt levels using relevered beta."
+}

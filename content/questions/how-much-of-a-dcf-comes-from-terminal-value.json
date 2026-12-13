@@ -1,0 +1,50 @@
+{
+  "slug": "how-much-of-a-dcf-comes-from-terminal-value",
+  "category": "dcf",
+  "question": "Why does terminal value make up so much of a DCF?",
+  "short_answer": "Because the forecast covers only a handful of years, while the terminal value captures every year after that, forever. For a typical company that's often well over half of enterprise value, and more for a fast-growing one whose cash flows are small today, which is why the terminal assumptions deserve the most scrutiny.",
+  "full_answer": [
+    "A five-year forecast values five years of cash. The terminal value covers year six onwards, and for a healthy business that's most of its life.",
+    "The share rises when near-term cash flow is low, such as a company investing heavily now, and when the terminal growth rate is close to the WACC.",
+    "That doesn't make the DCF useless, but it means you should test the terminal value hard: cross-check the implied multiple and growth rate, and show a sensitivity table on the terminal assumptions.",
+    "If the terminal value is close to all of the value, consider lengthening the forecast so more of the value comes from cash flows you've actually modelled."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBIT for years 1 to 5: $40, $44, $48, $52, $56; tax rate 25%",
+      "Every year: D&A $10, capex $12, increase in net working capital $2",
+      "WACC 10%; terminal growth 3%",
+      "Net debt $100; 20 diluted shares"
+    ],
+    "steps": [
+      "Present value of years 1 to 5: $119.1",
+      "Present value of the terminal value: $347.2",
+      "Enterprise value: $466.3; terminal share: $347.2 / $466.3 = 74.5%"
+    ],
+    "result": "About three quarters of enterprise value comes from the terminal value."
+  },
+  "follow_ups": [
+    {
+      "question": "How could you reduce reliance on the terminal value?",
+      "answer": "Extend the forecast until growth settles, so more value sits in explicit years."
+    },
+    {
+      "question": "Is a high terminal value share a red flag?",
+      "answer": "Not by itself; it's normal for growth companies, but it means the terminal inputs need extra checking."
+    }
+  ],
+  "mistakes": [
+    "Treating a high terminal value share as an error in itself.",
+    "Spending the interview on forecast details while ignoring the terminal assumptions."
+  ],
+  "related": [
+    "how-do-you-calculate-terminal-value",
+    "perpetuity-growth-vs-exit-multiple-method",
+    "walk-me-through-a-dcf",
+    "what-happens-to-a-dcf-if-the-discount-rate-goes-up"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-much-of-a-dcf-comes-from-terminal-value.py",
+  "seo_title": "Why Terminal Value Dominates a DCF: Interview Answer",
+  "meta_description": "Why terminal value is often most of a DCF, what pushes the share higher, and a worked example where it is about 74% of the value."
+}

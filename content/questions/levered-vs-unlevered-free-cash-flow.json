@@ -1,0 +1,53 @@
+{
+  "slug": "levered-vs-unlevered-free-cash-flow",
+  "category": "dcf",
+  "question": "What's the difference between levered and unlevered free cash flow?",
+  "short_answer": "Unlevered free cash flow is the cash available to all capital providers, before interest and debt repayments, and you discount it at the WACC to get enterprise value. Levered free cash flow is what's left for shareholders after interest and required debt repayments, and you discount it at the cost of equity to get equity value.",
+  "full_answer": [
+    "The difference is financing. Unlevered free cash flow starts from EBIT and ignores how the company is funded. Levered free cash flow starts from net income, which is already after interest, then adds back non-cash charges and subtracts capex, the increase in working capital and mandatory debt repayments, and adds any new borrowing.",
+    "Each cash flow has its matching discount rate. Unlevered cash flow belongs to lenders and shareholders, so it goes with the WACC and gives enterprise value. Levered cash flow belongs to shareholders, so it goes with the cost of equity and gives equity value.",
+    "Bankers mostly use unlevered free cash flow. It doesn't need a forecast of every future borrowing and repayment, and the capital structure can change without rebuilding the cash flows. Levered DCFs, or dividend models, are the norm for banks and insurers, where debt is part of the operations rather than funding."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBIT $40; interest expense $8; tax rate 25%",
+      "D&A $10; capex $12; increase in net working capital $2",
+      "Mandatory debt repayment $5"
+    ],
+    "steps": [
+      "Unlevered: $40 x 0.75 + $10 - $12 - $2 = $26",
+      "Net income: ($40 - $8) x 0.75 = $24",
+      "Levered: $24 + $10 - $12 - $2 - $5 = $15",
+      "Gap: after-tax interest $8 x 0.75 = $6, plus the $5 repayment = $11"
+    ],
+    "result": "Unlevered free cash flow is $26 and levered is $15; the $11 gap is after-tax interest plus the debt repayment."
+  },
+  "follow_ups": [
+    {
+      "question": "Which one is usually higher?",
+      "answer": "Unlevered, for a company with debt, since it's before interest and repayments."
+    },
+    {
+      "question": "Would both methods give the same equity value?",
+      "answer": "In theory yes with consistent assumptions, but in practice they rarely match exactly because the capital structure changes over time."
+    },
+    {
+      "question": "Why use levered cash flow for a bank?",
+      "answer": "Interest is a bank's main cost of doing business, so separating operations from financing makes little sense."
+    }
+  ],
+  "mistakes": [
+    "Discounting levered free cash flow at the WACC.",
+    "Subtracting net debt from a levered DCF result, which counts the debt twice."
+  ],
+  "related": [
+    "how-do-you-calculate-unlevered-free-cash-flow",
+    "how-do-you-calculate-cost-of-equity",
+    "how-do-you-calculate-wacc",
+    "walk-me-through-a-dcf"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/levered-vs-unlevered-free-cash-flow.py",
+  "seo_title": "Levered vs Unlevered Free Cash Flow: Interview Answer",
+  "meta_description": "Levered vs unlevered free cash flow: how each is built, which discount rate goes with which, and a worked example that bridges the two."
+}

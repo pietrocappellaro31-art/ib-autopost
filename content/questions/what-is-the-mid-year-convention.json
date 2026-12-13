@@ -1,0 +1,47 @@
+{
+  "slug": "what-is-the-mid-year-convention",
+  "category": "dcf",
+  "question": "What is the mid-year convention in a DCF?",
+  "short_answer": "It assumes each year's cash flow arrives in the middle of the year rather than on the last day, so you discount year 1 by half a year, year 2 by one and a half years, and so on. Since companies earn cash throughout the year, this is usually more realistic, and it raises the value slightly.",
+  "full_answer": [
+    "A standard DCF discounts year 1's cash flow by a full year, as if it all arrived on 31 December. Real businesses collect cash all year, so on average it arrives around the middle. The mid-year convention uses discount periods of 0.5, 1.5, 2.5 and so on.",
+    "Each cash flow is discounted for half a year less, so its present value rises by a factor of (1 + WACC) raised to the power 0.5. At a 10% WACC that's just under 5%.",
+    "The terminal value needs care. With the exit multiple method, keep discounting from the end of the final year, because a multiple prices the business at a point in time. With the perpetuity growth method, many models discount from half a year earlier to stay consistent with mid-year cash flows. Know which your model does and say so.",
+    "It matters less for very seasonal businesses, where cash may arrive mostly at one time of year. Then you'd adjust the timing to match."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Unlevered free cash flow years 1 to 5: $26, $29, $32, $35, $38",
+      "WACC 10%"
+    ],
+    "steps": [
+      "End of year: discount periods 1 to 5; present value $119.1",
+      "Mid-year: discount periods 0.5 to 4.5; present value $125.0",
+      "Each present value rises by a factor of 1.1^0.5 = 1.049"
+    ],
+    "result": "The mid-year convention adds $5.8, about 4.9%, to the value of the forecast cash flows."
+  },
+  "follow_ups": [
+    {
+      "question": "Does the mid-year convention raise or lower value?",
+      "answer": "It raises it, because cash is received sooner."
+    },
+    {
+      "question": "Why not always use it?",
+      "answer": "Some banks skip it for simplicity, or when cash arrives unevenly through the year."
+    }
+  ],
+  "mistakes": [
+    "Applying the half-year shift to an exit multiple terminal value.",
+    "Forgetting to adjust the first period when the valuation date falls partway through the year."
+  ],
+  "related": [
+    "walk-me-through-a-dcf",
+    "how-do-you-calculate-terminal-value",
+    "what-happens-to-a-dcf-if-the-discount-rate-goes-up"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-is-the-mid-year-convention.py",
+  "seo_title": "Mid-Year Convention in a DCF: Interview Answer",
+  "meta_description": "What the mid-year convention is, why it raises a DCF value, how to treat terminal value with it, and a worked example at a 10% WACC."
+}

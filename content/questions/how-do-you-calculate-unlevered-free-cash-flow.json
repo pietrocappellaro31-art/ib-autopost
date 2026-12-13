@@ -1,0 +1,54 @@
+{
+  "slug": "how-do-you-calculate-unlevered-free-cash-flow",
+  "category": "dcf",
+  "question": "How do you calculate unlevered free cash flow?",
+  "short_answer": "Take EBIT, subtract tax on it at the company's rate, add back non-cash charges like depreciation and amortisation, then subtract capital expenditure and the increase in net working capital. It's the cash the business produces before any payment to lenders or shareholders, which is why interest is left out.",
+  "full_answer": [
+    "Unlevered means before financing. The cash flow should be the same whether the company has no debt or a lot of it, so you start from EBIT, which sits above interest, and tax it as if there were no interest deduction. The tax saving from debt isn't lost: it shows up in the WACC through the after-tax cost of debt.",
+    "Add back depreciation, amortisation and other non-cash charges, because they lowered EBIT without using cash. Then subtract capex, the cash actually spent on long-term assets.",
+    "Subtract the increase in net working capital. If receivables or inventory grow faster than payables, the business has tied up cash; if net working capital falls, it releases cash and you add the decrease.",
+    "You can also start from EBITDA: subtract cash taxes on EBIT, capex and the change in working capital. You get the same answer.",
+    "Two treatments to settle up front. Stock-based compensation is a real cost paid in shares, so many bankers leave it in as an expense rather than adding it back. Under IFRS 16, and so for many UK and European companies, lease payments sit below EBITDA, so either treat them as an operating cost in the cash flow or include lease liabilities in the bridge, and be consistent."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBIT $40; D&A $10; EBITDA $50; tax rate 25%",
+      "Capex $12; increase in net working capital $2"
+    ],
+    "steps": [
+      "From EBIT: $40 x (1 - 25%) = $30; $30 + $10 - $12 - $2 = $26",
+      "From EBITDA: tax on EBIT $10; $50 - $10 - $12 - $2 = $26"
+    ],
+    "result": "Both routes give unlevered free cash flow of $26."
+  },
+  "follow_ups": [
+    {
+      "question": "Why not subtract interest?",
+      "answer": "Interest goes to lenders, and the WACC already accounts for what they're owed."
+    },
+    {
+      "question": "Is unlevered free cash flow the same as cash flow from operations minus capex?",
+      "answer": "No, cash flow from operations is after interest, so that gives something closer to levered free cash flow."
+    },
+    {
+      "question": "Do you add back amortisation of acquired intangibles?",
+      "answer": "Yes, it's non-cash; whether it saves tax depends on how the deal was structured, so check what the tax line assumes."
+    }
+  ],
+  "mistakes": [
+    "Starting from net income and forgetting to add back after-tax interest.",
+    "Getting the sign of the working capital change wrong.",
+    "Adding back stock-based compensation without counting the dilution anywhere else."
+  ],
+  "related": [
+    "levered-vs-unlevered-free-cash-flow",
+    "walk-me-through-a-dcf",
+    "how-do-changes-in-working-capital-affect-free-cash-flow",
+    "stock-based-compensation-walk-through",
+    "what-is-working-capital"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-calculate-unlevered-free-cash-flow.py",
+  "seo_title": "How to Calculate Unlevered Free Cash Flow",
+  "meta_description": "The formula for unlevered free cash flow, why interest is left out, and a worked example from EBIT and from EBITDA that gives the same answer."
+}
