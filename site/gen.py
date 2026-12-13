@@ -43,7 +43,7 @@ def asset_version():
 
 def kit_form(form, label=CTA_LABEL, note="You'll get the guide and our weekly interview-prep email. Unsubscribe any time."):
     fid = f"e-{form}-{next(_FORM_SEQ)}"
-    return (f'<form class="sub" action="{KIT.format(FORMS[form])}" method="post" data-kit="{FORMS[form]}">'
+    return (f'<form class="sub" action="{KIT.format(FORMS[form])}" method="post" data-kit="{FORMS[form]}" data-f="{form}">'
             f'<label class="vh" for="{fid}">Your email</label>'
             f'<input id="{fid}" type="email" name="email_address" required placeholder="Your email address" autocomplete="email" inputmode="email">'
             f'<button class="btn" type="submit" data-label="{E(label)}">{E(label)}</button></form>'
@@ -102,7 +102,19 @@ def footer():
             f'sponsored by or endorsed by any bank or firm. Educational material, not financial advice.</p><p>&copy; {date.today().year} Investment Banking Interviews</p></div></div></footer>')
 
 
-def page(path, title, body, desc, sticky=True, noindex=False, progress=False):
+def header_min(label):
+    """Funnel header: the brand and one quiet label, no navigation to leak the visit."""
+    return ('<header class="hdr hdr--min"><div class="wrap"><a class="brand" href="/" aria-label="Investment Banking Interviews, home"><span class="full">Investment Banking <em>Interviews</em></span>'
+            f'<span class="short">IB <em>Interviews</em></span><b>.</b></a><span class="idx hdr__note">{label}</span></div></header>')
+
+
+def footer_min():
+    return ('<footer class="ftr ftr--min"><div class="wrap"><div class="ftr__legal"><p>Investment Banking Interviews is independent and is not affiliated with, '
+            'sponsored by or endorsed by any bank or firm. Educational material, not financial advice.</p>'
+            f'<p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">The whole site</a> · &copy; {date.today().year}</p></div></div></footer>')
+
+
+def page(path, title, body, desc, sticky=True, noindex=False, progress=False, minimal=None):
     full = "Investment Banking Interviews" if title is None else f"{title} | Investment Banking Interviews"
     url = SITE + path
     v = ASSET_V
@@ -126,9 +138,9 @@ def page(path, title, body, desc, sticky=True, noindex=False, progress=False):
 <script>document.documentElement.className+=" js";setTimeout(function(){{if(!window.__ib)document.documentElement.classList.remove("js")}},3000)</script>
 {REDIRECT_JS}<script src="/site.js?v={v}" defer></script></head><body>
 <a class="skip" href="#main">Skip to content</a>{prog}
-{header(path)}
+{header(path) if minimal is None else header_min(minimal)}
 <main id="main">{body}</main>
-{footer()}
+{footer() if minimal is None else footer_min()}
 {stick}</body></html>"""
     out = DIST / path.strip("/") / "index.html" if path != "/404.html" else DIST / "404.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -206,11 +218,18 @@ def build():
 <div><dl class="specs">{specs}</dl></div></div></section>
 <section><div class="wrap"><div class="kicker">Next step</div><div class="grid">{card(nxt, f"/products/{nxt['slug']}/", False)}</div></div></section>"""
         page(f"/guides/{g['slug']}/", g["title"].rstrip("."), body, g["blurb"])
-        go = f"""<section><div class="wrap" style="max-width:640px"><div class="kicker">Free guide from @investmentbankinginterviews</div>
-<h1 data-split>{E(g['title'])}</h1><p class="lead">{E(g['blurb'])}</p>{kit_form(g['form'])}
-<div class="sample" style="margin-top:26px"><p><b>Preview: {E(g['sample_q'])}</b></p>{sample}</div>
-<p style="margin-top:26px"><a href="/">See everything on the site</a></p></div></section>"""
-        page(f"/go/{g['go'][3:]}/", g["title"].rstrip("."), go, g["blurb"], sticky=False)
+
+    # W4 funnel pages: one screen decides (site/funnel.py checks every outcome against the guide's contents)
+    import funnel
+    funnel.check()
+    for n, g in enumerate(GUIDES, 1):
+        page(f"/go/{g['go'][3:]}/", g["title"].rstrip("."), funnel.go_body(sys.modules[__name__], g, n), g["blurb"],
+             sticky=False, minimal=f"Free guide {n:02d} / {len(GUIDES):02d}")
+    # thank-you pages: forms land here after Kit accepts the address (site.js), or Kit can redirect here itself
+    page("/thanks/", "Check your inbox", funnel.thanks_body(sys.modules[__name__], ""), "Your free guide is on its way.", sticky=False, noindex=True, minimal="Thank you")
+    for key in FORMS:
+        page(f"/thanks/{key}/", "Check your inbox" if key in SHORT else "You're on the list", funnel.thanks_body(sys.modules[__name__], key),
+             "Thanks for signing up.", sticky=False, noindex=True, minimal="Thank you")
 
     # product pages
     for p in PRODUCTS:

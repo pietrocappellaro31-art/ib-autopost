@@ -597,6 +597,85 @@ html.has-cursor .cursor{display:block;position:fixed;top:0;left:0;width:10px;hei
 html.has-cursor .cursor.is-on{opacity:1}
 html.has-cursor .cursor.is-link{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(217,58,18,.16)}
 
+/* ================= funnel pages (W4): /go/* and /thanks/ ================= */
+.hdr--min .hdr__note{margin-left:auto;white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+footer.ftr.ftr--min{padding:36px 0 40px}
+.ftr--min .ftr__legal{margin:0;padding:0;border:0}
+.ftr--min a{color:#E4E0D9}
+section.go{padding:clamp(20px,3.2vw,48px) 0 clamp(56px,6vw,96px);min-height:calc(100svh - var(--hdr));display:flex;align-items:center}
+.go__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px clamp(40px,6vw,112px);align-items:center;width:100%}
+.go__copy{display:flex;flex-direction:column}
+.go__top{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:14px;margin-bottom:clamp(20px,2.4vw,36px)}
+.go h1{font-size:clamp(42px,1.2rem + 4.2vw,86px);line-height:.99;margin:0;max-width:10.5em}
+.go__form{margin-top:clamp(18px,2vw,30px)}
+.go__form form.sub{margin-top:0}
+.go__form .assure{margin-top:14px}
+.go__form .fine{margin:12px 0 0}
+.go__out{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;border-bottom:1px solid var(--line)}
+.go__out li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.go__out .idx{padding-top:.3em}
+.go__out p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.go__out b{font-weight:500;color:var(--ink)}
+@media(min-width:961px){.go__out{order:2;margin:clamp(26px,2.6vw,40px) 0 0}.go__form{order:3;margin-top:clamp(26px,2.6vw,38px)}}
+.go__obj{display:flex;flex-direction:column;align-items:center}
+.book{position:relative;width:min(100%,420px);aspect-ratio:3/4;perspective:1800px;cursor:pointer}
+.book::before{content:"";position:absolute;inset:0;background:var(--paper-2);border:1px solid var(--line-2);transform:rotate(3deg) translate3d(12px,6px,0);box-shadow:0 30px 50px -40px rgba(10,10,10,.5)}
+.book{display:grid}
+.book__inside{position:relative;min-height:100%;background:var(--white);border:1px solid var(--line-2);padding:9% 9% 8%;display:flex;flex-direction:column;
+  box-shadow:0 40px 80px -50px rgba(10,10,10,.55)}
+.book__pg{display:flex;justify-content:space-between;margin:0 0 1.4em;font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line-2);padding-bottom:10px}
+.book__q{font:400 clamp(21px,1rem + .7vw,27px)/1.15 var(--serif);letter-spacing:-.015em;margin:0 0 .8em}
+.book__txt p{margin:0 0 .6em;font-size:clamp(13px,.74rem + .22vw,14.5px);line-height:1.5;color:var(--ink-2)}
+.book__more{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line-2);font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.book .cover{position:absolute;inset:0;width:auto;margin:0;aspect-ratio:auto;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.5s var(--ease)}
+.book .cover__page{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.book.is-peek .cover{transform:rotateY(-24deg)}
+.book.is-open .cover{transform:rotateY(-106deg)}
+.book.is-open .cover__page{transform:none}
+.cover--ink .cover__page{background:var(--ink)}
+.cover--ink .cover__title b,.cover--ink .cover__foot b{color:var(--red)}
+.cover--paper .cover__page{background:#E6E1D9;color:var(--ink)}
+.cover--paper .cover__top{color:var(--mute)}
+.cover--paper .cover__foot span:first-child{color:var(--ink)}
+.cover--paper .cover__title b,.cover--paper .cover__foot b{color:var(--red)}
+.cover--paper .cover__foot{color:var(--mute)}
+.book .cover__title{font-size:clamp(36px,1.1rem + 2.5vw,62px)}
+.go__look{margin-top:26px;background:none;border:0;padding:6px 2px;cursor:pointer;font:500 11.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  border-bottom:1px solid var(--ink)}
+.go__look:hover{color:var(--red-ink);border-color:var(--red-ink)}
+.go__look [data-close],.go__obj.is-open .go__look [data-open]{display:none}
+.go__obj.is-open .go__look [data-close]{display:inline}
+html:not(.js) .book{aspect-ratio:auto;display:grid;gap:24px;cursor:auto}
+html:not(.js) .book::before{content:none}
+html:not(.js) .book>*{position:relative;inset:auto}
+html:not(.js) .book .cover{aspect-ratio:3/4;order:-1}
+.go__rest .toc{margin-top:-8px}
+.go__again h2{margin:.2em 0 .4em}
+.go__again>p{color:var(--ink-2)}
+.go__others{margin-top:clamp(40px,4vw,64px)}
+@media(max-width:960px){
+  section.go{min-height:0;display:block}
+  .go__grid{grid-template-columns:1fr}
+  .go__obj{padding:8px 18px 0}
+  .book{width:min(100%,340px)}
+}
+@media(max-width:400px){.book__inside{padding:8% 7% 7%}.book__q{font-size:19px}.book__txt p{font-size:12.5px}}
+@media(max-width:520px){.go h1{font-size:clamp(38px,10.4vw,46px)}.go__top{margin-bottom:16px}.go__form .assure{gap:4px 14px;font-size:10px}}
+/* thank-you pages */
+section.ty{padding:clamp(40px,6vw,96px) 0 clamp(64px,7vw,112px)}
+.ty h1{max-width:10em}
+.ty .lead{margin-top:clamp(12px,1.4vw,22px)}
+.ty__steps{list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,3vw,48px)}
+.ty__steps li{border-top:1px solid var(--ink);padding-top:20px}
+.ty__steps .num{display:block;font-size:clamp(48px,1.6rem + 3vw,96px);color:var(--red);margin-bottom:18px}
+.ty__steps h3{margin:0 0 .35em}
+.ty__steps p{margin:0;color:var(--ink-2);max-width:22em}
+.ty__help{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px 40px;margin-top:clamp(36px,4vw,56px);padding-top:18px;border-top:1px solid var(--line)}
+.ty__help .fine{margin:0;max-width:44em}
+.ty__next .panel h3{margin:.2em 0 .5em}
+.ty__next .panel p{color:var(--ink-2)}
+@media(max-width:760px){.ty__steps{grid-template-columns:1fr;gap:0}.ty__steps li{display:grid;grid-template-columns:72px 1fr;padding:18px 0}.ty__steps .num{font-size:44px;margin:0}}
+
 /* ---------- motion engine states ---------- */
 html.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity var(--dur) var(--ease) var(--d,0ms),transform var(--dur) var(--ease) var(--d,0ms)}
 html.js [data-reveal].is-in{opacity:1;transform:none}

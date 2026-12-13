@@ -144,10 +144,55 @@ def main():
                 if st[:2] != ["9", "3"]:
                     fails.append(f"/build-a-dcf/ @{vw}: table click did not set the levers {st}")
                 ctx.close()
+        # W4: funnel pages decide on one screen, the book opens, and a sign-up lands on our thank-you page
+        for g in GUIDES:
+            path, key = f"/go/{g['go'][3:]}/", g["form"]
+            if path not in todo:
+                continue
+            for vw, vh in VIEWPORTS:
+                ctx = br.new_context(viewport={"width": vw, "height": vh})
+                pg = ctx.new_page()
+                pg.route(re.compile(r"^(?!http://127\.0\.0\.1).*"), lambda r: r.abort())
+                pg.goto(base + path, wait_until="load")
+                pg.wait_for_timeout(300)
+                r = pg.evaluate("""(() => { const b = document.querySelector('.go form.sub button').getBoundingClientRect(), i = document.querySelector('.book__inside');
+                  return {btn: Math.round(b.bottom), over: i.scrollHeight - i.clientHeight}; })()""")
+                if r["btn"] > vh:
+                    fails.append(f"{path} @{vw}: sign-up button below the fold ({r['btn']}px)")
+                if r["over"] > 0:
+                    fails.append(f"{path} @{vw}: preview page overflows by {r['over']}px")
+                pg.click("[data-book-btn]")
+                if not pg.evaluate("document.querySelector('[data-book]').classList.contains('is-open')"):
+                    fails.append(f"{path} @{vw}: Look inside did not open the guide")
+                ctx.close()
+            for status, expect in (("success", f"/thanks/{key}/"), ("quarantined", "kit")):
+                ctx = br.new_context(viewport={"width": 390, "height": 844})
+                pg = ctx.new_page()
+                seen = []
+                def kit(route, req, status=status, seen=seen):
+                    seen.append(req.resource_type)
+                    if req.resource_type == "document":   # the fallback: a normal post, Kit shows its own page
+                        return route.fulfill(status=200, content_type="text/html", body="<p>kit page</p>")
+                    route.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"},
+                                  body=json.dumps({"status": status}))
+                pg.route(f"https://app.kit.com/forms/{FORMS[key]}/subscriptions", kit)
+                pg.route(re.compile(r"^(?!http://127\.0\.0\.1|https://app\.kit\.com).*"), lambda r: r.abort())
+                pg.goto(base + path, wait_until="load")
+                pg.fill(".go form.sub input", "test@example.com")
+                pg.click(".go form.sub button")
+                pg.wait_for_timeout(1500)
+                url = pg.url
+                ok = url.startswith(base + expect) if expect != "kit" else url.startswith("https://app.kit.com/") and "document" in seen
+                if not ok:
+                    fails.append(f"{path}: Kit says {status}, page went to {url} (requests {seen})")
+                ctx.close()
+        for k in FORMS:
+            if not (DIST / "thanks" / k / "index.html").is_file():
+                fails.append(f"missing /thanks/{k}/")
         # reduced motion: nothing hidden on load, marquee still, words not split
         ctx = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         pg = ctx.new_page()
-        for path in [x for x in ("/", "/system/", "/build-a-dcf/") if x in todo]:
+        for path in [x for x in ("/", "/system/", "/build-a-dcf/", "/go/dcf/", "/thanks/dcf/") if x in todo]:
             pg.goto(base + path, wait_until="load")
             pg.wait_for_timeout(300)
             r = pg.evaluate("""({hidden:[...document.querySelectorAll('[data-reveal],[data-split]')].filter(e=>getComputedStyle(e).opacity<0.99||getComputedStyle(e).visibility==='hidden').length,

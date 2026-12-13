@@ -417,11 +417,34 @@
     w.__bd = { go: function (s) { st.s = s; render(true); }, state: st };
   })();
 
-  /* ---------- forms: a sending state, then the normal post to Kit ---------- */
+  /* ---------- funnel book (W4): the guide opens on its preview; a peek once says it can ---------- */
+  $$("[data-book]").forEach(function (bk) {
+    var obj = bk.parentNode, btn = $("[data-book-btn]", obj);
+    function set(open) { bk.classList.remove("is-peek"); bk.classList.toggle("is-open", open); obj.classList.toggle("is-open", open); if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    if (btn) { btn.hidden = false; btn.setAttribute("aria-expanded", "false"); btn.addEventListener("click", function () { set(!bk.classList.contains("is-open")); }); }
+    bk.addEventListener("click", function () { set(!bk.classList.contains("is-open")); });
+    if (!RM) w.setTimeout(function () { if (bk.classList.contains("is-open")) return; bk.classList.add("is-peek"); w.setTimeout(function () { bk.classList.remove("is-peek"); }, 1100); }, 1600);
+  });
+
+  /* ---------- forms: post to Kit in the background, then our own thank-you page.
+     Anything short of Kit's clear "success" falls back to the normal post, so the page Kit shows still works. ---------- */
   $$("form.sub").forEach(function (f) {
-    f.addEventListener("submit", function () {
+    f.addEventListener("submit", function (e) {
       var b = $("button", f);
-      if (b) { b.setAttribute("disabled", ""); b.textContent = "Sending…"; }
+      if (b) { b.setAttribute("disabled", ""); b.textContent = "Sending\u2026"; }
+      if (!w.fetch || !w.FormData || f.__native) return;
+      e.preventDefault();
+      var key = f.getAttribute("data-f") || "", done = false;
+      var native = function () { if (done) return; done = true; f.__native = 1; HTMLFormElement.prototype.submit.call(f); };
+      var t = w.setTimeout(native, 9000);
+      w.fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          w.clearTimeout(t);
+          if (done) return;
+          if (j && j.status === "success") { done = true; w.location.href = "/thanks/" + (key ? key + "/" : ""); }
+          else native();
+        })["catch"](function () { w.clearTimeout(t); native(); });
     });
   });
   /* back/forward cache: re-enable a form left in its sending state */
