@@ -115,9 +115,10 @@ p{{margin-bottom:2.3mm}}
 
 
 def esc(s):
-    """escape, then keep the typographic minus and multiplication signs; numbers stay on one line"""
+    """escape, set powers (^n) as superscripts, keep the typographic minus and multiplication signs; numbers stay on one line"""
     s = E(s)
     s = re.sub(r"(\$[\d,.]+)", r'<span style="white-space:nowrap">\1</span>', s)
+    s = re.sub(r"\^([\d.]+)", r'<sup style="font-size:.68em;line-height:0">\1</sup>', s)   # 1.08^5 -> superscript
     return s
 
 

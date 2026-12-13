@@ -31,13 +31,17 @@ Chapter 3 unlevered free cash flow (from 1.41); Chapter 4 deferred tax liability
 | 1 | 12 Dec 2026 21:48 | 1.1 to 1.50 | 50 / 605 |
 | 2 | 13 Dec 2026 01:21 | 1.51 to 1.97 (Chapter 1 complete) | 97 / 605 |
 | 3 | 13 Dec 2026 06:27 | 2.1 to 2.50 (Chapter 2 complete) | 147 / 605 |
+| 4 | 13 Dec 2026 08:07 | 3.1 to 3.50 (Chapter 3, first half) | 197 / 605 |
 
-Next batch: Chapter 3, 3.1 to 3.50 (valuation: comps, precedents, DCF and WACC; 88 questions, so two batches:
-3.1 to 3.50 this time, 3.51 to 3.88 next). Fixed by the free sample: 3.32 walk me through a DCF, 3.46 perpetuity TV
-($100, 8%, 2%: $1,700, PV about $1,157 at year 5; 3% growth variant $2,060, 21% higher), 3.70 WACC (60/40, 10%, 6%,
-25%: 7.8%; variant 70/30, 11%, 5%: 8.825%). Promised by earlier chapters: unlevered free cash flow (1.41); 2.32 points
-to EV/EBIT and EV/(EBITDA − capex) for capital-heavy companies; 2.49 says precedents carry a control premium.
-Suggested parts for 3.1 to 3.50: valuation methods overview, trading comps (choosing peers, calendarisation, LTM,
-using the range), precedent transactions, unlevered free cash flow build, DCF walk-through (3.32 sits here).
-Page count: 40 pages for 147 questions (Chapter 2 took 12 pages for 50). At that density the full book runs to about
-165 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with Pietro's yes.
+Next batch: Chapter 3, 3.51 to 3.88 (38 questions; finishes Chapter 3). Written so far: parts The valuation methods
+(3.1 to 3.9), Trading comparables (3.10 to 3.22), Precedent transactions (3.23 to 3.27), Unlevered free cash flow
+(3.28 to 3.31), The DCF, step by step (3.32 to 3.42), Terminal value (3.43 to 3.50). Fixed by the free sample in the
+next batch: 3.70 WACC (60/40, 10%, 6%, 25%: 7.8%; variant 70/30, 11%, 5%: 8.825%). Suggested parts for 3.51 to 3.88:
+WACC and its inputs (cost of equity and CAPM, beta levering and unlevering, risk-free rate and equity risk premium,
+cost of debt, target vs current weights; 3.70 sits here), more DCF judgement (changes to inputs and what they do to
+value, DCF for a private company, currency and country risk), and a closing part on putting the valuation together.
+Promised by batch 4: 3.33 says WACC and its inputs are covered later in this chapter; 3.42 mentions APV.
+Powers are written 1.08^5 in the source; build.py sets them as superscripts (the brand fonts lack superscript digits).
+Page count: 53 pages for 197 questions (Chapter 3's first 50 took 13 pages). At that density the full book runs to
+about 165 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with
+Pietro's yes.
