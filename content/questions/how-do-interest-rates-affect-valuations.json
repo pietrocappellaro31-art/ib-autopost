@@ -1,0 +1,56 @@
+{
+  "slug": "how-do-interest-rates-affect-valuations",
+  "category": "markets",
+  "question": "How do interest rates affect valuations and deal activity?",
+  "short_answer": "Higher rates raise the discount rate investors use, so future cash flows are worth less today and valuations and multiples fall, most for long-duration growth companies. They also make debt more expensive, so leveraged buyers can pay less and fewer deals work. Falling rates do the opposite.",
+  "full_answer": [
+    "Start with the discount rate. The risk-free rate is the base of the cost of equity in CAPM and of the cost of debt, so when government bond yields rise, WACC tends to rise too. A higher discount rate lowers the present value of every future cash flow, and the further out the cash flow, the bigger the hit. That's why fast-growing companies whose value sits far in the future usually fall most when rates jump.",
+    "Multiples follow. A simple growing perpetuity shows it: value equals next year's cash flow divided by the discount rate minus growth. Raise the discount rate and the multiple of cash flow falls, even if nothing about the business has changed.",
+    "Then debt. In an LBO, higher interest eats into free cash flow, so less debt is repaid and returns drop at the same price. To hit their target return, sponsors must pay less or use less debt. Strategic buyers paying with cash or new debt face the same higher cost, which is part of why deal volumes usually slow when rates rise.",
+    "Be balanced in the interview. Rates often rise because the economy is strong, which can lift earnings, and some businesses, like banks, can earn more on their deposits. The direction of the effect on valuation is clear, but the size depends on why rates moved."
+  ],
+  "worked_example": {
+    "inputs": [
+      "A company with cash flow of $10 next year, growing 3% a year forever",
+      "Discount rate 8%, then 9% after a one point rise in rates",
+      "An LBO with $250 of debt, first at 8% and then at 10% interest, everything else unchanged (the base case on our LBO pages)"
+    ],
+    "steps": [
+      "Value at 8%: $10 / (8% - 3%) = $200, or 20.0x next year's cash flow",
+      "Value at 9%: $10 / (9% - 3%) = $166.67, or 16.7x",
+      "Change: down 16.7% for one point on the discount rate",
+      "LBO interest: $250 x 8% = $20 a year versus $250 x 10% = $25, or $15.00 versus $18.75 after 25% tax",
+      "Exit equity falls from $570.00 to $551.25 and the IRR from 17.9% to 17.1% at the same entry price"
+    ],
+    "result": "One point on the discount rate takes a sixth off this company's value, and two points on the debt cost take most of a point off the sponsor's IRR."
+  },
+  "follow_ups": [
+    {
+      "question": "Which companies are most sensitive to rates?",
+      "answer": "Long-duration ones: high-growth companies with most of their value far in the future, and businesses carrying a lot of floating-rate debt."
+    },
+    {
+      "question": "On our DCF example, what does one point on WACC do?",
+      "answer": "It cuts the value per share from $18.32 to $15.32, about 16%."
+    },
+    {
+      "question": "Why might rising rates help a bank's earnings?",
+      "answer": "It can earn more on its loans than it pays on deposits, though it may also see more loan losses."
+    }
+  ],
+  "mistakes": [
+    "Saying rates affect only the cost of debt and forgetting the cost of equity.",
+    "Ignoring that the effect is largest for cash flows far in the future.",
+    "Treating the size of the effect as fixed whatever the reason rates moved."
+  ],
+  "related": [
+    "what-happens-to-a-dcf-if-the-discount-rate-goes-up",
+    "how-do-you-calculate-cost-of-equity",
+    "what-drives-returns-in-an-lbo",
+    "what-happens-to-bond-prices-when-interest-rates-rise"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-interest-rates-affect-valuations.py",
+  "seo_title": "How Do Interest Rates Affect Valuations? IB Answer",
+  "meta_description": "Why higher rates lower valuations, multiples and LBO returns, with a worked example: one point on the discount rate cuts value by a sixth."
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "why-investment-banking",
+  "category": "fit",
+  "question": "Why investment banking?",
+  "short_answer": "Give two or three reasons that are true for you and tie each one to something you've actually done. Good reasons are about the work: learning how companies are valued and financed, working on live transactions with real stakes, and the steep learning curve of the analyst years. Avoid leading with money or prestige, and show you know what the job involves day to day.",
+  "full_answer": [
+    "Interviewers hear this question all day, so a generic answer sounds generic. What makes an answer stand out is evidence: a moment from a club, a course, an internship or a news story that made you want to do this work, and a clear sense of what the work is.",
+    "Strong reasons tend to fall into a few groups. The work itself: building models, valuing companies and seeing how deals come together. The learning: few jobs teach you finance, accounting and how businesses think this quickly. The exposure: you see senior clients and real decisions early. And the people: working in a small team under pressure, where your output gets used.",
+    "Show you understand the trade-offs. The hours are long and much of the work is detail. Saying you know that, and why it's worth it to you, is more convincing than pretending it isn't there.",
+    "Keep it short, around a minute, and finish on something that points forward, such as the skills you want to build. Money, status and \"I like a challenge\" aren't wrong, but on their own they don't tell the interviewer anything about you."
+  ],
+  "worked_example": {
+    "inputs": [
+      "An example candidate who valued a company for a stock pitch competition and did a summer job in a corporate finance team"
+    ],
+    "steps": [
+      "Reason one, the work: enjoyed building the valuation for the pitch competition and wanted to see how it's done on real deals",
+      "Reason two, the learning: in the corporate finance job, saw how the bankers on an acquisition shaped the numbers and wanted that skill set early in a career",
+      "Reason three, the team: likes small teams with tight deadlines, and gives one example from the pitch competition",
+      "Close: knows the analyst years are demanding and sees them as the fastest way to learn finance properly"
+    ],
+    "result": "Three reasons, each backed by something the candidate did, delivered in about a minute."
+  },
+  "follow_ups": [
+    {
+      "question": "What do you think an analyst does day to day?",
+      "answer": "Models, pitch books, research and deal process work, plus a lot of checking; say you know it's detail-heavy."
+    },
+    {
+      "question": "Where do you see yourself in a few years?",
+      "answer": "Be honest but committed: learning the job well and taking on more responsibility, not already planning your exit."
+    },
+    {
+      "question": "Why not a corporate finance role at a company instead?",
+      "answer": "Banking shows you many companies and deals at once, so you learn faster and more broadly."
+    }
+  ],
+  "mistakes": [
+    "Leading with salary or prestige.",
+    "Giving reasons with no example behind them.",
+    "Describing a job that sounds nothing like what analysts actually do."
+  ],
+  "related": [
+    "why-investment-banking-and-not-consulting",
+    "why-our-firm",
+    "walk-me-through-your-resume"
+  ],
+  "guide": "why",
+  "checked_by": null,
+  "seo_title": "Why Investment Banking? How to Answer in an Interview",
+  "meta_description": "How to answer why investment banking: reasons about the work, the learning and the team, each backed by something you did, in about a minute."
+}

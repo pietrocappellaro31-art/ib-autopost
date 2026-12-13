@@ -1,0 +1,52 @@
+{
+  "slug": "tell-me-about-a-time-you-worked-in-a-team",
+  "category": "fit",
+  "question": "Tell me about a time you worked in a team.",
+  "short_answer": "Use the STAR structure: the situation, your task, the action you took and the result. Keep the focus on what you personally did, especially when something went wrong in the team, and end on a result and what you learned. Prepare a few stories in advance so you can adapt one to teamwork, leadership, conflict or failure questions.",
+  "full_answer": [
+    "Behavioural questions come in many forms: a time you worked in a team, led a group, dealt with a difficult teammate, failed, or worked under pressure. The interviewer wants to know how you'll behave on a deal team at two in the morning when something breaks.",
+    "STAR keeps the answer tight. Situation: one or two sentences of context. Task: what you were responsible for. Action: what you did, which should be most of the answer. Result: what happened, and what you'd keep or change.",
+    "Say \"I\" for your part, not \"we\" all the way through. The interviewer can't hire your team. Good stories have some tension, such as a deadline, a disagreement or a teammate who dropped out, because that's where your actions show.",
+    "Prepare several stories from different parts of your life, such as a job, a club, a sport and a group project, and know which questions each one can answer. One good story can often cover teamwork, leadership and handling pressure with a different emphasis."
+  ],
+  "worked_example": {
+    "inputs": [
+      "An example candidate whose student consulting team lost a member a week before the final presentation"
+    ],
+    "steps": [
+      "Situation: a student project for a local business, presentation due in a week, one teammate left the course",
+      "Task: the candidate owned the financial analysis and now also had the missing teammate's market section",
+      "Action: split the remaining work again with the team, set short daily check-ins, and asked the client for one extra data point early instead of the night before",
+      "Result: presented on time, the client used the pricing recommendation, and the candidate learned to flag problems early"
+    ],
+    "result": "A story with tension, a clear personal role and a result, told in about a minute and a half."
+  },
+  "follow_ups": [
+    {
+      "question": "Tell me about a time you had a conflict with a teammate.",
+      "answer": "Show you listened, addressed it directly and kept the work moving, without blaming the other person."
+    },
+    {
+      "question": "Tell me about a time you failed.",
+      "answer": "Pick a real failure, own your part and show what you changed."
+    },
+    {
+      "question": "Tell me about a time you led a group.",
+      "answer": "Show a decision you made and how you got others to follow it."
+    }
+  ],
+  "mistakes": [
+    "Saying we throughout so your own role disappears.",
+    "Spending most of the time on the situation instead of your actions.",
+    "A story with no tension, so it shows nothing."
+  ],
+  "related": [
+    "what-are-your-strengths-and-weaknesses",
+    "walk-me-through-your-resume",
+    "do-you-have-any-questions-for-us"
+  ],
+  "guide": "why",
+  "checked_by": null,
+  "seo_title": "Tell Me About a Time You Worked in a Team: IB Answer",
+  "meta_description": "How to answer teamwork and other behavioural questions in banking interviews with STAR, your own role and a result, plus how to prepare stories."
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "do-you-have-any-questions-for-us",
+  "category": "fit",
+  "question": "Do you have any questions for us?",
+  "short_answer": "Always say yes and ask one or two questions that show genuine interest and that this interviewer can answer from experience. Good questions ask about their own path, what they've learned on deals, or how the team works. Avoid questions you could answer with a quick search, and leave pay and hours for later.",
+  "full_answer": [
+    "This comes at the end of almost every interview, and \"no, I think you've covered everything\" is a missed chance. It's your last impression, and the interviewer often remembers how this part went.",
+    "The best questions are about the person in front of you. Ask what kept them in banking, what deal taught them the most, what separates the analysts who do well in their group, or how the team has changed since they joined. People like talking about their own experience, and the answers give you material for the next round and for \"why our firm\".",
+    "Match the question to the person. An analyst can tell you about the training and the first year; a managing director can talk about the group's strategy and where they see deal activity going. Listen to the answer and ask a short follow-up, which shows you were actually listening.",
+    "Skip questions whose answer is on the website, and don't ask about pay, holidays or exit opportunities in a first-round interview. Have three or four ready, because some will be answered during the conversation."
+  ],
+  "follow_ups": [
+    {
+      "question": "How many questions should I ask?",
+      "answer": "One or two, more only if the interviewer clearly has time and is enjoying the conversation."
+    },
+    {
+      "question": "Can I ask about hours?",
+      "answer": "Better to ask how the team manages workload, or to raise it with analysts in networking calls instead."
+    },
+    {
+      "question": "What if they already answered my questions?",
+      "answer": "Say so, and ask something about their own experience instead."
+    }
+  ],
+  "mistakes": [
+    "Saying you have no questions.",
+    "Asking something that's on the firm's website.",
+    "Asking about pay or exit options in an early round."
+  ],
+  "related": [
+    "why-our-firm",
+    "why-investment-banking",
+    "walk-me-through-your-resume"
+  ],
+  "guide": "why",
+  "checked_by": null,
+  "seo_title": "Do You Have Any Questions for Us? IB Interview Tips",
+  "meta_description": "What to ask at the end of an investment banking interview: questions about the interviewer's own experience, matched to their seniority."
+}

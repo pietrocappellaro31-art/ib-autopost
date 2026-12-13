@@ -1,0 +1,53 @@
+{
+  "slug": "what-happens-to-bond-prices-when-interest-rates-rise",
+  "category": "markets",
+  "question": "What happens to bond prices when interest rates rise?",
+  "short_answer": "Bond prices fall when rates rise, because a bond's fixed payments are worth less when new bonds pay more. The longer the bond and the lower its coupon, the bigger the fall. Duration measures that sensitivity: a bond with a duration of about seven falls roughly seven percent for a one point rise in yield.",
+  "full_answer": [
+    "A bond's price is the present value of its coupons and its principal, discounted at the market yield. When yields rise, the same payments are discounted more heavily, so the price drops until the bond's yield matches what new bonds offer.",
+    "Time to maturity matters because more of the cash flow sits far away, where discounting bites hardest. The coupon matters because a low-coupon bond gets more of its value from the final repayment. A zero-coupon bond, which pays everything at maturity, is the most sensitive for its maturity.",
+    "Duration puts a number on this. Modified duration gives the approximate percentage price change for a one point move in yield. The real change differs a little because the price-yield curve is convex: prices fall slightly less than duration predicts when yields rise and rise slightly more when yields fall.",
+    "For a banking interview, connect it to deals. Rising yields mean higher borrowing costs for companies issuing debt, wider financing costs in LBOs, and higher discount rates in valuations. Debt capital markets and leveraged finance teams watch these moves daily."
+  ],
+  "worked_example": {
+    "inputs": [
+      "A 10-year bond with $1,000 face value and a 5% annual coupon ($50 a year), priced at par when market yields are 5%",
+      "Yields rise to 6%; for comparison, a 10-year zero-coupon bond with the same $1,000 face value"
+    ],
+    "steps": [
+      "Coupon bond at 6%: present value of ten $50 coupons plus $1,000 at year 10 = $926.40, down 7.4%",
+      "Modified duration at 5%: about 7.7, so duration alone predicts a fall of about 7.7%; convexity makes the real fall smaller",
+      "If yields fell to 4% instead, the price would rise to $1,081.11, up 8.1%, more than the 7.4% fall",
+      "Zero-coupon bond: $613.91 at 5% and $558.39 at 6%, down 9.0%"
+    ],
+    "result": "One point on yields takes 7.4% off the coupon bond and 9.0% off the zero, because the zero's cash all arrives at the end."
+  },
+  "follow_ups": [
+    {
+      "question": "What is the relationship between yield and price?",
+      "answer": "Inverse: when one goes up the other goes down, because the price is the payments discounted at the yield."
+    },
+    {
+      "question": "Which falls more, a 2-year or a 30-year bond?",
+      "answer": "The 30-year, since its cash flows are further away and its duration is much longer."
+    },
+    {
+      "question": "Why does this matter for an LBO?",
+      "answer": "Higher yields on high-yield bonds and loans raise interest costs, so sponsors can borrow less and pay less."
+    }
+  ],
+  "mistakes": [
+    "Saying bond prices rise with rates.",
+    "Forgetting that longer and lower-coupon bonds move more.",
+    "Treating duration as exact and ignoring convexity."
+  ],
+  "related": [
+    "how-do-interest-rates-affect-valuations",
+    "what-is-going-on-in-the-markets",
+    "what-are-the-debt-tranches-in-an-lbo"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-happens-to-bond-prices-when-interest-rates-rise.py",
+  "seo_title": "What Happens to Bond Prices When Interest Rates Rise?",
+  "meta_description": "Why bond prices fall when rates rise, why long and low-coupon bonds fall most, and how duration measures it, with a worked 10-year bond example."
+}

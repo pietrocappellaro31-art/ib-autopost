@@ -1,0 +1,40 @@
+{
+  "slug": "what-is-going-on-in-the-markets",
+  "category": "markets",
+  "question": "What is going on in the markets right now?",
+  "short_answer": "Give a short, current summary of the big picture: where interest rates and the central bank are heading, how stocks and credit markets have moved, and what that means for deal activity. Then go one level deeper on a sector or a deal you follow. You don't need predictions, just a clear view of what's happening and why it matters to bankers.",
+  "full_answer": [
+    "Interviewers ask this to see whether you follow the markets and can connect them to banking. A list of index levels isn't enough; the useful part is the link from markets to deals.",
+    "A good answer has three layers. The macro picture: the latest central bank decision and what markets expect next, inflation, and the yield on government bonds such as the ten-year Treasury. Markets: how equities and credit spreads have moved recently and why. Banking: what that means for M&A, IPOs and leveraged finance, since cheaper debt and higher share prices usually help deals and the reverse slows them down.",
+    "Then show depth on one area, ideally the sector of the group you're interviewing with: a trend, a recent deal, or how rates affect valuations in that sector. Saying \"I'm following X because Y\" is the part interviewers remember.",
+    "Check the numbers the morning of the interview: the main stock index, the ten-year yield, the policy rate and one or two recent deals. Read a daily market summary for a couple of weeks before interviews so it doesn't feel crammed. In the UK and Europe this is often called commercial awareness, and the same method works with the local central bank and indices."
+  ],
+  "follow_ups": [
+    {
+      "question": "Where do you think rates are going?",
+      "answer": "Say what markets currently expect and give a reasoned view, without pretending to know."
+    },
+    {
+      "question": "How do higher rates affect M&A?",
+      "answer": "Debt costs more, so sponsors can pay less and some deals stop making sense; stock deals become relatively more common."
+    },
+    {
+      "question": "What's a sector you find interesting right now?",
+      "answer": "Pick one you can discuss for two minutes: the trend, the key players and one recent deal."
+    }
+  ],
+  "mistakes": [
+    "Quoting numbers from weeks ago.",
+    "Listing facts without linking them to deal activity.",
+    "Giving strong predictions you can't defend."
+  ],
+  "related": [
+    "how-do-interest-rates-affect-valuations",
+    "tell-me-about-a-deal-you-have-followed",
+    "pitch-me-a-stock"
+  ],
+  "guide": "why",
+  "checked_by": null,
+  "seo_title": "What Is Going On in the Markets? IB Interview Answer",
+  "meta_description": "How to answer market questions in a banking interview: the macro picture, how markets moved, what it means for deals, then one sector in depth."
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "tell-me-about-a-deal-you-have-followed",
+  "category": "markets",
+  "question": "Tell me about a deal you have followed recently.",
+  "short_answer": "Pick a deal announced in the last few months that you understand well, and cover who bought whom, the price and how it was paid, why the buyer did it and one risk. Add the multiple and the premium if you know them, and finish with your own view on whether it makes sense. A short, structured answer on one deal beats a vague answer on three.",
+  "full_answer": [
+    "This question checks whether you follow the industry and can think like a banker about a transaction. You don't need an inside view, just a clear grasp of the facts and the logic.",
+    "A reliable structure: the parties and what each does; the price, as equity value and enterprise value; how it's paid, in cash, stock or a mix, and how the cash is funded; the valuation, such as EV/EBITDA and the premium over the undisturbed share price; the strategic reason, such as synergies, new markets or scale; and the risks, such as regulators, integration or paying too much.",
+    "Then give a view. Is the price reasonable compared with similar deals? Did the buyer's share price rise or fall on the announcement, and why might that be? What would you watch next? A view backed by one or two reasons shows judgement.",
+    "Choose a deal in the sector of the group you're applying to if you can, and have a second one ready in case they ask. Read the press release and the investor presentation when they exist, since they usually give the price, funding and expected synergies directly. Don't present a guess as fact; say \"reported\" or \"I believe\" when you're not sure."
+  ],
+  "worked_example": {
+    "inputs": [
+      "A hypothetical deal: a buyer offers $50 a share for a target whose undisturbed share price was $40",
+      "Target diluted shares 100 million, net debt $1.0 billion, LTM EBITDA $500 million",
+      "Consideration $30 in cash and $20 in buyer stock for each target share"
+    ],
+    "steps": [
+      "Premium: $50 / $40 - 1 = 25%",
+      "Equity value: $50 x 100 million = $5.0 billion",
+      "Enterprise value: $5.0 billion + $1.0 billion net debt = $6.0 billion",
+      "Multiple: $6.0 billion / $500 million = 12.0x LTM EBITDA",
+      "Mix: $30 / $50 = 60% cash and 40% stock"
+    ],
+    "result": "\"The buyer is paying $6.0 billion, or 12.0x LTM EBITDA, a 25% premium, 60% in cash and 40% in stock\" is the sentence to open with."
+  },
+  "follow_ups": [
+    {
+      "question": "Would you have done the deal as the buyer?",
+      "answer": "Give a yes or no with one or two reasons, such as the price against comparable deals or how believable the synergies are."
+    },
+    {
+      "question": "Why pay partly in stock?",
+      "answer": "It shares the risk with the target's shareholders and limits new debt, at the cost of dilution."
+    },
+    {
+      "question": "Who advised on the deal?",
+      "answer": "Know it if it's in the press release, but the logic of the deal matters more."
+    }
+  ],
+  "mistakes": [
+    "Picking a deal you can't explain beyond the headline.",
+    "Mixing up equity value and enterprise value.",
+    "Giving facts with no view at the end."
+  ],
+  "related": [
+    "what-is-a-control-premium",
+    "why-do-companies-make-acquisitions",
+    "cash-vs-stock-in-an-acquisition",
+    "enterprise-value-vs-equity-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/tell-me-about-a-deal-you-have-followed.py",
+  "seo_title": "Tell Me About a Deal You Followed: IB Interview Method",
+  "meta_description": "How to talk about a recent M&A deal in an IB interview: parties, price, payment, multiple, premium, rationale, risks and your own view."
+}
