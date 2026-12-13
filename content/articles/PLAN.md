@@ -10,7 +10,7 @@ in content/questions/ where they exist. The website job renders them under /guid
 
 ## Backlog
 - [x] A1 How to prepare for an investment banking superday
-- [ ] A2 Investment banking interview questions: the complete map (technical and fit, how to study them)
+- [x] A2 Investment banking interview questions: the complete map (technical and fit, how to study them)
 - [ ] A3 How to answer "walk me through a DCF"
 - [ ] A4 Enterprise value vs equity value, explained with numbers
 - [ ] A5 How to answer "why investment banking?" (with a worksheet)
@@ -26,5 +26,6 @@ in content/questions/ where they exist. The website job renders them under /guid
 | Run (ET) | Item | What shipped | Checks | Next |
 |---|---|---|---|---|
 | 12 Dec 21:41 | A1 Superday | investment-banking-superday.md (1,984 words: short answer, 10 H2s, 3 worked examples: prep-hours split, chained depreciation + $100 debt walk-through that balances, words-per-minute timing; checklist, 5 FAQs, 6 question-page links, ends on the three-statements guide signup; 4 sources opened in the run: Duke, Yale SOM, Cambridge, Lafayette) + checks/investment-banking-superday.py | check passes (numbers, title 49, description 149, word count, no dashes, FAQ count); ig-human 76.5 PASS | A2 Interview questions map |
+| 13 Dec 01:22 | A2 Interview questions map | investment-banking-interview-questions.md (1,940 words: short answer, 10 H2s, the four question types from Yale SOM, UVA and Cambridge, a map table, five technical areas with 10 question-page links, 2 worked examples: treasury stock method to EV/EBITDA 12.0x and P/E 20.0x, and a 28-day spaced plan from CMU's 10 to 20% gap rule (3 to 5 days, 6 to 10 passes, 12 to 20 questions a day); checklist, 4 FAQs, ends on the DCF guide signup; 5 sources opened in the run: Yale SOM, UVA, Cambridge, Rochester, CMU) + checks/investment-banking-interview-questions.py | check passes (numbers, every /questions/ link exists, title 52, description 149, word count, no dashes, FAQ count); ig-human 76.4 PASS; humanizer density pass | A3 Walk me through a DCF |
 
 Run notes, 12 Dec: links use site paths /questions/<slug>/ and /guides/<dcf|three-statements|why-ib>/; each article's check script also verifies front matter lengths, the 1,200 to 2,000 word count (body minus URLs), no em/en dashes and 3 to 5 FAQs. Front matter adds slug and checked_by.
