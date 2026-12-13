@@ -1,0 +1,101 @@
+# Website v2: the agency plan (Pietro, 12 Dec 2026)
+
+Pietro, 12 Dec: "You are acting as a complete creative and development agency. Your job is to redesign and rebuild this
+client's website as a bespoke, luxury-grade, fully working multi-page site. Don't stop at plans, sketches or mockups:
+build, test and deliver the real thing." References for motion, typography and pacing (principles only, never their
+logos, layouts, photos or copy), favourites the last four: rolex.com, omegawatches.com, bulgari.com, novapharm.com.au,
+premotio.com, pragenhatlen.com, cartier.com Le Choeur des Pierres. "I want my site to be as cool as possible and to
+convert as much money as possible."
+
+Work is done by the scheduled task "Website agency" (hourly). Each run takes the first open item in the backlog below,
+finishes it end to end, tests it, commits, updates the preview, ticks the item and writes a line in the run log.
+
+## Brief
+
+- **Goal, in order:** (1) email signups for the free guides (the money comes from the list), (2) product sales on Payhip
+  once Pietro puts products on sale, (3) search traffic from the question pages.
+- **Audience:** undergraduates, Master's/MBA students and career switchers preparing for IB interviews, US first, on
+  phones (assume 80% mobile).
+- **Feeling:** a luxury watch house that happens to teach finance. Calm, precise, expensive. Every screen holds one idea.
+
+## Design principles taken from the references (no copying)
+
+- One idea per screen, short sections, a visual after every claim (premotio).
+- Big sentence-case serif headlines with a single word in italics for emphasis; bold numerals with tiny labels for
+  figures (novapharm).
+- Catalogue voice: bracketed indexes [01] [02] on sections and items, "01 / 05" counters, a numbered top nav,
+  expand-on-demand detail tiles, a night-mode section (pragenhatlen).
+- The primary action repeats with the same label in the header, mid-page and the closing band, with reassurance
+  microcopy right next to it (premotio, novapharm).
+- Slow, weighty motion: long eased reveals, scroll-driven storytelling chapters, restrained parallax, generous black
+  and paper space, hairline rules, small caps labels (Rolex, Omega, Bulgari, Cartier storytelling).
+
+## Design system
+
+- **Palette:** ink #0A0A0A, paper #F6F5F3, white, red #D93A12 (the only accent, used sparingly), warm grey lines, one
+  deep night section (#0B0D10) per page.
+- **Type:** Source Serif 4 display (italic for the emphasised word), IBM Plex Sans for text, IBM Plex Mono for indexes,
+  numbers and labels. Fluid type scale with clamp(); headline up to 120px on desktop.
+- **Motion:** IntersectionObserver reveals (fade plus 24px rise, 900ms, cubic-bezier(.2,.7,.1,1)), split-line headline
+  reveals, number count-ups, a slow marquee of interview questions, magnetic primary buttons and a subtle cursor dot on
+  desktop only, View Transitions between pages where supported, scroll-driven progress on the 30-day plan.
+  `prefers-reduced-motion` turns all of it off. No library over 20 KB; plain JS.
+- **Budget:** HTML+CSS+JS under 150 KB per page excluding fonts; LCP under 2.5 s on a mid phone; CLS under 0.05;
+  every page usable without JS (forms post straight to Kit).
+
+## Rules
+
+- Content accuracy beats everything: every technical answer worked and checked by a script; no invented numbers,
+  testimonials, follower counts, logos of banks, "as seen in", or outcome promises. Proof only from real data.
+- Never present Pietro as an investment banker. Not affiliated with any bank (say so in the footer).
+- No em dashes. Plain, sharp English.
+- Forms post to Kit (`https://app.kit.com/forms/<id>/subscriptions`, field `email_address`): DCF 10238361, three
+  statements 10238380, why IB 10238410, crash-course notify 10238474, weekly brief 10238425. Kit landing page for DCF:
+  https://investment-banking-interviews.kit.com/c67cc65695
+- Nothing goes on sale without Pietro's yes. Paid products show "Coming soon" with a notify form until then.
+- Free only: no paid fonts, services or plugins. Google Fonts, Cloudflare Pages, Kit, Payhip.
+- Open for Pietro: legal pages say "based in Italy"/"law of Italy" but he said the business is in Winter Park. Keep as
+  is and flag in every delivery until he answers.
+
+## How it ships
+
+- Source: `site/` (generator `site/gen.py` + `site/content.py` + `site/static/`); output `site/dist/` (not committed).
+- Preview: the private artifact "IB Interviews site preview (new version)", slug 3ae645c4-4ce3-4200-9a1a-e2cc51ce58ba
+  (publish_files with all of site/dist, mode replace, current base_version from list_files or get_artifact).
+- Live: `.github/workflows/deploy-site.yml` deploys site/dist to the Cloudflare Pages project `ib-interviews` on every
+  push to `site/**`, once the repo has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (Pietro adds them;
+  until then the workflow skips the deploy and says so).
+
+## Backlog (tick when done; first open item is the next run's job)
+
+- [ ] W1 Design system and motion engine: tokens, type scale, grain texture, light and night sections, reveal and
+      split-line engine, count-ups, marquee, magnetic buttons, desktop cursor, View Transitions, reduced motion, header
+      that hides on scroll down and returns on scroll up, mobile menu, sticky mobile CTA. Write `site/static/site.css`
+      and `site/static/site.js`; refactor gen.py to use them.
+- [ ] W2 Home page, cinematic: full-bleed hero with a signature animated scene (an SVG/canvas "deal room": a question
+      types itself, numbers tick, a DCF bar chart draws), the [01] to [06] indexed sections, question of the day,
+      free guide capture with the strongest offer, the 30-day plan teaser, products, FAQ, closing CTA band.
+- [ ] W3 Signature interactive: "Build a DCF in 6 scrolls", a scroll-driven chapter where the valuation assembles
+      (cash flows, terminal value, discounting, EV, equity value per share) with a WACC slider that updates the
+      result live. Numbers checked by script. Ends on the free guide form.
+- [ ] W4 Funnel pages /go/dcf, /go/statements, /go/why: one-screen, high-conversion landing pages (headline, 3
+      outcomes, preview, form, privacy microcopy) plus a /thanks/ page that sets expectations and offers the 30-day plan.
+- [ ] W5 Library and product pages: luxury product presentation, sticky panel with price and notify/buy, preview
+      pages, "what's inside" tiles that expand, bundle value framing, comparison table.
+- [ ] W6 Question bank for search: /questions/ index and 40 original question pages (accounting, EV, valuation, DCF,
+      M&A, LBO, fit) each with a worked answer checked by script, FAQPage JSON-LD, related questions, the guide CTA.
+- [ ] W7 30-day Superday plan redesign: progress saved in the browser, day cards that open, a progress ring, print view.
+- [ ] W8 Calendar, news, start-here, FAQ, links (Instagram bio page) and legal pages in the new system.
+- [ ] W9 SEO and sharing: titles, descriptions, canonical, JSON-LD (Organization, WebSite, Product, FAQPage,
+      BreadcrumbList), per-page OG images rendered in the brand, sitemap, robots, 404 that recovers the visitor.
+- [ ] W10 QA pass: Playwright screenshots of every page at 390px and 1440px, console errors zero, link check, form
+      targets checked, performance timings and page weights within budget, reduced-motion check, keyboard focus check.
+- [ ] W11 Second design pass ("make it sicker"): look at every screenshot like a creative director, list the ten
+      weakest moments and fix them.
+- [ ] W12 Go live: if the deploy secrets exist, confirm the live site serves the new pages; otherwise keep the preview
+      current and remind Pietro of the one step.
+
+## Run log
+
+| Run (ET) | Item | What shipped | Checks | Next |
+|---|---|---|---|---|
