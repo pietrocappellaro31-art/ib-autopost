@@ -1,0 +1,57 @@
+{
+  "slug": "walk-me-through-purchase-price-allocation",
+  "category": "ma",
+  "question": "Walk me through purchase price allocation.",
+  "short_answer": "After an acquisition the buyer records the target's identifiable assets and liabilities at fair value, not book value. The write-ups create new depreciation and amortization and, in a stock purchase, a deferred tax liability. Whatever part of the price is left after the fair value of net assets becomes goodwill.",
+  "full_answer": [
+    "Start with the equity purchase price. Take the target's book value of equity and wipe out any goodwill already on its balance sheet, since the new deal creates its own.",
+    "Mark the assets to fair value. PP&E is often written up, and intangibles that never appeared on the target's books, like customer relationships, brands, technology and order backlog, get recognized and valued.",
+    "In a stock purchase the tax basis of the assets doesn't change, so the higher book values create a deferred tax liability equal to the write-ups times the tax rate. In an asset purchase, or a stock purchase treated as one for tax, the tax basis steps up too and there's no such liability.",
+    "Goodwill is the residual: purchase price minus the fair value of net assets after the deferred tax liability. US GAAP (ASC 805) and IFRS 3 both work this way.",
+    "In the merger model, the extra D&A on written-up PP&E and amortizable intangibles reduces pro forma net income every year. Goodwill isn't amortized for US public companies or under IFRS, so it doesn't hit EPS unless it's impaired."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Equity purchase price: $520; target book value of equity: $300",
+      "PP&E written up by $40 (10-year life); customer relationships of $60 recognized (5-year life)",
+      "Stock purchase, tax rate 25%; all-stock deal at $50 a buyer share"
+    ],
+    "steps": [
+      "Deferred tax liability: ($40 + $60) x 25% = $25",
+      "Fair value of net assets: $300 + $100 - $25 = $375",
+      "Goodwill: $520 - $375 = $145",
+      "Extra D&A: $40 / 10 + $60 / 5 = $16 a year, $12 after tax",
+      "Pro forma net income: $290 - $12 = $278; EPS $278 / 110.4 = $2.52"
+    ],
+    "result": "Goodwill is $145, and the new D&A cuts accretion from 5.1% to 0.7%."
+  },
+  "follow_ups": [
+    {
+      "question": "What happens to the target's old goodwill?",
+      "answer": "It's written off and replaced by the goodwill from the new deal."
+    },
+    {
+      "question": "Does the extra amortization reduce cash taxes?",
+      "answer": "Not in a stock purchase; the deferred tax liability unwinds instead."
+    },
+    {
+      "question": "Why do some companies report EPS excluding acquired amortization?",
+      "answer": "It's non-cash and comes from the deal, so many show an adjusted figure alongside the reported one."
+    }
+  ],
+  "mistakes": [
+    "Calculating goodwill as purchase price minus book value.",
+    "Forgetting the deferred tax liability in a stock purchase.",
+    "Amortizing goodwill in the model of a US public buyer."
+  ],
+  "related": [
+    "what-is-goodwill",
+    "asset-purchase-vs-stock-purchase",
+    "walk-me-through-a-merger-model",
+    "asset-write-down-of-10"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/walk-me-through-purchase-price-allocation.py",
+  "seo_title": "Purchase Price Allocation Explained: IB Interview Answer",
+  "meta_description": "How purchase price allocation works: fair value write-ups, new intangibles, the deferred tax liability and goodwill, with a worked $520 deal."
+}

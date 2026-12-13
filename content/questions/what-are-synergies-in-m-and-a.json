@@ -1,0 +1,56 @@
+{
+  "slug": "what-are-synergies-in-m-and-a",
+  "category": "ma",
+  "question": "What are synergies and how do you put them in a merger model?",
+  "short_answer": "Synergies are the extra profit the combined company can make that the two couldn't make apart. Cost synergies come from cutting overlapping costs and are easier to count on; revenue synergies come from selling more and are less certain, so they're usually haircut or left out. In the model you add them after tax, phased in over time, and take off the one-off costs of achieving them.",
+  "full_answer": [
+    "Cost synergies: closing duplicate offices, merging head-office functions, combining purchasing for better prices, shutting overlapping plants. They're mostly in management's control, so buyers rely on them more.",
+    "Revenue synergies: cross-selling into each other's customers, entering new markets, pricing power. They depend on customers behaving as hoped, so models often include a fraction or none of them. When they are included, only the profit on the extra revenue counts, not the revenue itself.",
+    "Timing matters. Synergies rarely arrive on day one, so models phase them in over a few years, and the costs to achieve them, like severance and IT integration, usually come up front.",
+    "Value them as you'd value any cash flow: after tax, phased, net of costs, discounted. Comparing that value with the premium paid is the core test of whether a deal makes sense.",
+    "Negative synergies exist too: customers leaving because they don't want to deal with the new owner, or key staff walking out."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Buyer: 100 shares at $50, net income $250, so EPS $2.50 and a P/E of 20x",
+      "Target: 20 shares at $20 (market value $400), net income $40, P/E 10x",
+      "Offer: $26 a share, a 30% premium, so the equity purchase price is $520",
+      "All-stock deal at $50 a share, 5.1% accretive before synergies",
+      "Run-rate cost synergies: $20 a year before tax; tax rate 25%"
+    ],
+    "steps": [
+      "After-tax synergies at full run rate: $20 x (1 - 25%) = $15",
+      "Pro forma net income: $290 + $15 = $305; EPS $305 / 110.4 = $2.76, accretion 10.5%",
+      "In a first year at half the run rate: net income $297.50, accretion 7.8%"
+    ],
+    "result": "Full cost synergies lift accretion from 5.1% to 10.5%; phasing them in matters to the first-year number."
+  },
+  "follow_ups": [
+    {
+      "question": "Why do buyers trust cost synergies more?",
+      "answer": "Cutting a cost is within their control; winning new sales isn't."
+    },
+    {
+      "question": "Should synergies be counted before or after tax?",
+      "answer": "After tax in EPS and value; the headline run-rate figure is usually quoted before tax."
+    },
+    {
+      "question": "Who gets the value of synergies?",
+      "answer": "Whatever the buyer pays away in premium goes to the seller; only what's left is the buyer's gain."
+    }
+  ],
+  "mistakes": [
+    "Counting revenue synergies as profit at the full revenue amount.",
+    "Putting full run-rate synergies in the first year and leaving out the costs to achieve them."
+  ],
+  "related": [
+    "how-much-synergy-is-needed-to-break-even",
+    "is-an-accretive-deal-always-a-good-deal",
+    "walk-me-through-a-merger-model",
+    "why-do-mergers-fail"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-are-synergies-in-m-and-a.py",
+  "seo_title": "What Are Synergies in M&A? Cost vs Revenue Synergies",
+  "meta_description": "What cost and revenue synergies are, why bankers trust cost synergies more, and how synergies change EPS accretion in a merger model, with numbers."
+}

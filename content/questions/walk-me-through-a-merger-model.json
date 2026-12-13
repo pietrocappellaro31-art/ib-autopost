@@ -1,0 +1,58 @@
+{
+  "slug": "walk-me-through-a-merger-model",
+  "category": "ma",
+  "question": "Walk me through a merger model.",
+  "short_answer": "You start with the buyer's and the target's forecast earnings, decide the purchase price and how it's paid for, then combine the two income statements. The adjustments are the interest cost of new debt, the interest lost on cash used, the new shares issued, synergies and the extra depreciation and amortization from the write-ups. Pro forma net income over pro forma shares gives pro forma EPS, which you compare with the buyer's standalone EPS to see if the deal is accretive or dilutive.",
+  "full_answer": [
+    "Step one is the price. Take the target's share price, add a premium and multiply by its diluted shares to get the equity purchase price. If the buyer also refinances the target's debt, that's extra money the buyer has to raise.",
+    "Step two is the funding mix: the buyer's own cash, new debt, new shares, or some blend. Each source has a cost that shows up in the model. Cash loses the interest it was earning, debt adds interest expense, and stock adds shares to the denominator.",
+    "Step three is the purchase price allocation. The target's assets and liabilities are marked to fair value, the write-ups create new depreciation and amortization, and whatever is left over becomes goodwill.",
+    "Step four is the combination. Add the two net incomes, take off the after-tax cost of the funding, add after-tax synergies and take off the after-tax extra D&A. Divide by the buyer's shares plus any new ones. Most models run this for the next one or two forecast years, not the last reported year.",
+    "Bankers then flex the inputs: premium, funding mix, synergies. The output usually goes into a table showing accretion or dilution across a range of offer prices and stock or cash splits."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Buyer: 100 shares at $50, net income $250, so EPS $2.50 and a P/E of 20x",
+      "Target: 20 shares at $20 (market value $400), net income $40, P/E 10x",
+      "Offer: $26 a share, a 30% premium, so the equity purchase price is $520",
+      "Funding: half new stock at $50, half new debt at 6% before tax; tax rate 25%"
+    ],
+    "steps": [
+      "New shares: $260 / $50 = 5.2",
+      "After-tax interest on $260 of debt: $260 x 6% x (1 - 25%) = $11.70",
+      "Pro forma net income: $250 + $40 - $11.70 = $278.30",
+      "Pro forma shares: 100 + 5.2 = 105.2",
+      "Pro forma EPS: $278.30 / 105.2 = $2.65, against $2.50 standalone"
+    ],
+    "result": "EPS rises by about 5.8%, so the deal is accretive before synergies, fees and write-ups."
+  },
+  "follow_ups": [
+    {
+      "question": "What's the difference between a merger model and an LBO model?",
+      "answer": "A merger model asks what the deal does to the buyer's EPS; an LBO model asks what return a sponsor earns on its equity."
+    },
+    {
+      "question": "Do you combine the balance sheets too?",
+      "answer": "In a full model, yes: cash and debt change with the funding, the target's equity goes away and goodwill appears."
+    },
+    {
+      "question": "Why use forecast EPS rather than last year's?",
+      "answer": "The deal changes future earnings, and investors price the buyer on what it will earn next."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the interest lost on cash used to pay for the deal.",
+    "Adding the target's net income without the cost of the money used to buy it.",
+    "Leaving out the extra D&A from the asset write-ups."
+  ],
+  "related": [
+    "what-makes-a-deal-accretive-or-dilutive",
+    "cash-vs-stock-in-an-acquisition",
+    "walk-me-through-purchase-price-allocation",
+    "what-is-a-control-premium"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/walk-me-through-a-merger-model.py",
+  "seo_title": "Walk Me Through a Merger Model: IB Interview Answer",
+  "meta_description": "How to walk through a merger model in an investment banking interview, with a worked accretion example funded half in stock and half in debt."
+}

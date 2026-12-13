@@ -1,0 +1,56 @@
+{
+  "slug": "how-are-transaction-fees-treated-in-a-merger-model",
+  "category": "ma",
+  "question": "How are transaction fees treated in a merger model?",
+  "short_answer": "Advisory, legal and accounting fees for the acquisition are expensed when incurred under US GAAP and IFRS, so they're a one-off cost, usually paid in cash and left out of pro forma recurring EPS. Fees for raising debt are capitalized against the debt and amortized into interest expense over its life. Fees for issuing shares reduce the equity raised.",
+  "full_answer": [
+    "Advisory and other deal costs: ASC 805 and IFRS 3 treat them as expenses of the period, not part of the purchase price, so they don't add to goodwill. Models usually fund them with cash, which also costs the interest that cash would have earned, and show them as a one-off hit to cash and retained earnings at closing.",
+    "Financing fees: under US GAAP, costs of issuing a term loan or bond are shown as a deduction from the debt and amortized into interest expense, usually over the life of the debt. IFRS gets to a similar place through the effective interest method. The amortization is non-cash, so it's added back in cash flow.",
+    "Equity issuance costs: underwriting fees on new shares come off additional paid-in capital. They don't touch the income statement.",
+    "Tax treatment of deal costs is a specialist area: many costs that help get a deal done aren't deductible right away. In an interview it's fine to say you'd check it rather than assume a deduction."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Buyer: 100 shares at $50, net income $250, so EPS $2.50 and a P/E of 20x",
+      "Target: 20 shares at $20 (market value $400), net income $40, P/E 10x",
+      "Offer: $26 a share, a 30% premium, so the equity purchase price is $520",
+      "Funding: half stock at $50, half new debt at 6%; tax rate 25%; cash earns 4%",
+      "Advisory and legal fees: $15 in cash; financing fees: 2% of the $260 of debt, amortized over 5 years"
+    ],
+    "steps": [
+      "Financing fees: $260 x 2% = $5.20; amortization $1.04 a year, $0.78 after tax",
+      "Interest lost on the $15 of cash: $15 x 4% x (1 - 25%) = $0.45",
+      "Pro forma net income: $278.30 - $0.78 - $0.45 = $277.07",
+      "EPS: $277.07 / 105.2 = $2.63"
+    ],
+    "result": "Recurring accretion drops from 5.8% to 5.3%; the $15 of advisory fees is a one-off expense outside that figure."
+  },
+  "follow_ups": [
+    {
+      "question": "Do advisory fees go into goodwill?",
+      "answer": "No, not under current US GAAP or IFRS; they're expensed."
+    },
+    {
+      "question": "Why add financing fee amortization back in cash flow?",
+      "answer": "The cash left at closing; the amortization is just the accounting spread."
+    },
+    {
+      "question": "Who pays the target's own advisers?",
+      "answer": "The target, usually out of its cash before or at closing, which lowers what the buyer gets."
+    }
+  ],
+  "mistakes": [
+    "Adding advisory fees to goodwill.",
+    "Expensing financing fees all at once instead of amortizing them.",
+    "Forgetting the cash used to pay fees."
+  ],
+  "related": [
+    "walk-me-through-a-merger-model",
+    "walk-me-through-purchase-price-allocation",
+    "company-raises-100-of-debt"
+  ],
+  "guide": "statements",
+  "checked_by": "content/questions/checks/how-are-transaction-fees-treated-in-a-merger-model.py",
+  "seo_title": "Transaction Fees in a Merger Model: How They're Treated",
+  "meta_description": "How advisory, financing and equity issuance fees are treated in a merger model under US GAAP and IFRS, with a worked effect on EPS accretion."
+}

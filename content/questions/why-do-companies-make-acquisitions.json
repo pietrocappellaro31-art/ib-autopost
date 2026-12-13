@@ -1,0 +1,38 @@
+{
+  "slug": "why-do-companies-make-acquisitions",
+  "category": "ma",
+  "question": "Why do companies make acquisitions?",
+  "short_answer": "Mostly to grow faster than they could on their own, or to make more money from the combined business than the two make apart. That covers buying market share, new products or technology, new customers or regions, and cutting costs. The test is whether the value created is bigger than the premium paid.",
+  "full_answer": [
+    "Growth: buying revenue is quicker than building it, especially when the buyer's own market is mature.",
+    "Capabilities: a product, technology, patents or a team the buyer would take years to build. Many tech deals are this.",
+    "Market position: more share, more pricing power and a stronger hand with suppliers. This is also what draws competition regulators in.",
+    "Cost savings: removing overlapping costs and buying at scale. These synergies are often the main financial case.",
+    "Weaker reasons: diversification, which shareholders can do on their own; using up spare cash when a buyback or dividend would return it; and size for its own sake. Interviewers like it when you can name these and say why they're weak.",
+    "Financial sponsors buy for a different reason: to earn a return on equity over a holding period, through growth, operational improvement, debt paydown and selling at a good price."
+  ],
+  "follow_ups": [
+    {
+      "question": "Strategic buyer or financial sponsor: who can usually pay more?",
+      "answer": "Often the strategic buyer, because it can count synergies that a sponsor can't."
+    },
+    {
+      "question": "Is diversification a good reason to buy?",
+      "answer": "Rarely: shareholders can diversify themselves without paying a premium."
+    }
+  ],
+  "mistakes": [
+    "Giving a list of reasons without saying the deal still has to be worth more than its price.",
+    "Treating diversification as a strong reason on its own."
+  ],
+  "related": [
+    "what-are-synergies-in-m-and-a",
+    "why-do-mergers-fail",
+    "what-is-a-control-premium",
+    "is-an-accretive-deal-always-a-good-deal"
+  ],
+  "guide": "dcf",
+  "checked_by": null,
+  "seo_title": "Why Do Companies Make Acquisitions? M&A Interview Answer",
+  "meta_description": "The main reasons companies buy other companies, the weak reasons interviewers want you to spot, and how strategic buyers differ from sponsors."
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "cash-vs-stock-in-an-acquisition",
+  "category": "ma",
+  "question": "Why would a buyer pay with cash instead of stock, or the other way round?",
+  "short_answer": "Cash is usually cheaper in EPS terms and leaves the target's shareholders with a fixed amount, but it uses the buyer's cash or debt capacity. Stock costs nothing in cash and shares the risk with the target's owners, but it dilutes existing holders and is expensive when the buyer's P/E is low. Buyers tend to use stock when they think their shares are richly valued and cash or debt when they think they're cheap.",
+  "full_answer": [
+    "From the buyer's side, the questions are cost, capacity and risk. Cash on hand is cheapest because it earns little. New debt costs more but interest is tax-deductible. Stock has no cash cost, but each new share takes a slice of future earnings.",
+    "Capacity matters. A buyer can only add so much debt before credit ratings and covenants start to bite. Very large deals often need stock for that reason alone.",
+    "Risk sharing matters too. In a stock deal the target's shareholders become owners of the combined company, so if synergies disappoint, they share the loss. In a cash deal the buyer carries all of it.",
+    "From the seller's side, cash is certain and ends their exposure, but in the US it's usually taxable right away. A stock deal can often be structured as a tax-free reorganization, deferring tax, which some holders value.",
+    "Markets read the choice as a signal. Paying with stock can suggest management thinks its own shares are expensive."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Buyer: 100 shares at $50, net income $250, so EPS $2.50 and a P/E of 20x",
+      "Target: 20 shares at $20 (market value $400), net income $40, P/E 10x",
+      "Offer: $26 a share, a 30% premium, so the equity purchase price is $520",
+      "New debt at 6% before tax, cash earning 4% before tax, tax rate 25%"
+    ],
+    "steps": [
+      "All stock: 10.4 new shares, net income $290, EPS $290 / 110.4 = $2.63, accretion 5.1%; the target's holders own 9.4%",
+      "All new debt: after-tax interest $23.40, net income $266.60, EPS $2.67, accretion 6.6%",
+      "All cash: lost after-tax interest $15.60, net income $274.40, EPS $2.74, accretion 9.8%",
+      "Same deal for a buyer at $25 (P/E 10x) in stock: 20.8 new shares, EPS $2.40, dilution 4.0%"
+    ],
+    "result": "Cash is the most accretive, then debt, then stock, and stock turns dilutive once the buyer's P/E drops below the 13x it's paying."
+  },
+  "follow_ups": [
+    {
+      "question": "Why not always use cash if it's most accretive?",
+      "answer": "The buyer may not have enough, and using it all leaves no cushion."
+    },
+    {
+      "question": "What does a stock deal do to control?",
+      "answer": "The target's owners get a stake and votes in the buyer; a large stock deal can shift control."
+    },
+    {
+      "question": "Can a deal mix cash and stock?",
+      "answer": "Yes, many do, to balance cost, debt capacity and dilution."
+    }
+  ],
+  "mistakes": [
+    "Saying stock is free because no cash leaves the company.",
+    "Ignoring the seller's tax position when explaining why a deal used stock."
+  ],
+  "related": [
+    "what-makes-a-deal-accretive-or-dilutive",
+    "fixed-vs-floating-exchange-ratio",
+    "walk-me-through-a-merger-model",
+    "company-raises-100-of-debt"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/cash-vs-stock-in-an-acquisition.py",
+  "seo_title": "Cash vs Stock in an Acquisition: IB Interview Answer",
+  "meta_description": "Why buyers pay with cash, debt or stock, what each does to EPS, debt capacity and risk, and a worked example of all three on the same deal."
+}

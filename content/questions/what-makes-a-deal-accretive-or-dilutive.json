@@ -1,0 +1,55 @@
+{
+  "slug": "what-makes-a-deal-accretive-or-dilutive",
+  "category": "ma",
+  "question": "How do you tell if an acquisition is accretive or dilutive?",
+  "short_answer": "Compare the target's earnings yield at the purchase price with the buyer's after-tax cost of the money it uses. If the target earns more per dollar paid than the funding costs, the deal is accretive; if less, it's dilutive. The cost of stock is the buyer's own earnings yield, the inverse of its P/E.",
+  "full_answer": [
+    "The target's earnings yield is its net income divided by the equity purchase price, the inverse of the P/E the buyer pays. The higher the price, the lower the yield.",
+    "Each funding source has a cost. New debt costs its interest rate times one minus the tax rate. Cash costs the interest it would have earned, also after tax. Stock costs the buyer's earnings yield, because every new share gets a slice of the combined earnings.",
+    "Blend those costs by how much of each is used and compare the blend with the target's yield. With no synergies, fees or write-ups, the rule gives the same answer as building the full model.",
+    "That's why a buyer on a high P/E can buy a target on a lower P/E with stock and show accretion, and why a buyer on a low P/E paying in stock often shows dilution. Synergies, extra D&A from write-ups and fees move the answer, so the shortcut is a first check, not the final word."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Buyer: 100 shares at $50, net income $250, so EPS $2.50 and a P/E of 20x",
+      "Target: 20 shares at $20 (market value $400), net income $40, P/E 10x",
+      "Offer: $26 a share, a 30% premium, so the equity purchase price is $520",
+      "New debt at 6% before tax, cash earning 4% before tax, tax rate 25%"
+    ],
+    "steps": [
+      "Target earnings yield: $40 / $520 = 7.7% (a purchase P/E of 13x)",
+      "Cost of stock: 1 / 20 = 5.0%; cost of debt: 6% x (1 - 25%) = 4.5%; cost of cash: 4% x (1 - 25%) = 3.0%",
+      "Half stock, half debt: 0.5 x 5.0% + 0.5 x 4.5% = 4.75%, below 7.7%",
+      "A buyer on a P/E of 10x paying all in stock: cost 10%, above 7.7%"
+    ],
+    "result": "Every funding mix here is accretive for the buyer on 20x, while the buyer on 10x paying in stock is dilutive."
+  },
+  "follow_ups": [
+    {
+      "question": "Is a target with a lower P/E always accretive in a stock deal?",
+      "answer": "Before synergies and write-ups, yes, if the buyer's P/E is above the purchase P/E, premium included."
+    },
+    {
+      "question": "Why is cash usually the cheapest source?",
+      "answer": "Interest on cash is low, so giving it up costs little after tax."
+    },
+    {
+      "question": "Does accretion mean the deal creates value?",
+      "answer": "No. EPS ignores the risk taken on and how much was paid compared with what the business is worth."
+    }
+  ],
+  "mistakes": [
+    "Using the target's current P/E instead of the P/E at the offer price, premium included.",
+    "Using pre-tax interest rates as the cost of debt or cash."
+  ],
+  "related": [
+    "walk-me-through-a-merger-model",
+    "cash-vs-stock-in-an-acquisition",
+    "is-an-accretive-deal-always-a-good-deal",
+    "pe-vs-ev-ebitda"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/what-makes-a-deal-accretive-or-dilutive.py",
+  "seo_title": "Accretive vs Dilutive Acquisitions: The Quick Test",
+  "meta_description": "How to tell if an acquisition is accretive or dilutive by comparing the target's earnings yield with the cost of cash, debt and stock, with numbers."
+}
