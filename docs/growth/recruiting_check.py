@@ -109,7 +109,7 @@ if hl.weekday() != 6:
     errors.append("29 Nov 2026 is not a Sunday")
 
 raw = (HERE / "recruiting-calendar.json").read_text()
-if "—" in raw:
+if chr(0x2014) in raw:
     errors.append("em dash in recruiting-calendar.json")
 
 from collections import Counter
