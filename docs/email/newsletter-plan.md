@@ -1,0 +1,27 @@
+# Email list content (Pietro, 12 Dec 2026)
+
+Scheduled task "Newsletter studio" (hourly). The money comes from the email list; it needs content that makes people
+stay, open and later buy. Drafts only: NOTHING is sent and no Kit broadcast is scheduled without Pietro's yes.
+
+Rules: original only; every number checked by a script; news facts only from sources opened in the run and linked
+(Reuters, Bloomberg, WSJ, FT, company releases, central bank sites), summarised in our own words, never copied;
+no em dashes; never present Pietro as a banker; one clear call to action per email; humanizer/ig-human check PASS.
+Existing drafts: docs/email/welcome-sequence.md (5 welcome emails). Kit free plan: no sequences, broadcasts only.
+
+## Backlog (first open item is the next run's job)
+
+- [ ] N1 Weekly brief issue 1 (real news week of 7 Dec 2026): 5 stories, each "what happened, why it matters, you
+      could be asked", sources linked; also the website's /news/ content in the same file (replacing the samples)
+- [ ] N2 The weekly email calendar for the next 12 weeks (theme per week, which welcome email goes when, when a
+      product launch email would go once Pietro says yes)
+- [ ] N3 Weekly brief issue 2 (week of 14 Dec)
+- [ ] N4 Launch email sequence drafts for each product (3 emails each: announce, value, last call), with no prices
+      final until Pietro approves
+- [ ] N5 Re-engagement email and a "reply with your interview date" segmentation email
+- [ ] N6 Instagram bio, pinned-post captions and Story highlight covers text that push to the free guide
+- [ ] N7 Weekly brief issue 3 (week of 21 Dec), then keep one issue ready each week
+
+## Run log
+
+| Run (ET) | Item | Files | Checks | Next |
+|---|---|---|---|---|
