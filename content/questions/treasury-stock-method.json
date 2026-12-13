@@ -1,0 +1,55 @@
+{
+  "slug": "treasury-stock-method",
+  "category": "ev",
+  "question": "How does the treasury stock method work?",
+  "short_answer": "The treasury stock method assumes in-the-money options are exercised and the company uses the strike price it receives to buy back shares at today's price. Only the net new shares are added to the share count. Options with a strike above the share price are ignored, and restricted stock units are added in full because they have no strike.",
+  "full_answer": [
+    "It's how you get from basic to diluted shares, and diluted shares are what you multiply by the share price to get equity value.",
+    "Say the shares trade at $20 and there are 100 basic shares. One tranche of 10 options has a $10 strike. Exercising them brings in $100, which buys back 5 shares at $20, so the net dilution is 5 shares. A second tranche of 5 options has a $25 strike, above the share price, so it's left out. There are also 2 restricted stock units, added in full.",
+    "Diluted shares are 100 + 5 + 2 = 107, so diluted equity value is $2,140 against $2,000 on basic shares.",
+    "A quick formula for each tranche: options x (share price - strike) / share price. Here that's 10 x $10 / $20 = 5.",
+    "In an acquisition, use the offer price per share instead of the market price, which can bring more tranches into the money. Many plans accelerate vesting when the company is sold, so deal models often count all options outstanding rather than only the exercisable ones."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Share price: $20; basic shares: 100",
+      "Tranche A: 10 options, strike $10",
+      "Tranche B: 5 options, strike $25",
+      "Restricted stock units: 2"
+    ],
+    "steps": [
+      "Tranche A: $100 of proceeds buys back 5 shares, net 5 new shares",
+      "Tranche B: strike above $20, excluded",
+      "Diluted shares: 100 + 5 + 2 = 107",
+      "Diluted equity value: 107 x $20 = $2,140"
+    ],
+    "result": "107 diluted shares and $2,140 of diluted equity value."
+  },
+  "follow_ups": [
+    {
+      "question": "Why not add every option?",
+      "answer": "The company gets cash on exercise, and buying back stock with it offsets part of the dilution."
+    },
+    {
+      "question": "What about convertible bonds?",
+      "answer": "They use the if-converted test: add the shares if the bond is in the money and take it out of debt."
+    },
+    {
+      "question": "Should warrants be treated the same way?",
+      "answer": "Yes, warrants with a strike go through the treasury stock method just like options."
+    }
+  ],
+  "mistakes": [
+    "Adding out-of-the-money options.",
+    "Running restricted stock units through the buyback step when they bring in no cash."
+  ],
+  "related": [
+    "convertible-bonds-in-diluted-share-count",
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "stock-based-compensation-walk-through"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/treasury-stock-method.py",
+  "seo_title": "Treasury Stock Method Explained With an Example",
+  "meta_description": "How the treasury stock method turns options and RSUs into diluted shares, with a two-tranche worked example and the M&A twist interviewers ask about."
+}

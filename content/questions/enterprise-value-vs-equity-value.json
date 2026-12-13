@@ -1,0 +1,52 @@
+{
+  "slug": "enterprise-value-vs-equity-value",
+  "category": "ev",
+  "question": "What's the difference between enterprise value and equity value?",
+  "short_answer": "Equity value is what the shares are worth, so it belongs to common shareholders only. Enterprise value is what the operating business is worth to everyone who funds it: shareholders, lenders, preferred holders and minority owners. You get from one to the other by adding the other claims and taking off cash and other non-operating assets.",
+  "full_answer": [
+    "Think of a house worth $500 with a $300 mortgage. The house itself is the enterprise value, $500. What the owner would walk away with after paying off the bank is the equity value, $200. The house didn't change in value because of how it was financed; only the split did.",
+    "For a listed company, equity value is the share price times diluted shares outstanding. With 100 diluted shares at $8 that's $800. Add $300 of debt and take off $100 of cash and enterprise value is $1,000.",
+    "Why bankers care: enterprise value doesn't move when a company changes its mix of debt and equity, so it lets you compare businesses with very different balance sheets. Equity value is what a share price, a P/E multiple or a stock offer is built on.",
+    "In a deal the two numbers answer different questions. Equity value, the offer price per share times diluted shares, is what the buyer pays the target's shareholders. Enterprise value is closer to the total cost of the business, since the buyer usually has to refinance or take on the target's debt and gets its cash."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Share price: $8",
+      "Diluted shares: 100",
+      "Debt: $300",
+      "Cash: $100"
+    ],
+    "steps": [
+      "Equity value: $8 x 100 = $800",
+      "Enterprise value: $800 + $300 - $100 = $1,000"
+    ],
+    "result": "Equity value $800, enterprise value $1,000."
+  },
+  "follow_ups": [
+    {
+      "question": "Can equity value be higher than enterprise value?",
+      "answer": "Yes, when the company holds more cash than it has debt and other claims."
+    },
+    {
+      "question": "Which one does a share buyback change?",
+      "answer": "Equity value falls with the cash spent; enterprise value stays the same."
+    },
+    {
+      "question": "Is market cap the same as equity value?",
+      "answer": "Close, but equity value should use diluted shares, while market cap is often quoted on basic shares."
+    }
+  ],
+  "mistakes": [
+    "Calling enterprise value the price of the company without saying who it belongs to.",
+    "Using basic shares instead of diluted shares for equity value."
+  ],
+  "related": [
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "why-do-you-subtract-cash-from-enterprise-value",
+    "which-multiples-use-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/enterprise-value-vs-equity-value.py",
+  "seo_title": "Enterprise Value vs Equity Value: The Interview Answer",
+  "meta_description": "The difference between enterprise value and equity value in plain words, a house analogy, a worked example and the follow-ups interviewers ask next."
+}

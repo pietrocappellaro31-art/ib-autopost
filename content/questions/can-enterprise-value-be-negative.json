@@ -1,0 +1,50 @@
+{
+  "slug": "can-enterprise-value-be-negative",
+  "category": "ev",
+  "question": "Can enterprise value be negative?",
+  "short_answer": "Yes. If a company holds more cash than the value of its equity plus its debt and other claims, enterprise value comes out below zero. It usually means the market expects the business to burn cash or doubts the cash will reach shareholders, so treat it as a warning, not a bargain.",
+  "full_answer": [
+    "Example: a company with a market cap of $80, no debt and $120 of cash has an enterprise value of $80 + $0 - $120 = -$40. Taken at face value the market would pay you $40 to take the business off its hands. That's rarely the real story.",
+    "It shows up most often in small companies whose losses are expected to eat the cash, companies with liabilities that the bridge doesn't capture, like lawsuits or decommissioning costs, and companies where the cash is trapped abroad or controlled by insiders.",
+    "Equity value itself can't fall below zero, because shareholders can't lose more than they paid. Enterprise value can, because it subtracts cash from that equity value.",
+    "Negative enterprise value makes EV multiples meaningless. Say so and switch to another method rather than reporting a negative EV/EBITDA."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Market cap: $80",
+      "Debt: $0",
+      "Cash: $120"
+    ],
+    "steps": [
+      "Enterprise value: $80 + $0 - $120 = -$40"
+    ],
+    "result": "Enterprise value is -$40."
+  },
+  "follow_ups": [
+    {
+      "question": "Can equity value be negative?",
+      "answer": "No, the lowest a share price can go is zero."
+    },
+    {
+      "question": "Is a negative EV company a free lunch?",
+      "answer": "Rarely; the market is usually pricing in cash burn or hidden liabilities."
+    },
+    {
+      "question": "What multiple would you use instead?",
+      "answer": "Look at cash runway or a liquidation-style value, and check every liability in the bridge."
+    }
+  ],
+  "mistakes": [
+    "Saying equity value can be negative too.",
+    "Treating negative enterprise value as an automatic buy."
+  ],
+  "related": [
+    "why-do-you-subtract-cash-from-enterprise-value",
+    "enterprise-value-vs-equity-value",
+    "equity-value-vs-book-value-of-equity"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/can-enterprise-value-be-negative.py",
+  "seo_title": "Can Enterprise Value Be Negative? Interview Answer",
+  "meta_description": "When enterprise value turns negative, what it usually tells you about a company, a worked example, and why equity value can never go below zero."
+}

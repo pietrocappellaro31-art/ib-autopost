@@ -1,0 +1,53 @@
+{
+  "slug": "how-do-you-get-from-equity-value-to-enterprise-value",
+  "category": "ev",
+  "question": "How do you get from equity value to enterprise value?",
+  "short_answer": "Start with diluted equity value, then add debt, preferred stock and noncontrolling interest. Subtract cash and non-operating assets like equity investments. The test for every item is whether it's a claim on the operating business, or an asset outside it, that the multiple's denominator doesn't cover.",
+  "full_answer": [
+    "You build the bridge so enterprise value and the metric you divide it by describe the same thing. EBITDA belongs to all capital providers and comes only from operations, so the numerator has to include every capital provider's claim and leave out assets that don't produce EBITDA.",
+    "Added: debt, because lenders have a claim on operating cash flows. Preferred stock, because it ranks ahead of common and acts a lot like debt. Noncontrolling interest, because consolidated EBITDA includes 100% of subsidiaries the company only partly owns.",
+    "Subtracted: cash and short-term investments, because they don't run the business. Equity investments in companies the firm doesn't control, because their profit sits below EBITDA.",
+    "Items that depend on the model. Leases: under IFRS 16 nearly all lease costs sit below EBITDA, so lease liabilities belong in the bridge, which matters for UK and European companies. Under US GAAP operating lease cost is still an operating expense inside EBITDA, so most US analyses leave operating lease liabilities out and only count finance leases as debt. Unfunded pensions are often added too, sometimes net of tax.",
+    "Whatever you include, be consistent across every company in the set. If you add lease liabilities for one comp, use EBITDA before lease costs for all of them."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Share price $20 and 107 diluted shares",
+      "Debt $600, preferred stock $100, noncontrolling interest $50",
+      "Cash $250, equity investments $50"
+    ],
+    "steps": [
+      "Equity value: $20 x 107 = $2,140",
+      "Add claims: $2,140 + $600 + $100 + $50 = $2,890",
+      "Take off non-operating assets: $2,890 - $250 - $50 = $2,590"
+    ],
+    "result": "Enterprise value is $2,590."
+  },
+  "follow_ups": [
+    {
+      "question": "Why is preferred stock added?",
+      "answer": "It's a claim ahead of common shareholders, with a fixed dividend, so it behaves like debt."
+    },
+    {
+      "question": "Do you use book or market value of debt?",
+      "answer": "Market value in theory; book value is the usual shortcut unless the debt trades far from par."
+    },
+    {
+      "question": "Is the bridge the same for a bank?",
+      "answer": "No, for banks debt is raw material rather than financing, so people value them on equity value and P/E or P/B."
+    }
+  ],
+  "mistakes": [
+    "Adding equity investments instead of subtracting them.",
+    "Adding lease liabilities without moving lease costs out of EBITDA."
+  ],
+  "related": [
+    "enterprise-value-vs-equity-value",
+    "why-add-noncontrolling-interest-to-enterprise-value",
+    "treasury-stock-method"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/how-do-you-get-from-equity-value-to-enterprise-value.py",
+  "seo_title": "Equity Value to Enterprise Value Bridge, Step by Step",
+  "meta_description": "How to bridge from equity value to enterprise value: what you add, what you subtract and why, with leases and pensions and a worked example."
+}

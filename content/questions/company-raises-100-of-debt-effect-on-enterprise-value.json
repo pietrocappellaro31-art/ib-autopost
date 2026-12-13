@@ -1,0 +1,52 @@
+{
+  "slug": "company-raises-100-of-debt-effect-on-enterprise-value",
+  "category": "ev",
+  "question": "A company raises $100 of debt. How do enterprise value and equity value change?",
+  "short_answer": "If it keeps the cash, neither changes: debt and cash both rise by $100 and cancel out in enterprise value. If it uses the money for a buyback or a dividend, equity value falls by $100 and enterprise value still doesn't move. Enterprise value only goes up if the money buys operating assets.",
+  "full_answer": [
+    "Start from equity value of $1,000, debt of $300 and cash of $100, so enterprise value is $1,200.",
+    "Raise $100 and hold it: debt $400, cash $200, enterprise value $1,000 + $400 - $200 = $1,200. Equity value is still $1,000. Same business, same value.",
+    "Raise $100 and buy back stock: cash goes back to $100 and equity value drops to $900, so enterprise value is $900 + $400 - $100 = $1,200. A debt-funded dividend has the same result.",
+    "Raise $100 and buy a business or a factory: cash is back to $100, equity value is $1,000, debt is $400, so enterprise value is $1,300.",
+    "This is the simple accounting view. In real life a lot more debt raises the risk of financial distress, and interest is tax deductible, so the share price may react. Interviewers sometimes ask for that second layer once you've given the first."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Equity value $1,000, debt $300, cash $100",
+      "New debt: $100"
+    ],
+    "steps": [
+      "Hold cash: $1,000 + $400 - $200 = $1,200",
+      "Buy back stock or pay a dividend: $900 + $400 - $100 = $1,200",
+      "Buy a $100 asset: $1,000 + $400 - $100 = $1,300"
+    ],
+    "result": "Enterprise value moves only when the money buys operating assets."
+  },
+  "follow_ups": [
+    {
+      "question": "Does a debt raise change EV/EBITDA?",
+      "answer": "No, unless the money changes EBITDA or buys assets."
+    },
+    {
+      "question": "What happens to the three statements on the day?",
+      "answer": "Cash and debt up $100, financing cash flow up $100, nothing on the income statement."
+    },
+    {
+      "question": "Why might the share price rise in practice?",
+      "answer": "Interest is tax deductible, so moderate debt can lower the overall cost of capital."
+    }
+  ],
+  "mistakes": [
+    "Saying enterprise value rises because debt is added to it, forgetting the cash.",
+    "Mixing up equity value and enterprise value in the buyback case."
+  ],
+  "related": [
+    "company-issues-100-of-stock-effect-on-enterprise-value",
+    "company-raises-100-of-debt",
+    "share-buyback-and-dividend-effect-on-enterprise-value"
+  ],
+  "guide": "dcf",
+  "checked_by": "content/questions/checks/company-raises-100-of-debt-effect-on-enterprise-value.py",
+  "seo_title": "Raising $100 of Debt: Effect on Enterprise Value",
+  "meta_description": "How a $100 debt raise changes enterprise value and equity value, held as cash, used for a buyback or dividend, or spent on an acquisition."
+}
