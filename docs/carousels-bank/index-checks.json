@@ -1,0 +1,35 @@
+{
+ "decks": 20,
+ "slides": 160,
+ "problems": "none",
+ "per_batch": {
+  "c1": 4,
+  "c2": 4,
+  "c3": 4,
+  "c4": 4,
+  "c5": 4
+ },
+ "hook_chars": {
+  "c1-prepaid-expense": 70,
+  "c1-negative-ev": 95,
+  "c1-wacc-or-growth": 104,
+  "c1-lbo-leverage": 77,
+  "c2-update-email": 89,
+  "c2-resume-bullet": 112,
+  "c2-superday-day": 91,
+  "c2-rejection-reply": 73,
+  "c3-ltm-ebitda": 92,
+  "c3-deal-multiple": 97,
+  "c3-breakeven-synergies": 111,
+  "c3-whose-wacc": 94,
+  "c4-dcf-vs-price": 112,
+  "c4-negative-equity": 92,
+  "c4-organic-growth": 117,
+  "c4-anywhere-else": 115,
+  "c5-nwc-growth": 85,
+  "c5-dtl-terminal": 114,
+  "c5-sbc-comps": 99,
+  "c5-payout-growth": 101
+ },
+ "unqueued": true
+}
