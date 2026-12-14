@@ -1,0 +1,37 @@
+scenario,month,reach,visits,new,list_start,offer,buyers,gross,net,followers
+low,Jan 2027,65379.75,32.69,1.37,0,,0.0,0.0,0.0,603.1
+low,Feb 2027,65379.75,32.69,1.37,1.37,Technical Interview Playbook (launch price to a dated end),0.0,0.13,0.1,700.2
+low,Mar 2027,65379.75,32.69,1.37,2.72,Behavioral question bank,0.01,0.21,0.17,797.3
+low,Apr 2027,65379.75,32.69,1.37,4.04,LBO model template,0.01,0.5,0.41,894.39
+low,May 2027,65379.75,32.69,1.37,5.33,,0.0,0.0,0.0,991.49
+low,Jun 2027,65379.75,32.69,1.37,6.6,All-access bundle (first offer),0.01,1.04,0.85,1088.59
+low,Jul 2027,65379.75,32.69,1.37,7.84,,0.0,0.0,0.0,1185.69
+low,Aug 2027,65379.75,32.69,1.37,9.05,Resume and networking pack,0.03,0.43,0.34,1282.79
+low,Sep 2027,65379.75,32.69,1.37,10.25,"Playbook at full price, application season",0.02,0.64,0.51,1379.89
+low,Oct 2027,65379.75,32.69,1.37,11.42,Technicals crash course (only if recorded),0.04,2.52,2.04,1476.99
+low,Nov 2027,65379.75,32.69,1.37,12.56,"All-access bundle, season offer",0.02,1.99,1.61,1574.09
+low,Dec 2027,65379.75,32.69,1.37,13.68,,0.0,0.0,0.0,1671.18
+base,Jan 2027,87173.0,87.17,5.49,0,,0.0,0.0,0.0,726.58
+base,Feb 2027,87173.0,87.17,5.49,5.49,Technical Interview Playbook (launch price to a dated end),0.05,1.53,1.3,947.17
+base,Mar 2027,87173.0,87.17,5.49,10.87,Behavioral question bank,0.1,2.51,2.13,1167.75
+base,Apr 2027,87173.0,87.17,5.49,16.15,LBO model template,0.16,6.05,5.17,1388.34
+base,May 2027,87173.0,87.17,5.49,21.32,,0.02,0.72,0.62,1608.92
+base,Jun 2027,87173.0,87.17,5.49,26.39,All-access bundle (first offer),0.13,12.54,10.79,1829.5
+base,Jul 2027,87173.0,87.17,5.49,31.35,,0.03,1.07,0.91,2050.09
+base,Aug 2027,87173.0,87.17,5.49,36.22,Resume and networking pack,0.35,5.22,4.4,2270.67
+base,Sep 2027,87173.0,87.17,5.49,40.99,"Playbook at full price, application season",0.2,7.67,6.57,2491.26
+base,Oct 2027,87173.0,87.17,5.49,45.66,Technicals crash course (only if recorded),0.44,30.25,25.99,2711.84
+base,Nov 2027,87173.0,87.17,5.49,50.25,"All-access bundle, season offer",0.24,23.88,20.55,2932.42
+base,Dec 2027,87173.0,87.17,5.49,54.74,,0.05,2.04,1.74,3153.01
+high,Jan 2027,87173.0,174.35,14.65,0,,0.0,0.0,0.0,817.7
+high,Feb 2027,91531.65,183.06,15.38,14.65,Technical Interview Playbook (launch price to a dated end),0.25,7.14,6.09,1144.99
+high,Mar 2027,96108.23,192.22,16.15,29.73,Behavioral question bank,0.5,11.99,10.2,1488.64
+high,Apr 2027,100913.64,201.83,16.95,45.28,LBO model template,0.76,29.67,25.39,1849.48
+high,May 2027,105959.33,211.92,17.8,61.33,,0.12,4.17,3.56,2228.36
+high,Jun 2027,111257.29,222.51,18.69,77.91,All-access bundle (first offer),0.65,64.79,55.75,2626.18
+high,Jul 2027,116820.16,233.64,19.63,95.05,,0.19,6.46,5.52,3043.89
+high,Aug 2027,122661.17,245.32,20.61,112.78,Resume and networking pack,1.89,28.42,23.97,3482.49
+high,Sep 2027,128794.22,257.59,21.64,131.14,"Playbook at full price, application season",1.1,42.96,36.77,3943.02
+high,Oct 2027,135233.93,270.47,22.72,150.16,Technicals crash course (only if recorded),2.52,174.07,149.55,4426.57
+high,Nov 2027,141995.63,283.99,23.86,169.89,"All-access bundle, season offer",1.43,141.28,121.57,4934.3
+high,Dec 2027,149095.41,298.19,25.05,190.36,,0.38,14.16,12.12,5467.42
