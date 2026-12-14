@@ -121,11 +121,16 @@ def body(G):
 <ul class="assure"><li>Free {E(pages.replace(" pages", "-page"))} PDF</li><li>No card</li><li>Unsubscribe any time</li></ul></div></div></div>
 {deal_scene()}</section>"""
 
+    import questions
+    qb = questions.stats()
     s1 = f"""<section id="question"><div class="wrap">{G.s_head(1, "One question, <em>every</em> day.", "Say your answer out loud first, then open the model answer. A new question comes up each day.", "Question of the day")}
 <div class="two qrow"><div>{G.qotd()}</div><div class="qside"><p class="kicker">Ten more, free</p><h3>The Playbook sample.</h3>
 <p>Ten questions from The Technical Interview Playbook with model answers, as a PDF. No sign-up needed.</p>
 <a class="link" href="{E(pb['free_sample'])}" download>Download the free sample</a>
-<p class="fine" style="margin-top:28px">The full Playbook ({pb_q} questions, {E(pb['price'])}) is coming soon.</p></div></div></div></section>
+<p class="fine" style="margin-top:28px">The full Playbook ({pb_q} questions, {E(pb['price'])}) is coming soon.</p>
+<div class="qside__bank"><p class="kicker">{qb['questions']} more, on this site</p><h3>The question bank.</h3>
+<p>Answers to say in the room, worked examples and the follow-ups, across {qb['topics']} topics. Free, no sign-up.</p>
+<a class="link" href="/questions/">Browse the questions</a></div></div></div></div></section>
 {G.marquee([q for _, q, _ in QUESTIONS])}"""
 
     toc = "".join(f'<li><span>{E(a)}</span><span>{E(b)}</span></li>' for a, b in g0["inside"][:6])

@@ -28,7 +28,7 @@ REDIRECT_JS = "<script>(function(){var m=%s;var h=(location.hash||'').slice(1);i
 # ---------- shell (W1 design system: site/static/site.css + site/static/site.js) ----------
 CTA_LABEL = "Get the free guide"   # the primary action, same words in header, mid-page, closing band and sticky bar
 CTA_HREF = "/go/dcf/"
-NAV = [("/library/", "Library"), ("/free-guides/", "Free guides"), ("/superday-prep/", "30-day plan"),
+NAV = [("/library/", "Library"), ("/free-guides/", "Free guides"), ("/questions/", "Questions"), ("/superday-prep/", "30-day plan"),
        ("/calendar/", "Calendar"), ("/news/", "Weekly brief")]
 SHORT = {"dcf": "DCF", "statements": "three statements", "why": "why banking"}
 MENU = NAV + [("/build-a-dcf/", "Build a DCF"), ("/start-here/", "Start here"), ("/faq/", "FAQ")]
@@ -36,7 +36,7 @@ MENU = NAV + [("/build-a-dcf/", "Build a DCF"), ("/start-here/", "Start here"), 
 
 def asset_version():
     h = hashlib.md5()
-    for f in ("site.css", "site.js", "shop.css"):
+    for f in ("site.css", "site.js", "shop.css", "bank.css"):
         h.update((ROOT / "static" / f).read_bytes())
     return h.hexdigest()[:8]
 
@@ -91,7 +91,7 @@ def header(path):
 
 def footer():
     cols = [("Free", [(f"/guides/{g['slug']}/", g["title"].rstrip(".")) for g in GUIDES]),
-            ("Prepare", [("/start-here/", "Start here"), ("/build-a-dcf/", "Build a DCF in six scrolls"), ("/superday-prep/", "30-day Superday plan"), ("/calendar/", "Recruiting calendar"), ("/news/", "Weekly brief")]),
+            ("Prepare", [("/start-here/", "Start here"), ("/questions/", "Interview questions"), ("/build-a-dcf/", "Build a DCF in six scrolls"), ("/superday-prep/", "30-day Superday plan"), ("/calendar/", "Recruiting calendar"), ("/news/", "Weekly brief")]),
             ("Library", [("/library/", "The library")] + [(f"/products/{p['slug']}/", p["title"].rstrip(".")) for p in PRODUCTS[:3]]),
             ("Company", [("/faq/", "FAQ"), ("/refunds/", "Refunds"), ("/terms/", "Terms"), ("/privacy/", "Privacy"), (INSTAGRAM, "Instagram")])]
     def ul(items):
@@ -114,8 +114,8 @@ def footer_min():
             f'<p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">The whole site</a> · &copy; {date.today().year}</p></div></div></footer>')
 
 
-def page(path, title, body, desc, sticky=True, noindex=False, progress=False, minimal=None, sticky_html=None, css=None):
-    full = "Investment Banking Interviews" if title is None else f"{title} | Investment Banking Interviews"
+def page(path, title, body, desc, sticky=True, noindex=False, progress=False, minimal=None, sticky_html=None, css=None, full_title=None):
+    full = full_title or ("Investment Banking Interviews" if title is None else f"{title} | Investment Banking Interviews")
     url = SITE + path
     v = ASSET_V
     stick = (f'<div class="sticky"><span><b>Free guide</b>Walk me through a DCF</span>'
@@ -227,6 +227,12 @@ def build():
     for p in PRODUCTS:
         page(f"/products/{p['slug']}/", p["title"].rstrip("."), products.item_body(sys.modules[__name__], p), p["blurb"],
              sticky_html=products.sticky_bar(p), css="shop.css")
+
+    # W6 question bank: /questions/, a page per topic and per question (site/questions.py runs every check script first)
+    import questions
+    qinfo = questions.check()
+    q_routes = questions.build(sys.modules[__name__])
+    print("question bank:", qinfo["pages"], "questions,", qinfo["scripts"], "check scripts passed")
 
     # start here
     sh = [("Undergraduates.", "Going for a first internship or analyst role.", "Learn how the statements link before anything else. Every technical question builds on it.", "three-statements", "tech-400"),
@@ -346,9 +352,10 @@ def build():
         shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
         minify_css(DIST / "site.css")
         minify_css(DIST / "shop.css")
+        minify_css(DIST / "bank.css")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     urls = ["/", "/build-a-dcf/", "/library/", "/free-guides/", "/start-here/", "/superday-prep/", "/calendar/", "/news/", "/faq/", "/refunds/", "/terms/", "/privacy/"] + \
-           [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/products/{p['slug']}/" for p in PRODUCTS]
+           [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/products/{p['slug']}/" for p in PRODUCTS] + q_routes
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
                                       "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n")
     (DIST / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#0A0A0A"/>'
