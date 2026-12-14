@@ -661,7 +661,8 @@ class BalanceLock(Scene):
         h_r = 560 + (500 - 560) * lv
         bw = 230
         lx, rx = 190, 1080 - 190 - bw
-        for x, hh, col, lab in ((lx, h_l, "accent2", "Assets"), (rx, h_r, "accent", "L + E")):
+        for x, hh, col, lab in ((lx, h_l, "accent2", self.data.get("labels", ("Assets", "L + E"))[0]),
+                                    (rx, h_r, "accent", self.data.get("labels", ("Assets", "L + E"))[1])):
             cv.color(col, .18)
             cv.rrect(x, base - hh, bw, hh, 22)
             c.fill()
@@ -1370,7 +1371,79 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     report = qc(final, srt, beats, voice, caps, outro_start, script, work)
     json.dump(dict(render_version=RENDER_VERSION, slug=slug, voice=voice_name, total=total, outro_start=outro_start,
                    follow_t=follow_t, qc=report), open(work / "render.json", "w"), indent=1)
-    return dict(final=final, srt=srt, qc=report, work=work)
+    cover = make_cover(script, work)
+    ig, igrep = queue_files(script, work, final, report)
+    return dict(final=final, srt=srt, qc=report, work=work, cover=cover, ig_file=ig, ig_report=igrep)
+
+
+# ---------------------------------------------------------------- cover (§9) and the queue's files
+def make_cover(script, work):
+    """The designed cover: living background, series kicker, the hook in large type with its *emphasis* words in
+    teal italic, the equals motif and the handle. Everything sits inside the 3:4 profile-grid tile (y 240 to 1680)."""
+    img = Background(script.get("series_role", "Superday in 40s")).frame(4.0)
+    title = script.get("cover_title") or script["beats"][0]["show"]
+    toks = title.split()
+    size = 112
+    while True:
+        lines, cur, wcur = [], [], 0
+        for t in toks:
+            emph = t.startswith("*") or t.endswith("*")
+            role = "emphasis" if emph else "display"
+            word = strip_show(t)
+            ww = font(role, size).getlength(word + " ")
+            if cur and wcur + ww > 840:
+                lines.append(cur)
+                cur, wcur = [], 0
+            cur.append((word, role, ww))
+            wcur += ww
+        lines.append(cur)
+        if len(lines) <= 5 or size <= 70:
+            break
+        size = int(size * .93)
+    lh = int(size * 1.12)
+    y = 900 - lh * len(lines) // 2
+    for ln in lines:
+        x = 540 - sum(w for _, _, w in ln) / 2
+        for word, role, ww in ln:
+            spr = text_sprite(word, role, size, rgb("emphasis" if role == "emphasis" else "text"))
+            blend(img, spr, int(x) - PAD, y - PAD)
+            x += ww
+        y += lh
+    kick = text_sprite(f"{script['series']} #{script['episode']}".upper(), "headline", 36, rgb("secondary"), 6)
+    blend(img, kick, 540 - kick.shape[1] // 2, 900 - lh * len(lines) // 2 - 120)
+    for dy in (0, 26):                                            # the equals motif under the title
+        cv2.rectangle(img, (500, y + 60 + dy), (580, y + 72 + dy), bgr("accent"), -1, cv2.LINE_AA)
+    hnd = text_sprite(BRAND["handle"], "headline", 32, rgb("secondary"))
+    blend(img, hnd, 540 - hnd.shape[1] // 2, 1560 - PAD)
+    out = work / "cover.jpg"
+    cv2.imwrite(str(out), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+    return out
+
+
+def queue_files(script, work, final, report):
+    """Writes <slug>-youtube.mp4 and its report: the Instagram file and the YouTube Short (the engine's own mix carries
+    the library track), in the form build/reel_queue.py checks."""
+    import shutil
+    slug = script["slug"]
+    mp4 = work / f"{slug}-youtube.mp4"
+    shutil.copyfile(final, mp4)
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-f", "f32le", "-ac", "2", "-"],
+                                     capture_output=True, check=True).stdout, np.float32)
+    music = script.get("music") or {}
+    tp = float(re.search(r"TP ([-\d.]+)", report["loudness"]["detail"]).group(1))
+    vo = -16.0
+    mb = measure_i(work / "music_norm.wav") - 16 if (work / "music_norm.wav").exists() else -70.0
+    rep = dict(source="kinetic", render_version=RENDER_VERSION, qc_pass=report["pass"],
+               wer_music_vs_script=0 if report["words_match"]["ok"] else 1, clipped_samples=int((np.abs(x) >= .999).sum()),
+               true_peak=tp, voice_over_music_db=round(vo - mb, 1), credit=music.get("credit"), track=music.get("id"))
+    json.dump(rep, open(work / f"{slug}-youtube.json", "w"), indent=1)
+    return mp4, rep
+
+
+def measure_i(path):
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    return float(json.loads(p[p.rindex("{"):p.rindex("}") + 1])["input_i"])
 
 
 def mix(work, voice, starts, events, total, script):
@@ -1385,11 +1458,19 @@ def mix(work, voice, starts, events, total, script):
         x = sfx(name) * g
         i = int(max(0, t) * SR)
         fx[i:i + len(x)] += x[:max(0, n - i)]
+    # SFX sit under the voice: while the narrator speaks, the bus drops another 6 dB, so no sound
+    # (the outro tap lands on "Follow") can cover a word
+    win = int(.05 * SR)
+    env = np.sqrt(np.convolve(v * v, np.ones(win, np.float32) / win, mode="same"))
+    speaking = np.convolve((env > .01).astype(np.float32), np.ones(int(.15 * SR), np.float32) / int(.15 * SR), mode="same")
+    fx *= 1 - .5 * np.clip(speaking, 0, 1)
     write_wav(work / "voice.wav", v)
     write_wav(work / "sfx.wav", fx * .5)                         # SFX bus about -6 dB
     music = script.get("music")
     out = work / "mix.wav"
-    vf = "loudnorm=I=-16:TP=-2:LRA=7"
+    # one fixed gain for the whole narration (never a dynamic normaliser: its look-ahead pulled the last words down
+    # when the loud outro sounds followed them)
+    vf = "volume=%.2fdB" % (-16 - measure_i(work / "voice.wav"))
     if music and pathlib.Path(music["file"]).exists():
         mus = work / "music_norm.wav"
         start = music.get("start", 0)
@@ -1410,9 +1491,11 @@ def mix(work, voice, starts, events, total, script):
                          "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
     final = work / "mix_norm.wav"
-    af = ("loudnorm=I=-14:TP=-1.5:LRA=7:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
-          "measured_thresh={input_thresh}:offset={target_offset}:linear=true").format(**j)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af", af + ",alimiter=limit=0.85:level=false", "-ar", str(SR), str(final)], check=True)
+    # second pass: one fixed gain to -14 LUFS plus a true-peak limiter (loudnorm silently turns dynamic when the
+    # range is wide, which faded the end of the voice)
+    gain = -14 - float(j["input_i"])
+    af = "volume=%.2fdB,alimiter=limit=0.84:attack=2:release=60:level=false" % gain
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af", af, "-ar", str(SR), str(final)], check=True)
     return final
 
 
@@ -1494,5 +1577,61 @@ def qc(final, srt, beats, voice, caps, outro_start, script, work):
     res["music"] = dict(ok=bool(cur) and cur != prev, detail=f"{cur} (previous video: {prev})")
     if cur:
         json.dump(dict(id=cur, slug=script["slug"], before=rec or None), open(last, "w"))
+    # the closing "Follow for more" must stay as loud as the rest of the narration (it once faded under the outro)
+    def lvl(f, a, b):
+        x = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.3f" % a, "-t", "%.3f" % (b - a), "-i", str(f), "-ac", "1",
+                            "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+        x = np.frombuffer(x, np.float32)
+        return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+    ft = outro_start + 1.0
+    vend = ft + 1.0
+    rest = lvl(final, .3, outro_start - .3) - lvl(work / "voice.wav", .3, outro_start - .3)
+    tail = lvl(final, ft, vend) - lvl(work / "voice.wav", ft, vend)
+    res["voice_tail"] = dict(ok=bool(tail >= rest - 3), detail=f'"Follow for more" gain {tail - rest:+.1f} dB against the rest of the narration')
     res["pass"] = all(v["ok"] for k, v in res.items() if isinstance(v, dict))
     return res
+
+
+# ---------------------------------------------------------------- one command line for every episode
+def track_music(tid, start=None):
+    """A library track as the script's music: file, start (calm_start by default) and the credit line."""
+    import music_library as ML
+    t = next(x for x in ML.load()["tracks"] if x["id"] == tid)
+    if not ML.mixable(t, "instagram") or not ML.mixable(t, "youtube"):
+        raise SystemExit(f"{tid} is not licensed for Instagram and YouTube")
+    f = HERE.parent / "music_library" / "audio" / t["file"]
+    if not f.exists():
+        raise SystemExit(f"LOAD THE TRACK FIRST: {t['file']} (ib-music-access skill, IB Music Library artifact)")
+    if start is None:
+        mm, ss = t.get("calm_start", "0:00").split(":")
+        start = int(mm) * 60 + int(ss)
+    credit = re.search(r'"(Music: [^"]+)"', t.get("note", ""))
+    return dict(file=str(f), id=tid, start=float(start), credit=credit.group(1) if credit else f"Music: {t['title']} by {t['artist']} (Pixabay)")
+
+
+def cli(script, check=None):
+    """python3 build/kinetic/<episode>.py [--stills '{"name": t}'] [--only-stills] [--track <id> [--start s] | --mood <mood>]
+    Without --track the library picks by mood, never the previous video's track."""
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stills")
+    ap.add_argument("--only-stills", action="store_true")
+    ap.add_argument("--track")
+    ap.add_argument("--start", type=float)
+    ap.add_argument("--mood", default="curious")
+    a = ap.parse_args()
+    if check:
+        check()
+    if a.track:
+        script["music"] = track_music(a.track, a.start)
+    elif not a.only_stills:
+        import music_library as ML
+        last = HERE / "last_track.json"
+        prev = json.load(open(last)).get("id") if last.exists() else None
+        pick = ML.pick(a.mood, "short", script["slug"], record=False)
+        ids = [pick["id"]] + pick.get("others", [])
+        tid = next(i for i in ids if i != prev)
+        script["music"] = track_music(tid)
+    r = render(script, stills=json.loads(a.stills) if a.stills else None, only_stills=a.only_stills)
+    print(json.dumps({k: (str(v) if isinstance(v, pathlib.Path) else v) for k, v in r.items()}, indent=1, default=str))
+    return r

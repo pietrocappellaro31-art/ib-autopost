@@ -17,6 +17,10 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 15 Dec (Pietro, 14 Dec): EVERY main Reel is made with the KINETIC engine, `build/kinetic/`, to
+  `docs/production/kinetic-standard.md` (reference episode `build/kinetic/proto_depreciation.py`). The reel_film.py
+  animated format below is history for main Reels. Pietro also asked to stop recurring work that burns usage: only the
+  "IG Reels" build task and the "Reel 12:30" publish trigger stay on.**
 - **From 11 Dec (Pietro, 10 Dec): FOUR Reels a day. Main A 12:30 and B 18:00 ET as before, plus the 90-day FORMAT TRIAL
   in slot D 15:30 ET (a Trial Reel; a different format every 3 days, `build/trial_formats.py`, log
   `docs/daily/format-trials.md`; on 11 Mar 2027 the winner becomes the main format), plus the hook trial at 21:00 ET.

@@ -8,7 +8,7 @@ Numbers, checked in check():
 """
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from kinetic.engine import render
+from kinetic.engine import render, cli
 
 
 def check():
@@ -50,15 +50,4 @@ SCRIPT = dict(
 )
 
 if __name__ == "__main__":
-    check()
-    import json
-    stills = None
-    if "--stills" in sys.argv:
-        stills = json.loads(sys.argv[sys.argv.index("--stills") + 1])
-    music = None
-    if "--music" in sys.argv:
-        f = sys.argv[sys.argv.index("--music") + 1]
-        music = dict(file=f, id=pathlib.Path(f).stem, start=float(sys.argv[sys.argv.index("--music") + 2]))
-    SCRIPT["music"] = music
-    r = render(SCRIPT, stills=stills, only_stills="--only-stills" in sys.argv)
-    print({k: (str(v) if not isinstance(v, (dict, list)) else v) for k, v in r.items() if k in ("final", "srt", "qc", "work", "outro_start", "total")})
+    cli(SCRIPT, check)
