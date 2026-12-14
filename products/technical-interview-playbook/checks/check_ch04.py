@@ -1,4 +1,5 @@
-"""Checks every number in Chapter 4 of the Technical Interview Playbook (M&A): 4.1 to 4.50 (batch 6).
+"""Checks every number in Chapter 4 of the Technical Interview Playbook (M&A): 4.1 to 4.50 (batch 6) and 4.51 to 4.69
+(batch 7, chapter complete).
 For each numeric answer: compute it here, assert the arithmetic, then assert the computed figures appear in the printed
 answer. Walk-throughs are asserted to balance. Also asserts that 4.11 keeps the free sample's wording and that 4.15
 answers the sample's promised breakeven follow-up. Run from the repo root:
@@ -242,4 +243,104 @@ assert close(60 / 2000, .03)
 has(Q, "4.50", "$60", "$2,000", "3.0%")
 
 # 4.1 to 4.4, 4.6 to 4.8, 4.17, 4.21, 4.23, 4.26, 4.28, 4.41, 4.42, 4.49 carry no figures
+
+# ================= batch 7: 4.51 to 4.69 =================
+def annuity(r, n):
+    return (1 - (1 + r) ** -n) / r
+
+
+# 4.52 asset deal step-up
+step = 1000 - 600
+ded = step / 15
+save = ded * t
+pv_step = save * annuity(.10, 15)
+assert step == 400 and f(ded) == "26.67" and f(save) == "6.67" and f(annuity(.10, 15)) == "7.61" and f(pv_step) == "50.71"
+has(Q, "4.52", "$1,000", "$600", "10%", "$400", "$26.67", "25%", "$6.67", "$50.71")
+
+# 4.54 C corporation: stock sale vs asset sale (double tax)
+cg = .20
+keep_stock = 1000 - (1000 - 200) * cg
+corp_tax = (1000 - 600) * t
+dist = 1000 - corp_tax
+keep_asset = dist - (dist - 200) * cg
+extra_price = (keep_stock - keep_asset) / ((1 - t) * (1 - cg))
+extra_step = extra_price / 15 * t * annuity(.10, 15)
+assert keep_stock == 840 and corp_tax == 100 and dist == 900 and dist - 200 == 700 and close((dist - 200) * cg, 140)
+assert close(keep_asset, 760) and close(keep_stock - keep_asset, 80) and close((1 - t) * (1 - cg), .6)
+assert f(extra_price) == "133.33" and f(extra_step) == "16.90" and pv_step + extra_step < extra_price
+has(Q, "4.54", "$200", "$600", "$1,000", "25%", "20%", "$800", "$160", "$840", "$400", "$100", "$900", "$700",
+    "$140", "$760", "$80", "$133.33", "$0.60", "$50.71", "$16.90", "21%")
+
+# 4.55 Section 382 limit
+cap = 500 * .035
+assert close(cap, 17.5) and f(200 / cap, 1) == "11.4" and f(cap * t, 3) == "4.375"
+has(Q, "4.55", "$200", "$500", "3.5%", "50", "$17.50", "11.4", "25%", "$4.375", "80%")
+
+# 4.56 UK stamp duty on shares
+assert close(200 * .005, 1.0)
+has(Q, "4.56", "£200m", "0.5%", "£1m", "10%", "12")
+
+# 4.58 two-year accretion test
+sh = 100 + 300 / 40
+intr = 300 * .06
+y1 = (10 - 8 - intr) * (1 - t)
+y2 = (20 - 8 - intr) * (1 - t)
+e1, e2 = (200 + 30 + y1) / sh, (220 + 33 + y2) / sh
+assert sh == 107.5 and intr == 18 and y1 == -12 and y2 == -4.5 and 200 + 30 + y1 == 218 and 220 + 33 + y2 == 248.5
+assert f(e1) == "2.03" and f(e2) == "2.31" and pct(e1 / 2.00 - 1) == "1.4" and pct(e2 / 2.20 - 1) == "5.1"
+has(Q, "4.58", "$200", "$220", "$40", "$30", "$33", "$600", "6%", "$10", "$20", "$8", "$300", "$18", "$16", "$12",
+    "$218", "$2.03", "$2.00", "1.4%", "$6", "$4.50", "$248.50", "$2.31", "$2.20", "5.1%")
+
+# 4.59 foregone interest on cash
+assert close(200 * .03, 6) and close(6 * (1 - t), 4.5)
+has(Q, "4.59", "$200", "3%", "$6", "$4.50")
+
+# 4.61 merger of equals: contribution and exchange ratio
+x = .40 * 100 / (1 - .40)
+ratio = x / 80
+assert close(200 / 500, .40) and 100 * 45 + 80 * 30 == 6900 and pct(2400 / 6900) == "34.8"
+assert f(x) == "66.67" and f(ratio, 4) == "0.8333" and close(ratio * 45, 37.5) and close(37.5 / 30 - 1, .25)
+has(Q, "4.61", "$45", "$300", "$30", "$200", "40%", "$500", "$2,400", "$6,900", "34.8%", "66.67", "0.8333",
+    "$37.50", "25%")
+
+# 4.62 maximum all-stock price with no year-one dilution
+pe = 40 / 2.00
+assert pe == 20 and pe * 30 == 600 and 600 / 40 == 15 and close((200 + 30) / 115, 2.00)
+ni = 230 + (10 - 8) * (1 - t)
+sh_max = ni / 2.00
+assert ni == 231.5 and sh_max == 115.75 and close((sh_max - 100) * 40, 630)
+has(Q, "4.62", "$40", "$2.00", "20x", "$30", "$600", "15", "$200", "$10", "$8", "$2", "75%", "$1.50", "$231.50",
+    "115.75", "15.75", "$630")
+
+# 4.64 carve-out: standalone EBITDA and stranded costs
+sa = 50 + 15 - 18
+assert sa == 47 and sa * 8 == 376 and 50 * 8 == 400 and 15 - 6 == 9
+has(Q, "4.64", "$50", "$15", "$6", "$18", "8.0x", "$47", "$376", "$400", "$9")
+
+# 4.65 minority stake, equity method
+assert close(.30 * 50, 15) and close(300 / 15, 20)
+has(Q, "4.65", "$300", "30%", "$50", "$15", "20x")
+
+# 4.66 conglomerate discount and spin-off
+sotp = 200 * 8 + 100 * 12
+mkt = 300 * 8.5
+assert sotp == 2800 and mkt == 2550 and sotp - mkt == 250 and pct(1 - mkt / sotp) == "8.9" and 10 * 12 == 120
+has(Q, "4.66", "$200", "8.0x", "$100", "12.0x", "8.5x", "$300", "$10", "$1,600", "$1,200", "$2,800", "$2,550",
+    "$250", "8.9%", "$120", "$130")
+
+# 4.67 private equity maximum price
+ev_x = 140 * 9
+eq_x = ev_x - 250
+m = 1.2 ** 5
+eq0 = eq_x / m
+assert ev_x == 1260 and eq_x == 1010 and f(m) == "2.49" and f(eq0) == "405.90" and f(eq0 + 500) == "905.90"
+assert f((eq0 + 500) / 100, 1) == "9.1"
+has(Q, "4.67", "$100", "$140", "$500", "$250", "9.0x", "20%", "$1,260", "$1,010", "2.49x", "2.49", "$405.90",
+    "$905.90", "9.1x")
+
+# 4.68 buy-and-build
+assert 100 * 10 + 50 * 6 == 1300 and 150 * 10 == 1500 and 1500 - 1300 == 200
+has(Q, "4.68", "$100", "10.0x", "$50", "6.0x", "$1,000", "$300", "$1,300", "$150", "$1,500", "$200")
+
+# 4.51, 4.53, 4.57, 4.60, 4.63 and 4.69 carry no figures
 done(Q, 4)

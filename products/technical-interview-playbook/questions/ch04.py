@@ -1,6 +1,8 @@
 """Chapter 4: Mergers and acquisitions (69 questions on the site).
 Batch 6 (13 Dec 2026): 4.1 to 4.50 (why companies buy, the deal process, accretion and dilution, synergies, purchase
 accounting incl. the deferred tax liability on write-ups promised by 1.35 and 1.48, paying for the deal).
+Batch 7 (13 Dec 2026): 4.51 to 4.69, Chapter 4 complete (tax structures, building the merger model, carve-outs,
+spin-offs and stakes, private equity buyers and strategics).
 Every number is asserted in checks/check_ch04.py. Conventions: 25% tax rate unless a question says otherwise.
 4.11 is printed in the free sample and keeps the sample's wording; 4.15 is the breakeven follow-up the sample promises.
 Fields: id, lvl, part, q, a, walk, fu (follow-up), trap, note (region or assumption note)."""
@@ -18,6 +20,10 @@ C = "Accretion and dilution"
 D = "Synergies"
 E = "Purchase accounting"
 F = "Paying for the deal"
+G = "Tax structures"
+H = "Building the merger model"
+I = "Carve-outs, spin-offs and stakes"
+J = "Private equity buyers and strategics"
 
 Q = [
     # ---------------- Part A: why companies buy and sell ----------------
@@ -532,4 +538,239 @@ Q = [
            "approval.",
          note="In the UK, the Takeover Code generally prohibits the target from agreeing break fees or other deal "
               "protections with a bidder, with limited exceptions, so these terms are mainly a US practice."),
+
+    # ---------------- Part G: tax structures ----------------
+    dict(id="4.51", lvl="BASIC", part=G,
+         q="What is the difference between a stock deal and an asset deal?",
+         a="In a stock deal (a share purchase) the buyer buys the shares of the company that owns the business, so it "
+           "takes the whole legal entity: every asset, every contract and every liability, including ones nobody "
+           "knows about yet. In an asset deal the buyer picks the assets and liabilities it wants and leaves the rest "
+           "behind. Asset deals give the buyer more protection and, in the US, a higher tax basis in what it buys; "
+           "stock deals are simpler, because contracts, licences and employees usually stay where they are, and "
+           "sellers generally prefer them for tax reasons. See 4.54.",
+         fu="Why are asset deals harder to execute? Each asset and contract must be transferred on its own, and "
+            "counterparties may have to consent, so a business with many contracts or permits is slow to move "
+            "asset by asset."),
+    dict(id="4.52", lvl="INTERMEDIATE", part=G,
+         q="A US buyer pays $1,000 for a business in an asset deal. The tax basis of the assets was $600. What is the "
+           "step-up worth to the buyer? Tax deductions on goodwill and intangibles run over 15 years; use a 10% "
+           "discount rate.",
+         a="The buyer's tax basis becomes the $1,000 it paid, a step-up of $400. Assume all of it is goodwill and "
+           "intangibles, deducted evenly over 15 years: $400 / 15 = about $26.67 of deductions a year, which saves "
+           "25% of that, about $6.67 of tax a year. At 10%, 15 years of $6.67 is worth about $50.71 today (an "
+           "annuity factor of about 7.61). That is real cash, which is why buyers prefer asset deals and will pay something for one.",
+         fu="Would the answer change if part of the step-up went to equipment? Yes: equipment is depreciated over "
+            "fewer years, so the tax saving comes sooner and is worth more today.",
+         note="The 15-year period is the US rule for acquired goodwill and most intangibles. In the UK, tax relief "
+              "for acquired goodwill is restricted and depends on what else is bought with it, so the step-up is "
+              "worth less and matters less in negotiations."),
+    dict(id="4.53", lvl="ADVANCED", part=G,
+         q="What are a 338(h)(10) election and a 336(e) election, and why do they exist?",
+         a="They are US tax elections that let a deal be a stock purchase legally but an asset purchase for tax. The "
+           "buyer keeps the simplicity of buying shares (contracts and permits stay with the company) and still "
+           "gets the stepped-up tax basis of 4.52. A 338(h)(10) election is made jointly by buyer and seller when "
+           "the target is an S corporation or a subsidiary of a corporate group, and the buyer is a corporation. A "
+           "336(e) election works in a similar way but is made by the seller and the target, so it can be used when "
+           "the buyer is not a corporation, for example some private equity structures. In both, the seller is "
+           "taxed as if it had sold assets.",
+         fu="When does the seller agree? When the deemed asset sale costs it little extra tax, as with an S "
+            "corporation, which has only one layer of tax, or a parent whose basis in the subsidiary's shares is "
+            "close to the subsidiary's basis in its assets. Otherwise the buyer has to pay the seller for the "
+            "extra tax.",
+         trap="Saying a 338(h)(10) election works for any target. It does not apply to a standalone C corporation "
+              "owned by individuals or funds."),
+    dict(id="4.54", lvl="ADVANCED", part=G,
+         q="Shareholders own a US C corporation through shares with a tax basis of $200. The company's assets have a "
+           "tax basis of $600 and a buyer offers $1,000. Use 25% for the company's tax and 20% for the "
+           "shareholders' tax on gains. What do the shareholders keep in a stock sale and in an asset sale?",
+         a="Stock sale: the shareholders sell their shares for $1,000, a gain of $800, and pay 20% tax of $160, "
+           "keeping $840. Asset sale: the company sells its assets for $1,000, a gain of $400, and pays $100 of "
+           "tax. It distributes the remaining $900 to its shareholders, who have a $700 gain and pay $140, keeping "
+           "$760. The asset sale costs them $80, because the gain is taxed twice. To leave them as well off, the "
+           "buyer would have to pay about $133.33 more, since each extra dollar is also taxed twice and only $0.60 "
+           "of it reaches the shareholders. The step-up is worth only about $50.71 to the buyer (4.52), plus about "
+           "$16.90 on the extra price, so C corporations are usually sold as stock.",
+         fu="Why is an S corporation different? It is generally taxed once, at the shareholder level, so an asset "
+            "sale or a 338(h)(10) election costs its owners little and the buyer gets the step-up almost for free.",
+         note="The US federal corporate rate is 21%; 25% is the book's convention. The point does not depend on the "
+              "rate: in a C corporation, an asset sale adds a second layer of tax.",
+         trap="Treating the step-up as free money for the buyer. Someone pays for it: in a C corporation it is the "
+              "seller, through the extra layer of tax."),
+    dict(id="4.55", lvl="ADVANCED", part=G,
+         q="A US target has $200 of tax losses (NOLs) and an equity value of $500. After the buyer acquires it, how "
+           "quickly can the losses be used? Assume the long-term tax-exempt rate is 3.5%.",
+         a="An ownership change (more than 50 percentage points over three years) triggers Section 382, which caps "
+           "the losses used each year at the target's equity value just before the deal times the long-term "
+           "tax-exempt rate, a rate the IRS publishes each month. Here the cap is $500 × 3.5% = $17.50 a year, so "
+           "using $200 takes about 11.4 years. Each year's use saves $17.50 × 25% = $4.375 of tax. Spread over that "
+           "long, the losses are worth far less to the buyer than their face value suggests. See 3.58 for valuing "
+           "them and 1.37 for the 80% limit that applies on top.",
+         fu="Why does the law cap them at all? To stop companies buying loss-making shells only to use their "
+            "losses against the buyer's own profits.",
+         note="UK rules also restrict losses after a change of ownership, mainly where the nature of the trade "
+              "changes significantly within a set period, so the losses of a UK target are diligenced in the same "
+              "way."),
+    dict(id="4.56", lvl="INTERMEDIATE", part=G,
+         q="What taxes do a buyer and a seller face in a UK deal? A buyer acquires the shares of a UK company for "
+           "£200m.",
+         a="On a share purchase the buyer pays stamp duty of 0.5% of the price, here £1m. On an asset purchase there "
+           "is no stamp duty on the shares, but the buyer pays Stamp Duty Land Tax on any land and buildings in "
+           "England and Northern Ireland, or the Scottish and Welsh equivalents, often at higher rates than 0.5%. "
+           "On the seller's side, a company selling a trading subsidiary in which it has held at least 10% for at "
+           "least 12 months is usually exempt from tax on the gain under the Substantial Shareholding Exemption, "
+           "which is a strong reason for UK corporate sellers to sell shares rather than assets.",
+         fu="Why would a buyer still ask for an asset deal in the UK? To leave behind liabilities it does not want, "
+            "for example in a distressed business, even though the tax case is weaker than in the US."),
+
+    # ---------------- Part H: building the merger model ----------------
+    dict(id="4.57", lvl="BASIC", part=H,
+         q="Walk me through a merger model.",
+         a="First, the assumptions: the purchase price and premium, how it is paid for (cash, debt, stock), the "
+           "interest rates, the buyer's share price, fees, synergies and the purchase price allocation. Second, "
+           "project both companies' income statements on their own. Third, combine them and adjust: add the "
+           "synergies, subtract interest on new debt and interest lost on cash used, add the new depreciation and "
+           "amortisation from the write-ups, and spread the financing fees. Fourth, divide pro forma net income by "
+           "the pro forma share count, the buyer's shares plus any issued in the deal. Compare that EPS with the "
+           "buyer's standalone EPS each year, and build the combined balance sheet with goodwill to check credit "
+           "metrics.",
+         fu="What do you show at the end? Accretion or dilution by year, the synergies needed to break even (see "
+            "4.15) and sensitivity tables, for example price against the share of stock in the funding."),
+    dict(id="4.58", lvl="ADVANCED", part=H,
+         q="Run a two-year accretion test. Buyer: net income $200 in year one and $220 in year two, 100 shares at "
+           "$40. Target: net income $30 and $33. Price $600, half in new stock at $40, half in new debt at 6%. "
+           "Pre-tax synergies of $10 in year one and $20 in year two, and $8 a year of new depreciation and "
+           "amortisation from the write-ups.",
+         a="The stock half, $300 at $40, means 7.5 new shares, so 107.5 in total. The debt half costs $300 × 6% = "
+           "$18 of interest a year. Year one: the pre-tax adjustments are +$10 − $8 − $18 = −$16, or −$12 after "
+           "tax, so pro forma net income is $200 + $30 − $12 = $218 and EPS is $218 / 107.5 = about $2.03, against "
+           "$2.00 standalone: accretive by about 1.4%. Year two: +$20 − $8 − $18 = −$6, or −$4.50 after tax, so net "
+           "income is $220 + $33 − $4.50 = $248.50 and EPS is about $2.31 against $2.20: accretive by about 5.1%.",
+         fu="What did we leave out? Debt repayment, which lowers interest in year two, fees, and any interest the "
+            "target's own debt cost if it is refinanced. In a full model each of these is a line."),
+    dict(id="4.59", lvl="INTERMEDIATE", part=H,
+         q="The buyer funds part of a deal with $200 of its own cash, which earns 3% interest. How does that enter "
+           "the merger model, and what other adjustments are easy to forget?",
+         a="The cash stops earning interest, so pro forma net income loses $200 × 3% = $6 before tax, $4.50 after "
+           "tax. Cash is not free: its cost is the interest it no longer earns, which is why cash is usually the "
+           "cheapest way to pay (see 4.12). Other adjustments that are easy to forget: interest saved if the target's "
+           "debt is repaid, amortisation of the new financing fees (see 4.39), removing the target's old "
+           "amortisation of intangibles written off in the deal and replacing it with the new amortisation, and the "
+           "target's minority interests or preferred dividends if any remain.",
+         trap="Adding the target's whole net income without asking whether its old interest expense stays. If its "
+              "debt is refinanced, the old interest disappears and the new interest takes its place."),
+    dict(id="4.60", lvl="ADVANCED", part=H,
+         q="Which EPS should the accretion test use: reported EPS or adjusted (cash) EPS?",
+         a="Both are usually shown, and many buyers lead with adjusted EPS. Reported EPS includes the new "
+           "amortisation of acquired intangibles and one-off charges such as deal fees and the inventory step-up "
+           "(see 4.40), which can make a sound deal look dilutive. Adjusted EPS adds back the amortisation of "
+           "acquired intangibles and the one-off items, on the argument that they are non-cash or will not recur. "
+           "The honest answer gives both, says which adjustments were made, and checks that the deal still works "
+           "on cash flow per share, because adjusted measures can be stretched.",
+         fu="Which adjustment is most debated? Adding back stock-based compensation. It is a real cost to "
+            "shareholders, paid in shares instead of cash. See 2.35 and 3.30."),
+    dict(id="4.61", lvl="ADVANCED", part=H,
+         q="Two companies plan a merger of equals. A has 100 shares at $45 and net income of $300. B has 80 shares "
+           "at $30 and net income of $200. B's shareholders ask for 40% of the combined company. What exchange "
+           "ratio and premium does that imply?",
+         a="Start with contribution analysis: B contributes $200 of the $500 of net income, 40%, but only $2,400 of "
+           "the $6,900 of combined market value, about 34.8%. For B's holders to own 40%, the new shares x must "
+           "satisfy x / (100 + x) = 40%, so x = about 66.67 shares for B's 80 shares: an exchange ratio of about "
+           "0.8333 A shares per B share. At A's $45 price, that is $37.50 per B share, a 25% premium to B's $30. "
+           "So A's holders would be paying a premium in a deal called a merger of equals, which is why the "
+           "negotiation is about which contribution measure is fair.",
+         fu="Which measures do the two sides argue for? Each side argues for the measure on which it contributes "
+            "most: here B points to earnings and A to market value. Revenue, EBITDA, cash flow and forecasts are "
+            "also used."),
+    dict(id="4.62", lvl="ADVANCED", part=H,
+         q="In the 4.58 deal, what is the most the buyer can pay entirely in stock without diluting year-one EPS, "
+           "first ignoring synergies and write-ups, then including them?",
+         a="Without adjustments, an all-stock deal breaks even when the price-to-earnings multiple paid equals the "
+           "buyer's own: the buyer trades at $40 / $2.00 = 20x, so it can pay 20 × $30 = $600. Check: $600 / $40 = "
+           "15 new shares and ($200 + $30) / 115 = $2.00. With the year-one synergies of $10 and the $8 of new "
+           "depreciation and amortisation, net income gains $2 × 75% = $1.50 to $231.50, so the share count can rise "
+           "to $231.50 / $2.00 = 115.75: 15.75 new shares, or a price of $630.",
+         fu="Why test a maximum price at all? Because it frames the negotiation: the buyer knows how far it can go "
+            "before the deal dilutes earnings, and can then decide whether synergies justify going further. See "
+            "4.19."),
+
+    # ---------------- Part I: carve-outs, spin-offs and stakes ----------------
+    dict(id="4.63", lvl="BASIC", part=I,
+         q="A company wants to separate a division. What are its options?",
+         a="Three main ones. A sale to a strategic or financial buyer brings in cash and a clean exit, but the gain "
+           "may be taxed. A spin-off hands the division's shares to the parent's own shareholders: no cash comes in, "
+           "but it can be tax-free and lets the market value the division on its own. A carve-out IPO sells part of "
+           "the division to the public, raising cash while the parent keeps control, often as a step before a full "
+           "spin-off. The right choice depends on whether the parent needs cash, the tax cost and whether a buyer "
+           "would pay more than the market.",
+         note="In the US a spin-off can be tax-free if it meets the conditions of Section 355; in the UK demergers "
+              "have their own reliefs and conditions. Both are settled with tax advisers before announcement."),
+    dict(id="4.64", lvl="INTERMEDIATE", part=I,
+         q="A parent sells a division with $50 of EBITDA after $15 of allocated head-office costs. $6 of those costs "
+           "will stay with the parent after the sale. Running the services on its own will cost the division $18. "
+           "What EBITDA should a buyer value, at 8.0x, and what happens to the parent?",
+         a="The buyer should value the division's standalone EBITDA: add back the $15 allocation and subtract the "
+           "$18 it will really cost, $50 + $15 − $18 = $47. At 8.0x that is $376, not the $400 the reported figure "
+           "suggests. The parent loses the $15 allocation but only $9 of the costs leave with the division, so $6 "
+           "of stranded costs stay behind and lower its own EBITDA until it cuts them. Until the division builds "
+           "its own systems, the parent often provides services under a transition services agreement (TSA), for "
+           "a fee, for an agreed period after closing.",
+         trap="Valuing a carve-out on the allocated costs. Allocations are an accounting split, not the cost of "
+              "standing alone, which is often higher."),
+    dict(id="4.65", lvl="INTERMEDIATE", part=I,
+         q="Why might a buyer take a minority stake or form a joint venture instead of buying a whole company? A "
+           "buyer pays $300 for 30% of a company that earns $50.",
+         a="A stake costs less, keeps the seller involved and lets the buyer learn the business before committing, "
+           "with an option to buy more later. A joint venture shares the cost and risk of a new project between two "
+           "partners. The price is control: the buyer cannot direct the strategy or take the cash flows. The "
+           "accounting follows: with significant influence or joint control the buyer uses the equity method, "
+           "booking 30% × $50 = $15 of income, so it paid $300 / $15 = 20x its share of earnings. Nothing is "
+           "consolidated, so in valuation the stake is added in the bridge, as in 2.12.",
+         fu="Why might a minority stake come with a lower price per share than a takeover? There is no control "
+            "premium, and the buyer may also ask for protections instead: board seats, vetoes on key decisions or "
+            "an option to buy the rest. See 1.64."),
+    dict(id="4.66", lvl="ADVANCED", part=I,
+         q="A group has division A with $200 of EBITDA, whose peers trade at 8.0x, and division B with $100 of "
+           "EBITDA, whose peers trade at 12.0x. The group trades at 8.5x its $300 of EBITDA. B would need $10 of "
+           "extra costs a year to stand alone. Should it spin B off?",
+         a="On a sum-of-the-parts basis (see 3.7), A is worth $1,600 and B $1,200: $2,800 in total, against the "
+           "group's market value of $2,550. The conglomerate discount is $250, about 8.9%. Separating B costs $10 "
+           "of EBITDA, worth $120 at B's 12.0x. If both parts then trade in line with their peers, the spin-off "
+           "creates about $250 − $120 = $130 of value. The case rests on that assumption, and on one-off "
+           "separation costs and the tax cost of the split.",
+         fu="Why might the discount not close? If investors see the group as the right owner of B, or B is too "
+            "small to attract coverage on its own, the parts may not trade at their peers' multiples."),
+
+    # ---------------- Part J: private equity buyers and strategics ----------------
+    dict(id="4.67", lvl="ADVANCED", part=J,
+         q="How does a private equity buyer work out the most it can pay? A target has $100 of EBITDA, expected to "
+           "reach $140 in five years. The sponsor can borrow $500, expects $250 of it to be repaid by year five, "
+           "assumes a 9.0x exit and needs a 20% IRR.",
+         a="It works backwards from the exit. Exit value is $140 × 9.0x = $1,260; less $250 of remaining debt, the "
+           "equity is worth $1,010. A 20% IRR over five years means a 1.2^5 = about 2.49x return, so the most the "
+           "sponsor can put in is $1,010 / 1.2^5 = about $405.90 of equity. Add the $500 of debt and it can pay about "
+           "$905.90, roughly 9.1x EBITDA. A strategic buyer starts instead from what the target is worth to it, "
+           "standalone value plus the synergies it expects, and with synergies it can often pay more. See 3.26.",
+         fu="How can a sponsor win anyway? More debt, a higher growth plan, a lower return target, a faster exit "
+            "or synergies of its own, if the target joins a company the fund already owns. See 4.68."),
+    dict(id="4.68", lvl="INTERMEDIATE", part=J,
+         q="A sponsor buys a platform company with $100 of EBITDA at 10.0x and then buys smaller competitors with $50 "
+           "of EBITDA in total at 6.0x. If the combined company exits at 10.0x, how much value does the strategy "
+           "create?",
+         a="The sponsor spends $1,000 + $300 = $1,300. The combined $150 of EBITDA at 10.0x is worth $1,500, so it "
+           "creates $200 of value before any growth or synergies. This is buy-and-build: small companies sell at "
+           "lower multiples than large ones, and once inside a bigger, better-run platform their earnings are "
+           "valued at the platform's multiple. Cost savings from combining them add to the gain.",
+         trap="Treating the multiple gap as guaranteed. It depends on the exit multiple holding, and integration "
+              "of many small deals is often harder than the model assumes."),
+    dict(id="4.69", lvl="BASIC", part=J,
+         q="Tell me about a deal you have followed recently. How should you structure the answer?",
+         a="Pick a deal you can discuss for five minutes, not the biggest headline. Cover, in order: who bought "
+           "whom and why (the strategic rationale in one sentence), the price and how it was paid for, the "
+           "multiple and premium paid and how they compare with peers, the expected synergies, the market's "
+           "reaction, and your own view with one risk. Use only figures you have read in the announcement or the "
+           "press; if you do not remember a number, say so instead of guessing. End with what you would watch "
+           "next, such as regulatory approval or integration.",
+         fu="What if the interviewer disagrees with your view? Defend it with the reasoning, acknowledge the "
+            "strongest counterpoint and show you can change your mind on evidence. They are testing judgement, "
+            "not the conclusion."),
 ]

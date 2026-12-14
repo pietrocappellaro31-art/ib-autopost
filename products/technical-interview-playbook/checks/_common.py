@@ -57,7 +57,8 @@ def all_ids():
     return ids
 
 
-def done(mod, chapter, no_math=()):
+def done(mod, chapter, no_math=(), pending=()):
+    """pending: forward references to questions promised for a later batch (e.g. 5.32 from the free sample)"""
     Q = mod.Q
     ids = [q["id"] for q in Q]
     exp = [f"{chapter}.{i}" for i in range(1, len(Q) + 1)]
@@ -73,7 +74,7 @@ def done(mod, chapter, no_math=()):
         if re.search(r"(\$\d|\d%)", s) and q["id"] not in _checked and q["id"] not in no_math:
             _fail.append(f"{q['id']}: has figures but no check")
         for ref in re.findall(r"\bSee (\d+\.\d+)", s):
-            if int(ref.split(".")[0]) <= chapter and ref not in known:
+            if int(ref.split(".")[0]) <= chapter and ref not in known and ref not in pending:
                 _fail.append(f"{q['id']}: cross-reference {ref} does not exist")
         if not q["q"].rstrip().endswith(("?", ".")): _fail.append(f"{q['id']}: question has no end mark")
     if _fail:
