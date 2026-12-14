@@ -1,0 +1,114 @@
+== Measured inputs (our own files) ==
+performance.json written 2026-12-13T13:05:10+00:00
+daily reach by posting day, 5 to 11 Dec: 2,793, 3,808, 3,472, 3,495, 2,660, 1,800, 2,020
+min 1,800 max 3,808 sum 20,048
+mean daily reach 2,864; per month (30.44 days) 87,173
+followers by day: 2026-12-11 491, 2026-12-12 494, 2026-12-13 506
+follows per 1,000 reached on 2026-12-11: +3 / 2,020 = 1.49
+follows per 1,000 reached on 2026-12-12: +12 / 3,356 = 3.58
+follows per 1,000: low 1.49 base 2.53 high 3.58
+followers gained 11 to 13 Dec: 15 in 2 days
+YouTube subscribers in the last Studio reading (17 Nov): 3
+dated opens and closes in recruiting-calendar.json by calendar month: Jan 4, Feb 3, Mar 1, Apr 0, May 0, Jun 0, Jul 3, Aug 6, Sep 7, Oct 7, Nov 8, Dec 3
+Aug to Nov 28, Dec to Mar 11, Apr to Jul 3, total 42
+
+== Sourced figures ==
+Payhip: Free 5%, Plus $29 a month and 2%, Pro $99 a month and 0%
+Payhip Plus pays for itself above $966.67 of sales a month ($29 / 3 points); Pro over Free above $1,980 ($99 / 5 points)
+Payhip Pro over Plus above $3,500 a month ($70 / 2 points)
+Stripe: 2.9% + $0.30 domestic, +1.5% international cards, +1% currency conversion
+Kit free plan: up to 10,000 subscribers; no sequences or automations
+Unbounce 2024 median landing page conversion: education 8.4%, all industries 6.6%
+MailerLite conversion: campaigns 0.32%, lists of 1 to 500 recipients 3.28%, emails with 2 to 5 links 0.56%
+MailerLite online courses: open 43.10%, click 1.39%, unsubscribe 0.23% per email
+YouTube Partner Program: 1,000 subscribers and 10M valid public Shorts views in 90 days (or 4,000 watch hours in 12 months)
+Instagram subscriptions (Buffer, 28 Aug 2023): at least 10,000 followers, 18+, eligible country
+Wall Street Prep Red Book $99 for 1,000 questions; BIWS guide $197, guide + networking $244, Platinum $497 a year, 90-day money-back
+
+== Prices ==
+site placeholder prices sum to $143
+recommended single prices sum to $186; bundle $99 = 53.2% of the sum (46.8% off)
+recommended four (no crash course) sum to $117; bundle $99 = 15.4% off
+cost per question: Red Book $0.099; Playbook at $24 $0.040, at $29 $0.048, at $39 $0.064
+Playbook at $39 is 39% of the Red Book's price for 60.5% of its question count
+Playbook at $39 is 19.8% of the BIWS guide's $197
+bundle $99 is 19.9% of BIWS Platinum's $497
+net per order at $12 (base: 50% international, 5% refunds): $10.06 (83.8% kept)
+net per order at $15 (base: 50% international, 5% refunds): $12.65 (84.4% kept)
+net per order at $19 (base: 50% international, 5% refunds): $16.11 (84.8% kept)
+net per order at $24 (base: 50% international, 5% refunds): $20.42 (85.1% kept)
+net per order at $29 (base: 50% international, 5% refunds): $24.74 (85.3% kept)
+net per order at $39 (base: 50% international, 5% refunds): $33.38 (85.6% kept)
+net per order at $59 (base: 50% international, 5% refunds): $50.65 (85.8% kept)
+net per order at $69 (base: 50% international, 5% refunds): $59.28 (85.9% kept)
+net per order at $99 (base: 50% international, 5% refunds): $85.19 (86.0% kept)
+fees and refunds take 14.0% to 16.2% of a sale from $12 to $99
+Playbook progress in docs/products/studio-plan.md: 285 of 605 questions
+
+== Assumptions ==
+A9 sends a month 8.67; list loss a month 1.99% (0.23% x 8.67)
+low: reach 75% of today's, growth 0% a month, link visits 0.5 per 1,000 reached, sign-up 4.20%, launch conversion 0.32%, evergreen 0.0% a month, refunds 10%, international 60%, follows 1.49 per 1,000
+base: reach 100% of today's, growth 0% a month, link visits 1.0 per 1,000 reached, sign-up 6.30%, launch conversion 0.96%, evergreen 0.1% a month, refunds 5%, international 50%, follows 2.53 per 1,000
+high: reach 100% of today's, growth 5% a month, link visits 2.0 per 1,000 reached, sign-up 8.40%, launch conversion 1.68%, evergreen 0.2% a month, refunds 5%, international 50%, follows 3.58 per 1,000
+
+== Results, Jan to Dec 2027 (start list 0) ==
+low: reach in the year 784,557; link visits 392; sign-ups 16.5; list at year end 15; buyers 0.14; gross $7.47; net $6.02; followers at year end 1,671
+low: sign-ups a month in Jan 1.4, in Dec 1.4; best month net $2.04 (Oct 2027)
+base: reach in the year 1,046,076; link visits 1,046; sign-ups 65.9; list at year end 59; buyers 1.77; gross $93.46; net $80.17; followers at year end 3,153
+base: sign-ups a month in Jan 5.5, in Dec 5.5; best month net $25.99 (Oct 2027)
+high: reach in the year 1,387,544; link visits 2,775; sign-ups 233.1; list at year end 212; buyers 9.80; gross $525.12; net $450.50; followers at year end 5,467
+high: sign-ups a month in Jan 14.6, in Dec 25.0; best month net $149.55 (Oct 2027)
+base and high, month by month (list at start, sign-ups, offer, buyers, net):
+  base Jan 2027: list 0.0, sign-ups 5.5, no launch, buyers 0.00, net $0.00
+  base Feb 2027: list 5.5, sign-ups 5.5, Technical Interview Playbook (launch price to a dated end), buyers 0.05, net $1.30
+  base Mar 2027: list 10.9, sign-ups 5.5, Behavioral question bank, buyers 0.10, net $2.13
+  base Apr 2027: list 16.1, sign-ups 5.5, LBO model template, buyers 0.16, net $5.17
+  base May 2027: list 21.3, sign-ups 5.5, no launch, buyers 0.02, net $0.62
+  base Jun 2027: list 26.4, sign-ups 5.5, All-access bundle (first offer), buyers 0.13, net $10.79
+  base Jul 2027: list 31.4, sign-ups 5.5, no launch, buyers 0.03, net $0.91
+  base Aug 2027: list 36.2, sign-ups 5.5, Resume and networking pack, buyers 0.35, net $4.40
+  base Sep 2027: list 41.0, sign-ups 5.5, Playbook at full price, application season, buyers 0.20, net $6.57
+  base Oct 2027: list 45.7, sign-ups 5.5, Technicals crash course (only if recorded), buyers 0.44, net $25.99
+  base Nov 2027: list 50.2, sign-ups 5.5, All-access bundle, season offer, buyers 0.24, net $20.55
+  base Dec 2027: list 54.7, sign-ups 5.5, no launch, buyers 0.05, net $1.74
+  high Jan 2027: list 0.0, sign-ups 14.6, no launch, buyers 0.00, net $0.00
+  high Feb 2027: list 14.6, sign-ups 15.4, Technical Interview Playbook (launch price to a dated end), buyers 0.25, net $6.09
+  high Mar 2027: list 29.7, sign-ups 16.1, Behavioral question bank, buyers 0.50, net $10.20
+  high Apr 2027: list 45.3, sign-ups 17.0, LBO model template, buyers 0.76, net $25.39
+  high May 2027: list 61.3, sign-ups 17.8, no launch, buyers 0.12, net $3.56
+  high Jun 2027: list 77.9, sign-ups 18.7, All-access bundle (first offer), buyers 0.65, net $55.75
+  high Jul 2027: list 95.1, sign-ups 19.6, no launch, buyers 0.19, net $5.52
+  high Aug 2027: list 112.8, sign-ups 20.6, Resume and networking pack, buyers 1.89, net $23.97
+  high Sep 2027: list 131.1, sign-ups 21.6, Playbook at full price, application season, buyers 1.10, net $36.77
+  high Oct 2027: list 150.2, sign-ups 22.7, Technicals crash course (only if recorded), buyers 2.52, net $149.55
+  high Nov 2027: list 169.9, sign-ups 23.9, All-access bundle, season offer, buyers 1.43, net $121.57
+  high Dec 2027: list 190.4, sign-ups 25.0, no launch, buyers 0.38, net $12.12
+
+== What a list is worth (base: 0.96% buy a new product, 50% international, 5% refunds) ==
+one launch at $24: 9.6 buyers and $196.07 net per 1,000 subscribers
+one launch at $39: 9.6 buyers and $320.41 net per 1,000 subscribers
+one launch at $99: 9.6 buyers and $817.79 net per 1,000 subscribers
+list needed for $500 net from one $39 launch: 1,560
+list needed for $1,000 net from one $39 launch: 3,121
+adding 100 sign-ups a month from Jan (any source) lifts 2027 net from $80.17 to $1,539.99 and the Dec list to 1,136
+difference: $1,459.82 a year
+$39 instead of $24 lifts net per launch by 63.4%
+base 2027 net per month on average: $6.68
+
+== Sensitivity (base otherwise): 2027 net / Dec list ==
+sign-up 4.20%: 0.5 visits: $27 / 20; 1 visits: $53 / 39; 2 visits: $107 / 79; 5 visits: $267 / 197; 10 visits: $534 / 394; 20 visits: $1,069 / 788
+sign-up 6.30%: 0.5 visits: $40 / 30; 1 visits: $80 / 59; 2 visits: $160 / 118; 5 visits: $401 / 296; 10 visits: $802 / 591; 20 visits: $1,603 / 1,183
+sign-up 8.40%: 0.5 visits: $53 / 39; 1 visits: $107 / 79; 2 visits: $214 / 158; 5 visits: $534 / 394; 10 visits: $1,069 / 788; 20 visits: $2,138 / 1,577
+link visits per 1,000 reached for a 1,000 list by Dec 2027 at 6.30% sign-up, today's reach: 16.9
+link visits per 1,000 reached to reach Kit's 10,000 free limit by Dec 2027: 169.1
+
+== Platform thresholds ==
+low followers at Dec 2027 1,671: 16.7% of Instagram's 10,000 for subscriptions
+base followers at Dec 2027 3,153: 31.5% of Instagram's 10,000 for subscriptions
+high followers at Dec 2027 5,467: 54.7% of Instagram's 10,000 for subscriptions
+YouTube: 3 of 1,000 subscribers needed for the Partner Program (0.3%)
+YouTube Shorts views needed a day for 10M in 90 days: 111,111
+our Instagram reach a day 2,864 is 2.6% of that
+that is 38.8 times our Instagram reach a day
+
+charts: charts/g6-list-by-scenario.png, charts/g6-net-by-visits.png
