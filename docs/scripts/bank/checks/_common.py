@@ -47,6 +47,13 @@ TRIAL_WORDS = {
     "tier-list": (95, 125),          # five items, a reason each
     "deep-dive-60": (150, 195),      # 60 to 75 s by the brief
     "loop-7": (14, 30),              # about 7 s for the question and answer; the spoken follow ask (27 Nov rule) adds 2 to 3 s
+    # S7 (14 Dec): formats 19 to 24
+    "headline-reaction": (85, 120),  # the headline, the interview question, the worked answer, the close
+    "stop-doing": (80, 115),         # STOP, why, the better version side by side
+    "red-flags": (90, 120),          # three flags, a fix each
+    "timeline": (90, 125),           # a step per month (or day) on the calendar strip
+    "glossary-sprint": (50, 80),     # five terms in about 20 s, plus the hook and the follow ask: 20 to 31 s
+    "abc-quiz": (60, 95),            # plus a silent 3 s think beat with the three cards up
 }
 TRIAL_OPENERS = {
     "pov-interview": "POV: your interviewer asks",
@@ -67,6 +74,12 @@ TRIAL_OPENERS = {
     "tier-list": "Tier list:",
     "deep-dive-60": "One question, 60 seconds:",
     "loop-7": "7 seconds:",
+    "headline-reaction": "Headline:",
+    "stop-doing": "Stop doing this:",
+    "red-flags": "Interviewer red flags:",
+    "timeline": "Your recruiting timeline:",
+    "glossary-sprint": "Glossary sprint:",
+    "abc-quiz": "A, B or C?",
 }
 
 
