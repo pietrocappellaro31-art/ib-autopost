@@ -1,0 +1,101 @@
+{
+ "checks": {
+  "shares": 40,
+  "fcf1": 80,
+  "wacc": 0.08,
+  "g": 0.04,
+  "px": 40,
+  "dcf_v": 2000.0,
+  "dcf_ps": 50.0,
+  "mkt_cap": 1600,
+  "fcf_yield": 0.05,
+  "implied_g": 0.03,
+  "implied_wacc": 0.09,
+  "gap": 0.25,
+  "a0": 800,
+  "l0": 500,
+  "e0": 300,
+  "borrow": 500,
+  "buyback": 500,
+  "a1": 800,
+  "l1": 1000,
+  "e1": -200,
+  "mcap2": 2000,
+  "ebit": 300,
+  "rate": 0.06,
+  "interest": 60.0,
+  "cover": 5.0,
+  "rev0": 1000,
+  "rev1": 1200,
+  "acq": 140,
+  "fx": 10,
+  "reported": 0.2,
+  "org_rev": 1050,
+  "organic": 0.05,
+  "org_add": 50,
+  "pts_acq": 14.0,
+  "pts_fx": 1.0,
+  "grid_per_share": {
+   "8-3": 40.0,
+   "8-4": 50.0,
+   "9-3": 33.33,
+   "9-4": 40.0
+  },
+  "say_words": {
+   "c4-dcf-vs-price": 29,
+   "c4-negative-equity": 32,
+   "c4-organic-growth": 25,
+   "c4-anywhere-else": 28
+  }
+ },
+ "decks": {
+  "c4-dcf-vs-price": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 112
+  },
+  "c4-negative-equity": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 92
+  },
+  "c4-organic-growth": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 117
+  },
+  "c4-anywhere-else": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 115
+  }
+ }
+}

@@ -1,0 +1,17 @@
+Book equity is negative. Is the company worth less than zero? Most people say yes. It isn't.
+
+Book equity is just assets minus liabilities, at accounting values. It isn't a price.
+
+An invented company has $800M of assets and $500M of debt, so book equity is $300M. It borrows $500M more and spends all of it buying back shares. Assets don't move. Debt is now $1,000M. Book equity: $300M - $500M = -$200M.
+
+Meanwhile the market values the shares at $2,000M, because the business still earns. Shareholders can't lose more than they put in, so that number never goes below zero.
+
+The better question is whether it can pay the interest: $1,000M at 6% is $60M a year, and EBIT of $300M covers that 5 times.
+
+A good accounting question to have ready for an investment banking interview.
+
+Save it for your accounting round.
+
+Send this to a friend who's revising balance sheet questions.
+
+#investmentbanking #ibinterview #accounting #financeinterview
