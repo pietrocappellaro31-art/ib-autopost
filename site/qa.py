@@ -9,9 +9,10 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
-from content import FORMS, GUIDES, PRODUCTS  # noqa: E402
+from content import FORMS, GUIDES, PRODUCTS, SITE  # noqa: E402
 import dcf  # noqa: E402
 import products  # noqa: E402
+import questions  # noqa: E402
 
 BUDGET = 150 * 1024
 VIEWPORTS = [(390, 844), (1440, 900)]
@@ -235,13 +236,81 @@ def main():
                     if not pg.evaluate("document.querySelectorAll('details.tile[open]').length >= 2"):
                         fails.append(f"{path} @{vw}: tile did not open")
                 ctx.close()
+        # W6: question bank. Every question has a page with valid FAQ JSON-LD and the right guide form, the sitemap lists them,
+        # the index filter finds and hides, the practice cover hides and shows, and the desktop panel stays on screen.
+        qd = questions.load()
+        sm = (DIST / "sitemap.xml").read_text()
+        for r in questions.routes():
+            f = DIST / r.lstrip("/") / "index.html"
+            if not f.is_file():
+                fails.append(f"missing {r}")
+                continue
+            if f"<loc>{SITE}{r}</loc>" not in sm:
+                fails.append(f"{r}: not in the sitemap")
+            if r in todo:
+                txt = f.read_text()
+                for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S):
+                    try:
+                        json.loads(blob)
+                    except ValueError:
+                        fails.append(f"{r}: JSON-LD does not parse")
+        for slug, q in qd["qs"].items():
+            r = questions.href(slug)
+            if r not in todo:
+                continue
+            txt = (DIST / r.lstrip("/") / "index.html").read_text()
+            if not re.search(r'<aside class="qp__panel".*?data-kit="' + str(FORMS[q["guide"]]) + '"', txt, re.S):
+                fails.append(f"{r}: panel form is not the {q['guide']} guide")
+            if '"@type": "FAQPage"' not in txt:
+                fails.append(f"{r}: no FAQPage JSON-LD")
+        if "/questions/" in todo:
+            for vw, vh in VIEWPORTS:
+                ctx = br.new_context(viewport={"width": vw, "height": vh})
+                pg = ctx.new_page()
+                pg.goto(base + "/questions/", wait_until="load")
+                pg.fill("[data-qs-in]", "goodwill")
+                pg.wait_for_timeout(100)
+                vis = pg.evaluate("[...document.querySelectorAll('[data-qg] li')].filter(l => l.offsetParent).map(l => l.textContent)")
+                n = pg.evaluate("document.querySelector('[data-qs-n]').textContent")
+                exp = [q for q in qd["qs"].values() if "goodwill" in q["question"].lower()]
+                if len(vis) != len(exp) or not exp or n != f"{len(exp)} match" + ("" if len(exp) == 1 else "es"):
+                    fails.append(f"/questions/ @{vw}: filter 'goodwill' shows {len(vis)} ({n}), expected {len(exp)}")
+                pg.fill("[data-qs-in]", "zzqqxx")
+                pg.wait_for_timeout(100)
+                if pg.evaluate("document.querySelector('[data-qs-none]').hidden") or pg.evaluate("[...document.querySelectorAll('[data-qg]')].some(g => g.offsetParent)"):
+                    fails.append(f"/questions/ @{vw}: no-match state wrong")
+                pg.fill("[data-qs-in]", "")
+                pg.wait_for_timeout(100)
+                if pg.evaluate("[...document.querySelectorAll('[data-qg] li')].filter(l => l.offsetParent).length") != len(qd["qs"]):
+                    fails.append(f"/questions/ @{vw}: clearing the filter does not show every question")
+                ctx.close()
+        qp = "/questions/walk-me-through-a-dcf/"
+        if qp in todo:
+            for vw, vh in VIEWPORTS:
+                ctx = br.new_context(viewport={"width": vw, "height": vh})
+                pg = ctx.new_page()
+                pg.goto(base + qp, wait_until="load")
+                pg.click("[data-practice-hide]")
+                cov = pg.evaluate("getComputedStyle(document.querySelector('.qp__say > p')).filter")
+                pg.click("[data-practice-show]")
+                un = pg.evaluate("document.querySelector('[data-practice]').classList.contains('is-cover')")
+                if "blur" not in cov or un:
+                    fails.append(f"{qp} @{vw}: practice cover {cov} / still covered {un}")
+                if vw > 960:
+                    pg.evaluate("document.querySelector('#next').scrollIntoView({block:'start'})")
+                    pg.wait_for_timeout(500)
+                    top = pg.evaluate("document.querySelector('.qp__card').getBoundingClientRect().top")
+                    on = pg.evaluate("(document.querySelector('.qp__toc a.is-on') || {}).textContent")
+                    if not (0 <= top < vh * 0.4) or on != "Follow-ups":
+                        fails.append(f"{qp} @{vw}: panel top {top:.0f}, contents marks {on}")
+                ctx.close()
         for k in FORMS:
             if not (DIST / "thanks" / k / "index.html").is_file():
                 fails.append(f"missing /thanks/{k}/")
         # reduced motion: nothing hidden on load, marquee still, words not split
         ctx = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         pg = ctx.new_page()
-        for path in [x for x in ("/", "/system/", "/build-a-dcf/", "/go/dcf/", "/thanks/dcf/", "/library/", "/products/technical-interview-playbook/") if x in todo]:
+        for path in [x for x in ("/", "/system/", "/build-a-dcf/", "/go/dcf/", "/thanks/dcf/", "/library/", "/products/technical-interview-playbook/", "/questions/", "/questions/dcf/", "/questions/walk-me-through-a-dcf/") if x in todo]:
             pg.goto(base + path, wait_until="load")
             pg.wait_for_timeout(300)
             r = pg.evaluate("""({hidden:[...document.querySelectorAll('[data-reveal],[data-split]')].filter(e=>getComputedStyle(e).opacity<0.99||getComputedStyle(e).visibility==='hidden').length,

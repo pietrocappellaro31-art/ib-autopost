@@ -146,13 +146,14 @@
     counts.forEach(function (el) { el.textContent = fmt(0, el); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (!e.isIntersecting) return;
+        /* tall blocks (a long list) never show 8% of themselves at once: a quarter screen of them is enough */
+        if (!e.isIntersecting || (e.intersectionRatio < 0.08 && e.intersectionRect.height < w.innerHeight * 0.25)) return;
         var el = e.target;
         el.classList.add("is-in");
         if (el.hasAttribute("data-count")) countUp(el);
         io.unobserve(el);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: [0, 0.02, 0.05, 0.08] });
     targets.forEach(function (el) { io.observe(el); });
   }
 
@@ -453,6 +454,36 @@
         e.preventDefault(); if (!lb) lbMake(); lbSet = it; lbShow(i); lb.showModal();
       });
     });
+  });
+
+  /* ---------- question bank (W6): cover the answer and try first; contents follow the reading; filter the bank ---------- */
+  $$("[data-practice]").forEach(function (a) {
+    var hide = $("[data-practice-hide]", a), show = $("[data-practice-show]", a);
+    if (hide) hide.addEventListener("click", function () { a.classList.add("is-cover"); if (show) show.focus(); });
+    if (show) show.addEventListener("click", function () { a.classList.remove("is-cover"); if (hide) hide.focus(); });
+  });
+  var tocs = $$("[data-toc]");
+  if (tocs.length && IO) {
+    var tocOn = function (id) { tocs.forEach(function (t) { t.classList.toggle("is-on", t.getAttribute("data-toc") === id); }); };
+    var tio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) tocOn(e.target.id); });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    tocs.forEach(function (t) { var s = d.getElementById(t.getAttribute("data-toc")); if (s) tio.observe(s); });
+  }
+  $$("[data-qs]").forEach(function (box) {
+    var inp = $("[data-qs-in]", box), out = $("[data-qs-n]", box), none = $("[data-qs-none]"), groups = $$("[data-qg]"), all = $$("[data-qg] li");
+    var total = all.length;
+    function run() {
+      var words = inp.value.toLowerCase().replace(/[^a-z0-9&$%. ]+/g, " ").split(/\s+/).filter(Boolean), n = 0;
+      all.forEach(function (li) {
+        var t = li.__q || (li.__q = (li.textContent + " " + li.closest("[data-qg]").getAttribute("data-qg")).toLowerCase()), ok = words.every(function (w) { return t.indexOf(w) > -1; });
+        li.classList.toggle("is-out", !ok); if (ok) n++;
+      });
+      groups.forEach(function (g) { g.classList.toggle("is-out", !$("li:not(.is-out)", g)); });
+      out.textContent = words.length ? n + (n === 1 ? " match" : " matches") : total + " questions";
+      if (none) none.hidden = n > 0;
+    }
+    inp.addEventListener("input", run);
   });
 
   /* ---------- forms: post to Kit in the background, then our own thank-you page.
