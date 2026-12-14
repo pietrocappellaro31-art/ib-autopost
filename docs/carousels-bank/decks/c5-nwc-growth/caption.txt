@@ -1,0 +1,17 @@
+Sales go up $100M next year. How much cash does working capital eat? Not $165M. $15M.
+
+Here's an invented company. Revenue grows from $1,000M to $1,100M, and net working capital (receivables and inventory, less payables) runs at 15% of revenue.
+
+So NWC goes from $150M to $165M. You subtract the change, $15M, because the first $150M was paid for in earlier years. It's already sitting there.
+
+Free cash flow that year: NOPAT $90M + D&A $40M - capex $50M - $15M = $65M. Take off the whole $165M balance by mistake and you've got -$85M.
+
+Growth is what drives it. Flat sales? Nothing tied up. Grow 30% and the same company needs $45M.
+
+You'll get a version of this in the DCF part of an investment banking interview, and it's an easy one to fumble.
+
+Save it for your DCF round.
+
+Send this to a friend who's building their first DCF.
+
+#investmentbanking #ibinterview #financialmodeling #valuation

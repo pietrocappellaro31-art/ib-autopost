@@ -1,0 +1,169 @@
+{
+ "checks": {
+  "rev0": 1000,
+  "rev1": 1100,
+  "nwc_pct": 15,
+  "nwc0": 150,
+  "nwc1": 165,
+  "d_nwc": 15,
+  "ebit": 120,
+  "tax": 25,
+  "nopat": 90,
+  "da": 40,
+  "capex": 50,
+  "ufcf": 65,
+  "ufcf_wrong": -85,
+  "level_x": 11.0,
+  "grow": {
+   "0": 0,
+   "10": 15,
+   "30": 45
+  },
+  "ebit2": 200,
+  "book_tax": 50,
+  "nopat2": 150,
+  "cash_tax": 40,
+  "d_dtl": 10,
+  "da2": 60,
+  "capex2": 80,
+  "dnwc2": 10,
+  "ufcf2": 130,
+  "ufcf2_no": 120,
+  "wacc": 9,
+  "g": 2,
+  "tv_extra": 142.8571,
+  "book_dep": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "tax_dep": [
+   20,
+   20,
+   20,
+   20,
+   20,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "dtl_path": [
+   2.5,
+   5.0,
+   7.5,
+   10.0,
+   12.5,
+   10.0,
+   7.5,
+   5.0,
+   2.5,
+   0.0
+  ],
+  "ev": 1300,
+  "pre": 130,
+  "pay": 30,
+  "a_ebitda": 100,
+  "b_adj": 130,
+  "b_after": 100,
+  "a_mult": 13.0,
+  "b_adj_mult": 10.0,
+  "b_after_mult": 13.0,
+  "turns": 3.0,
+  "mixed": 1690.0,
+  "over": 390.0,
+  "over_pct": 0.3,
+  "eps": 4,
+  "coe": 10,
+  "ddm": {
+   "12-50": {
+    "g": 6.0,
+    "dps": 2.0,
+    "price": 50.0
+   },
+   "12-100": {
+    "g": 0.0,
+    "dps": 4.0,
+    "price": 40.0
+   },
+   "10-50": {
+    "g": 5.0,
+    "dps": 2.0,
+    "price": 40.0
+   },
+   "10-100": {
+    "g": 0.0,
+    "dps": 4.0,
+    "price": 40.0
+   },
+   "8-50": {
+    "g": 4.0,
+    "dps": 2.0,
+    "price": 33.3333
+   },
+   "8-100": {
+    "g": 0.0,
+    "dps": 4.0,
+    "price": 40.0
+   }
+  }
+ },
+ "decks": {
+  "c5-nwc-growth": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 85
+  },
+  "c5-dtl-terminal": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 114
+  },
+  "c5-sbc-comps": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 99
+  },
+  "c5-payout-growth": {
+   "slides": 8,
+   "drawn": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "problems": [],
+   "hook_chars": 101
+  }
+ }
+}
