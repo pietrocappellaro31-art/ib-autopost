@@ -40,6 +40,13 @@ TRIAL_WORDS = {
     "whiteboard": (90, 120),         # the drawing needs a beat per stroke
     "this-vs-that": (90, 120),       # four rows plus the hook and the close
     "story-deal": (95, 125),         # dates and names take words; 37 to 48 s
+    # S6 (14 Dec): formats 13 to 18
+    "relatable": (85, 115),          # a skit beat, the gag, then the real tip
+    "eli5-then-vp": (90, 120),       # the same idea twice: crayon, then boardroom
+    "mental-math": (60, 95),         # plus the 5-second timer (silent ticks), 30 to 42 s
+    "tier-list": (95, 125),          # five items, a reason each
+    "deep-dive-60": (150, 195),      # 60 to 75 s by the brief
+    "loop-7": (14, 30),              # about 7 s for the question and answer; the spoken follow ask (27 Nov rule) adds 2 to 3 s
 }
 TRIAL_OPENERS = {
     "pov-interview": "POV: your interviewer asks",
@@ -54,6 +61,12 @@ TRIAL_OPENERS = {
     "whiteboard": "Whiteboard:",
     "this-vs-that": "This vs that:",
     "story-deal": "Story time:",
+    "relatable": "Recruiting life:",
+    "eli5-then-vp": "Explain like I'm 5, then like a VP:",
+    "mental-math": "Mental math:",
+    "tier-list": "Tier list:",
+    "deep-dive-60": "One question, 60 seconds:",
+    "loop-7": "7 seconds:",
 }
 
 
