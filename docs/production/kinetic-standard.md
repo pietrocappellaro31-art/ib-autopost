@@ -4,7 +4,9 @@ Pietro's "Kinetic short-form standard" (14 Dec), built in our own identity. Beha
 The Dating Lens identity is used (no gold, no lens rings, no handle, no frames). Engine: `build/kinetic/engine.py`
 (RENDER_VERSION `kinetic-1.0`), brand config `build/kinetic/brand.json`, prototype `build/kinetic/proto_depreciation.py`.
 
-**Status: prototype only. No batch production and no change to the daily pipeline until Pietro approves it.**
+**Status: THE standard for every Reel from 15 Dec 2026 (Pietro, 14 Dec: "Make this the standard from now on").**
+It replaces the reel_film.py animated format for the main Reels. RENDER_VERSION `kinetic-1.0`; a change to it means
+re-render, never mix versions in one batch.
 
 ## Brand roles
 
@@ -51,8 +53,8 @@ Narrator: HEART (Kokoro af_heart, 0.9). Signature end scene: "balance lock" (two
 | 8 | Never the same track twice in a row | Done (QC; re-renders compare with the video before) |
 | 8 | SFX bus, one sound per event (13 events) | Done, procedural sounds made in the engine |
 | 9 | Series name in the header, fade 0.6 s | Done |
-| 9 | Designed cover | Not yet: built after approval, with batch production |
-| 10 | QC: loudness, silence, safe zone, captions, specs, bitrate, voice, music, words | Done, nine checks, prototype passes all |
+| 9 | Designed cover | Done: `make_cover()` writes `cover.jpg` (series kicker, hook with teal emphasis, equals motif, handle; inside the 3:4 tile) |
+| 10 | QC: loudness, silence, safe zone, captions, specs, bitrate, voice, music, words, closing line | Done, ten checks, prototype passes all |
 | 11 | RENDER_VERSION; a change to it means re-render, never mix versions in one batch | Done (`kinetic-1.0`) |
 | 11 | Dependencies listed | `build/kinetic/requirements.txt` (cairocffi, opencv-python-headless, numpy, Pillow) |
 | 11 | No secrets in the repo; audio never committed | Done (music stays in the gitignored library folder) |
@@ -64,3 +66,30 @@ Narrator: HEART (Kokoro af_heart, 0.9). Signature end scene: "balance lock" (two
 circles (both sides fall $7.50) → balance lock → outro. Numbers checked in `check()`: tax 2.50, net income −7.50,
 cash +2.50, assets −7.50, retained earnings −7.50 (25% tax rate stated in the chat).
 Music: Finance Vision by JoyInSound (Pixabay), from 0:08.
+
+## Voice fix (14 Dec)
+
+Pietro: the voice stopped at "Follow for more". Cause: both loudness passes used ffmpeg loudnorm in dynamic mode, whose
+3 s look-ahead saw the loud outro sounds and pulled the last words down (6 to 9 dB). Now: one fixed gain for the
+narration (to -16 LUFS), one fixed gain for the master (to -14 LUFS) plus a true-peak limiter, sound effects dropping
+another 6 dB while the narrator speaks, and a QC check `voice_tail` (the closing line within 3 dB of the rest).
+
+## Making a daily Reel
+
+1. Write `build/kinetic/ep_<yyyymmdd>_<slot>_<topic>.py`, copying `build/kinetic/proto_depreciation.py`:
+   - `check()` asserts every number in the script (never invent a number, quote, source or credential).
+   - `SCRIPT = dict(slug="kinetic-<yyyymmdd>-<slot>-<topic>", series="Superday in 40s", episode=<N>, cover_title=..., beats=[...])`.
+     N is the series number reel_queue.py will assign (max series_no in posts.json + 1 for slot A, + 2 for slot B).
+   - Each beat: `show` (the on-screen words, which ARE the narration; numbers as digits, the narrator says them as
+     words; `*word*` = emphasis, one or two a beat) and `visual`. No `say`: it is derived. "Follow for more." is added.
+   - 5 to 7 beats, 30 to 45 s. Beat 1 is the hook (a question with a number). Use at least four scene types a Reel,
+     and end on the signature balance lock (`labels` = the two sides being equalised, `lock_word` = the word it
+     locks on). Scene fields: see the classes in engine.py and the prototype.
+2. `bash build/setup_voice.sh && source ~/voice-tools/env.sh`, then stills first:
+   `python3 build/kinetic/ep_....py --only-stills --stills '{"hook":1.3,...}'`, make a contact sheet and look at it
+   (overlaps, sizes, safe zone).
+3. Render: `python3 build/kinetic/ep_....py --mood <mood>` (or `--track <id> [--start s]`). It mixes the library
+   track, runs the QC (all checks must pass), and writes `<slug>-youtube.mp4` + report (the Instagram file and the
+   YouTube Short), `<slug>.srt` and `cover.jpg`. If it says LOAD THE TRACK FIRST, load it with ib-music-access.
+4. Queue: `python3 build/reel_queue.py <slug> --slot A --cover build/out/<slug>/cover.jpg --title "<hook>"
+   --caption build/captions/<slug>.txt --comment "<bonus question>"`. Do not run yt_short_from_reel.py.

@@ -2,6 +2,13 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 14 Dec 2026 (21:29 Rome): Kinetic is the standard
+
+- Pietro: "Make this the standard from now on." From 15 Dec every main Reel (slots A and B) is a Kinetic Reel
+  (`docs/production/kinetic-standard.md`, "Making a daily Reel"). The "IG Reels" task prompt now says so.
+- Pietro: "There is a problem with the voice when it says follow for more. It stops." Fixed (dynamic loudnorm pulled
+  the last words down under the outro sounds); QC check `voice_tail` added.
+
 ## 14 Dec 2026: Kinetic short-form standard, prototype first; recurring jobs stopped
 
 - Pietro (14 Dec): the Kinetic short-form standard is the absolute priority; stop the other tasks. Engine built in our
