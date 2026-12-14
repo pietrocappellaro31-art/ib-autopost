@@ -3,6 +3,10 @@ name: "ib-voiced-reel"
 description: "Make and queue ONE fully animated Instagram Reel a day for @investmentbankinginterviews (from 27 Nov 2026): the whole frame is a filmed world made with build/reel_film.py (no card, no picture in a picture, no blur), story first, the HEART narrator (Kokoro af_heart, 0.9), action-timed effects, a trending licensed track attached by Instagram at posting through the Audio API, some Reels as Trial Reels, posted automatically at 18:00 ET with the AI label, caption, comment question and the daily quality log."
 ---
 
+> **From 15 Dec 2026 (Pietro, 14 Dec): every Reel is a Kinetic Reel. Follow `docs/production/kinetic-standard.md`
+> ("Making a daily Reel") and `build/kinetic/`; it wins over anything below. Every Reel ends with "Share this with a
+> friend who has a superday coming up. Follow for more videos like this." (the engine adds it).**
+
 # Voiced Reels for @investmentbankinginterviews
 
 ## FIRST: Pietro, 27 Nov, then the 27 Nov standard
