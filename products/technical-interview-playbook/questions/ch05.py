@@ -1,7 +1,9 @@
 """Chapter 5: Leveraged buyouts (61 questions on the site).
 Batch 7 (13 Dec 2026): 5.1 to 5.31 (LBO basics, structuring the deal, cash flow and the debt schedule, returns and
 paper LBOs). 5.25 is printed in the free sample and keeps the sample's wording; its promised follow-up, the same LBO
-at a 9.0x exit, is 5.32 (next batch).
+at a 9.0x exit, is 5.32.
+Batch 8 (14 Dec 2026): 5.32 to 5.61, Chapter 5 complete (a paper LBO year by year, building the model, the balance
+sheet at closing, exits, fund economics, take-privates, credit and distress).
 Every number is asserted in checks/check_ch05.py. Conventions: 25% tax rate unless a question says otherwise.
 Powers are written 1.2^5 or 3^(1/5); build.py sets them as superscripts.
 Fields: id, lvl, part, q, a, walk, fu (follow-up), trap, note (region or assumption note)."""
@@ -16,6 +18,12 @@ A = "LBO basics"
 B = "Structuring the deal"
 C = "Cash flow and the debt schedule"
 D = "Returns and paper LBOs"
+E = "A paper LBO, year by year"
+F = "Building the LBO model"
+G = "The balance sheet at closing"
+H = "Exits"
+I = "Fund economics"
+J = "Take-privates, credit and distress"
 
 Q = [
     # ---------------- Part A: LBO basics ----------------
@@ -324,4 +332,313 @@ Q = [
            "four points, which is why 5.25 asks you to state those assumptions aloud.",
          trap="Adding the fees to enterprise value and then also to equity. Fees are a use of funds paid by the "
               "sponsor; they do not make the company worth more."),
+    dict(id="5.32", lvl="INTERMEDIATE", part=D,
+         q="The 5.25 deal exits at 9.0x instead of 10.0x. What are MOIC and IRR?",
+         a="Exit enterprise value is $150 × 9.0x = $1,350. Debt is still $300, so exit equity is $1,050. MOIC = "
+           "$1,050 / $400 = 2.625x and IRR = 2.625^(1/5) − 1, about 21.3%, down from about 24.6%. One turn of "
+           "multiple on $150 of EBITDA is $150 of value, and all of it comes off the equity: the gain falls from "
+           "$800 to $650, which is $500 of growth plus $300 of paydown less $150 of multiple contraction.",
+         fu="What exit multiple still gives a 20% IRR? The equity must reach $400 × 1.2^5, about $995.33, so the "
+            "enterprise value must be about $1,295.33: about 8.64x the $150 of EBITDA. See 5.24.",
+         trap="Changing the entry multiple too. The entry price has been paid; only the exit multiple moves."),
+
+    # ---------------- Part E: a paper LBO, year by year ----------------
+    dict(id="5.33", lvl="INTERMEDIATE", part=E,
+         q="A sponsor buys a company with $100 of EBITDA at 8.0x, funded with 5.0x debt at 8% and the rest in equity "
+           "(ignore fees). EBITDA grows by $10 a year, D&A and capex are both $15 a year, working capital does not "
+           "change and the tax rate is 25%. Interest is charged on the opening balance and every dollar of free cash "
+           "flow repays debt. What happens in year one?",
+         a="Entry: enterprise value $800, debt $500, equity $300. Year one: EBITDA of $110 less $15 of D&A is EBIT of "
+           "$95. Interest is $500 × 8% = $40, so pre-tax income is $55, tax $13.75 and net income $41.25. Add back "
+           "the $15 of D&A and take off $15 of capex: $41.25 of free cash flow, all of it used to repay debt. Debt "
+           "ends the year at $458.75 and leverage falls from 5.0x to about 4.17x ($458.75 / $110), because debt "
+           "falls and EBITDA rises at the same time.",
+         fu="Why does net income equal free cash flow here? D&A and capex are equal and working capital does not "
+            "move, so the add-back and the spending cancel. In most real models they do not."),
+    dict(id="5.34", lvl="INTERMEDIATE", part=E,
+         q="Carry the 5.33 deal through to year five. What does the debt schedule look like?",
+         a="Each year the opening debt is lower, so interest falls and more cash goes to repayment. Interest runs at "
+           "about $40.0, $36.7, $32.6, $27.7 and $21.8; free cash flow at $41.25, then about $51.2, $61.8, $73.0 and "
+           "$84.9; and debt ends each year at $458.75, then about $407.5, $345.7, $272.7 and $187.8. In total about "
+           "$312.2 of the $500 is repaid. Leverage falls from 5.0x to about 4.2x, 3.4x, 2.7x, 1.9x and 1.3x, so it "
+           "drops below 3.0x during year three.",
+         fu="Why does repayment speed up? Two effects compound: EBITDA grows, and every dollar repaid saves 8% "
+            "interest, 6% after tax, in every later year.",
+         trap="Holding interest at the entry level of $40 for five years. That understates the paydown by more "
+              "than $30 here."),
+    dict(id="5.35", lvl="INTERMEDIATE", part=E,
+         q="The 5.33 deal exits at 8.0x in year five. What are MOIC and IRR?",
+         a="Exit enterprise value is $150 × 8.0x = $1,200. Less about $187.8 of debt, the exit equity is about "
+           "$1,012.2. MOIC = $1,012.2 / $300, about 3.37x, and IRR = 3.37^(1/5) − 1, about 27.5%. Sanity check with "
+           "the shortcuts: 3.0x in five years is about 25%, so a little more than 3.0x landing in the high 20s makes "
+           "sense. See 5.21."),
+    dict(id="5.36", lvl="INTERMEDIATE", part=E,
+         q="Break down the 5.35 gain by source.",
+         a="The equity grows from $300 to about $1,012.2, a gain of about $712.2. EBITDA growth: $50 more EBITDA at "
+           "the 8.0x entry multiple is $400. Multiple expansion: none, entry and exit are both 8.0x. Debt paydown: "
+           "about $312.2. $400 + $0 + $312.2 = $712.2. Growth gives about 56% of the gain and paydown about 44%. In "
+           "5.27, growth gave 62.5%: at a lower multiple each extra dollar of EBITDA is worth less, so paydown "
+           "carries more of the return.",
+         fu="Why can paydown be the safer source? It needs only steady cash, not a buyer willing to pay for "
+            "growth at the exit."),
+    dict(id="5.37", lvl="INTERMEDIATE", part=E,
+         q="Sensitise the 5.35 returns to an exit at 7.0x and at 9.0x.",
+         a="Debt at exit is about $187.8 whatever the multiple, so each turn on $150 of EBITDA moves the exit equity "
+           "by $150 and the MOIC by $150 / $300 = 0.5x. At 7.0x: equity about $862.2, 2.87x, IRR about 23.5%. At "
+           "8.0x: about $1,012.2, 3.37x, about 27.5%. At 9.0x: about $1,162.2, 3.87x, about 31.1%. In a model this "
+           "is a data table with exit multiples across the top and a second driver down the side. See 5.43.",
+         fu="Why are the IRR steps uneven, 4.0 points then 3.6? IRR is the fifth root of MOIC, so each extra 0.5x "
+            "adds a little less to it."),
+    dict(id="5.38", lvl="ADVANCED", part=E,
+         q="In 5.33, what if the debt costs 10% instead of 8%?",
+         a="Year-one interest rises from $40 to $50, $7.50 more after tax, so less debt is repaid, which raises the "
+           "next year's interest too. Debt at exit is about $223.1 instead of about $187.8, about $35.3 higher, and "
+           "the exit equity is about $976.9: 3.26x and an IRR of about 26.6%, against about 27.5%. Two points on "
+           "the rate cost under one point of IRR here because the business repays debt quickly; with more debt or "
+           "slower growth the hit is larger.",
+         fu="Does the rate change the entry as well? Often. At 10% lenders' coverage tests may cap the debt below "
+            "5.0x (see 5.9), so the sponsor needs more equity or must pay less."),
+    dict(id="5.39", lvl="ADVANCED", part=E,
+         q="Rerun 5.33 at the same price with 4.0x and with 6.0x of debt. What happens to returns and risk?",
+         a="At 4.0x: debt $400 and equity $400. Less interest means faster paydown, and debt is down to about $54.0 "
+           "by year five. Exit equity is about $1,146.0: 2.86x and about 23.4%. At 6.0x: debt $600 and equity $200. "
+           "Debt at exit is about $321.7 and exit equity about $878.3: 4.39x and about 34.4%. More debt lifts the "
+           "return on a smaller cheque, as in 5.28. The cost is risk: at 6.0x, year-one interest is $48 against $110 "
+           "of EBITDA, coverage of about 2.3x, and a fall in EBITDA leaves much less room before a covenant breach. "
+           "See 5.19.",
+         trap="Quoting only the IRR. At 6.0x the equity is a thin slice of an $800 company, and a modest miss on "
+              "EBITDA can wipe it out."),
+
+    # ---------------- Part F: building the LBO model ----------------
+    dict(id="5.40", lvl="BASIC", part=F,
+         q="Walk me through an LBO model.",
+         a="Five steps. First, the transaction: purchase price, the debt and equity that fund it, and the sources "
+           "and uses. Second, the operating model: revenue, EBITDA, D&A, capex and working capital for about five "
+           "years. Third, the debt schedule: interest, mandatory repayment and the cash sweep, linked to the cash "
+           "flow and back. Fourth, the exit: an exit multiple on final-year EBITDA, less the remaining net debt, "
+           "gives the exit equity. Fifth, returns: IRR and MOIC for the sponsor, then sensitivity tables on the "
+           "drivers that matter. Fuller models also adjust the target's balance sheet at closing and project all "
+           "three statements.",
+         fu="How is that different from a DCF? A DCF asks what the business is worth at a given discount rate. An "
+            "LBO model asks what return a buyer earns at a given price, or what it can pay for a target return. "
+            "See 5.59."),
+    dict(id="5.41", lvl="INTERMEDIATE", part=F,
+         q="What goes on the assumptions tab of an LBO model, and how should it be laid out?",
+         a="Transaction: entry multiple or price, closing date, fees and minimum cash. Financing: each tranche's size "
+           "(often a multiple of EBITDA), rate, floor, amortisation, maturity, fees and the cash sweep. Operating "
+           "cases: revenue growth, margins, D&A, capex and working capital, often with a switch between a base, an "
+           "upside and a downside case. Exit: year and multiple. Keep every input in one place and in one colour "
+           "(blue for hard-coded inputs and black for formulas is the common convention), never type a number into "
+           "a formula, and label every unit.",
+         trap="Hiding an assumption inside a formula, such as =B12*1.05. Nobody can find it, sensitise it or check "
+              "it."),
+    dict(id="5.42", lvl="ADVANCED", part=F,
+         q="How do you build the debt schedule so the cash goes to the right place?",
+         a="Start with the cash available for debt repayment: opening cash, less the minimum cash the company must "
+           "keep, plus the year's levered free cash flow. Pay mandatory amortisation first. If what is left is "
+           "negative, draw the revolver, up to its limit. If it is positive, repay any revolver balance, then sweep "
+           "the agreed share of the rest into the term loans in order of seniority. In Excel the optional repayment "
+           "is a MIN of the cash available and the loan balance, and the revolver drawing a MAX of zero and the "
+           "shortfall, so no balance goes negative. Interest then runs off the opening or average balance. See 5.15 "
+           "and 5.16.",
+         fu="Why repay the revolver before the term loans? Credit agreements usually require it, and an undrawn "
+            "revolver is the company's cushion for a bad quarter."),
+    dict(id="5.43", lvl="INTERMEDIATE", part=F,
+         q="Which sensitivity tables belong in an LBO model, and how are they built?",
+         a="Two-way tables on the inputs that matter most and are least certain: entry multiple against exit "
+           "multiple; leverage against exit multiple; EBITDA growth or margin against exit multiple; and exit year "
+           "against exit multiple, which shows the IRR and MOIC trade-off from 5.26. In Excel they are data tables, "
+           "which rerun the model for each pair of inputs. Show both IRR and MOIC, highlight the base case, and "
+           "check that the base-case cell matches the returns tab.",
+         fu="Why can a data table misbehave? Its input cells must sit on the same sheet as the table, and it slows "
+            "a large model, so many people set Excel to calculate automatically except for data tables and "
+            "recalculate the tables before checking them."),
+    dict(id="5.44", lvl="INTERMEDIATE", part=F,
+         q="How do you check an LBO model before you send it?",
+         a="Sources equal uses. The balance sheet balances in every year, including at closing after the deal "
+           "adjustments. Cash never falls below the minimum and no debt balance goes negative. The change in cash on "
+           "the cash flow statement matches the balance sheet. The IRR roughly agrees with MOIC^(1/years) − 1. "
+           "Returns move the right way when you flex an input: a higher exit multiple raises the IRR, more interest "
+           "lowers it. And the circularity switch works both ways without errors.",
+         trap="Checking only that the balance sheet balances. A plug can make it balance while the cash flows are "
+              "wrong."),
+    dict(id="5.45", lvl="BASIC", part=F,
+         q="What does an LBO modelling test look like, and how do you prepare?",
+         a="Formats vary by firm and role. Some interviews ask for a paper LBO with pen and paper; others set a timed "
+           "case in Excel, from a short build to several hours, or a take-home case with a short write-up. Prepare by "
+           "building a full model from a blank sheet more than once, until you can lay out the assumptions, "
+           "operating model, debt schedule and returns without a template, and by practising paper LBOs until you "
+           "land within a point or two of the IRR. Under time pressure, finish a simple model that works before "
+           "adding detail.",
+         trap="Spending the first half of the test on formatting. A plain model that calculates returns beats a "
+              "beautiful one that does not."),
+
+    # ---------------- Part G: the balance sheet at closing ----------------
+    dict(id="5.46", lvl="ADVANCED", part=G,
+         q="A target has $450 of assets, $200 of debt and $250 of equity. A sponsor buys it for an $800 enterprise "
+           "value, cash-free and debt-free, refinances the debt, pays $10 of financing fees and $15 of advisory fees, "
+           "and raises $500 of new debt. Build the closing balance sheet, assuming no fair value write-ups.",
+         a="The equity purchase price is $800 − $200 = $600. Uses: $600 for the shares, $200 to repay the old debt "
+           "and $10 and $15 of fees, $825 in total. Sources: $500 of new debt and $325 of sponsor equity. Goodwill is "
+           "the price paid above the net assets acquired: $600 − $250 = $350. The old debt and old equity disappear. "
+           "Closing balance sheet: the $450 of assets, $350 of goodwill and $10 of capitalised financing fees, $810 "
+           "in total; $500 of new debt, and equity of $325 less the $15 of advisory fees expensed at closing, $310. "
+           "$500 + $310 = $810, so it balances. See 4.29.",
+         note="Interview models often show financing fees as an asset. Under US GAAP and IFRS, fees on a term loan "
+              "are usually deducted from the loan's carrying amount instead: debt of $490 and total assets of $800. "
+              "The equity is $310 either way."),
+    dict(id="5.47", lvl="ADVANCED", part=G,
+         q="Same deal as 5.46, but $100 of the target's PP&E is written up to fair value in a stock deal, with a "
+           "25% tax rate. What changes?",
+         a="In a stock deal the tax basis does not step up, so the $100 write-up creates a deferred tax liability of "
+           "$25. The net assets acquired rise by $100 − $25 = $75, so goodwill falls to $600 − ($250 + $75) = $275. "
+           "Assets: $450 + $100 + $275 + $10 = $835. Liabilities: $500 of debt plus the $25 deferred tax liability, "
+           "$525. Equity is still $310, and $525 + $310 = $835. The write-up changes the mix of assets and future "
+           "book earnings, not the cash the sponsor paid. See 4.31 and 4.32.",
+         fu="Does the write-up change the LBO's returns? Not in a stock deal: the extra depreciation is not "
+            "deductible, so cash tax and the cash that repays debt are unchanged."),
+    dict(id="5.48", lvl="INTERMEDIATE", part=G,
+         q="The headline price is an $800 enterprise value, cash-free and debt-free, on a normal level of working "
+           "capital. At closing the target has $30 of cash, $200 of debt, and working capital $10 below the agreed "
+           "normal level. What does the seller receive for the shares?",
+         a="Start from the enterprise value and adjust to what is actually delivered: $800 + $30 of cash − $200 of "
+           "debt − $10 working capital shortfall = $620. Cash-free and debt-free means the buyer pays for the "
+           "business, then the price moves dollar for dollar with the cash and debt left in it. "
+           "The working capital adjustment stops a seller from collecting receivables early or delaying payments "
+           "to take out cash before closing.",
+         note="US deals usually use completion accounts: the adjustments are calculated after closing and the price "
+              "is trued up. UK and European deals often use a locked box instead: the price is fixed on a past "
+              "balance sheet, and the seller promises that no value has leaked out since, for example through "
+              "dividends or fees."),
+
+    # ---------------- Part H: exits ----------------
+    dict(id="5.49", lvl="BASIC", part=H,
+         q="How can a sponsor exit an LBO?",
+         a="A sale to a strategic buyer, which may pay more because it can count synergies. A sale to another "
+           "sponsor, a secondary buyout. An IPO, then selling the remaining shares over time. A dividend "
+           "recapitalisation, which returns cash without selling (see 5.12). A sale to a continuation fund managed "
+           "by the same sponsor (see 5.52). And if the deal fails, the lenders take the company. The right route "
+           "depends on market conditions, the size and shape of the business and how much time is left in the "
+           "fund's life."),
+    dict(id="5.50", lvl="ADVANCED", part=H,
+         q="In the 5.25 deal the company lists instead of being sold. The sponsor sells 25% of its shares in the IPO "
+           "in year five for $300 and the other 75% a year later for $975. Compare the returns with the $1,200 sale.",
+         a="The IPO values the equity at $300 / 25% = $1,200, the same as the sale, and the later sale implies "
+           "$975 / 75% = $1,300. Cash flows: −$400 today, +$300 in year five and +$975 in year six. MOIC = $1,275 / "
+           "$400, about 3.19x, above 3.0x, but the IRR is about 22.4%, below the 24.6% of the full sale, because "
+           "most of the money comes back a year later. Sponsors rarely sell everything at the IPO: the market can "
+           "absorb only part of a large stake, and a lock-up, often around six months, blocks further sales for a "
+           "while.",
+         trap="Treating the IPO price as the exit value of the whole stake. The rest is sold later at whatever the "
+              "share price is then, which can be lower."),
+    dict(id="5.51", lvl="INTERMEDIATE", part=H,
+         q="Why would one private equity firm buy a company from another?",
+         a="The buyer believes it can still earn its target return. It may have a different plan, such as add-on "
+           "acquisitions, a new market or sector expertise. The company may also be able to borrow again: it is "
+           "larger and has repaid debt, so re-levering restarts the paydown engine. The seller gets a quick, clean "
+           "exit for cash, which helps when its fund is near the end of its life. The criticism is that the easy "
+           "gains have often been taken already, and investors who sit in both funds pay two sets of fees for the "
+           "same company."),
+    dict(id="5.52", lvl="ADVANCED", part=H,
+         q="What is a continuation fund, and why is it controversial?",
+         a="A new vehicle, managed by the same sponsor, that buys one or more companies from an older fund nearing "
+           "the end of its life. The old fund's investors choose to take cash or roll into the new vehicle, and new "
+           "secondary investors fund those who sell. It lets the sponsor keep a company it believes has more to give "
+           "without a forced sale. The controversy is the conflict of interest: the sponsor sits on both sides, "
+           "influences the price and usually earns new fees and carry. So these deals typically come with a price "
+           "tested by a third party, through a competitive process run by an adviser or a fairness opinion, and the "
+           "approval of the fund's investor advisory committee.",
+         fu="Why would an investor roll? If it trusts the plan and the price, it keeps exposure to a company it "
+            "already knows, often on improved terms."),
+    dict(id="5.53", lvl="INTERMEDIATE", part=H,
+         q="Why does a strategic buyer often outbid a sponsor at the exit, and when does the sponsor win?",
+         a="A strategic can pay for synergies, often has a lower cost of capital and has no fixed holding period, so "
+           "it can justify a higher price. A sponsor is capped by its target return and the debt it can raise (see "
+           "4.67). The sponsor wins when strategics are absent (antitrust problems, weak balance sheets, a business "
+           "that fits no one), when credit is cheap and plentiful, when management prefers a sponsor, or when speed "
+           "and certainty matter most to the seller."),
+
+    # ---------------- Part I: fund economics ----------------
+    dict(id="5.54", lvl="BASIC", part=I,
+         q="How does a private equity firm make money?",
+         a="Two ways. A management fee: a percentage of the money investors committed, or later of the money "
+           "invested, paid every year to run the firm; the traditional figure is about 2%, and large funds often "
+           "charge less. Carried interest: a share of the fund's profits, traditionally 20%, usually paid only after "
+           "investors have their money back plus a preferred return, the hurdle, often 8% a year. Terms vary by "
+           "fund. The firm's partners also invest their own money alongside the investors. In a successful fund the "
+           "carry is the larger prize, which ties the firm to returns rather than to size.",
+         fu="Who are the investors? Limited partners: pension funds, insurers, endowments, sovereign wealth funds, "
+            "family offices and funds of funds. The firm is the general partner."),
+    dict(id="5.55", lvl="ADVANCED", part=I,
+         q="A fund invests $100 of investors' money and returns $250 five years later. Terms: an 8% compounding "
+           "preferred return, a full catch-up for the firm, then 80/20. How is the $250 split? Ignore management "
+           "fees.",
+         a="In order. Return of capital: investors get their $100 back. Preferred return: $100 × (1.08^5 − 1), about "
+           "$46.93, also to investors. Catch-up: the firm takes 100% of the next distributions until it holds 20% of "
+           "the profit paid so far, $46.93 / 4, about $11.73. The rest, about $91.33, is split 80% to investors "
+           "(about $73.07) and 20% to the firm (about $18.27). The firm's carry is $11.73 + $18.27 = $30.00, exactly "
+           "20% of the $150 profit, and investors receive $220.",
+         note="Illustrative terms; real ones vary. This is a whole-fund (European) waterfall with all the money in "
+              "on day one and out in year five. A deal-by-deal (American) waterfall pays carry as each deal is sold, "
+              "usually with a clawback if later deals lose money."),
+    dict(id="5.56", lvl="INTERMEDIATE", part=I,
+         q="Why do a fund's investors earn less than the fund's deals? Use 5.55.",
+         a="Gross returns are what the deals make; net returns are what investors keep after carry and fees. In "
+           "5.55 the deals turn $100 into $250: 2.5x, an IRR of about 20.1% over five years. Investors keep $220: "
+           "2.2x, about 17.1%. Management fees, ignored here, widen the gap further, which is why investors compare "
+           "funds on net returns."),
+    dict(id="5.57", lvl="INTERMEDIATE", part=I,
+         q="In the 5.55 fund, what if it returns only $140? And $160?",
+         a="At $140 investors take everything: their $100 back plus $40, short of the $46.93 preferred return, so "
+           "the firm earns no carry. At $160 investors get $100 and $46.93, the catch-up takes the next $11.73, and "
+           "the last $1.33 is split 80/20: about $1.07 to investors and $0.27 to the firm. The firm ends with $12.00, "
+           "20% of the $60 profit. The hurdle protects investors from paying carry on mediocre results; the catch-up "
+           "means that once the fund clears it, the firm's share is the full 20%."),
+
+    # ---------------- Part J: take-privates, credit and distress ----------------
+    dict(id="5.58", lvl="INTERMEDIATE", part=J,
+         q="A sponsor offers a 30% premium for a listed company whose unaffected share price is $40. It has 50 million "
+           "diluted shares at the offer price, $400 million of net debt and $300 million of EBITDA. What is the price, "
+           "and what is different about a take-private?",
+         a="The offer is $40 × 1.3 = $52 a share, so the equity value is $52 × 50 million = $2.6 billion and the "
+           "enterprise value $3.0 billion, 10.0x EBITDA. What differs from buying a private company: the price must "
+           "beat the market by enough to win shareholders over, the board needs advice that the price is fair, "
+           "everything is disclosed publicly, and the sponsor works from public information plus the diligence the "
+           "board allows. In the US the deal is usually a merger approved by a shareholder vote, or a tender offer "
+           "followed by a merger; a go-shop clause may let the board look for a better offer for a few weeks after "
+           "signing.",
+         note="In the UK, take-privates follow the Takeover Code. Most run as a scheme of arrangement, which needs "
+              "75% by value of the shares voted at a court meeting, a majority in number of those voting and the "
+              "court's sanction, and the bidder's financial adviser must confirm that the cash to pay is available "
+              "when the firm offer is announced."),
+    dict(id="5.59", lvl="ADVANCED", part=J,
+         q="Why do LBO values fall when credit tightens? Take 4.67 (exit EBITDA $140 at 9.0x, a 20% IRR), but lenders "
+           "now offer $400 instead of $500. Assume the same $250 is still repaid.",
+         a="The exit equity rises to $1,260 − ($400 − $250) = $1,110, but the sponsor must fund more of the price "
+           "itself. The most it can invest is $1,110 / 1.2^5, about $446.08, so the most it can pay is about "
+           "$846.08, roughly 8.5x EBITDA, against about $905.90 with $500 of debt: about $60 less. That is why the "
+           "LBO bar in a football field, what a financial buyer could pay for its target return, moves with credit "
+           "markets. It is often read as a floor: if the market valued the company far below it, a sponsor could "
+           "step in and still earn its return.",
+         fu="What else raises the LBO value? Cheaper debt, a higher exit multiple, faster growth or a lower target "
+            "return."),
+    dict(id="5.60", lvl="ADVANCED", part=J,
+         q="An LBO company has $600 of debt. EBITDA falls to $60 and similar companies are valued at 7.0x. What is "
+           "the equity worth, and what happens next?",
+         a="Enterprise value is about $60 × 7.0x = $420, less than the $600 of debt, so the equity is worth nothing "
+           "on paper and the lenders would recover about 70% of face value. Leverage is 10.0x, so covenants are "
+           "almost certainly breached. The options: an amendment that buys time (waivers, longer maturities, "
+           "interest paid in kind), new equity from the sponsor if it believes in a recovery, or a restructuring in "
+           "which lenders swap part of their debt for the equity and the sponsor loses control. The restructuring "
+           "chapter later in this book goes further.",
+         trap="Saying the sponsor must put in more money. Its loss is limited to the equity it invested; it adds "
+              "more only if it judges the recovery worth paying for."),
+    dict(id="5.61", lvl="INTERMEDIATE", part=J,
+         q="You have two minutes for a paper LBO. What is your method?",
+         a="Write the givens down first. One, entry: enterprise value, debt and the equity cheque, and say what you "
+           "ignore (fees, minimum cash). Two, cash: EBITDA each year less interest, taxes, capex and working "
+           "capital, rounded, and add up the debt repaid. Three, exit: final EBITDA times the exit multiple, less the "
+           "remaining debt. Four, returns: MOIC, then IRR from the shortcuts (see 5.21), to the nearest point or "
+           "two. Five, one sentence on what drives the result and one risk. Talk while you write, so the interviewer "
+           "can follow and help if you go off track."),
 ]

@@ -1,7 +1,9 @@
-"""Checks every number in Chapter 5 of the Technical Interview Playbook (Leveraged buyouts): 5.1 to 5.31 (batch 7).
+"""Checks every number in Chapter 5 of the Technical Interview Playbook (Leveraged buyouts): 5.1 to 5.31 (batch 7),
+5.32 to 5.61 (batch 8, chapter complete).
 For each numeric answer: compute it here, assert the arithmetic, then assert the computed figures appear in the printed
 answer. Walk-throughs are asserted to balance. 5.25 is compared word for word with the published free sample PDF.
-5.32 (the 5.25 LBO at a 9.0x exit) is promised by the sample and comes in the next batch. Run from the repo root:
+5.32 (the 5.25 LBO at a 9.0x exit) is promised by the sample. The year-by-year paper LBO (5.33 to 5.39) is run by one
+schedule function. Run from the repo root:
     python3 products/technical-interview-playbook/checks/check_ch05.py"""
 import pathlib
 import re
@@ -202,5 +204,185 @@ assert 400 + 30 == 430 and f(1200 / 430) == "2.79" and pct(irr_m(1200 / 430, 5))
 assert f(1080 / 430) == "2.51" and pct(irr_m(1080 / 430, 5)) == "20.2" and 24.6 - 20.2 > 4
 has(Q, "5.31", "$30", "10%", "$400", "$430", "$1,200", "2.79x", "22.8%", "$1,080", "2.51x", "20.2%", "24.6%")
 
-# 5.1, 5.3 to 5.5, 5.8, 5.10, 5.11 and 5.13 carry no figures
-done(Q, 5, pending=("5.32",))
+# 5.32 the 5.25 LBO at a 9.0x exit (promised by the free sample)
+ev0, eq0, ev_n, eq_n, m = lbo(100, 10, 600, 150, 300, 9)
+assert ev_n == 1350 and eq_n == 1050 and m == 2.625 and pct(irr_m(m, 5)) == "21.3"
+assert 1050 - 400 == 650 == 500 + 300 - 150
+need = 400 * 1.2 ** 5
+assert f(need) == "995.33" and f(need + 300) == "1,295.33" and f((need + 300) / 150) == "8.64"
+has(Q, "5.32", "9.0x", "10.0x", "$150", "$1,350", "$300", "$1,050", "$400", "2.625x", "21.3%", "24.6%", "$800",
+    "$650", "$500", "20%", "$995.33", "$1,295.33", "8.64x")
+
+
+# 5.33 to 5.39: one schedule function runs the year-by-year paper LBO
+def schedule(debt0, rate, e0=100, growth=10, da=15, capex=15, years=5):
+    """interest on the opening balance, 100% of free cash flow repays debt; returns rows and closing debt"""
+    rows, d = [], debt0
+    for y in range(1, years + 1):
+        e = e0 + growth * y
+        ebit = e - da
+        i = d * rate
+        pti = ebit - i
+        tx = pti * t
+        ni = pti - tx
+        fcf = ni + da - capex
+        assert fcf <= d  # never repays more than the balance
+        d -= fcf
+        rows.append(dict(y=y, ebitda=e, ebit=ebit, i=i, pti=pti, tax=tx, ni=ni, fcf=fcf, debt=d, lev=d / e))
+    return rows, d
+
+
+rows, d5 = schedule(500, .08)
+r1 = rows[0]
+assert 800 - 500 == 300 and close(500 / 100, 5.0)
+assert (r1["ebitda"], r1["ebit"], r1["i"], r1["pti"]) == (110, 95, 40, 55)
+assert close(r1["tax"], 13.75) and close(r1["ni"], 41.25) and close(r1["fcf"], 41.25) and close(r1["debt"], 458.75)
+assert f(r1["lev"]) == "4.17"
+has(Q, "5.33", "$100", "8.0x", "5.0x", "8%", "$10", "$15", "25%", "$800", "$500", "$300", "$110", "$95", "$40",
+    "$55", "$13.75", "$41.25", "$458.75", "4.17x")
+
+# 5.34 the five-year debt schedule
+assert [f(r["i"], 1) for r in rows] == ["40.0", "36.7", "32.6", "27.7", "21.8"]
+assert [f(r["fcf"], 1) for r in rows[1:]] == ["51.2", "61.8", "73.0", "84.9"]
+assert [f(r["debt"], 1) for r in rows[1:]] == ["407.5", "345.7", "272.7", "187.8"]
+assert [f(r["lev"], 1) for r in rows] == ["4.2", "3.4", "2.7", "1.9", "1.3"]
+assert rows[1]["lev"] > 3 > rows[2]["lev"] and f(500 - d5, 1) == "312.2" and close(.08 * (1 - t), .06)
+assert close(500 - d5, sum(r["fcf"] for r in rows))  # paydown equals the sum of free cash flow
+# the trap: holding interest at the entry $40 understates the paydown by more than $30
+flat_int = sum((100 + 10 * y - 15 - 40) * (1 - t) for y in range(1, 6))
+assert (500 - d5) - flat_int > 30
+has(Q, "5.34", "$40.0", "$36.7", "$32.6", "$27.7", "$21.8", "$41.25", "$51.2", "$61.8", "$73.0", "$84.9",
+    "$458.75", "$407.5", "$345.7", "$272.7", "$187.8", "$312.2", "$500", "5.0x", "4.2x", "3.4x", "2.7x", "1.9x",
+    "1.3x", "3.0x", "8%", "6%", "$40", "$30")
+
+# 5.35 exit at 8.0x
+eq5 = 150 * 8 - d5
+assert 150 * 8 == 1200 and f(eq5, 1) == "1,012.2" and f(eq5 / 300) == "3.37" and pct(irr_m(eq5 / 300, 5)) == "27.5"
+assert pct(irr_m(3.37, 5)) == "27.5" and round(irr_m(3, 5) * 100) == 25
+has(Q, "5.35", "$150", "8.0x", "$1,200", "$187.8", "$1,012.2", "$300", "3.37x", "27.5%", "3.0x", "25%")
+
+# 5.36 attribution
+gain = eq5 - 300
+gr, mu, pay = 50 * 8, 0, 500 - d5
+assert close(gain, gr + mu + pay) and f(gain, 1) == "712.2" and gr == 400 and f(pay, 1) == "312.2"
+assert round(gr / gain * 100) == 56 and round(pay / gain * 100) == 44 and close(500 / 800, .625)
+has(Q, "5.36", "$300", "$1,012.2", "$712.2", "$50", "8.0x", "$400", "$0", "$312.2", "56%", "44%", "62.5%")
+
+# 5.37 exit multiple sensitivity
+sens = {x: (150 * x - d5, (150 * x - d5) / 300) for x in (7, 8, 9)}
+assert f(sens[7][0], 1) == "862.2" and f(sens[7][1]) == "2.87" and pct(irr_m(sens[7][1], 5)) == "23.5"
+assert f(sens[9][0], 1) == "1,162.2" and f(sens[9][1]) == "3.87" and pct(irr_m(sens[9][1], 5)) == "31.1"
+assert close(sens[9][0] - sens[8][0], 150) and close(150 / 300, .5)
+assert f(27.5 - 23.5, 1) == "4.0" and f(31.1 - 27.5, 1) == "3.6"
+has(Q, "5.37", "7.0x", "9.0x", "$187.8", "$150", "$300", "0.5x", "$862.2", "2.87x", "23.5%", "8.0x", "$1,012.2",
+    "3.37x", "27.5%", "$1,162.2", "3.87x", "31.1%", "4.0", "3.6")
+
+# 5.38 debt at 10%
+rows10, d10 = schedule(500, .10)
+eq10 = 1200 - d10
+assert rows10[0]["i"] == 50 and close((50 - 40) * (1 - t), 7.5)
+assert f(d10, 1) == "223.1" and f(d10 - d5, 1) == "35.3" and f(eq10, 1) == "976.9"
+assert f(eq10 / 300) == "3.26" and pct(irr_m(eq10 / 300, 5)) == "26.6"
+has(Q, "5.38", "10%", "8%", "$40", "$50", "$7.50", "$223.1", "$187.8", "$35.3", "$976.9", "3.26x", "26.6%",
+    "27.5%", "5.0x")
+
+# 5.39 leverage at the same $800 price
+_, d4 = schedule(400, .08)
+_, d6 = schedule(600, .08)
+e4, e6 = 1200 - d4, 1200 - d6
+assert f(d4, 1) == "54.0" and f(e4, 1) == "1,146.0" and f(e4 / 400) == "2.86" and pct(irr_m(e4 / 400, 5)) == "23.4"
+assert f(d6, 1) == "321.7" and f(e6, 1) == "878.3" and f(e6 / 200) == "4.39" and pct(irr_m(e6 / 200, 5)) == "34.4"
+assert 600 * .08 == 48 and f(110 / 48, 1) == "2.3"
+has(Q, "5.39", "4.0x", "6.0x", "$400", "$54.0", "$1,146.0", "2.86x", "23.4%", "$600", "$200", "$321.7",
+    "$878.3", "4.39x", "34.4%", "$48", "$110", "2.3x", "$800")
+
+# 5.46 closing balance sheet
+eq_price = 800 - 200
+uses = eq_price + 200 + 10 + 15
+spons = uses - 500
+gw = eq_price - 250
+assets = 450 + gw + 10
+equity = spons - 15
+assert 450 == 200 + 250 and eq_price == 600 and uses == 825 and spons == 325 and gw == 350
+assert assets == 810 and equity == 310 and assets == 500 + equity
+assert 450 + gw == 800 == (500 - 10) + equity
+has(Q, "5.46", "$450", "$200", "$250", "$800", "$10", "$15", "$500", "$600", "$825", "$325", "$350", "$810",
+    "$310", "$490")
+
+# 5.47 write-up and deferred tax liability
+dtl = 100 * t
+gw2 = 600 - (250 + 100 - dtl)
+a2 = 450 + 100 + gw2 + 10
+assert dtl == 25 and 100 - dtl == 75 and gw2 == 275 and a2 == 835 and 500 + dtl == 525 and 525 + 310 == a2
+has(Q, "5.47", "$100", "25%", "$25", "$75", "$600", "$250", "$275", "$450", "$10", "$835", "$500", "$525", "$310")
+
+# 5.48 cash-free, debt-free and the working capital adjustment
+assert 800 + 30 - 200 - 10 == 620
+has(Q, "5.48", "$800", "$30", "$200", "$10", "$620")
+
+# 5.50 IPO exit in two steps
+cfs = [-400, 0, 0, 0, 0, 300, 975]
+assert close(300 / .25, 1200) and close(975 / .75, 1300) and f(1275 / 400) == "3.19"
+assert pct(irr_cf(cfs)) == "22.4" and pct(irr_m(3, 5)) == "24.6"
+has(Q, "5.50", "25%", "$300", "75%", "$975", "$1,200", "$1,300", "$400", "$1,275", "3.19x", "3.0x", "22.4%",
+    "24.6%")
+
+# 5.54 fee and carry conventions (stated as traditional, terms vary)
+has(Q, "5.54", "2%", "20%", "8%")
+
+
+# 5.55 to 5.57 whole-fund waterfall by one function
+def waterfall(proceeds, capital=100, pref=.08, years=5, carry=.2):
+    """European waterfall with full catch-up; returns (to investors, to the firm)"""
+    left = proceeds
+    lp = min(left, capital); left -= lp
+    p = capital * ((1 + pref) ** years - 1)
+    x = min(left, p); lp += x; left -= x
+    cu_full = p * carry / (1 - carry)
+    cu = min(left, cu_full); gp = cu; left -= cu
+    lp += left * (1 - carry); gp += left * carry
+    assert close(lp + gp, proceeds)
+    return lp, gp, p, cu_full
+
+
+lp, gp, p, cu = waterfall(250)
+rest = 250 - 100 - p - cu
+assert f(p) == "46.93" and f(cu) == "11.73" and f(p / 4) == "11.73" and f(rest) == "91.33"
+assert f(rest * .8) == "73.07" and f(rest * .2) == "18.27" and f(gp) == "30.00" and close(gp, .2 * 150) and close(lp, 220)
+has(Q, "5.55", "$100", "$250", "8%", "80/20", "$46.93", "100%", "20%", "$11.73", "$91.33", "80%", "$73.07",
+    "$18.27", "$30.00", "$150", "$220")
+
+assert f(irr_m(2.5, 5) * 100, 1) == "20.1" and f(irr_m(2.2, 5) * 100, 1) == "17.1"
+has(Q, "5.56", "$100", "$250", "2.5x", "20.1%", "$220", "2.2x", "17.1%")
+
+lp140, gp140, _, _ = waterfall(140)
+lp160, gp160, _, _ = waterfall(160)
+r160 = 160 - 100 - p - cu
+assert lp140 == 140 and gp140 == 0 and 140 - 100 == 40 < p
+assert f(r160) == "1.33" and f(r160 * .8) == "1.07" and f(r160 * .2) == "0.27" and f(gp160) == "12.00" and close(gp160, .2 * 60)
+has(Q, "5.57", "$140", "$160", "$100", "$40", "$46.93", "$11.73", "$1.33", "80/20", "$1.07", "$0.27", "$12.00",
+    "20%", "$60")
+
+# 5.58 take-private
+offer = 40 * 1.3
+eqv = offer * 50e6
+ev = eqv + 400e6
+assert close(offer, 52) and close(eqv, 2.6e9) and close(ev, 3.0e9) and close(ev / 300e6, 10)
+has(Q, "5.58", "30%", "$40", "$400", "$300", "$52", "$2.6", "$3.0", "10.0x", "75%")
+
+# 5.59 credit tightens: 4.67 with $400 of debt
+ex_eq = 140 * 9 - (400 - 250)
+mx = ex_eq / 1.2 ** 5
+old = (140 * 9 - 250) / 1.2 ** 5 + 500
+assert 140 * 9 == 1260 and ex_eq == 1110 and f(mx) == "446.08" and f(mx + 400) == "846.08" and f(old) == "905.90"
+assert f((mx + 400) / 100, 1) == "8.5" and round(old - (mx + 400)) == 60
+has(Q, "5.59", "$140", "9.0x", "20%", "$400", "$500", "$250", "$1,260", "$1,110", "$446.08", "$846.08", "8.5x",
+    "$905.90", "$60")
+
+# 5.60 distress
+assert 60 * 7 == 420 and close(420 / 600, .7) and close(600 / 60, 10)
+has(Q, "5.60", "$600", "$60", "7.0x", "$420", "70%", "10.0x")
+
+# 5.1, 5.3 to 5.5, 5.8, 5.10, 5.11, 5.13, 5.40 to 5.45, 5.49, 5.51 to 5.53 and 5.61 carry no figures
+done(Q, 5)
+

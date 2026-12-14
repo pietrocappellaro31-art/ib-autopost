@@ -35,25 +35,26 @@ Chapter 3 unlevered free cash flow (from 1.41); Chapter 4 deferred tax liability
 | 5 | 13 Dec 2026 11:27 | 3.51 to 3.88 (Chapter 3 complete) | 235 / 605 |
 | 6 | 13 Dec 2026 16:21 | 4.1 to 4.50 (Chapter 4, first part) | 285 / 605 |
 | 7 | 13 Dec 2026 21:21 | 4.51 to 4.69 (Chapter 4 complete) and 5.1 to 5.31 (Chapter 5, first part) | 335 / 605 |
+| 8 | 14 Dec 2026 02:21 | 5.32 to 5.61 (Chapter 5 complete) | 365 / 605 |
 
-Next batch: Chapter 5, 5.32 to 5.61 (30 questions, Chapter 5 complete), then Chapter 6 from 6.1 (6.6 fixed by the
-sample: up 20% then down 20% is down 4%). 5.32 must be the 5.25 LBO at a 9.0x exit, as the sample promises: exit EV
-$1,350, debt $300, equity $1,050, MOIC 2.625x, IRR about 21.3% (recheck in check_ch05.py); remove "5.32" from the
-`pending` argument of done() in check_ch05.py once it is written.
-Chapter 5 parts so far: LBO basics (5.1 to 5.6), Structuring the deal (5.7 to 5.13), Cash flow and the debt schedule
-(5.14 to 5.20), Returns and paper LBOs (5.21 to 5.31; 5.25 keeps the sample wording and is compared word for word
-with the sample PDF by check_ch05.py; 5.30 and 5.31 are the management pool and fees the sample tells readers to
-mention). Suggested for 5.32 to 5.61: 5.32 the 9.0x exit, then a full paper LBO with a year-by-year debt schedule,
-exit multiple and leverage sensitivities, the LBO model build step by step (assumptions, operating model, debt
-schedule, returns, sensitivity tables), purchase accounting and the closing balance sheet in an LBO, distressed and
-covenant situations, exits (sale to strategic, secondary buyout, IPO, continuation funds), fund economics (carried
-interest, hurdle, management fee, with an illustrative waterfall), take-privates with UK scheme notes, and the LBO
-analysis as a valuation floor in a football field.
+Next batch: Chapter 6, Brain teasers and mental maths, 6.1 to 6.50 (50 questions, the whole chapter). 6.6 is fixed
+by the free sample (up 20% then down 20% is down 4%); check its wording against the sample PDF as check_ch05.py does
+for 5.25. Suggested parts: mental arithmetic shortcuts (percentages, multiplying and dividing by 1.x, squares,
+compounding and the rule of 72), percentage traps (up then down, averages of rates, weighted averages), finance
+mental maths (quick PVs and annuities, IRR from MOIC, implied multiples, yields), estimation and market sizing,
+probability and expected value, and classic logic puzzles, each with the method spoken aloud. Every answer worked by
+a script; no puzzle copied from a provider.
+Chapter 5 parts: LBO basics (5.1 to 5.6), Structuring the deal (5.7 to 5.13), Cash flow and the debt schedule
+(5.14 to 5.20), Returns and paper LBOs (5.21 to 5.32; 5.25 keeps the sample wording, 5.32 is its 9.0x exit), A paper
+LBO, year by year (5.33 to 5.39, one schedule function in check_ch05.py runs every case), Building the LBO model
+(5.40 to 5.45), The balance sheet at closing (5.46 to 5.48), Exits (5.49 to 5.53), Fund economics (5.54 to 5.57,
+one waterfall function), Take-privates, credit and distress (5.58 to 5.61). 5.59 builds on 4.67 deliberately
+(same sponsor case with less debt), so the two are not duplicates.
 Chapter 4 parts: Why companies buy and sell (4.1 to 4.5), The deal process (4.6 to 4.9), Accretion and dilution
 (4.10 to 4.22), Synergies (4.23 to 4.28), Purchase accounting (4.29 to 4.40), Paying for the deal (4.41 to 4.50),
 Tax structures (4.51 to 4.56), Building the merger model (4.57 to 4.62), Carve-outs, spin-offs and stakes (4.63 to
 4.66), Private equity buyers and strategics (4.67 to 4.69).
 Powers are written 1.08^5 or 3^(1/5) in the source; build.py sets both as superscripts (the brand fonts lack superscript digits).
-Page count: 90 pages for 335 questions (batch 7's 50 took 13 pages). At that density the full book runs to
-about 155 to 160 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with
+Page count: 98 pages for 365 questions (batch 8's 30 took 8 pages). At that density the full book runs to
+about 160 pages, not the 143 the site states. Recheck at the end and correct site/content.py's LENGTH line with
 Pietro's yes.
