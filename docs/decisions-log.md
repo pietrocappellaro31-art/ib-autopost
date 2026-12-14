@@ -2,6 +2,13 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 14 Dec 2026: Kinetic short-form standard, prototype first; recurring jobs stopped
+
+- Pietro (14 Dec): the Kinetic short-form standard is the absolute priority; stop the other tasks. Engine built in our
+  own identity (`build/kinetic/`, `docs/production/kinetic-standard.md`); prototype P1 "Depreciation up $10" delivered.
+- No batch production and no switch of the daily Reel pipeline until Pietro approves the prototype.
+- Background jobs and Weekly Planning disabled. "IG Reels" and "Reel 12:30" still need Pietro's go-ahead to disable.
+
 ## 10 Dec 2026: a fourth Reel a day, the 90-day format trial
 
 Pietro, 10 Dec: "We are not performing well enough. We will therefore add +1 trial reel each day. This trial reel will

@@ -1,0 +1,66 @@
+# Kinetic short-form standard (prototype, 14 Dec 2026)
+
+Pietro's "Kinetic short-form standard" (14 Dec), built in our own identity. Behaviour follows the reference; nothing of
+The Dating Lens identity is used (no gold, no lens rings, no handle, no frames). Engine: `build/kinetic/engine.py`
+(RENDER_VERSION `kinetic-1.0`), brand config `build/kinetic/brand.json`, prototype `build/kinetic/proto_depreciation.py`.
+
+**Status: prototype only. No batch production and no change to the daily pipeline until Pietro approves it.**
+
+## Brand roles
+
+| Role | Hex | Use | Contrast on #0A0A0A |
+|---|---|---|---|
+| background | #0A0A0A | ink, the frame | n/a |
+| text | #F7F5F2 | paper, captions and labels | 18.2:1 |
+| secondary | #8E8A84 | quiet labels, dimmed rows | 5.8:1 |
+| accent | #D93A12 | spark red: arrows, outgoing bubble, Follow, outro fill | 4.3:1 (shapes only; white text on red 4.6:1) |
+| accent2 | #5EC8B4 | teal: emphasis words, checks, positive flows | 9.8:1 |
+| emphasis | #5EC8B4 | starred words (italic serif) | 9.8:1 |
+| card | #17181A | chat panel, nodes, outro card | n/a |
+| series "Superday in 40s" | #D93A12 | header and third background field | n/a |
+
+Fonts: headline Sans 600, emphasis Serif 600 italic, regular Sans 400, display Serif 700 (`build/fonts/`).
+Narrator: HEART (Kokoro af_heart, 0.9). Signature end scene: "balance lock" (two bars level out, the equals sign locks).
+
+## Checklist against the standard
+
+| § | Item | Status |
+|---|---|---|
+| 0 | Own colours and fonts, single config by role, no Dating Lens identity, contrast ≥ 4.5:1 for text | Done (`brand.json`; red is never a text colour on ink) |
+| 2 | 1080×1920, 30 fps, H.264 CRF 18 +faststart, AAC 48 kHz stereo 192k | Done, checked by QC |
+| 2 | −14 LUFS, TP ≤ −1 dBTP, two-pass loudnorm LRA 7 | Done (−14.2 LUFS, −1.4 dBTP) |
+| 2 | 0.15 s lead-in, ~1 s hold after the last word | Done |
+| 2 | Safe zone 220/480/90/170, antialiased shapes (cairo) | Done, every word box checked |
+| 2 | .srt, ≤ 6 words a cue | Done |
+| 3 | One locked narrator; on-screen text = spoken words; *stars* = emphasis | Done (say derived from show; numbers spoken as words) |
+| 3 | WORD_LEAD 0.05, ≤ 7 words a phrase, punctuation breaks | Done |
+| 3 | Hook 1.3×, shrink 7% steps to 0.6, ≤ 4 lines | Done |
+| 3 | "Follow for more." appended to the last beat automatically | Done |
+| 4 | Living background: 3 fields 13/10/6%, drift, breathing, vignette, static grain, ¼ res | Done |
+| 5.1 | Word entrance (rise 46, back-ease 1.2, blur 14→7→0), phrase exit, zoom-through | Done |
+| 5.2 | Stage entrance, +4.5% push, exit to 1.14 with blur, 24° tilt for chat and list, continuation | Done |
+| 5.3 | Emphasis pop | Done |
+| 5.4 | No linear easing | Done |
+| 6 | Chat (typing dots 0.5 s, pops, 1.05 / 0.6 s spacing) | Done |
+| 6 | Roll list (0.9 s an item, arrow, animated check, dim and blur) | Done |
+| 6 | Arrows / lanes | Done |
+| 6 | Circles with a morphing gap | Done |
+| 6 | Signature end scene with a lock | Done, lock timed to the spoken word "balances" |
+| 7 | Outro 3.4 s: card, tap on "Follow", ripple, Following ✓, push, pill, avatar arc, fill, FOLLOW FOR MORE + motif | Done |
+| 8 | Library music, normalised, −12 dB bed, sidechain ducking 0.06 / 2.5 / 30 / 400 | Done |
+| 8 | Never the same track twice in a row | Done (QC; re-renders compare with the video before) |
+| 8 | SFX bus, one sound per event (13 events) | Done, procedural sounds made in the engine |
+| 9 | Series name in the header, fade 0.6 s | Done |
+| 9 | Designed cover | Not yet: built after approval, with batch production |
+| 10 | QC: loudness, silence, safe zone, captions, specs, bitrate, voice, music, words | Done, nine checks, prototype passes all |
+| 11 | RENDER_VERSION; a change to it means re-render, never mix versions in one batch | Done (`kinetic-1.0`) |
+| 11 | Dependencies listed | `build/kinetic/requirements.txt` (cairocffi, opencv-python-headless, numpy, Pillow) |
+| 11 | No secrets in the repo; audio never committed | Done (music stays in the gitignored library folder) |
+| 11 | Publish only via official APIs with AI disclosure | Unchanged: publish.py (Graph API); disclosure judged per video |
+
+## Prototype: "Depreciation up $10" (P1)
+
+42.0 s. Beats: chat (hook) → list (income statement) → arrows (to cash flow) → arrows continued (to balance sheet) →
+circles (both sides fall $7.50) → balance lock → outro. Numbers checked in `check()`: tax 2.50, net income −7.50,
+cash +2.50, assets −7.50, retained earnings −7.50 (25% tax rate stated in the chat).
+Music: Finance Vision by JoyInSound (Pixabay), from 0:08.
