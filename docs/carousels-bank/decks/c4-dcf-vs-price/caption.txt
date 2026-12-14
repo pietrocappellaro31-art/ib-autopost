@@ -1,0 +1,17 @@
+Your DCF says $50 a share. The stock trades at $40. Do you buy? "Yes, it's 25% undervalued" is the wrong answer.
+
+The share price is a forecast too. Turn it around and ask what it assumes.
+
+An invented company: 40M shares, no debt, $80M of free cash flow next year, an 8% WACC. Your DCF assumes 4% growth forever, so $80M / (8% - 4%) = $2,000M, or $50 a share.
+
+At $40 the company is worth $1,600M. $80M / $1,600M is 5%, so the market is pricing 8% - 5% = 3% growth forever.
+
+That's the whole gap. One point of growth. Or a 9% WACC instead of 8%, which gets you to $40 just the same.
+
+What to say in the investment banking interview: the market prices about 3% growth, my $50 needs 4%, and I'd buy only if I can defend the 4%.
+
+Save it for your valuation round.
+
+Send this to a friend who trusts their DCF a little too much.
+
+#investmentbanking #ibinterview #dcf #valuation
