@@ -71,6 +71,7 @@ def main():
             f = DIST / ("404.html" if path == "/404.html" else path.lstrip("/") + "index.html")
             txt = f.read_text()
             extra = sum((DIST / c).stat().st_size for c in re.findall(r'<link rel="stylesheet" href="/([\w.-]+\.css)\?', txt) if c != "site.css")
+            extra += sum((DIST / s).stat().st_size for s in re.findall(r'<script src="/([\w.-]+\.js)\?', txt) if s != "site.js")
             weight = len(txt.encode()) + css + js + extra
             if weight > BUDGET:
                 fails.append(f"{path}: weight {weight} > {BUDGET}")
@@ -304,13 +305,78 @@ def main():
                     if not (0 <= top < vh * 0.4) or on != "Follow-ups":
                         fails.append(f"{qp} @{vw}: panel top {top:.0f}, contents marks {on}")
                 ctx.close()
+        # W7: the 30-day plan. Progress is saved and survives a reload, "Done, next" moves on, the Superday date dates
+        # every day (day 29 is the date itself), links to #day-n open that day, reset asks twice, and print and no-JS show every day.
+        if "/superday-prep/" in todo:
+            import plan
+            txt = (DIST / "superday-prep" / "index.html").read_text()
+            for n in range(1, 31):
+                if f'id="day-{n}"' not in txt:
+                    fails.append(f"/superday-prep/: no day {n}")
+            for vw, vh in VIEWPORTS:
+                ctx = br.new_context(viewport={"width": vw, "height": vh})
+                pg = ctx.new_page()
+                pg.route(re.compile(r"^(?!http://127\.0\.0\.1).*"), lambda r: r.abort())
+                pg.goto(base + "/superday-prep/", wait_until="load")
+                pg.wait_for_timeout(300)
+                r = pg.evaluate("({open: [...document.querySelectorAll('.sp-day.is-open')].map(e => e.id), dial: document.querySelectorAll('[data-dial] .dl__t').length, cells: document.querySelectorAll('.tk [data-cell]').length})")
+                if r["open"] != ["day-1"] or r["dial"] != 30 * len(pg.query_selector_all("[data-dial]")) or r["cells"] != 30:
+                    fails.append(f"/superday-prep/ @{vw}: start state {r}")
+                pg.evaluate("document.querySelector('#day-1').scrollIntoView({block:'center'})")
+                pg.click("#day-1 [data-done-next]")
+                pg.wait_for_timeout(1200)
+                st = pg.evaluate("window.__plan.state()")
+                r = pg.evaluate("({open: document.querySelector('#day-2').classList.contains('is-open'), closed: !document.querySelector('#day-1').classList.contains('is-open'), n: document.querySelector('.dl__v').textContent, top: Math.round(document.querySelector('#day-2').getBoundingClientRect().top)})")
+                if st["done"] != [1] or not (r["open"] and r["closed"]) or r["n"] != "01" or not (0 <= r["top"] < vh * 0.5):
+                    fails.append(f"/superday-prep/ @{vw}: done-next {st} {r}")
+                pg.click("#day-5 [data-done]")
+                pg.reload(wait_until="load")
+                pg.wait_for_timeout(300)
+                r = pg.evaluate("({done: window.__plan.state().done, pressed: document.querySelector('#day-5 [data-done]').getAttribute('aria-pressed'), cur: document.querySelector('.sp-day.is-cur').id, open: [...document.querySelectorAll('.sp-day.is-open')].map(e => e.id), btn: document.querySelector('[data-resume]').textContent})")
+                if r != {"done": [1, 5], "pressed": "true", "cur": "day-2", "open": ["day-2"], "btn": "Go to Day 02"}:
+                    fails.append(f"/superday-prep/ @{vw}: after reload {r}")
+                pg.evaluate("(() => { const i = document.querySelector('[data-date]'); i.value = '2027-03-05'; i.dispatchEvent(new Event('change')); })()")
+                r = pg.evaluate(f"[document.querySelector('[data-date-of=\"{plan.sd_day()}\"]').textContent, document.querySelector('[data-date-of=\"1\"]').textContent, document.querySelector('[data-date-of=\"30\"]').textContent]")
+                from datetime import date as _d, timedelta as _td
+                _f = lambda x: x.strftime("%a ") + str(x.day) + x.strftime(" %b")
+                exp = [_f(_d(2027, 3, 5) + _td(days=n - plan.sd_day())) for n in (plan.sd_day(), 1, 30)]
+                if r != exp:
+                    fails.append(f"/superday-prep/ @{vw}: dates {r}")
+                pg.click("a.btn[data-resume]")
+                pg.wait_for_timeout(900)
+                pg.evaluate("document.querySelector('[data-date-clear]').click()")
+                pg.goto(base + "/superday-prep/#day-12", wait_until="load")
+                pg.wait_for_timeout(700)
+                r = pg.evaluate("({open: document.querySelector('#day-12').classList.contains('is-open'), top: Math.round(document.querySelector('#day-12').getBoundingClientRect().top)})")
+                if not r["open"] or not (0 <= r["top"] < vh * 0.5):
+                    fails.append(f"/superday-prep/ @{vw}: #day-12 link {r}")
+                rs = "document.querySelector('[data-reset]')"
+                pg.evaluate(rs + ".click()")
+                once = pg.evaluate("window.__plan.state().done.length")
+                pg.evaluate(rs + ".click()")
+                twice = pg.evaluate("window.__plan.state().done.length")
+                if once != 2 or twice != 0:
+                    fails.append(f"/superday-prep/ @{vw}: reset {once} then {twice}")
+                pg.emulate_media(media="print")
+                pg.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+                shown = pg.evaluate("[...document.querySelectorAll('.sp-day__in')].filter(e => e.getBoundingClientRect().height > 20 && getComputedStyle(e).visibility === 'visible').length")
+                if shown != 30:
+                    fails.append(f"/superday-prep/ @{vw}: print shows {shown} of 30 days")
+                ctx.close()
+            ctx = br.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+            pg = ctx.new_page()
+            pg.goto(base + "/superday-prep/", wait_until="load")
+            shown = pg.evaluate("[...document.querySelectorAll('.sp-day__in')].filter(e => e.getBoundingClientRect().height > 20).length")
+            if shown != 30:
+                fails.append(f"/superday-prep/ no JS: {shown} of 30 days readable")
+            ctx.close()
         for k in FORMS:
             if not (DIST / "thanks" / k / "index.html").is_file():
                 fails.append(f"missing /thanks/{k}/")
         # reduced motion: nothing hidden on load, marquee still, words not split
         ctx = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         pg = ctx.new_page()
-        for path in [x for x in ("/", "/system/", "/build-a-dcf/", "/go/dcf/", "/thanks/dcf/", "/library/", "/products/technical-interview-playbook/", "/questions/", "/questions/dcf/", "/questions/walk-me-through-a-dcf/") if x in todo]:
+        for path in [x for x in ("/", "/system/", "/build-a-dcf/", "/go/dcf/", "/thanks/dcf/", "/library/", "/products/technical-interview-playbook/", "/questions/", "/questions/dcf/", "/questions/walk-me-through-a-dcf/", "/superday-prep/") if x in todo]:
             pg.goto(base + path, wait_until="load")
             pg.wait_for_timeout(300)
             r = pg.evaluate("""({hidden:[...document.querySelectorAll('[data-reveal],[data-split]')].filter(e=>getComputedStyle(e).opacity<0.99||getComputedStyle(e).visibility==='hidden').length,

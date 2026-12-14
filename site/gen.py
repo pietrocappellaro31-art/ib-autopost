@@ -36,7 +36,7 @@ MENU = NAV + [("/build-a-dcf/", "Build a DCF"), ("/start-here/", "Start here"), 
 
 def asset_version():
     h = hashlib.md5()
-    for f in ("site.css", "site.js", "shop.css", "bank.css"):
+    for f in ("site.css", "site.js", "shop.css", "bank.css", "plan.css", "plan.js"):
         h.update((ROOT / "static" / f).read_bytes())
     return h.hexdigest()[:8]
 
@@ -114,7 +114,7 @@ def footer_min():
             f'<p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">The whole site</a> · &copy; {date.today().year}</p></div></div></footer>')
 
 
-def page(path, title, body, desc, sticky=True, noindex=False, progress=False, minimal=None, sticky_html=None, css=None, full_title=None):
+def page(path, title, body, desc, sticky=True, noindex=False, progress=False, minimal=None, sticky_html=None, css=None, full_title=None, js=None):
     full = full_title or ("Investment Banking Interviews" if title is None else f"{title} | Investment Banking Interviews")
     url = SITE + path
     v = ASSET_V
@@ -138,7 +138,7 @@ def page(path, title, body, desc, sticky=True, noindex=False, progress=False, mi
 <link rel="preload" href="/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v={v}">{f'<link rel="stylesheet" href="/{css}?v={v}">' if css else ''}
 <script>document.documentElement.className+=" js";setTimeout(function(){{if(!window.__ib)document.documentElement.classList.remove("js")}},3000)</script>
-{REDIRECT_JS}<script src="/site.js?v={v}" defer></script></head><body>
+{REDIRECT_JS}<script src="/site.js?v={v}" defer></script>{f'<script src="/{js}?v={v}" defer></script>' if js else ''}</head><body>
 <a class="skip" href="#main">Skip to content</a>{prog}
 {header(path) if minimal is None else header_min(minimal)}
 <main id="main">{body}</main>
@@ -246,20 +246,13 @@ def build():
 <p>Four weeks out, follow the <a href="/superday-prep/">30-day Superday plan</a>. In the final week, read the weekly brief so you can talk about the market and a recent deal.</p></div></div></section>{cta_band()}""",
          "Where to start preparing for investment banking interviews, by background.")
 
-    # superday prep
-    n = 0
-    weeks = ""
-    for wk, days in SUPERDAY:
-        rows = ""
-        for t, lesson, task in days:
-            n += 1
-            rows += f'<div class="day" id="day-{n}"><div class="n">{n}</div><div><h3>{E(t)}</h3><p>{E(lesson)}</p><p class="task"><b>Today:</b> {E(task)}</p></div></div>'
-        weeks += f"<h2 style='margin-top:40px'>{E(wk)}</h2>{rows}"
-    assert n == 30, n
-    page("/superday-prep/", "30-day Superday prep", f"""<section><div class="wrap prose"><div class="kicker">Free plan</div><h1 data-split>30 days to your Superday<span class="dot">.</span></h1>
-<p class="lead">One short lesson and one task a day. Technicals first, then deals, then performance. Start 30 days before your first interview.</p>
-<div class="panel"><b>Want the guides that go with it?</b> Start with the free DCF guide.{kit_form('dcf')}</div>{weeks}</div></section>""",
-         "A free 30-day plan to prepare for an investment banking Superday: technicals, valuation, deals, behavioral stories and mock interviews.", progress=True)
+    # W7 the 30-day Superday plan (site/plan.py checks every practice link and the date anchor; plan.css and plan.js only here)
+    import plan
+    pinfo = plan.check()
+    page("/superday-prep/", "30-day Superday prep", plan.body(sys.modules[__name__]),
+         "A free 30-day plan to prepare for an investment banking Superday: technicals, valuation, deals, behavioral stories and mock interviews. Progress saved in your browser.",
+         progress=True, css="plan.css", js="plan.js")
+    print("superday plan:", pinfo["days"], "days,", pinfo["links"], "practice links checked")
 
     # calendar
     rows = "".join(f'<tr><td><b>{E(c["firm"])}</b></td><td>{E(c["status"])}<br><span class="fine">{E(c["note"])}</span></td>'
@@ -353,6 +346,9 @@ def build():
         minify_css(DIST / "site.css")
         minify_css(DIST / "shop.css")
         minify_css(DIST / "bank.css")
+        minify_css(DIST / "plan.css")
+        minify_js(DIST / "site.js")
+        minify_js(DIST / "plan.js")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     urls = ["/", "/build-a-dcf/", "/library/", "/free-guides/", "/start-here/", "/superday-prep/", "/calendar/", "/news/", "/faq/", "/refunds/", "/terms/", "/privacy/"] + \
            [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/products/{p['slug']}/" for p in PRODUCTS] + q_routes
@@ -372,6 +368,29 @@ def minify_css(f):
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c)
     c = re.sub(r";}", "}", c)
     f.write_text(c.strip() + "\n")
+
+
+def minify_js(f):
+    """Drop whole-line block comments, indentation and blank lines from shipped JS. Line breaks stay, so no statement
+    is joined; a comment that shares a line with code is left alone."""
+    out, skip = [], False
+    for line in f.read_text().splitlines():
+        s = line.strip()
+        if skip:
+            if "*/" in s:
+                skip = False
+                rest = s[s.index("*/") + 2:].strip()
+                if rest:
+                    out.append(rest)
+            continue
+        if s.startswith("/*") and "*/" not in s[2:]:
+            skip = True
+            continue
+        if s.startswith("/*") and s.endswith("*/") and s.index("*/", 2) == len(s) - 2:
+            continue
+        if s:
+            out.append(s)
+    f.write_text("\n".join(out) + "\n")
 
 
 def og():
