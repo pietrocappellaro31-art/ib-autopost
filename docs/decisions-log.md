@@ -2,6 +2,12 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 14 Dec 2026 (21:46 Rome): every Kinetic Reel ends with a share ask, then the follow ask
+
+- Pietro: add "Share with someone ..." then "Follow for more video like this." Spoken and shown: "Share this with a
+  friend who has a superday coming up. Follow for more videos like this." (the outro tap lands on "Follow"). An
+  episode may set its own `share_line`. Reels stay within 45 s.
+
 ## 14 Dec 2026 (21:29 Rome): Kinetic is the standard
 
 - Pietro: "Make this the standard from now on." From 15 Dec every main Reel (slots A and B) is a Kinetic Reel

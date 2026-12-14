@@ -4,7 +4,12 @@
   "handle": "@investmentbankinginterviews",
   "display_name": "Investment Banking Interviews",
   "bio_line": "Two interview questions a day, with the answer.",
-  "avatar": {"kind": "drawn", "fill": "accent", "text": "IB", "dot": "background"},
+  "avatar": {
+    "kind": "drawn",
+    "fill": "accent",
+    "text": "IB",
+    "dot": "background"
+  },
   "niche": "Investment banking interview prep for students (US first)",
   "language": "en-US",
   "colors": {
@@ -15,7 +20,9 @@
     "accent2": "#5EC8B4",
     "emphasis": "#5EC8B4",
     "card": "#17181A",
-    "series": {"Superday in 40s": "#D93A12"}
+    "series": {
+      "Superday in 40s": "#D93A12"
+    }
   },
   "color_meaning": "red = the brand accent and the mistake; teal = the correct answer and emphasised words",
   "fonts": {
@@ -24,8 +31,20 @@
     "regular": "build/fonts/sans400.woff2",
     "display": "build/fonts/serif700.woff2"
   },
-  "narrator": {"name": "HEART", "engine": "Kokoro v1.0", "voice": "af_heart", "speed": 0.9, "lang": "en-us",
-               "locked_by": "Pietro", "locked_on": "2026-11-13", "note": "EMMA vs HEART A/B on Reels runs to 3 Jan 2027; the standard says one voice, HEART used until Pietro decides"},
-  "series": ["Superday in 40s"],
-  "signature_scene": "balance lock: the two sides of the balance sheet slide level and an equals sign locks between them"
+  "narrator": {
+    "name": "HEART",
+    "engine": "Kokoro v1.0",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "lang": "en-us",
+    "locked_by": "Pietro",
+    "locked_on": "2026-11-13",
+    "note": "EMMA vs HEART A/B on Reels runs to 3 Jan 2027; the standard says one voice, HEART used until Pietro decides"
+  },
+  "series": [
+    "Superday in 40s"
+  ],
+  "signature_scene": "balance lock: the two sides of the balance sheet slide level and an equals sign locks between them",
+  "share_line": "Share this with a friend who has a superday coming up.",
+  "follow_line": "Follow for more videos like this."
 }
