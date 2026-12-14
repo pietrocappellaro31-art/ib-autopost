@@ -1,0 +1,1498 @@
+"""Kinetic Reel engine (Pietro, 14 Dec 2026): the benchmark short-form standard from The Dating Lens, rebuilt for
+@investmentbankinginterviews in the channel's own colours and fonts (build/kinetic/brand.json). Behaviour copied,
+identity never: no gold, no lens rings, no Dating Lens handle or fonts.
+
+    from kinetic.engine import render
+    render(SCRIPT)                      # see build/kinetic/proto_depreciation.py
+
+Spec sections are cited as §n (docs/production/kinetic-standard.md).
+"""
+import json, math, os, pathlib, subprocess, sys, functools, re, random
+import numpy as np
+import cv2
+from PIL import Image, ImageDraw, ImageFont
+import cairocffi as cairo
+
+RENDER_VERSION = "kinetic-1.0"
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+sys.path.insert(0, str(REPO / "build"))
+BRAND = json.load(open(HERE / "brand.json"))
+
+W, H, FPS = 1080, 1920, 30
+SAFE = dict(top=220, bottom=480, left=90, right=170)          # §2
+SAFE_BOX = (SAFE["left"], SAFE["top"], W - SAFE["right"], H - SAFE["bottom"])
+WORD_LEAD = 0.05                                                # §3
+LEAD_IN, HOLD_AFTER, LINE_GAP = 0.15, 1.0, 0.30
+MAX_PHRASE_WORDS = 7
+SR = 48000
+
+
+# ---------------------------------------------------------------- colours and fonts (roles only, §0)
+def _hex(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def rgb(role):
+    c = BRAND["colors"]
+    v = c["series"][role] if role in c.get("series", {}) else c[role]
+    return _hex(v)
+
+
+def bgr(role):
+    r, g, b = rgb(role)
+    return (b, g, r)
+
+
+def font_path(role):
+    return str(REPO / BRAND["fonts"][role])
+
+
+@functools.lru_cache(maxsize=256)
+def font(role, size):
+    return ImageFont.truetype(font_path(role), int(round(size)))
+
+
+def contrast(a, b):
+    def lum(c):
+        c = [x / 255 for x in c]
+        c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+    la, lb = sorted([lum(a), lum(b)], reverse=True)
+    return (la + .05) / (lb + .05)
+
+
+def on_color(role):
+    """Text colour that contrasts best with a fill role (§7: dark text on a light accent, light text on a dark one)."""
+    fill = rgb(role)
+    return max([rgb("text"), rgb("background")], key=lambda c: contrast(c, fill))
+
+
+# ---------------------------------------------------------------- easing (§5.4: never linear)
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def ease_out(t):
+    t = clamp(t)
+    return 1 - (1 - t) ** 3
+
+
+def ease_in(t):
+    t = clamp(t)
+    return t ** 3
+
+
+def ease_in_out(t):
+    t = clamp(t)
+    return 4 * t ** 3 if t < .5 else 1 - (-2 * t + 2) ** 3 / 2
+
+
+def back_out(t, s=1.7):
+    t = clamp(t) - 1
+    return 1 + (s + 1) * t ** 3 + s * t ** 2
+
+
+def smoothstep(t):
+    t = clamp(t)
+    return t * t * (3 - 2 * t)
+
+
+def prog(t, a, d):
+    return clamp((t - a) / d) if d > 0 else (1.0 if t >= a else 0.0)
+
+
+# ---------------------------------------------------------------- sprites (premultiplied BGRA uint8)
+PAD = 32
+
+
+def _pil_to_premult(img):
+    a = np.asarray(img, dtype=np.uint8)                      # RGBA
+    out = np.empty_like(a)
+    al = a[..., 3:4].astype(np.float32) / 255
+    out[..., :3] = (a[..., 2::-1].astype(np.float32) * al).astype(np.uint8)   # RGB -> BGR, premultiplied
+    out[..., 3] = a[..., 3]
+    return out
+
+
+@functools.lru_cache(maxsize=4096)
+def text_sprite(text, role, size, color, tracking=0):
+    """A word or label as a premultiplied BGRA sprite with PAD on every side. color: an RGB tuple."""
+    f = font(role, size)
+    if tracking:
+        widths = [f.getlength(ch) for ch in text]
+        w = int(sum(widths) + tracking * max(0, len(text) - 1))
+    else:
+        w = int(math.ceil(f.getlength(text)))
+    asc, desc = f.getmetrics()
+    img = Image.new("RGBA", (w + 2 * PAD, asc + desc + 2 * PAD), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if tracking:
+        x = PAD
+        for ch, cw in zip(text, widths):
+            d.text((x, PAD), ch, font=f, fill=color + (255,))
+            x += cw + tracking
+    else:
+        d.text((PAD, PAD), text, font=f, fill=color + (255,))
+    return _pil_to_premult(img)
+
+
+@functools.lru_cache(maxsize=4096)
+def blurred(key, px):
+    spr = text_sprite(*key)
+    if px <= 0:
+        return spr
+    return cv2.GaussianBlur(spr, (0, 0), sigmaX=px / 2.0)
+
+
+def blend(frame, spr, x, y, alpha=1.0):
+    """Composite a premultiplied BGRA sprite onto a BGR uint8 frame at (x, y) (top-left of the sprite)."""
+    if alpha <= 0.003 or spr is None:
+        return
+    h, w = spr.shape[:2]
+    x, y = int(round(x)), int(round(y))
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(frame.shape[1], x + w), min(frame.shape[0], y + h)
+    if x1 <= x0 or y1 <= y0:
+        return
+    s = spr[y0 - y:y1 - y, x0 - x:x1 - x].astype(np.float32)
+    roi = frame[y0:y1, x0:x1].astype(np.float32)
+    a = s[..., 3:4] / 255.0 * alpha
+    frame[y0:y1, x0:x1] = np.clip(roi * (1 - a) + s[..., :3] * alpha, 0, 255).astype(np.uint8)
+
+
+def blend_full(frame, layer, alpha=1.0):
+    """Composite a full-frame premultiplied BGRA layer, only where it has content."""
+    a = layer[..., 3]
+    ys, xs = np.nonzero(a[::8, ::8])
+    if len(ys) == 0 or alpha <= 0.003:
+        return
+    y0, y1 = max(0, ys.min() * 8 - 8), min(H, ys.max() * 8 + 16)
+    x0, x1 = max(0, xs.min() * 8 - 8), min(W, xs.max() * 8 + 16)
+    blend(frame, layer[y0:y1, x0:x1], x0, y0, alpha)
+
+
+def scale_sprite(spr, s):
+    if abs(s - 1) < 1e-3:
+        return spr
+    h, w = spr.shape[:2]
+    return cv2.resize(spr, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_LINEAR if s > 1 else cv2.INTER_AREA)
+
+
+def blur_layer(layer, px):
+    """Wide blurs at quarter size (§11)."""
+    if px < 0.5:
+        return layer
+    small = cv2.resize(layer, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), sigmaX=max(.3, px / 8))
+    return cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR)
+
+
+# ---------------------------------------------------------------- living background (§4)
+class Background:
+    def __init__(self, series_role, seed=1):
+        rng = np.random.default_rng(seed)
+        self.sw, self.sh = W // 4, H // 4
+        yy, xx = np.mgrid[0:self.sh, 0:self.sw].astype(np.float32)
+        self.xx, self.yy = xx / self.sw, yy / self.sh * (H / W)          # aspect-correct units of frame width
+        self.base = np.array(bgr("background"), np.float32)
+        self.fields = [
+            dict(col=np.array(bgr("accent"), np.float32), k=.13, r=.50, cx=.30, cy=.55, w=.23, ph=rng.uniform(0, 6)),
+            dict(col=np.array(bgr(series_role), np.float32), k=.10, r=.42, cx=.75, cy=1.15, w=.19, ph=rng.uniform(0, 6)),
+            dict(col=np.array(bgr("accent2"), np.float32), k=.06, r=.38, cx=.55, cy=.35, w=.29, ph=rng.uniform(0, 6)),
+        ]
+        dark = sum(rgb("background")) < 3 * 128
+        d = np.sqrt(((xx / self.sw) - .5) ** 2 + ((yy / self.sh) - .5) ** 2) / math.sqrt(.5)
+        if dark:
+            self.vig = (1 - .42 * smoothstep_np(d)).astype(np.float32)[..., None]   # edges to ~58%
+            self.tint = None
+        else:
+            self.vig = None
+            self.tint = (.06 * smoothstep_np(d)).astype(np.float32)[..., None]
+        self.grain = np.clip(rng.normal(0, 3, (H, W, 1)), -9, 9).astype(np.int16)  # σ ≈ 3/255, made once
+
+    def frame(self, t):
+        img = np.tile(self.base, (self.sh, self.sw, 1))
+        for f in self.fields:
+            cx = f["cx"] + .10 * math.sin(f["w"] * t + f["ph"])
+            cy = f["cy"] + .07 * (H / W) * math.sin(f["w"] * .83 * t + f["ph"] * 1.7)
+            r = f["r"] * (1 + .06 * math.sin(f["w"] * 1.3 * t + f["ph"] * .5))
+            dd = ((self.xx - cx) ** 2 + (self.yy - cy) ** 2) / (r * r)
+            m = np.exp(-dd * 1.6)[..., None] * f["k"]
+            img = img * (1 - m) + f["col"] * m
+        if self.vig is not None:
+            img = img * self.vig
+        else:
+            img = img * (1 - self.tint) + np.array(bgr("accent"), np.float32) * self.tint
+        big = cv2.resize(img, (W, H), interpolation=cv2.INTER_CUBIC)
+        return np.clip(big.astype(np.int16) + self.grain, 0, 255).astype(np.uint8)
+
+
+def smoothstep_np(x):
+    x = np.clip(x, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+# ---------------------------------------------------------------- cairo canvas helpers (antialiased vectors, §2)
+class Canvas:
+    def __init__(self):
+        self.surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        self.ctx = cairo.Context(self.surf)
+        self.ctx.set_antialias(cairo.ANTIALIAS_BEST)
+        self.texts = []                                          # (sprite, x, y, alpha) composited after shapes
+
+    def color(self, role_or_rgb, a=1.0):
+        c = rgb(role_or_rgb) if isinstance(role_or_rgb, str) else role_or_rgb
+        self.ctx.set_source_rgba(c[0] / 255, c[1] / 255, c[2] / 255, a)
+
+    def rrect(self, x, y, w, h, r):
+        c = self.ctx
+        r = min(r, w / 2, h / 2)
+        c.new_sub_path()
+        c.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+        c.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+        c.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+        c.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+        c.close_path()
+
+    def text(self, s, role, size, color, x, y, alpha=1.0, anchor="lt", tracking=0):
+        if alpha <= 0.003 or not s:
+            return None
+        col = rgb(color) if isinstance(color, str) else tuple(color)
+        spr = text_sprite(s, role, int(round(size)), col, tracking)
+        h, w = spr.shape[:2]
+        tw, th = w - 2 * PAD, h - 2 * PAD
+        ox = {"l": 0, "c": tw / 2, "r": tw}[anchor[0]]
+        oy = {"t": 0, "m": th / 2, "b": th}[anchor[1]]
+        self.texts.append((spr, x - ox - PAD, y - oy - PAD, alpha))
+        return (x - ox, y - oy, tw, th)
+
+    def array(self):
+        self.surf.flush()
+        arr = np.ndarray((H, W, 4), np.uint8, self.surf.get_data()).copy()   # BGRA premultiplied
+        for spr, x, y, a in self.texts:
+            blend_premult(arr, spr, x, y, a)
+        return arr
+
+
+def blend_premult(dst, spr, x, y, alpha=1.0):
+    """Premultiplied over premultiplied (both BGRA)."""
+    h, w = spr.shape[:2]
+    x, y = int(round(x)), int(round(y))
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(dst.shape[1], x + w), min(dst.shape[0], y + h)
+    if x1 <= x0 or y1 <= y0 or alpha <= 0.003:
+        return
+    s = spr[y0 - y:y1 - y, x0 - x:x1 - x].astype(np.float32) * alpha
+    d = dst[y0:y1, x0:x1].astype(np.float32)
+    a = s[..., 3:4] / 255.0
+    dst[y0:y1, x0:x1] = np.clip(s + d * (1 - a), 0, 255).astype(np.uint8)
+
+
+def wrap(text, role, size, width):
+    f = font(role, size)
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if f.getlength(t) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+# ---------------------------------------------------------------- scenes (§6)
+STAGE_C = (540, 600)            # the stage's optical centre (scene zooms scale about it)
+
+
+class Scene:
+    kind = "base"
+    tilt = False
+
+    def __init__(self, data, beat):
+        self.data = data
+        self.beat = beat            # dict(start, end)
+        self.events = []            # (time, sfx name, gain)
+
+    def continue_with(self, data, beat):
+        """Called when the next beat has the same scene type (§5.2 continuations)."""
+        self.prev = self.data
+        self.data = data
+        self.cont_start = beat["start"]
+        self.beat = dict(start=self.beat["start"], end=beat["end"])
+
+    def draw(self, cv, t):
+        raise NotImplementedError
+
+
+class Chat(Scene):
+    kind, tilt = "chat", True
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        t = beat["start"] + data.get("first", .35)
+        self.msgs = []
+        for who, text in data["messages"]:
+            if who == "them":
+                typing = t
+                pop = t + .5
+                self.events.append((pop, "ding", 1.0))
+                nxt = pop + 1.05
+            else:
+                typing = None
+                pop = t
+                self.events.append((pop - .2, "sent", 1.0))
+                nxt = pop + .6
+            self.msgs.append(dict(who=who, text=text, typing=typing, pop=pop))
+            t = nxt
+        self.title = data.get("title", "Interviewer")
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        x0, y0, w, h = 120, 300, 780, 620
+        cv.color("card", .96)
+        cv.rrect(x0, y0, w, h, 46)
+        c.fill()
+        cv.color("secondary", .35)
+        c.set_line_width(2)
+        cv.rrect(x0, y0, w, h, 46)
+        c.stroke()
+        # header: avatar dot + title
+        cv.color("secondary", .55)
+        c.arc(x0 + 64, y0 + 58, 22, 0, 2 * math.pi)
+        c.fill()
+        cv.text(self.title, "headline", 34, "text", x0 + 104, y0 + 58, anchor="lm")
+        cv.text("online", "regular", 24, "secondary", x0 + w - 40, y0 + 58, anchor="rm")
+        cv.color("secondary", .25)
+        c.rectangle(x0 + 30, y0 + 104, w - 60, 2)
+        c.fill()
+        # bubbles stack from the bottom up, like a phone
+        size = 36
+        maxw = 520
+        items = []
+        for m in self.msgs:
+            if t < (m["typing"] if m["typing"] is not None else m["pop"]):
+                continue
+            if m["who"] == "them" and t < m["pop"]:
+                items.append(dict(kind="typing", m=m))
+            else:
+                items.append(dict(kind="bubble", m=m))
+        y = y0 + h - 40
+        for it in reversed(items):
+            m = it["m"]
+            if it["kind"] == "typing":
+                bw, bh = 130, 74
+                bx = x0 + 40
+                by = y - bh
+                cv.color((38, 40, 43))
+                cv.rrect(bx, by, bw, bh, 34)
+                c.fill()
+                for k in range(3):
+                    ph = (t - m["typing"]) * 2 * math.pi * 2.2 - k * .9
+                    dy = -9 * max(0, math.sin(ph))
+                    cv.color("secondary", .9)
+                    c.arc(bx + 36 + k * 29, by + bh / 2 + dy, 8, 0, 2 * math.pi)
+                    c.fill()
+                y = by - 18
+                continue
+            lines = wrap(m["text"], "regular", size, maxw)
+            f = font("regular", size)
+            tw = max(f.getlength(l) for l in lines)
+            bw, bh = tw + 56, len(lines) * size * 1.3 + 36
+            k = prog(t, m["pop"], .34)
+            s = back_out(k, 1.6) if k < 1 else 1.0
+            s = max(.05, s)
+            me = m["who"] == "me"
+            bx = x0 + w - 40 - bw if me else x0 + 40
+            by = y - bh
+            ox, oy = (bx + bw, by + bh) if me else (bx, by + bh)          # grow from the tail corner
+            c.save()
+            c.translate(ox, oy)
+            c.scale(s, s)
+            c.translate(-ox, -oy)
+            cv.color("accent" if me else (38, 40, 43))
+            cv.rrect(bx, by, bw, bh, 30)
+            c.fill()
+            c.restore()
+            if s > .82:
+                tc = on_color("accent") if me else rgb("text")
+                for i, l in enumerate(lines):
+                    cv.text(l, "regular", size, tc, bx + 28, by + 18 + i * size * 1.3 + size * .55, anchor="lm",
+                            alpha=clamp((s - .82) / .18))
+            y = by - 18
+            if y < y0 + 130:
+                break
+
+
+class RollList(Scene):
+    kind, tilt = "list", True
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.t0 = beat["start"]
+        self.step = data.get("step", .9)
+        for k in range(len(data["items"])):
+            self.events.append((self.t0 + .5 + k * self.step + .12, "tick", 1.0))
+
+    def draw(self, cv, t):
+        items = self.data["items"]
+        title = self.data.get("title")
+        c = cv.ctx
+        row_h = 128
+        kf = (t - self.t0 - .5) / self.step                       # active index, continuous
+        active = int(clamp(math.floor(kf), 0, len(items) - 1)) if kf >= 0 else -1
+        scroll = ease_in_out(clamp(kf - math.floor(kf), 0, 1) / .45) + math.floor(kf) if kf >= 0 else -1 + ease_out(prog(t, self.t0, .5))
+        scroll = clamp(scroll, -1, len(items) - 1)
+        cy = 640
+        if title:
+            cv.text(title, "headline", 34, "secondary", 160, 300, anchor="lm", tracking=2)
+        dim = Canvas()
+        for i, it in enumerate(items):
+            y = cy + (i - scroll) * row_h
+            if y < 330 or y > 990:
+                continue
+            fade = clamp(1 - abs(i - scroll) / 3.2)
+            label, value = it if isinstance(it, (list, tuple)) else (it, "")
+            if i == active and kf >= 0:
+                kk = prog(t, self.t0 + .5 + i * self.step, .3)
+                sc = 1 + .12 * ease_out(kk)
+                size = 50 * sc
+                # accent arrow
+                ax = 168 + 10 * (1 - ease_out(kk))
+                cv.color("accent", ease_out(kk))
+                c.move_to(ax, y - 16)
+                c.line_to(ax + 26, y)
+                c.line_to(ax, y + 16)
+                c.close_path()
+                c.fill()
+                cv.text(label, "headline", size, "text", 214, y, anchor="lm")
+                if value:
+                    cv.text(value, "headline", size, "emphasis", 870, y, anchor="rm")
+                # check mark drawn in
+                pk = prog(t, self.t0 + .5 + i * self.step + .12, .28)
+                if pk > 0:
+                    cx, cyy = 122, y
+                    c.set_line_width(7)
+                    c.set_line_cap(cairo.LINE_CAP_ROUND)
+                    c.set_line_join(cairo.LINE_JOIN_ROUND)
+                    cv.color("accent2")
+                    pts = [(cx - 16, cyy), (cx - 4, cyy + 13), (cx + 20, cyy - 15)]
+                    seg1, seg2 = .35, .65
+                    p = ease_out(pk)
+                    c.move_to(*pts[0])
+                    if p < seg1:
+                        f = p / seg1
+                        c.line_to(pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f)
+                    else:
+                        c.line_to(*pts[1])
+                        f = (p - seg1) / seg2
+                        c.line_to(pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f)
+                    c.stroke()
+            else:
+                done = kf >= 0 and i < active
+                col = "secondary"
+                dim.text(label, "headline", 44, col, 214, y, anchor="lm", alpha=.85 * fade)
+                if value:
+                    dim.text(value, "headline", 44, col, 870, y, anchor="rm", alpha=.85 * fade)
+                if done:
+                    dim.ctx.set_line_width(5)
+                    dim.color("accent2", .6 * fade)
+                    dim.ctx.move_to(102, y)
+                    dim.ctx.line_to(114, y + 11)
+                    dim.ctx.line_to(136, y - 13)
+                    dim.ctx.stroke()
+        self.dim_layer = blur_layer(dim.array(), 6)               # inactive rows softly blurred
+
+    def extra(self):
+        return getattr(self, "dim_layer", None)
+
+
+class Arrows(Scene):
+    """Three statements as nodes; arrows travel along lanes between them (cause -> effect)."""
+    kind = "arrows"
+
+    NODES = {"IS": (500, 330), "CF": (500, 615), "BS": (500, 900)}
+    NAMES = {"IS": "Income statement", "CF": "Cash flow statement", "BS": "Balance sheet"}
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.lanes = []                      # dict(frm, to, label, start, side)
+        self._add(data, beat["start"])
+
+    def _add(self, data, start):
+        for i, ln in enumerate(data["lanes"]):
+            st = start + ln.get("at", .25 + i * .9)
+            self.lanes.append(dict(ln, start=st))
+            if i == 0:
+                self.events.append((st + .05, "zip", 1.0))      # only when the arrow mode changes
+        self.focus = data.get("focus")
+        self.focus_t = start
+
+    def continue_with(self, data, beat):
+        super().continue_with(data, beat)
+        self._add(data, beat["start"])
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        for k, (x, y) in self.NODES.items():
+            on = self.focus == k
+            fk = ease_out(prog(t, self.focus_t, .5)) if on else 0
+            bw, bh = 560, 108
+            cv.color("card", .97)
+            cv.rrect(x - bw / 2, y - bh / 2, bw, bh, 30)
+            c.fill()
+            c.set_line_width(2 + 2 * fk)
+            cv.color("accent" if on else "secondary", .4 + .6 * fk if on else .35)
+            cv.rrect(x - bw / 2, y - bh / 2, bw, bh, 30)
+            c.stroke()
+            cv.text(self.NAMES[k], "headline", 42, "text", x, y, anchor="cm")
+        for ln in self.lanes:
+            p = prog(t, ln["start"], .7)
+            if p <= 0:
+                continue
+            side = ln.get("side", 0)                                  # horizontal offset of the lane
+            if "frm" in ln:
+                x0, y0 = self.NODES[ln["frm"]]
+                x1, y1 = self.NODES[ln["to"]]
+                x0 += side
+                x1 += side
+                y0 += 58
+                y1 -= 58
+            else:                                                     # side input into a node
+                x1, y1 = self.NODES[ln["to"]]
+                x1 += ln.get("dx", 270)
+                y1 -= ln.get("dy", 58)
+                x0, y0 = x1 + ln.get("from_dx", 150), y1 - ln.get("from_dy", 170)
+            e = ease_out(p)
+            xe, ye = x0 + (x1 - x0) * e, y0 + (y1 - y0) * e
+            # flowing dashed lane
+            c.set_line_width(6)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            col = ln.get("color", "accent")
+            cv.color(col, .9)
+            c.set_dash([16, 14], -((t - ln["start"]) * 70) % 30)
+            c.move_to(x0, y0)
+            c.line_to(xe, ye)
+            c.stroke()
+            c.set_dash([])
+            # head
+            ang = math.atan2(y1 - y0, x1 - x0)
+            hs = 22
+            cv.color(col)
+            c.move_to(xe + math.cos(ang) * 6, ye + math.sin(ang) * 6)
+            c.line_to(xe - math.cos(ang - .5) * hs, ye - math.sin(ang - .5) * hs)
+            c.line_to(xe - math.cos(ang + .5) * hs, ye - math.sin(ang + .5) * hs)
+            c.close_path()
+            c.fill()
+            if ln.get("label"):
+                lp = ease_out(prog(t, ln["start"] + .35, .4))
+                mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                if ln.get("label_at") == "start":
+                    mx, my = x0, y0 - 34
+                lx = mx + ln.get("lx", 34)
+                cv.text(ln["label"], "headline", 36, ln.get("label_color", "text"), lx, my + 6 * (1 - lp),
+                        anchor=ln.get("lanchor", "lm"), alpha=lp)
+
+
+class Circles(Scene):
+    """Two circles whose gap shows distance; the gap morphs between beats (§6)."""
+    kind = "circles"
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.g_from = data.get("gap_from", data["gap"])
+        self.g_to = data["gap"]
+        self.r_from = data.get("r_from", data.get("r", 190))
+        self.r_to = data.get("r", 190)
+        self.t0 = beat["start"]
+        self.events.append((beat["start"], "swell_up" if self.g_to < self.g_from else "swell_down", 1.0))
+
+    def continue_with(self, data, beat):
+        cur_g, cur_r = self.gap(beat["start"])
+        super().continue_with(data, beat)
+        self.g_from, self.g_to = cur_g, data["gap"]
+        self.r_from, self.r_to = cur_r, data.get("r", cur_r)
+        self.t0 = beat["start"]
+        self.events.append((beat["start"], "swell_up" if self.g_to < self.g_from else "swell_down", 1.0))
+
+    def gap(self, t):
+        k = ease_in_out(prog(t, self.t0 + .2, self.data.get("move", 1.6)))
+        return self.g_from + (self.g_to - self.g_from) * k, self.r_from + (self.r_to - self.r_from) * k
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        g, r = self.gap(t)
+        cy = 600
+        cx1, cx2 = 540 - r - g / 2, 540 + r + g / 2
+        labels = self.data.get("labels", ("Assets", "Liabilities + equity"))
+        for (cx, col, lab) in ((cx1, "accent2", labels[0]), (cx2, "accent", labels[1])):
+            cv.color(col, .16)
+            c.arc(cx, cy, r, 0, 2 * math.pi)
+            c.fill()
+            cv.color(col, .95)
+            c.set_line_width(6)
+            c.arc(cx, cy, r, 0, 2 * math.pi)
+            c.stroke()
+            cv.text(lab, "headline", 34 if len(lab) < 12 else 30, "text", cx, cy, anchor="cm")
+        vals = self.data.get("values")
+        if vals:
+            k = ease_out(prog(t, self.t0 + .5, .5))
+            cv.text(vals[0], "headline", 42, "emphasis", cx1, cy + r + 50, anchor="cm", alpha=k)
+            cv.text(vals[1], "headline", 42, "emphasis", cx2, cy + r + 50, anchor="cm", alpha=k)
+
+
+class BalanceLock(Scene):
+    """Signature end scene: the two sides of the balance sheet slide level, then an equals sign locks between them."""
+    kind = "signature"
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.t0 = beat["start"]
+        self.lock_t = beat.get("word_t", {}).get(norm_tok(data.get("lock_word", "")), self.t0 + data.get("lock", 1.5))
+        self.events.append((self.lock_t, "lock", 1.0))
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        base = 900
+        lv = ease_in_out(prog(t, self.t0 + .2, self.lock_t - self.t0 - .35))
+        h_l = 430 + (500 - 430) * lv
+        h_r = 560 + (500 - 560) * lv
+        bw = 230
+        lx, rx = 190, 1080 - 190 - bw
+        for x, hh, col, lab in ((lx, h_l, "accent2", "Assets"), (rx, h_r, "accent", "L + E")):
+            cv.color(col, .18)
+            cv.rrect(x, base - hh, bw, hh, 22)
+            c.fill()
+            cv.color(col)
+            c.set_line_width(6)
+            cv.rrect(x, base - hh, bw, hh, 22)
+            c.stroke()
+            cv.text(lab, "headline", 40, "text", x + bw / 2, base + 50, anchor="cm")
+        # the equals sign slides in from both sides and locks
+        k = prog(t, self.lock_t - .45, .45)
+        e = back_out(k, 1.5) if k < 1 else 1.0
+        cx, cy = 540, base - 250
+        bar_w, bar_h, gap = 150, 22, 30
+        for i, sgn in enumerate((-1, 1)):
+            off = (1 - e) * 360 * sgn
+            cv.color("text", clamp(k * 3))
+            cv.rrect(cx - bar_w / 2 + off, cy - gap / 2 - bar_h + i * (gap + bar_h), bar_w, bar_h, 11)
+            c.fill()
+        # lock flash ring
+        fk = prog(t, self.lock_t, .6)
+        if 0 < fk < 1:
+            cv.color("accent2", (1 - fk) * .8)
+            c.set_line_width(5)
+            c.arc(cx, cy, 90 + 160 * ease_out(fk), 0, 2 * math.pi)
+            c.stroke()
+
+
+SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock}
+
+
+# ---------------------------------------------------------------- stage transforms (§5.2)
+def tilt_matrix(deg, cx=STAGE_C[0], cy=STAGE_C[1], f=1500.0):
+    a = math.radians(deg)
+    pts = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
+    out = []
+    for x, y in pts:
+        X, Y = x - cx, y - cy
+        y2, z2 = Y * math.cos(a), Y * math.sin(a)
+        s = f / (f + z2)
+        out.append([cx + X * s, cy + y2 * s])
+    return cv2.getPerspectiveTransform(pts, np.float32(out))
+
+
+def transform(layer, scale=1.0, blur=0.0, tilt=0.0, center=STAGE_C):
+    out = layer
+    if abs(tilt) > .2:
+        out = cv2.warpPerspective(out, tilt_matrix(tilt), (W, H), flags=cv2.INTER_LINEAR)
+    if abs(scale - 1) > 1e-4:
+        cx, cy = center
+        M = np.float32([[scale, 0, cx - scale * cx], [0, scale, cy - scale * cy]])
+        out = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR)
+    if blur > .4:
+        out = blur_layer(out, blur)
+    return out
+
+
+# ---------------------------------------------------------------- narration (§3)
+def strip_show(tok):
+    return tok.replace("*", "")
+
+
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def num_words(n):
+    n = int(n)
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("" if n % 10 == 0 else "-" + ONES[n % 10])
+    if n < 1000:
+        return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + num_words(n % 100))
+    if n < 1_000_000:
+        return num_words(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + num_words(n % 1000))
+    raise ValueError(n)
+
+
+def speak_token(tok):
+    """How the narrator says one on-screen token (the screen keeps the digits; the words are the same words, §3)."""
+    m = re.fullmatch(r"([^\w$+-]*)([+-]?)\$(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d\d))?(\W*)", tok)
+    if m:
+        pre, sign, whole, cents, post = m.groups()
+        words = ("minus " if sign == "-" else "plus " if sign == "+" else "") + num_words(int(whole.replace(",", "")))
+        words += (" " + num_words(int(cents))) if cents and cents != "00" else " dollars"
+        return (pre + words + post).split()
+    m = re.fullmatch(r"(\W*)(\d+)%(\W*)", tok)
+    if m:
+        return (m.group(1) + num_words(m.group(2)) + " percent" + m.group(3)).split()
+    m = re.fullmatch(r"(\W*)(\d{1,3}(?:,\d{3})+|\d+)(\W*)", tok)
+    if m:
+        return (m.group(1) + num_words(int(m.group(2).replace(",", ""))) + m.group(3)).split()
+    return [tok]
+
+
+def speak(show):
+    """(spoken text, words per on-screen token) from a show line."""
+    out, counts = [], []
+    for tok in show.split():
+        w = speak_token(strip_show(tok))
+        out += w
+        counts.append(len(w))
+    return " ".join(out), counts
+
+
+def norm_tok(t):
+    return re.sub(r"[^\w$%.+-]", "", t.lower()).strip(".")
+
+
+def narrate(beats, work, voice_name):
+    from reel_film import narration
+    lines = [b["say"] for b in beats]
+    return narration(lines, work, voice_name=voice_name)
+
+
+def word_times(voice):
+    """Absolute word times per beat from the TTS lines (Parakeet word timestamps; even spread as fallback)."""
+    starts, t = [], 0.0
+    out = []
+    for i, m in enumerate(voice):
+        ws = m["text"].split()
+        heard = m.get("words") or []
+        first = heard[0][1] if heard else .05
+        if i == 0:
+            t = max(0.0, LEAD_IN - first)
+        starts.append(t)
+        al = align_heard(ws, heard) if heard else None
+        if al:
+            wt = [(w, t + a, t + b) for w, (a, b) in zip(ws, al)]
+        else:
+            a0, a1 = (heard[0][1], heard[-1][2]) if heard else (.05, m["dur"] - .05)
+            lens = np.cumsum([0] + [len(w) + 1 for w in ws])
+            wt = [(w, t + a0 + (a1 - a0) * lens[k] / lens[-1], t + a0 + (a1 - a0) * lens[k + 1] / lens[-1]) for k, w in enumerate(ws)]
+        out.append(wt)
+        t += m["dur"] + LINE_GAP
+    return starts, out
+
+
+NUMWORDS = set(ONES) | set(TENS) | {"hundred", "thousand", "dollars", "percent", "minus", "plus"}
+
+
+def _nw(w):
+    return re.sub(r"[^a-z0-9$%-]", "", w.lower())
+
+
+def align_heard(spoken, heard):
+    """Map recogniser words (which turn 'ten dollars' into '$10') onto the spoken words: one span per spoken word."""
+    out, i, j = [], 0, 0
+    sp = [_nw(w) for w in spoken]
+    while i < len(sp) and j < len(heard):
+        hw, a, b = heard[j]
+        h = _nw(hw)
+        if h == sp[i] or h.replace("-", "") == sp[i].replace("-", ""):
+            out.append((a, b)); i += 1; j += 1
+            continue
+        if any(ch.isdigit() for ch in h):
+            k = i                              # a number: consume the spoken number words it stands for
+            while k < len(sp) and all(part in NUMWORDS for part in sp[k].split("-")):
+                k += 1
+            n = max(1, k - i)
+            for q in range(n):
+                out.append((a + (b - a) * q / n, a + (b - a) * (q + 1) / n))
+            i += n; j += 1
+            continue
+        if i + 1 < len(sp) and (h == sp[i + 1] or any(ch.isdigit() for ch in h)) and out:
+            pa, pb = out[-1]                   # a word the recogniser dropped: give it the gap before the next word
+            out.append((pb, max(pb + .05, a - .02))); i += 1
+            continue
+        return None
+    return out if len(out) == len(spoken) else None
+
+
+# ---------------------------------------------------------------- captions (§5.1)
+def phrases_of(show_tokens):
+    """Chunk a beat's show tokens into phrases of at most 7 words, breaking at punctuation first."""
+    out, cur = [], []
+    for i, tok in enumerate(show_tokens):
+        cur.append(i)
+        bare = strip_show(tok)
+        punct = bare[-1:] in ".?!:;," if bare else False
+        hard = bare[-1:] in ".?!:" if bare else False
+        if len(cur) >= MAX_PHRASE_WORDS or (hard and len(cur) >= 2) or (punct and len(cur) >= 4):
+            out.append(cur)
+            cur = []
+    if cur:
+        if out and len(cur) == 1 and len(out[-1]) < MAX_PHRASE_WORDS:
+            out[-1].extend(cur)
+        else:
+            out.append(cur)
+    return out
+
+
+def layout_phrase(tokens, hook):
+    """Lines of (token, x, y, role, size) centred in the caption zone; hook 1.3x, shrink 7% steps to <= 4 lines."""
+    base = 74
+    scale = 1.3 if hook else 1.0
+    maxw = W - SAFE["left"] - SAFE["right"] - 20
+    while True:
+        size = base * scale
+        lines, cur, curw = [], [], 0
+        sp = font("headline", size).getlength(" ")
+        for tok in tokens:
+            emph = tok.startswith("*") and tok.rstrip(".,?!:;").endswith("*")
+            word = strip_show(tok)
+            role = "emphasis" if emph else "headline"
+            s = size * (1.08 if emph else 1.0)
+            w = font(role, s).getlength(word)
+            if cur and curw + sp + w > maxw:
+                lines.append((cur, curw))
+                cur, curw = [], 0
+            cur.append((word, role, s, w, emph))
+            curw += (sp if len(cur) > 1 else 0) + w
+        if cur:
+            lines.append((cur, curw))
+        if len(lines) <= 4 or scale <= .6 + 1e-6:
+            break
+        scale = max(.6, scale * .93)
+    lh = size * 1.18
+    total = lh * len(lines)
+    cy = 1205 if not hook else 1175
+    y = cy - total / 2
+    out = []
+    x_left = SAFE["left"] + 10
+    zone_c = x_left + maxw / 2
+    for words, lw in lines:
+        x = zone_c - lw / 2
+        for (word, role, s, w, emph) in words:
+            out.append(dict(word=word, role=role, size=s, x=x, y=y + (lh - s) / 2, w=w, emph=emph))
+            x += w + sp
+        y += lh
+    return out, (zone_c, cy)
+
+
+class Captions:
+    def __init__(self, beats, starts, times):
+        self.items = []            # phrases: dict(words=[...], t_in, t_out, kind_out, center)
+        for bi, b in enumerate(beats):
+            show = b["show"].split()
+            spoken, counts = speak(b["show"])
+            if spoken.split() != b["say"].split():
+                raise SystemExit(f"SHOW != SAY in beat {bi + 1}:\n  say:  {b['say']}\n  show: {b['show']}")
+            wts = times[bi]
+            wt, k = [], 0                       # one time span per on-screen token (a number may be several words)
+            for c in counts:
+                wt.append((show[len(wt)], wts[k][1], wts[k + c - 1][2]))
+                k += c
+            phrases = phrases_of(show)
+            for pi, idx in enumerate(phrases):
+                lay, center = layout_phrase([show[i] for i in idx], hook=(bi == 0))
+                for k, i in enumerate(idx):
+                    lay[k]["t"] = wt[i][1] - WORD_LEAD
+                last = pi == len(phrases) - 1
+                if not last:
+                    nxt = wt[phrases[pi + 1][0]][1] - WORD_LEAD
+                    t_out, kind = nxt - .16, "lift"
+                elif bi + 1 < len(beats):
+                    nxt = times[bi + 1][0][1] - WORD_LEAD
+                    t_out, kind = nxt - .16, "zoom"
+                else:
+                    t_out, kind = 1e9, "none"
+                self.items.append(dict(words=lay, t_in=lay[0]["t"], t_out=t_out, kind=kind, center=center, beat=bi))
+        self.cut = 1e9                 # captions removed from the outro start (§7)
+        self.boxes = []                # (t, x0, y0, x1, y1) for the safe-zone QC
+
+    def draw(self, frame, t):
+        if t >= self.cut:
+            return
+        for ph in self.items:
+            if t < ph["t_in"] - .01:
+                continue
+            dur_out = .26 if ph["kind"] == "zoom" else .18
+            if t > ph["t_out"] + dur_out:
+                continue
+            ex = prog(t, ph["t_out"], dur_out) if ph["kind"] != "none" else 0
+            for wd in ph["words"]:
+                p = (t - wd["t"]) / .26
+                if p < 0:
+                    continue
+                alpha = ease_out(p)
+                dy = 46 * (1 - back_out(clamp(p), 1.2))
+                bl = 14 if p < .35 else (7 if p < .7 else 0)
+                s = 1.0
+                if wd["emph"]:
+                    k = clamp((t - wd["t"]) / .4)
+                    s *= 1 + .35 * math.sin(math.pi * k) * (1 - k)          # §5.3 emphasis pop
+                col = rgb("emphasis") if wd["emph"] else rgb("text")
+                x, y = wd["x"], wd["y"] + dy
+                if ex > 0 and ph["kind"] == "lift":
+                    alpha *= 1 - ease_out(ex)
+                    y -= 34 * ease_out(ex)
+                    bl = max(bl, 0 if ex < .33 else (7 if ex < .66 else 14))
+                if ex > 0 and ph["kind"] == "zoom":
+                    z = 1 + .7 * ease_in(ex)
+                    alpha *= 1 - ease_in_out(ex)
+                    cx, cy = ph["center"]
+                    x = cx + (x + wd["w"] / 2 - cx) * z - wd["w"] * z / 2
+                    y = cy + (y + wd["size"] / 2 - cy) * z - wd["size"] * z / 2
+                    s *= z
+                    bl = 14
+                key = (wd["word"], wd["role"], int(round(wd["size"])), col, 0)
+                spr = blurred(key, bl)
+                if abs(s - 1) > 1e-3:
+                    cx0 = x + wd["w"] / 2
+                    cy0 = y + wd["size"] / 2
+                    spr = scale_sprite(spr, s)
+                    x = cx0 - wd["w"] * s / 2
+                    y = cy0 - wd["size"] * s / 2
+                    blend(frame, spr, x - PAD * s, y - PAD * s, alpha)
+                else:
+                    blend(frame, spr, x - PAD, y - PAD, alpha)
+                if alpha > .5 and ph["kind"] != "zoom" or (ph["kind"] == "zoom" and ex == 0 and alpha > .5):
+                    self.boxes.append((t, x, y, x + wd["w"] * s, y + wd["size"] * 1.25 * s))
+
+
+# ---------------------------------------------------------------- outro (§7, "Follow Masterclass", 3.4 s)
+class Outro:
+    def __init__(self, start):
+        self.start = start
+        self.events = [(start, "outro_swell", 1.0), (start + 1.0, "click", 1.0), (start + 1.12, "ding2", 1.0),
+                       (start + 1.95, "swoop", 1.0), (start + 2.30, "whoosh", 1.0), (start + 2.80, "chime", 1.0)]
+        cw, ch = 860, 520
+        self.card = ((W - cw) / 2, 640, cw, ch)
+        x, y, w, h = self.card
+        self.follow_btn = (x + 60, y + h - 150, 360, 96)
+        self.msg_btn = (x + w - 60 - 340, y + h - 150, 340, 96)
+        self.avatar = (x + 120, y + 130, 74)
+
+    def card_layer(self, u):
+        cv = Canvas()
+        c = cv.ctx
+        x, y, w, h = self.card
+        cv.color("card")
+        cv.rrect(x, y, w, h, 44)
+        c.fill()
+        cv.color("accent", .9)
+        c.set_line_width(3)
+        cv.rrect(x, y, w, h, 44)
+        c.stroke()
+        ax, ay, ar = self.avatar
+        if u < 1.75:                                     # after 1.75 the avatar jumps on its own layer
+            self._avatar(cv, ax, ay, ar)
+        cv.text(BRAND["display_name"], "headline", 40, "text", x + 220, y + 104, anchor="lm")
+        cv.text(BRAND["handle"], "regular", 30, "secondary", x + 220, y + 156, anchor="lm")
+        cv.text(BRAND["bio_line"], "regular", 30, "text", x + 60, y + 262, anchor="lm")
+        fx, fy, fw, fh = self.follow_btn
+        followed = u >= 1.12
+        if not followed and u < 1.0:                     # waiting: gentle pulse/glow
+            g = .5 + .5 * math.sin(u * 2 * math.pi * 1.6)
+            cv.color("accent", .25 * g)
+            cv.rrect(fx - 10, fy - 10, fw + 20, fh + 20, 30)
+            c.fill()
+        press = 1 - .06 * math.sin(math.pi * clamp((u - .95) / .2)) if .95 < u < 1.15 else 1
+        c.save()
+        c.translate(fx + fw / 2, fy + fh / 2)
+        c.scale(press, press)
+        c.translate(-(fx + fw / 2), -(fy + fh / 2))
+        cv.color("secondary" if followed else "accent", .35 if followed else 1)
+        cv.rrect(fx, fy, fw, fh, 24)
+        c.fill()
+        c.restore()
+        cv.text("Following ✓" if followed else "Follow", "headline", 38,
+                "text" if followed else on_color("accent"), fx + fw / 2, fy + fh / 2, anchor="cm")
+        mx, my, mw, mh = self.msg_btn
+        cv.color("secondary", .8)
+        c.set_line_width(2.5)
+        cv.rrect(mx, my, mw, mh, 24)
+        c.stroke()
+        cv.text("Message", "headline", 38, "text", mx + mw / 2, my + mh / 2, anchor="cm")
+        # finger dot and ripple
+        if .7 < u < 1.6:
+            tx, ty = fx + fw * .62, fy + fh * .55
+            k = ease_out(prog(u, .7, .3))
+            px, py = tx + 160 * (1 - k), ty + 220 * (1 - k)
+            r = 34 * (.75 if .98 < u < 1.12 else 1.0)
+            cv.color((255, 255, 255), .75 * clamp((1.6 - u) / .3))
+            c.arc(px, py, r, 0, 2 * math.pi)
+            c.fill()
+            if u >= 1.0:
+                rk = prog(u, 1.0, .5)
+                cv.color("accent", (1 - rk) * .9)
+                c.set_line_width(6)
+                c.arc(tx, ty, 34 + 160 * ease_out(rk), 0, 2 * math.pi)
+                c.stroke()
+        return cv.array()
+
+    def _avatar(self, cv, ax, ay, ar):
+        c = cv.ctx
+        cv.color("accent")
+        c.set_line_width(5)
+        c.arc(ax, ay, ar + 10, 0, 2 * math.pi)
+        c.stroke()
+        cv.color("accent")
+        c.arc(ax, ay, ar, 0, 2 * math.pi)
+        c.fill()
+        cv.text("IB", "display", ar * .95, on_color("accent"), ax - ar * .08, ay + 2, anchor="cm")
+        cv.color("background")
+        c.arc(ax + ar * .52, ay + ar * .28, ar * .1, 0, 2 * math.pi)
+        c.fill()
+
+    def apply(self, frame, t, scene_frame_fn=None):
+        u = t - self.start
+        if u < 0:
+            return frame
+        # 0.00-0.35 the last scene dims under the background colour at ~94%
+        dimk = ease_out(prog(u, 0, .35)) * .94
+        overlay = np.empty_like(frame)
+        overlay[:] = bgr("background")
+        frame[:] = cv2.addWeighted(frame, 1 - dimk, overlay, dimk, 0)
+        fx, fy, fw, fh = self.follow_btn
+        bcx, bcy = fx + fw / 2, fy + fh / 2
+        # camera push 1.15-1.75 toward the Follow button
+        zk = ease_in_out(prog(u, 1.15, .6))
+        zoom = 1 + .9 * zk
+        if u < 2.20:
+            card = self.card_layer(u)
+            # card pops in 0-0.42 (0.72 -> 1.0, back-ease 1.4)
+            pk = prog(u, 0, .42)
+            s = (.72 + .28 * back_out(pk, 1.4)) if pk < 1 else 1.0
+            x, y, w, h = self.card
+            ccx, ccy = x + w / 2, y + h / 2
+            M = np.float32([[s, 0, ccx - s * ccx], [0, s, ccy - s * ccy]])
+            Z = np.float32([[zoom, 0, bcx - zoom * bcx + (W / 2 - bcx) * zk], [0, zoom, bcy - zoom * bcy + (H / 2 - bcy) * zk]])
+            M3 = np.vstack([M, [0, 0, 1]])
+            Z3 = np.vstack([Z, [0, 0, 1]])
+            T = (Z3 @ M3)[:2]
+            layer = cv2.warpAffine(card, T, (W, H), flags=cv2.INTER_LINEAR)
+            a = clamp(pk * 3)
+            a *= 1 - ease_in_out(prog(u, 1.75, .45))            # 1.75-2.20 the card dissolves
+            blend_full(frame, layer, a)
+            self.btn_screen = ((bcx - bcx) * 1 + bcx + (W / 2 - bcx) * zk, bcy + (H / 2 - bcy) * zk)
+            ax, ay, ar = self.avatar
+            self.av_screen = (bcx + (ax - bcx) * zoom + (W / 2 - bcx) * zk, bcy + (ay - bcy) * zoom + (H / 2 - bcy) * zk, ar * zoom)
+        # 1.75-2.20 a pill grows from the button; the avatar jumps onto its left end
+        if u >= 1.75:
+            gk = ease_out(prog(u, 1.75, .45))
+            fill = ease_in_out(prog(u, 2.35, .55))                # 2.35-2.90 the pill fills the screen
+            pw = 360 * zoom * (1 - gk) + 760 * gk
+            ph = 96 * zoom * (1 - gk) + 150 * gk
+            bx, by = getattr(self, "btn_screen", (W / 2, H / 2))
+            pcx = bx + (W / 2 - bx) * gk
+            pcy = by + (H / 2 - by) * gk
+            x0, y0 = pcx - pw / 2, pcy - ph / 2
+            x1, y1 = x0 + pw, y0 + ph
+            X0, Y0, X1, Y1 = x0 * (1 - fill), y0 * (1 - fill), x1 + (W - x1) * fill, y1 + (H - y1) * fill
+            rad = (ph / 2) * (1 - fill)
+            cv = Canvas()
+            c = cv.ctx
+            cv.color("accent")
+            cv.rrect(X0, Y0, X1 - X0, Y1 - Y0, rad)
+            c.fill()
+            tc = on_color("accent")
+            hsize = 44 + (86 - 44) * fill
+            hx = (x0 + 150) * (1 - fill) + (W / 2) * fill
+            anchor = "lm" if fill < .5 else "cm"
+            if fill >= .5:
+                cv.text(BRAND["handle"], "headline", hsize * .62 if len(BRAND["handle"]) > 20 else hsize, tc, W / 2, H / 2 + 40, anchor="cm")
+            else:
+                cv.text(BRAND["handle"], "headline", 40, tc, x0 + 140, pcy, anchor="lm", alpha=clamp((gk - .3) / .4) * (1 - fill * 2))
+            # avatar arc jump ~260 px high, landing on the pill's left end
+            jk = ease_in_out(prog(u, 1.75, .45))
+            sx, sy, sr = getattr(self, "av_screen", (W / 2, H / 2, 74))
+            ex_, ey_ = x0 + 75, pcy
+            avx = sx + (ex_ - sx) * jk
+            avy = sy + (ey_ - sy) * jk - 260 * math.sin(math.pi * jk)
+            avr = sr * (1 - jk) + 56 * jk
+            if fill < .4:
+                ac = Canvas()
+                self._avatar(ac, avx, avy, avr)
+                av = ac.array()
+            else:
+                av = None
+            # 2.75-3.40 FOLLOW FOR MORE, letter-spaced, gated on the expansion, with the channel's motif below
+            tk = ease_out(prog(u, 2.75, .65)) * (1.0 if fill > .9 else 0.0)
+            if tk > 0:
+                cv.text("FOLLOW FOR MORE", "headline", 56, tc, W / 2, H / 2 - 90 + 14 * (1 - tk), anchor="cm", alpha=tk, tracking=8)
+                bw2 = 70
+                for i in range(2):                                   # the channel motif: the locked equals sign
+                    cv.color(tc, tk)
+                    cv.rrect(W / 2 - bw2 / 2, H / 2 + 120 + i * 26, bw2, 12, 6)
+                    c.fill()
+            blend_full(frame, cv.array(), 1.0)
+            if av is not None:
+                blend_full(frame, av, 1.0)
+        return frame
+
+
+# ---------------------------------------------------------------- sound design (§8)
+def env(n, a, d):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(d, 1e-4))
+
+
+def noise(n, seed=0):
+    return np.random.default_rng(seed).standard_normal(n)
+
+
+def lowpass(x, fc):
+    a = math.exp(-2 * math.pi * fc / SR)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i in range(0, len(x), 1):
+        acc = (1 - a) * x[i] + a * acc
+        y[i] = acc
+    return y
+
+
+def sweep_noise(dur, f0, f1, seed=0):
+    """Band-ish noise sweep: noise through a moving one-pole lowpass minus a slower one."""
+    n = int(dur * SR)
+    x = noise(n, seed)
+    fc = np.geomspace(f0, f1, n)
+    a = np.exp(-2 * np.pi * fc / SR)
+    y = np.empty(n)
+    acc = 0.0
+    for i in range(n):
+        acc = (1 - a[i]) * x[i] + a[i] * acc
+        y[i] = acc
+    return y - lowpass(y, max(60, min(f0, f1) / 4))
+
+
+@functools.lru_cache(maxsize=64)
+def sfx(name):
+    t = lambda d: np.arange(int(d * SR)) / SR
+    if name == "boom":
+        tt = t(1.4)
+        f = 34 + 46 * np.exp(-tt * 6)
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), .004, .45) * 1.0
+        y += lowpass(noise(len(tt), 3), 400) * env(len(tt), .002, .12) * 2.0
+    elif name == "ding":
+        tt = t(.9)
+        y = (np.sin(2 * np.pi * 1318.5 * tt) * .6 + np.sin(2 * np.pi * 1975.5 * tt) * .25 + np.sin(2 * np.pi * 2637 * tt) * .1) * env(len(tt), .002, .22)
+    elif name == "ding2":
+        tt = t(1.0)
+        y = (np.sin(2 * np.pi * 1046.5 * tt) * .5 + np.sin(2 * np.pi * 1568 * tt) * .35) * env(len(tt), .002, .3)
+    elif name == "sent":
+        y = sweep_noise(.28, 500, 5000, 4) * env(int(.28 * SR), .08, .12) * 3
+    elif name == "tick":
+        n = int(.07 * SR)
+        y = noise(n, 5) * env(n, .0005, .008) * .9 + np.sin(2 * np.pi * 2400 * np.arange(n) / SR) * env(n, .0005, .012) * .4
+    elif name == "zip":
+        y = sweep_noise(.2, 1200, 7000, 6) * env(int(.2 * SR), .01, .06) * 3
+    elif name in ("swell_up", "swell_down"):
+        tt = t(.9)
+        f0, f1 = (180, 360) if name == "swell_up" else (360, 180)
+        f = np.geomspace(f0, f1, len(tt))
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 * np.sin(np.pi * tt / .9) ** 2
+        y += sweep_noise(.9, 300, 2000, 7) * .6 * np.sin(np.pi * tt / .9) ** 2
+    elif name == "lock":
+        n = int(.5 * SR)
+        tt = np.arange(n) / SR
+        y = noise(n, 8) * env(n, .0003, .006) * 1.2
+        y[int(.06 * SR):] += noise(n - int(.06 * SR), 9) * env(n - int(.06 * SR), .0003, .008) * 1.0
+        y += (np.sin(2 * np.pi * 880 * tt) * .25 + np.sin(2 * np.pi * 2217 * tt) * .12) * env(n, .001, .12)
+    elif name == "outro_swell":
+        tt = t(1.0)
+        y = sweep_noise(1.0, 200, 1500, 10) * .5 * np.sin(np.pi * tt) ** 2 + np.sin(2 * np.pi * 220 * tt) * .12 * np.sin(np.pi * tt) ** 2
+    elif name == "click":
+        n = int(.05 * SR)
+        y = noise(n, 11) * env(n, .0003, .004) + np.sin(2 * np.pi * 1800 * np.arange(n) / SR) * env(n, .0003, .01) * .5
+    elif name == "swoop":
+        y = sweep_noise(.35, 300, 3000, 12) * env(int(.35 * SR), .12, .1) * 2.5
+    elif name == "whoosh":
+        tt = t(.6)
+        y = sweep_noise(.6, 150, 4000, 13) * np.sin(np.pi * tt / .6) ** 2 * 2.5
+    elif name == "chime":
+        tt = t(1.8)
+        y = sum(np.sin(2 * np.pi * f * tt) * g * env(len(tt), .002, d) for f, g, d in
+                ((1046.5, .4, .7), (1318.5, .3, .6), (1568, .25, .5), (2093, .12, .35)))
+    else:
+        raise KeyError(name)
+    y = np.asarray(y, np.float64)
+    return (y / (np.max(np.abs(y)) + 1e-9) * .8).astype(np.float32)
+
+
+def write_wav(path, x):
+    import wave
+    x = np.clip(x, -1, 1)
+    if x.ndim == 1:
+        x = np.stack([x, x], 1)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((x * 32767).astype("<i2").tobytes())
+
+
+def read_wav_mono(path):
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(out, np.float32)
+
+
+# ---------------------------------------------------------------- render (§2, §10, §11)
+def render(script, out_dir=None, stills=None, only_stills=False):
+    slug = script["slug"]
+    work = pathlib.Path(out_dir or REPO / "build" / "out" / slug)
+    work.mkdir(parents=True, exist_ok=True)
+    beats = [dict(b) for b in script["beats"]]
+    follow = BRAND.get("follow_line", "Follow for more.")
+    if "follow for more" not in beats[-1]["show"].lower():
+        beats[-1]["show"] = beats[-1]["show"].rstrip() + " " + follow       # §3: appended automatically
+    for b in beats:
+        b["say"] = speak(b["show"])[0]                                   # the say line is the show line, spoken
+    voice_name = BRAND["narrator"]["name"]
+    voice = narrate(beats, work, voice_name)
+    starts, times = word_times(voice)
+    ends = [starts[i + 1] for i in range(len(starts) - 1)] + [starts[-1] + voice[-1]["dur"]]
+    beat_spans = [dict(start=0.0 if i == 0 else starts[i] - .12, end=(starts[i + 1] - .12) if i + 1 < len(starts) else 1e9,
+                       word_t={norm_tok(w): a for w, a, z in reversed(times[i])})
+                  for i in range(len(beats))]
+    # outro timing (§7)
+    fw = [w for w in times[-1] if norm_tok(w[0]) == "follow"]
+    follow_t = fw[-1][1] if fw else ends[-1] - 1.0
+    outro_start = max(beat_spans[-1]["start"] + .6, follow_t - 1.0)
+    total = max(ends[-1] + HOLD_AFTER, outro_start + 3.4 + .4)
+    nframes = int(math.ceil(total * FPS))
+    # scenes with continuations
+    scenes, owner = [], []
+    for i, b in enumerate(beats):
+        sc = b["visual"]
+        if scenes and scenes[-1].kind == sc["type"] and sc["type"] in ("arrows", "circles"):
+            scenes[-1].continue_with(sc, beat_spans[i])
+        else:
+            scenes.append(SCENES[sc["type"]](sc, beat_spans[i]))
+        owner.append(len(scenes) - 1)
+    scene_spans = []
+    for k, s in enumerate(scenes):
+        idx = [i for i, o in enumerate(owner) if o == k]
+        scene_spans.append((beat_spans[idx[0]]["start"], beat_spans[idx[-1]]["end"]))
+    caps = Captions(beats, starts, times)
+    caps.cut = outro_start
+    outro = Outro(outro_start)
+    bg = Background(script.get("series_role", "Superday in 40s"))
+    series_label = f"{script['series']} #{script['episode']}"
+
+    def frame_at(t):
+        fr = bg.frame(t)
+        # stage: current scene (+ the outgoing one flying past the camera)
+        for k, s in enumerate(scenes):
+            a0, a1 = scene_spans[k]
+            if not (a0 - .01 <= t <= min(a1, outro_start + .5) + .45):
+                continue
+            cv = Canvas()
+            s.draw(cv, t)
+            layer = cv.array()
+            ent = prog(t, a0, .45) if k > 0 else 1.0                 # §5.2 entrance 0.9 -> 1.0, blur 10 -> 0
+            if k == 0:
+                ent = prog(t, 0, .45) if script.get("first_zoom", True) else 1.0
+            ek = ease_in_out(ent)
+            push = 1 + .045 * smoothstep((t - a0) / max(.1, min(a1, total) - a0))
+            scale = (.9 + .1 * ek) * push
+            blur = 10 * (1 - ek)
+            alpha = ek
+            tilt = 24 * (1 - ease_out(ent)) if s.tilt else 0
+            if t > a1:                                               # exit: fly past the camera
+                xk = ease_in(prog(t, a1, .45))
+                scale *= 1 + .14 * xk
+                blur = max(blur, 12 * xk)
+                alpha *= 1 - xk
+            layer = transform(layer, scale, blur, tilt)
+            extra = s.extra() if hasattr(s, "extra") else None
+            if extra is not None:
+                extra = transform(extra, scale, blur, tilt)
+                blend_full(fr, extra, alpha)
+            blend_full(fr, layer, alpha)
+        # series header (§9): fades in over 0.6 s at the start, out before beat 2
+        hk = ease_out(prog(t, .05, .6)) * (1 - ease_in_out(prog(t, beat_spans[min(1, len(beat_spans) - 1)]["start"] - .3, .5)))
+        if hk > 0:
+            spr = text_sprite(series_label.upper(), "headline", 30, rgb("secondary"), 4)
+            blend(fr, spr, SAFE["left"] + 10 - PAD, SAFE["top"] + 8 - PAD, hk)
+            cvh = Canvas()
+            cvh.color(BRAND["colors"]["series"].get(script["series"], BRAND["colors"]["accent"]) and "accent", hk)
+            cvh.ctx.arc(SAFE["left"] - 4, SAFE["top"] + 27, 7, 0, 2 * math.pi)
+            cvh.ctx.fill()
+        caps.draw(fr, t)
+        outro.apply(fr, t)
+        return fr
+
+    if stills:
+        for name, ts in stills.items():
+            cv2.imwrite(str(work / f"still_{name}.jpg"), frame_at(ts), [cv2.IMWRITE_JPEG_QUALITY, 92])
+        if only_stills:
+            return dict(work=work, starts=starts, times=times, outro_start=outro_start, total=total, scenes=scenes,
+                        beat_spans=beat_spans)
+    # video
+    vid = work / "video.mp4"
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                             "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
+    caps.boxes = []
+    for i in range(nframes):
+        proc.stdin.write(frame_at(i / FPS).tobytes())
+    proc.stdin.close()
+    proc.wait()
+    # audio
+    events = [(LEAD_IN + times[0][0][1] - LEAD_IN - .1 if times[0] else 0.05, "boom", 1.0)]
+    events[0] = (max(0.0, times[0][0][1] - .1), "boom", 1.0)
+    for s in scenes:
+        events += s.events
+    events += outro.events
+    audio = mix(work, voice, starts, events, total, script)
+    final = work / f"{slug}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-i", str(audio), "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-shortest", str(final)], check=True)
+    srt = write_srt(work / f"{slug}.srt", beats, times, outro_start)
+    report = qc(final, srt, beats, voice, caps, outro_start, script, work)
+    json.dump(dict(render_version=RENDER_VERSION, slug=slug, voice=voice_name, total=total, outro_start=outro_start,
+                   follow_t=follow_t, qc=report), open(work / "render.json", "w"), indent=1)
+    return dict(final=final, srt=srt, qc=report, work=work)
+
+
+def mix(work, voice, starts, events, total, script):
+    n = int((total + .5) * SR)
+    v = np.zeros(n, np.float32)
+    for m, s in zip(voice, starts):
+        x = read_wav_mono(m["wav"])
+        i = int(s * SR)
+        v[i:i + len(x)] += x[:max(0, n - i)]
+    fx = np.zeros(n, np.float32)
+    for t, name, g in events:
+        x = sfx(name) * g
+        i = int(max(0, t) * SR)
+        fx[i:i + len(x)] += x[:max(0, n - i)]
+    write_wav(work / "voice.wav", v)
+    write_wav(work / "sfx.wav", fx * .5)                         # SFX bus about -6 dB
+    music = script.get("music")
+    out = work / "mix.wav"
+    vf = "loudnorm=I=-16:TP=-2:LRA=7"
+    if music and pathlib.Path(music["file"]).exists():
+        mus = work / "music_norm.wav"
+        start = music.get("start", 0)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", music["file"], "-t", str(total + .5),
+                        "-af", "dynaudnorm,loudnorm=I=-12:TP=-2,afade=t=in:d=0.6,afade=t=out:st=%.2f:d=1.2" % (total - .9),
+                        "-ar", str(SR), "-ac", "2", str(mus)], check=True)
+        # music bed -12 dB under the voice, sidechain-ducked by the narration (§8.1)
+        fc = ("[0:a]%s,asplit=2[vo][sc];[1:a]volume=-16dB[mb];[mb][sc]sidechaincompress=threshold=0.06:ratio=2.5:"
+              "attack=30:release=400[duck];[vo][duck][2:a]amix=inputs=3:normalize=0:duration=longest[m]" % vf)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(work / "voice.wav"), "-i", str(mus), "-i", str(work / "sfx.wav"),
+                        "-filter_complex", fc, "-map", "[m]", "-ar", str(SR), str(out)], check=True)
+    else:
+        fc = "[0:a]%s[vo];[vo][1:a]amix=inputs=2:normalize=0:duration=longest[m]" % vf
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(work / "voice.wav"), "-i", str(work / "sfx.wav"),
+                        "-filter_complex", fc, "-map", "[m]", "-ar", str(SR), str(out)], check=True)
+    # two-pass loudnorm to -14 LUFS, TP -1, LRA 7 (§2)
+    p1 = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json",
+                         "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
+    final = work / "mix_norm.wav"
+    af = ("loudnorm=I=-14:TP=-1.5:LRA=7:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
+          "measured_thresh={input_thresh}:offset={target_offset}:linear=true").format(**j)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af", af + ",alimiter=limit=0.85:level=false", "-ar", str(SR), str(final)], check=True)
+    return final
+
+
+def write_srt(path, beats, times, outro_start):
+    def ts(x):
+        ms = int(round(x * 1000))
+        return "%02d:%02d:%02d,%03d" % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, ms % 1000)
+    cues, n = [], 1
+    for bi, wts in enumerate(times):
+        show = [strip_show(s) for s in beats[bi]["show"].split()]
+        _, counts = speak(beats[bi]["show"])
+        wt, k = [], 0
+        for c in counts:
+            wt.append((wts[k][1], wts[k + c - 1][2]))
+            k += c
+        for k in range(0, len(wt), 6):                                # at most 6 words per cue
+            chunk = list(range(k, min(k + 6, len(wt))))
+            a, z = wt[chunk[0]][0], wt[chunk[-1]][1] + .15
+            if a >= outro_start:
+                break
+            cues.append(f"{n}\n{ts(a)} --> {ts(min(z, outro_start + 3.4))}\n{' '.join(show[i] for i in chunk)}\n")
+            n += 1
+    pathlib.Path(path).write_text("\n".join(cues))
+    return pathlib.Path(path)
+
+
+def qc(final, srt, beats, voice, caps, outro_start, script, work):
+    res = {}
+    pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)],
+                                   capture_output=True, text=True).stdout)
+    vs = [s for s in pr["streams"] if s["codec_type"] == "video"][0]
+    au = [s for s in pr["streams"] if s["codec_type"] == "audio"][0]
+    fr = eval(vs["r_frame_rate"])
+    res["specs"] = dict(ok=vs["width"] == W and vs["height"] == H and abs(fr - FPS) < .01 and vs["codec_name"] == "h264"
+                        and au["codec_name"] == "aac" and int(au["sample_rate"]) == SR and au["channels"] == 2,
+                        detail=f'{vs["width"]}x{vs["height"]} {fr:.2f}fps {vs["codec_name"]} / {au["codec_name"]} {au["sample_rate"]} {au["channels"]}ch')
+    size_mb = int(pr["format"]["size"]) / 1e6
+    dur = float(pr["format"]["duration"])
+    kbps = int(pr["format"]["bit_rate"]) / 1000
+    res["bitrate"] = dict(ok=1500 < kbps < 25000 and size_mb < 100, detail=f"{kbps:.0f} kb/s, {size_mb:.1f} MB, {dur:.1f} s")
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(final), "-af", "loudnorm=I=-14:TP=-1:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    j = json.loads(p[p.rindex("{"):p.rindex("}") + 1])
+    I, TP = float(j["input_i"]), float(j["input_tp"])
+    res["loudness"] = dict(ok=abs(I + 14) <= 1 and TP <= -1.0, detail=f"{I:.1f} LUFS, TP {TP:.1f} dBTP")
+    s = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(work / "voice.wav"), "-af", "silencedetect=noise=-45dB:d=1.2", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    gaps = [(float(a), float(b)) for a, b in re.findall(r"silence_start: ([\d.]+).*?silence_end: ([\d.]+)", s, re.S)]
+    gaps = [g for g in gaps if g[0] < outro_start - .1 and g[1] < outro_start]
+    res["silence"] = dict(ok=not gaps, detail=f"{len(gaps)} gaps over 1.2 s before the outro" + (f": {gaps}" if gaps else ""))
+    x0, y0, x1, y1 = SAFE_BOX
+    bad = [b for b in caps.boxes if b[0] < outro_start and (b[1] < x0 - 1 or b[2] < y0 - 1 or b[3] > x1 + 1 or b[4] > y1 + 1)]
+    res["safe_zone"] = dict(ok=not bad, detail=f"{len(caps.boxes)} word boxes checked, {len(bad)} outside" + (f" e.g. {bad[0]}" if bad else ""))
+    srt_words = [w for line in srt.read_text().splitlines() if line and not line[0].isdigit() for w in line.split()]
+    show_words = [strip_show(w) for b in beats for w in b["show"].split()][:len(srt_words)]   # cues stop at the outro
+    res["captions_file"] = dict(ok=srt_words == show_words, detail=f"{len(srt_words)} words in the .srt, {len(show_words)} spoken")
+    from voice_check import wer
+    heard = " ".join(m.get("heard", "") for m in voice)
+    said = " ".join(b["say"] for b in beats)
+    w = float(wer(said, heard))
+    def _plain(txt):   # the recogniser writes spoken numbers as digits ("seven fifty" -> "752"): compare the words only
+        out = []
+        for t in re.findall(r"[A-Za-z$%0-9.,'-]+", txt.lower().replace("$", " $")):
+            t = t.strip(".,")
+            if not t or re.search(r"\d", t) or t.split("-")[0] in NUMWORDS or t in ("and", "point"):
+                continue
+            out.append(t)
+        return " ".join(out)
+    wn = float(wer(_plain(said), _plain(heard)))
+    res["words_match"] = dict(ok=wn <= .02, detail=f"on-screen = spoken by construction; recogniser WER {wn:.3f} on words, {w:.3f} with number formatting")
+    used = {m.get("voice") for m in voice}
+    res["voice"] = dict(ok=used == {BRAND["narrator"]["name"]}, detail=f"{used} (locked: {BRAND['narrator']['name']})")
+    last = HERE / "last_track.json"
+    rec = json.load(open(last)) if last.exists() else {}
+    if rec.get("slug") == script["slug"]:          # a re-render of the same video: compare with the video before it
+        rec = rec.get("before") or {}
+    prev = rec.get("id")
+    cur = (script.get("music") or {}).get("id")
+    res["music"] = dict(ok=bool(cur) and cur != prev, detail=f"{cur} (previous video: {prev})")
+    if cur:
+        json.dump(dict(id=cur, slug=script["slug"], before=rec or None), open(last, "w"))
+    res["pass"] = all(v["ok"] for k, v in res.items() if isinstance(v, dict))
+    return res
