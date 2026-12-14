@@ -1,0 +1,17 @@
+Two companies, same business, same price. One pays staff in stock and looks 3 turns cheaper. Is it?
+
+No. An invented example: both earn $130M before $30M of staff pay, and both have an enterprise value of $1,300M.
+
+A pays in cash, so EBITDA is $100M and the multiple is 13.0x. B pays in shares, and its adjusted EBITDA adds the stock comp back to $130M, which makes it 10.0x.
+
+Take the stock comp out and B is 13.0x too, because $30M of shares costs B's owners what $30M of cash costs A's.
+
+Mix the two definitions, A's 13.0x on B's $130M, and you value B at $1,690M. That's $390M (30%) too high.
+
+The fix in a comp set is one rule for every company: EBITDA after stock comp, or add it back everywhere and count the dilution in diluted shares. It's a valuation question in investment banking interviews, and it matters most where stock comp is big.
+
+Save it for your comps round.
+
+Send this to a friend who's building a tech comp set.
+
+#investmentbanking #ibinterview #valuation #financeinterview

@@ -1,0 +1,19 @@
+A company doubles its dividend. Is the stock worth more? Only if its ROE is below its cost of equity.
+
+Let's say (invented numbers) it'll earn $4 a share next year, its shareholders want 10% a year, and it earns 12% on whatever profit it keeps. That 12% is the ROE.
+
+Pay out 50%: it keeps $2, so earnings grow 12% x 50% = 6% a year. The dividend discount model gives you $2 / (10% - 6%) = $50.
+
+Pay out 100%: nothing reinvested, no growth. $4 / 10% = $40.
+
+So here the bigger dividend costs you $10 a share. The cash it keeps earns 12%, and you only asked for 10%.
+
+Drop the ROE to 8% and the answer flips: $33.33 at 50%, $40 at 100%. At exactly 10%? Both come to $40.
+
+It's a good valuation follow-up in an investment banking interview, and worth knowing cold if FIG is on your list.
+
+Save it for your valuation round.
+
+Send this to a friend who's prepping for valuation questions.
+
+#investmentbanking #ibinterview #valuation #dividends

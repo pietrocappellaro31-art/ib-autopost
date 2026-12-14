@@ -1,0 +1,17 @@
+Your DCF adds back deferred tax every year. Should the terminal value get it too? No, and here's the $143M reason.
+
+An invented company: EBIT $200M, a 25% tax rate, so $50M of tax on paper. Tax depreciation runs faster than the books, so it pays $40M in cash this year.
+
+In the forecast you add the $10M back: NOPAT $150M + D&A $60M - capex $80M - $10M more NWC + $10M deferred tax = $130M of free cash flow.
+
+But the gap reverses. A machine deducted faster for tax has nothing left to deduct later, and then cash tax runs above book tax.
+
+The terminal value assumes a steady state forever. Leave the +$10M in and, at a 9% WACC and 2% growth, it adds $10M / 7% = $143M of value from tax that's only delayed. Tax the terminal year at the full 25%.
+
+You'll get this as a DCF follow-up in an investment banking interview.
+
+Save it for your DCF round.
+
+Send this to a friend who's prepping DCF questions.
+
+#investmentbanking #ibinterview #dcf #accounting
