@@ -1261,9 +1261,12 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     work = pathlib.Path(out_dir or REPO / "build" / "out" / slug)
     work.mkdir(parents=True, exist_ok=True)
     beats = [dict(b) for b in script["beats"]]
-    follow = BRAND.get("follow_line", "Follow for more.")
+    # §3 + Pietro 14 Dec: the closing pair is appended automatically, the share ask then the follow ask. The tap of
+    # the outro lands on "Follow". An episode may set its own share_line (the default fits every interview topic).
+    share = script.get("share_line", BRAND.get("share_line", "Share this with a friend who has a superday coming up."))
+    follow = BRAND.get("follow_line", "Follow for more videos like this.")
     if "follow for more" not in beats[-1]["show"].lower():
-        beats[-1]["show"] = beats[-1]["show"].rstrip() + " " + follow       # §3: appended automatically
+        beats[-1]["show"] = beats[-1]["show"].rstrip() + " " + share + " " + follow
     for b in beats:
         b["say"] = speak(b["show"])[0]                                   # the say line is the show line, spoken
     voice_name = BRAND["narrator"]["name"]
@@ -1584,10 +1587,12 @@ def qc(final, srt, beats, voice, caps, outro_start, script, work):
         x = np.frombuffer(x, np.float32)
         return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
     ft = outro_start + 1.0
-    vend = ft + 1.0
+    v = read_wav_mono(work / "voice.wav")
+    loud = np.nonzero(np.abs(v) > .02)[0]
+    vend = max(ft + .5, loud[-1] / SR) if len(loud) else ft + 1.0     # to the narrator's last sound
     rest = lvl(final, .3, outro_start - .3) - lvl(work / "voice.wav", .3, outro_start - .3)
     tail = lvl(final, ft, vend) - lvl(work / "voice.wav", ft, vend)
-    res["voice_tail"] = dict(ok=bool(tail >= rest - 3), detail=f'"Follow for more" gain {tail - rest:+.1f} dB against the rest of the narration')
+    res["voice_tail"] = dict(ok=bool(tail >= rest - 3), detail=f'closing "Follow for more..." gain {tail - rest:+.1f} dB against the rest of the narration')
     res["pass"] = all(v["ok"] for k, v in res.items() if isinstance(v, dict))
     return res
 

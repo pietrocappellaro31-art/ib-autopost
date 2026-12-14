@@ -44,7 +44,7 @@ SCRIPT = dict(
         dict(show="Retained earnings fall by $7.50 too. Both sides drop by the *same* amount.",
              visual=dict(type="circles", gap_from=260, gap=-40, r_from=200, r=180, move=2.2,
                          values=("-$7.50", "-$7.50"))),
-        dict(show="And the balance sheet *balances.* Every single time.",
+        dict(show="And the balance sheet *balances.*",
              visual=dict(type="signature", lock_word="balances.")),
     ],
 )

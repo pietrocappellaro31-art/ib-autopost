@@ -37,7 +37,7 @@ Narrator: HEART (Kokoro af_heart, 0.9). Signature end scene: "balance lock" (two
 | 3 | One locked narrator; on-screen text = spoken words; *stars* = emphasis | Done (say derived from show; numbers spoken as words) |
 | 3 | WORD_LEAD 0.05, ≤ 7 words a phrase, punctuation breaks | Done |
 | 3 | Hook 1.3×, shrink 7% steps to 0.6, ≤ 4 lines | Done |
-| 3 | "Follow for more." appended to the last beat automatically | Done |
+| 3 | Closing pair appended to the last beat automatically: the share ask, then "Follow for more videos like this." (Pietro, 14 Dec) | Done; default share line in brand.json, an episode may set its own `share_line` |
 | 4 | Living background: 3 fields 13/10/6%, drift, breathing, vignette, static grain, ¼ res | Done |
 | 5.1 | Word entrance (rise 46, back-ease 1.2, blur 14→7→0), phrase exit, zoom-through | Done |
 | 5.2 | Stage entrance, +4.5% push, exit to 1.14 with blur, 24° tilt for chat and list, continuation | Done |
@@ -81,7 +81,8 @@ another 6 dB while the narrator speaks, and a QC check `voice_tail` (the closing
    - `SCRIPT = dict(slug="kinetic-<yyyymmdd>-<slot>-<topic>", series="Superday in 40s", episode=<N>, cover_title=..., beats=[...])`.
      N is the series number reel_queue.py will assign (max series_no in posts.json + 1 for slot A, + 2 for slot B).
    - Each beat: `show` (the on-screen words, which ARE the narration; numbers as digits, the narrator says them as
-     words; `*word*` = emphasis, one or two a beat) and `visual`. No `say`: it is derived. "Follow for more." is added.
+     words; `*word*` = emphasis, one or two a beat) and `visual`. No `say`: it is derived. The closing pair is added: "Share this with a friend who has a superday coming up. Follow for
+     more videos like this." (set `share_line` in SCRIPT for a better-fitting share ask, e.g. a firm's programme).
    - 5 to 7 beats, 30 to 45 s. Beat 1 is the hook (a question with a number). Use at least four scene types a Reel,
      and end on the signature balance lock (`labels` = the two sides being equalised, `lock_word` = the word it
      locks on). Scene fields: see the classes in engine.py and the prototype.
