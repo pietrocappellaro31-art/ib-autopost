@@ -3099,9 +3099,9 @@
     "C": "21:00",
     "D": "15:30"
   },
-  "reel_slots_note": "1 Dec (Pietro): ONE Reel a day in the launch-film standard, slot B 18:00 ET. A stays defined for a deliberate test only.",
-  "carousels_paused": false,
-  "carousels_paused_note": "1 Dec (Pietro): 'We can stop carousels to save credits in this trial period.' The queued decks stay in posts.json and post again when this flag is removed (their dates will need moving).",
+  "reel_slots_note": "14 Dec (Pietro): from 15 Dec ONE Kinetic Reel a day, slot A 12:30 ET (the 'Reel 12:30' publish trigger fires then). B, C and D stay defined but unused; publish.py caps Reels at 1 a day.",
+  "carousels_paused": true,
+  "carousels_paused_note": "14 Dec (Pietro): 'one video like this, and everything else is not needed.' Carousels paused again; the queued decks stay in posts.json (their dates will need moving if they ever return).",
   "reel_series": {
     "name": "Superday in 40s",
     "start": 1,
@@ -3109,11 +3109,13 @@
   },
   "format_trial": {
     "start": "2026-12-11",
-    "end": "2027-03-10",
+    "end": "2026-12-14",
     "slot": "D",
     "days_per_format": 3,
     "formats": "build/trial_formats.py",
     "log": "docs/daily/format-trials.md",
-    "note": "10 Dec (Pietro): +1 Trial Reel a day for 90 days, a different format every 3 days; at the end the best format becomes the main video. Nothing else is removed."
-  }
+    "note": "10 Dec (Pietro): +1 Trial Reel a day for 90 days, a different format every 3 days; at the end the best format becomes the main video. Nothing else is removed. 14 Dec (Pietro): stopped early; one Kinetic Reel a day replaces all trials."
+  },
+  "stories_paused": true,
+  "stories_paused_note": "14 Dec (Pietro): Stories paused with carousels; queued Stories stay in posts.json and do not post."
 }

@@ -2,6 +2,14 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 14 Dec 2026 (22:02 Rome): one Kinetic Reel a day, nothing else
+
+- Pietro: "The format should be this from now on, and there is no need for any other different video. These will be
+  the videos that will be posted once per day: one video like this, and everything else is not needed."
+- From 15 Dec: one Kinetic Reel a day at 12:30 ET (slot A; the "Reel 12:30" trigger dispatches the publisher then).
+  Slot B, the hook trial (C) and the 90-day format trial (D, ended 14 Dec) stop. Carousels and Stories paused in
+  posts.json (queued items kept, not deleted). publish.py caps Reels at 1 a day from 15 Dec.
+
 ## 14 Dec 2026 (21:46 Rome): every Kinetic Reel ends with a share ask, then the follow ask
 
 - Pietro: add "Share with someone ..." then "Follow for more video like this." Spoken and shown: "Share this with a

@@ -17,6 +17,10 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 15 Dec (Pietro, 14 Dec, 22:02 Rome): ONE Kinetic Reel a day, slot A 12:30 ET, and NOTHING ELSE: no second
+  Reel, no hook trial, no format trial (stopped early), no carousels (posts.json "carousels_paused"), no Stories
+  ("stories_paused"). publish.py caps Reels at 1 a day. Every line below about other slots, trials, carousels or
+  Stories is history.**
 - **From 15 Dec (Pietro, 14 Dec): EVERY main Reel is made with the KINETIC engine, `build/kinetic/`, to
   `docs/production/kinetic-standard.md` (reference episode `build/kinetic/proto_depreciation.py`). The reel_film.py
   animated format below is history for main Reels. Pietro also asked to stop recurring work that burns usage: only the
