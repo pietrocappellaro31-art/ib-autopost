@@ -78,3 +78,19 @@
 | 2026-12-12 | trial-pov-cash-days | FORMAT TRIAL 1 'POV: the interview room', day 2 of 3 (Trial Reel, format pov-interview, no series number): the interviewer asks to camera 'Sales: $365M. Customers now pay in 60 days, not 30. What happens to cash?', 0.8 s of silence (day 1: 1.1 s), the three steps on your notepad ($1M a day; 30 more days = $30M owed; profit same, cash -$30M), she nods and smiles, then leans in and slides a 'NEXT ONE: 45 days?' sheet across the desk onto your pad (day 1's closing shot only talked); voice EMMA (reel_voice(today, 'A')); track Real Estate Architecture by Viacheslav Starostin; slot D 15:30 ET; cover: her face to camera mid-question (2.6 s, drop 260) | EMMA | 41.7 s | queued for 2026-12-12 15:30 ET |
 | 2026-12-12 | w8-safe-cap | Superday in 40s #18 (series no 18): $1M in a SAFE with a $10M cap, next round at $20M: does she own 5% or 10%? Post-money SAFE: $1M / $10M = 10% before the new money (Y Combinator's SAFE page, linked); her shares cost about half the round's price (wrong answer '5%' struck). Full-frame Reel, slot B 18:00 ET, voice HEART, not a trial; set: deal room, look modern_suit_f; NEW: the SAFE as an envelope that tears open and lets three share certificates fan out, two price tags on strings (ROUND $20M, CAP $10M) that drop and swing to rest, the cap ringed and the round struck, a 10% pie slice pulled out, price-per-share bars; hook objects on the table (SAFE envelope, CAP tag); track Motivation by Paul Yudin; cover: her face under the struck bubble '$1M / $20M = 5%' (10.3 s, drop 330) | HEART | 44.2 s | queued for 2026-12-12 18:00 ET |
 | 2026-12-12 | w7-nol-tax-hk1 | Hook trial #1 of w7-nol-tax (#14): 'Lost a hundred million. Made a hundred million. The tax isn't zero. It isn't twenty one million.' with on-screen 'Lost $100M. / Made $100M. / Tax: not $0. / Not $21M either.' (neither-answer tease, an eighth style) in place of 'Lost a hundred million last year. Made a hundred million this year. Tax: zero, or twenty one million?'; rest of the film unchanged; deal room; voice HEART (the source's); track Corporate Business Background by Alex Morgan; slot C 21:00 ET, Trial Reel; cover: his face under the struck bubble '-100 + 100 = 0 / tax $0' (10.2 s, drop 330) | HEART | 44.8 s | queued for 2026-12-12 21:00 ET |
+| 2026-12-15 | kinetic-20261215-A-asset-sale | Superday in 40s #19 (series no 19): Book value $40. Sale price $100. Does cash go up $100, or $60? Neither: $85 (gain $60, tax $15 at a 25% example rate, net income +$45; cash +$100 - $15 = +$85; assets +$45 = retained earnings +$45). Kinetic Reel, RENDER_VERSION kinetic-1.1, slot A 12:30 ET, not a trial; scenes chat, list, bridge (new), arrows, circles, balance lock; track Chain Reaction by Whvle (Pixabay); cover build/out/kinetic-20261215-A-asset-sale/cover.jpg (designed, hook + #19); QC 10/10 | HEART | 43.3 s | queued for 2026-12-15 12:30 ET |
+
+### Results, Reels of 11 and 12 Dec (read 15 Dec from performance.md, Graph API via publish.py, updated 14 Dec 17:35 UTC; comments include our own first comment; follows per Reel not available from the API)
+
+| Reel | Reach | Views | Avg watch | Watch / length | Saves | Shares | Shares per 1,000 reached | Comments |
+|---|---|---|---|---|---|---|---|---|
+| #15 w8-stock-pay (11 Dec A) | 1,076 | 1,247 | 11.0 s | 25% | 6 | 0 | 0.0 | 1 |
+| #16 w8-option-pool (11 Dec B) | 814 | 948 | 8.5 s | 22% | 7 | 3 | 3.7 | 1 |
+| trial-pov-loss-value (11 Dec D) | 111 | 121 | 5.8 s | 13% | 0 | 0 | 0.0 | 1 |
+| w3-real-return-hk1 (11 Dec C) | 3 | 3 | 4.1 s | 10% | 0 | 0 | 0.0 | 1 |
+| #17 w8-asset-deal (12 Dec A) | 1,061 | 1,217 | 8.7 s | 21% | 8 | 0 | 0.0 | 1 |
+| trial-pov-cash-days (12 Dec D) | 1,048 | 1,194 | 11.7 s | 28% | 5 | 0 | 0.0 | 1 |
+| #18 w8-safe-cap (12 Dec B) | 129 | 153 | 5.0 s | 11% | 0 | 0 | 0.0 | 1 |
+| w7-nol-tax-hk1 (12 Dec C) | 1,133 | 1,266 | 14.9 s | 33% | 5 | 2 | 1.8 | 1 |
+
+Followers (performance.md): 491 (11 Dec) to 509 (14 Dec): +3, +12, +3.

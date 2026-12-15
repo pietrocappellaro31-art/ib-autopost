@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-1.0"
+RENDER_VERSION = "kinetic-1.1"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -690,7 +690,98 @@ class BalanceLock(Scene):
             c.stroke()
 
 
-SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock}
+class Bridge(Scene):
+    """15 Dec 2026: the bridge (waterfall), the banker's own chart. Each step grows from the running total on its
+    spoken word (`word`, else `at` seconds, else 0.9 s apart), a dashed connector carries the level to the next bar,
+    the value rides the bar's top, and the total bar lands with a ring. data: title, steps=[dict(label, value, total?,
+    word?, at?)], unit ("$")."""
+    kind = "bridge"
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.t0 = beat["start"]
+        wt = beat.get("word_t", {})
+        self.steps, run = [], 0.0
+        for i, s in enumerate(data["steps"]):
+            st = wt.get(s["word"]) - .15 if s.get("word") in wt else self.t0 + s.get("at", .4 + i * .9)
+            lo, hi = (0.0, s["value"]) if s.get("total") else (min(run, run + s["value"]), max(run, run + s["value"]))
+            self.steps.append(dict(s, start=st, lo=lo, hi=hi, base=run))
+            run = s["value"] if s.get("total") else run + s["value"]
+            self.events.append((st + .05, "ding2" if s.get("total") else "tick", 1.0))
+        self.vmax = max(st["hi"] for st in self.steps) or 1.0
+
+    def fmt(self, v, total):
+        u = self.data.get("unit", "$")
+        sign = "" if total else ("+" if v > 0 else "-")
+        return f"{sign}{u}{abs(v):g}"
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        base_y, top_y = 930, 420
+        x0, x1 = 150, 900                    # inside the safe zone's right edge (910)
+        n = len(self.steps)
+        gap = 46
+        bw = (x1 - x0 - gap * (n - 1)) / n
+        sy = lambda v: base_y - (top_y - base_y) * -v / self.vmax
+        title = self.data.get("title")
+        if title:
+            cv.text(title, "headline", 34, "secondary", 160, 300, anchor="lm", tracking=2)
+        # axis line draws in
+        ak = ease_out(prog(t, self.t0, .5))
+        cv.color("secondary", .5)
+        c.rectangle(x0 - 20, base_y, (x1 - x0 + 40) * ak, 3)
+        c.fill()
+        for i, s in enumerate(self.steps):
+            k = prog(t, s["start"], .55)
+            if k <= 0:
+                continue
+            e = back_out(k, 1.3) if k < 1 else 1.0
+            bx = x0 + i * (bw + gap)
+            total, up = s.get("total"), s["value"] >= 0
+            col = "accent2" if (total or up) else "accent"
+            # grows from the running level: up-steps upward, down-steps downward
+            if total:
+                y_lo, y_hi = sy(0), sy(s["hi"]) + (sy(0) - sy(s["hi"])) * (1 - e)
+            elif up:
+                y_lo, y_hi = sy(s["lo"]), sy(s["lo"]) + (sy(s["hi"]) - sy(s["lo"])) * e
+            else:
+                y_hi, y_lo = sy(s["hi"]), sy(s["hi"]) + (sy(s["lo"]) - sy(s["hi"])) * e
+            h = max(2.0, y_lo - y_hi)
+            cv.color(col, .2)
+            cv.rrect(bx, y_hi, bw, h, 18)
+            c.fill()
+            cv.color(col)
+            c.set_line_width(6)
+            cv.rrect(bx, y_hi, bw, h, 18)
+            c.stroke()
+            # connector from this bar's end level to the next bar
+            if i + 1 < n:
+                nk = ease_out(prog(t, s["start"] + .35, .4))
+                lvl = sy(s["value"] if total else s["base"] + s["value"])
+                cv.color("secondary", .7)
+                c.set_line_width(3)
+                c.set_dash([10, 9])
+                c.move_to(bx + bw, lvl)
+                c.line_to(bx + bw + gap * nk, lvl)
+                c.stroke()
+                c.set_dash([])
+            lk = ease_out(prog(t, s["start"] + .2, .35))
+            ty = (y_hi - 34) if (up or total) else (y_lo + 40)
+            cv.text(self.fmt(s["value"], total), "headline", 46 if total else 42, "emphasis" if (total or up) else "text",
+                    bx + bw / 2, ty + 8 * (1 - lk), anchor="cm", alpha=lk)
+            cv.text(s["label"], "headline", 32, "text", bx + bw / 2, base_y + 46, anchor="cm", alpha=lk)
+            if total:
+                fk = prog(t, s["start"] + .45, .6)
+                if 0 < fk < 1:
+                    g = 26 * ease_out(fk)                # the total's outline pulses outward once
+                    cv.color("accent2", (1 - fk) * .8)
+                    c.set_line_width(5)
+                    cv.rrect(bx - g, y_hi - g, bw + 2 * g, h + 2 * g, 18 + g)
+                    c.stroke()
+
+
+SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock,
+          "bridge": Bridge}
 
 
 # ---------------------------------------------------------------- stage transforms (§5.2)
