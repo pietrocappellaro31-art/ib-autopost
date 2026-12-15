@@ -3104,13 +3104,15 @@
       "caption": "Superday in 40s #19: Book value $40. Sale price $100. Does cash go up $100, or $60?\n\nNeither. It goes up $85.\n\nHere's how I'd walk the interviewer through it. The machine's on your books at $40, so selling it for $100 gives you a $60 gain. At a 25% tax rate you owe $15, and net income rises $45.\n\nCash isn't profit, though. You get the whole $100, then you pay the $15 of tax: $85.\n\nOn your balance sheet, cash is up $85 and the $40 machine's gone, so assets rise $45. Retained earnings rise $45 too. It balances, and that's what they want to hear you say.\n\n(Our example: a 25% example rate, the tax value of the machine assumed equal to its book value, tax paid in cash. Not tax advice.)\n\nYour turn: the same machine sells for $30 instead. How much does cash go up? Tell me below.\n\nSend this to a friend with a superday coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Chain Reaction by Whvle (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #accounting #finance",
       "first_comment": "Bonus: the same machine sells for $30 instead, still a 25% tax rate. How much does cash go up? Answer below.",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18066740912565652",
       "music": {
         "track": "whvle-chain-reaction-cinematic-amp-inspiring-205",
         "credit": "Music: Chain Reaction by Whvle (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 19
+      "series_no": 19,
+      "published_at_utc": "2026-12-15T17:35:05.127362+00:00",
+      "first_comment_id": "18669241888039416"
     }
   ],
   "reel_slots_et": {
