@@ -5,7 +5,7 @@ The Dating Lens identity is used (no gold, no lens rings, no handle, no frames).
 (RENDER_VERSION `kinetic-1.0`), brand config `build/kinetic/brand.json`, prototype `build/kinetic/proto_depreciation.py`.
 
 **Status: THE standard for every Reel from 15 Dec 2026 (Pietro, 14 Dec: "Make this the standard from now on").**
-It replaces the reel_film.py animated format for the main Reels. RENDER_VERSION `kinetic-1.0`; a change to it means
+It replaces the reel_film.py animated format for the main Reels. RENDER_VERSION `kinetic-1.1` (15 Dec: outro bio line "One interview question a day", bridge scene); a change to it means
 re-render, never mix versions in one batch.
 
 ## Brand roles
@@ -48,6 +48,7 @@ Narrator: HEART (Kokoro af_heart, 0.9). Signature end scene: "balance lock" (two
 | 6 | Arrows / lanes | Done |
 | 6 | Circles with a morphing gap | Done |
 | 6 | Signature end scene with a lock | Done, lock timed to the spoken word "balances" |
+| 6 | Bridge (waterfall), 15 Dec | Done: `type="bridge"`, `title`, `steps=[dict(label, value, total?, word?)]`; each bar grows on its spoken word (`word` = the spoken form, e.g. "hundred", "eighty-five"), up teal, down red, total with a pulse; inside x 150 to 900 |
 | 7 | Outro 3.4 s: card, tap on "Follow", ripple, Following ✓, push, pill, avatar arc, fill, FOLLOW FOR MORE + motif | Done |
 | 8 | Library music, normalised, −12 dB bed, sidechain ducking 0.06 / 2.5 / 30 / 400 | Done |
 | 8 | Never the same track twice in a row | Done (QC; re-renders compare with the video before) |
