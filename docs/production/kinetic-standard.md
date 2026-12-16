@@ -5,7 +5,7 @@ The Dating Lens identity is used (no gold, no lens rings, no handle, no frames).
 (RENDER_VERSION `kinetic-1.0`), brand config `build/kinetic/brand.json`, prototype `build/kinetic/proto_depreciation.py`.
 
 **Status: THE standard for every Reel from 15 Dec 2026 (Pietro, 14 Dec: "Make this the standard from now on").**
-It replaces the reel_film.py animated format for the main Reels. RENDER_VERSION `kinetic-1.1` (15 Dec: outro bio line "One interview question a day", bridge scene); a change to it means
+It replaces the reel_film.py animated format for the main Reels. RENDER_VERSION `kinetic-1.2` (16 Dec: list rows on their spoken word, bridge below zero, "$40 bonus" said "forty-dollar bonus"; 15 Dec, 1.1: outro bio line "One interview question a day", bridge scene); a change to it means
 re-render, never mix versions in one batch.
 
 ## Brand roles
@@ -44,7 +44,7 @@ Narrator: HEART (Kokoro af_heart, 0.9). Signature end scene: "balance lock" (two
 | 5.3 | Emphasis pop | Done |
 | 5.4 | No linear easing | Done |
 | 6 | Chat (typing dots 0.5 s, pops, 1.05 / 0.6 s spacing) | Done |
-| 6 | Roll list (0.9 s an item, arrow, animated check, dim and blur) | Done |
+| 6 | Roll list (0.9 s an item, arrow, animated check, dim and blur) | Done; 16 Dec: an item may be `(label, value, word)` and lights on that spoken word |
 | 6 | Arrows / lanes | Done |
 | 6 | Circles with a morphing gap | Done |
 | 6 | Signature end scene with a lock | Done, lock timed to the spoken word "balances" |
