@@ -110,6 +110,7 @@ number with no source is cut.
 | 2026-12-12 | Reel (Superday in 40s #18, full frame, deal room) | Post-money SAFE with a valuation cap: $1M at a $10M cap, round at $20M pre-money: $1M / $10M = 10% (not 5%), about half the round's price per share (Y Combinator SAFE page); close: +$5M at $20M pre (8%); bonus: $40M cap (about 5%) |
 | 2026-12-12 | Reel (format trial 1, POV interview, day 2) | Collection days and cash: sales $365M = $1M a day; customers pay in 60 days not 30: 30 x $1M = $30M more owed, profit same, cash -$30M; close: 45 days ($15M); bonus: 90 days ($60M) |
 | 2026-12-15 | Reel (Superday in 40s #19, Kinetic) | Selling an asset at a gain through the three statements: book value $40, sold for $100; gain $60, tax $15 at a 25% example rate, net income +$45; cash +$85 ($100 in, $15 tax out); assets +$45 (cash +85, machine -40) = retained earnings +$45; not $100, not $60 |
+| 2026-12-16 | Reel (Superday in 40s #20, Kinetic) | Accrued bonus through the three statements: $40 staff bonus booked this year, paid next year; tax -$10 at a 25% example rate (assumed deductible now), net income -$30; cash +$10 (unpaid $40 added back); assets +$10 = bonus owed +$40 and retained earnings -$30 |
 
 ## Ideas (YouTube long and Shorts)
 

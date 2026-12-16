@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-1.1"
+RENDER_VERSION = "kinetic-1.2"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -433,15 +433,34 @@ class RollList(Scene):
         super().__init__(data, beat)
         self.t0 = beat["start"]
         self.step = data.get("step", .9)
-        for k in range(len(data["items"])):
-            self.events.append((self.t0 + .5 + k * self.step + .12, "tick", 1.0))
+        # 16 Dec 2026: a row may name its spoken `word` (as the bridge does); it then lights on that word instead of
+        # running 0.9 s after the last one. Rows without a word keep the fixed step from the row before.
+        wt = beat.get("word_t", {})
+        self.starts = []
+        for k, it in enumerate(data["items"]):
+            w = it[2] if isinstance(it, (list, tuple)) and len(it) > 2 else None
+            st = wt[norm_tok(w)] - .12 if w and norm_tok(w) in wt else (
+                self.starts[-1] + self.step if self.starts else self.t0 + .5)
+            if self.starts:
+                st = max(st, self.starts[-1] + .35)
+            self.starts.append(st)
+            self.events.append((st + .12, "tick", 1.0))
+
+    def kf(self, t):
+        """Continuous active index: k + the fraction of the way to row k + 1 (the old (t - t0 - .5) / step)."""
+        S = self.starts
+        if t < S[0]:
+            return (t - S[0]) / self.step
+        k = max(i for i in range(len(S)) if S[i] <= t)
+        nxt = S[k + 1] if k + 1 < len(S) else S[k] + self.step
+        return k + (t - S[k]) / max(nxt - S[k], 1e-3)
 
     def draw(self, cv, t):
         items = self.data["items"]
         title = self.data.get("title")
         c = cv.ctx
         row_h = 128
-        kf = (t - self.t0 - .5) / self.step                       # active index, continuous
+        kf = self.kf(t)                                           # active index, continuous
         active = int(clamp(math.floor(kf), 0, len(items) - 1)) if kf >= 0 else -1
         scroll = ease_in_out(clamp(kf - math.floor(kf), 0, 1) / .45) + math.floor(kf) if kf >= 0 else -1 + ease_out(prog(t, self.t0, .5))
         scroll = clamp(scroll, -1, len(items) - 1)
@@ -454,9 +473,9 @@ class RollList(Scene):
             if y < 330 or y > 990:
                 continue
             fade = clamp(1 - abs(i - scroll) / 3.2)
-            label, value = it if isinstance(it, (list, tuple)) else (it, "")
+            label, value = (it[0], it[1]) if isinstance(it, (list, tuple)) else (it, "")
             if i == active and kf >= 0:
-                kk = prog(t, self.t0 + .5 + i * self.step, .3)
+                kk = prog(t, self.starts[i], .3)
                 sc = 1 + .12 * ease_out(kk)
                 size = 50 * sc
                 # accent arrow
@@ -471,7 +490,7 @@ class RollList(Scene):
                 if value:
                     cv.text(value, "headline", size, "emphasis", 870, y, anchor="rm")
                 # check mark drawn in
-                pk = prog(t, self.t0 + .5 + i * self.step + .12, .28)
+                pk = prog(t, self.starts[i] + .12, .28)
                 if pk > 0:
                     cx, cyy = 122, y
                     c.set_line_width(7)
@@ -703,12 +722,14 @@ class Bridge(Scene):
         wt = beat.get("word_t", {})
         self.steps, run = [], 0.0
         for i, s in enumerate(data["steps"]):
-            st = wt.get(s["word"]) - .15 if s.get("word") in wt else self.t0 + s.get("at", .4 + i * .9)
+            w = norm_tok(s["word"]) if s.get("word") else None      # the spoken form, e.g. "forty"
+            st = wt[w] - .15 if w in wt else self.t0 + s.get("at", .4 + i * .9)
             lo, hi = (0.0, s["value"]) if s.get("total") else (min(run, run + s["value"]), max(run, run + s["value"]))
             self.steps.append(dict(s, start=st, lo=lo, hi=hi, base=run))
             run = s["value"] if s.get("total") else run + s["value"]
             self.events.append((st + .05, "ding2" if s.get("total") else "tick", 1.0))
         self.vmax = max(st["hi"] for st in self.steps) or 1.0
+        self.vmin = min(0.0, min(st["lo"] for st in self.steps))  # 16 Dec: a running total may dip below zero
 
     def fmt(self, v, total):
         u = self.data.get("unit", "$")
@@ -722,14 +743,18 @@ class Bridge(Scene):
         n = len(self.steps)
         gap = 46
         bw = (x1 - x0 - gap * (n - 1)) / n
-        sy = lambda v: base_y - (top_y - base_y) * -v / self.vmax
+        if self.vmin < 0:                    # zero line floats; the lowest level stops 70 px above the labels
+            lo_y = base_y - 70
+            sy = lambda v: top_y + (self.vmax - v) * (lo_y - top_y) / (self.vmax - self.vmin)
+        else:
+            sy = lambda v: base_y - (top_y - base_y) * -v / self.vmax
         title = self.data.get("title")
         if title:
             cv.text(title, "headline", 34, "secondary", 160, 300, anchor="lm", tracking=2)
         # axis line draws in
         ak = ease_out(prog(t, self.t0, .5))
         cv.color("secondary", .5)
-        c.rectangle(x0 - 20, base_y, (x1 - x0 + 40) * ak, 3)
+        c.rectangle(x0 - 20, sy(0), (x1 - x0 + 40) * ak, 3)
         c.fill()
         for i, s in enumerate(self.steps):
             k = prog(t, s["start"], .55)
@@ -849,11 +874,22 @@ def speak_token(tok):
     return [tok]
 
 
+# 16 Dec 2026: "$40 machine" is said "forty-dollar machine", not "forty dollars machine". Only before these nouns
+# (a verb after an amount, "$100 comes in", keeps "dollars").
+DOLLAR_NOUNS = {"bonus", "machine", "loan", "bond", "stock", "share", "check", "cost", "expense", "fee", "bill",
+                "deal", "company", "payment", "dividend", "salary", "sale", "asset", "item", "gift", "ticket", "coupon",
+                "pass", "note", "order", "staff", "price", "investment", "contract", "invoice", "purchase", "truck"}
+
+
 def speak(show):
     """(spoken text, words per on-screen token) from a show line."""
     out, counts = [], []
-    for tok in show.split():
+    toks = show.split()
+    for j, tok in enumerate(toks):
         w = speak_token(strip_show(tok))
+        nxt = re.sub(r"\W", "", strip_show(toks[j + 1])) if j + 1 < len(toks) else ""
+        if (len(w) > 1 and w[-1] == "dollars" and re.fullmatch(r"\$[\d,]+", strip_show(tok)) and nxt in DOLLAR_NOUNS):
+            w = w[:-2] + [w[-2] + "-dollar"]
         out += w
         counts.append(len(w))
     return " ".join(out), counts
