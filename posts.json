@@ -3126,13 +3126,15 @@
       "caption": "Superday in 40s #20: A $40 bonus, booked now, paid next year. Does cash fall $40, or stay flat?\n\nNeither. Cash goes up $10.\n\nHere's how I'd walk the interviewer through it. The bonus is a $40 expense this year. At a 25% tax rate your tax bill drops $10, so net income falls $30.\n\nNow cash. Start from net income, down $30. But you haven't paid the $40 yet, so you add it back. Cash is up $10, and that $10 is the tax you didn't pay.\n\nOn your balance sheet, cash is up $10, so assets rise $10. The $40 bonus you owe sits in liabilities, retained earnings drop $30, and the right side rises $10 too. It balances.\n\n(Our example: a 25% example rate, the bonus assumed to cut this year's tax, tax paid in cash. Not tax advice.)\n\nYour turn: next year the company pays the $40. What happens to cash that year? Tell me below.\n\nSend this to a friend with a superday coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Motivation by NastelBom (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #accounting #finance",
       "first_comment": "Bonus: next year the company pays the $40 bonus, and books no new one. What happens to cash that year? Answer below.",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18038887076674709",
       "music": {
         "track": "nastelbom-motivation-motivation-music-623757",
         "credit": "Music: Motivation by NastelBom (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 20
+      "series_no": 20,
+      "published_at_utc": "2026-12-16T17:35:16.989531+00:00",
+      "first_comment_id": "18120925763327685"
     }
   ],
   "reel_slots_et": {
