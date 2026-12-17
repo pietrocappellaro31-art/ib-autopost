@@ -5,7 +5,7 @@ The Dating Lens identity is used (no gold, no lens rings, no handle, no frames).
 (RENDER_VERSION `kinetic-1.0`), brand config `build/kinetic/brand.json`, prototype `build/kinetic/proto_depreciation.py`.
 
 **Status: THE standard for every Reel from 15 Dec 2026 (Pietro, 14 Dec: "Make this the standard from now on").**
-It replaces the reel_film.py animated format for the main Reels. RENDER_VERSION `kinetic-1.2` (16 Dec: list rows on their spoken word, bridge below zero, "$40 bonus" said "forty-dollar bonus"; 15 Dec, 1.1: outro bio line "One interview question a day", bridge scene); a change to it means
+It replaces the reel_film.py animated format for the main Reels. RENDER_VERSION `kinetic-1.3` (17 Dec: arrows lanes may name their spoken `word`, bridge `suffix` ("$50M"), "$10M" said "ten million dollars", the music QC and pick read the previous track from library.json; 16 Dec, 1.2: list rows on their spoken word, bridge below zero, "$40 bonus" said "forty-dollar bonus"; 15 Dec, 1.1: outro bio line "One interview question a day", bridge scene); a change to it means
 re-render, never mix versions in one batch.
 
 ## Brand roles
