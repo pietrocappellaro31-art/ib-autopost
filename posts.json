@@ -3148,13 +3148,15 @@
       "caption": "Superday in 40s #21: Same $10M of rent. EBITDA jumps $10M. How?\n\nNothing about the stores changed. The accounting did.\n\nBefore IFRS 16, rent was an operating cost, so it sat above EBITDA. In our example that's $10M of rent and $50M of EBITDA.\n\nIFRS 16 (in force since 1 January 2019) puts the lease on the balance sheet: a lease asset and a lease liability. The rent stops being rent. It becomes depreciation on the asset and interest on the liability, and both of those sit below EBITDA. So EBITDA reads $60M.\n\nCash didn't move. The landlord still gets $10M.\n\nThe interview point: if EBITDA now excludes the lease, EV has to include it. Add the lease liability to EV, or your EV / EBITDA multiple won't compare like with like. Under US GAAP an operating lease keeps one lease cost inside operating costs, so you won't see this jump there.\n\n(Our example numbers. Rule: IFRS Foundation, IFRS 16 Effects Analysis, ifrs.org)\n\nYour turn: does net income go up by the same $10M? Tell me below.\n\nSend this to a friend with a superday coming up.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Corporate by Eliveta (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #ibinterview #accounting #finance",
       "first_comment": "Bonus: in the lease's first year, is net income higher or lower than it was with plain rent? Hint: interest is highest at the start.",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18197280835405434",
       "music": {
         "track": "eliveta-corporate-491206",
         "credit": "Music: Corporate by Eliveta (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 21
+      "series_no": 21,
+      "published_at_utc": "2026-12-17T17:35:12.773000+00:00",
+      "first_comment_id": "18144049543712311"
     }
   ],
   "reel_slots_et": {
