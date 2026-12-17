@@ -80,6 +80,7 @@
 | 2026-12-12 | w7-nol-tax-hk1 | Hook trial #1 of w7-nol-tax (#14): 'Lost a hundred million. Made a hundred million. The tax isn't zero. It isn't twenty one million.' with on-screen 'Lost $100M. / Made $100M. / Tax: not $0. / Not $21M either.' (neither-answer tease, an eighth style) in place of 'Lost a hundred million last year. Made a hundred million this year. Tax: zero, or twenty one million?'; rest of the film unchanged; deal room; voice HEART (the source's); track Corporate Business Background by Alex Morgan; slot C 21:00 ET, Trial Reel; cover: his face under the struck bubble '-100 + 100 = 0 / tax $0' (10.2 s, drop 330) | HEART | 44.8 s | queued for 2026-12-12 21:00 ET |
 | 2026-12-15 | kinetic-20261215-A-asset-sale | Superday in 40s #19 (series no 19): Book value $40. Sale price $100. Does cash go up $100, or $60? Neither: $85 (gain $60, tax $15 at a 25% example rate, net income +$45; cash +$100 - $15 = +$85; assets +$45 = retained earnings +$45). Kinetic Reel, RENDER_VERSION kinetic-1.1, slot A 12:30 ET, not a trial; scenes chat, list, bridge (new), arrows, circles, balance lock; track Chain Reaction by Whvle (Pixabay); cover build/out/kinetic-20261215-A-asset-sale/cover.jpg (designed, hook + #19); QC 10/10 | HEART | 43.3 s | queued for 2026-12-15 12:30 ET |
 | 2026-12-16 | kinetic-20261216-A-accrued-bonus | Superday in 40s #20 (series no 20): A $40 bonus, booked now, paid next year. Does cash fall $40, or stay flat? Neither: up $10 (expense $40, tax -$10 at a 25% example rate, net income -$30; cash -$30 + $40 unpaid = +$10; assets +$10 = bonus owed +$40 and retained earnings -$30). Kinetic Reel, RENDER_VERSION kinetic-1.2, slot A 12:30 ET, not a trial; scenes chat, list (rows on their spoken word, new), bridge (now dips below zero), arrows, circles, balance lock; track Motivation by NastelBom (Pixabay), first use; cover build/out/kinetic-20261216-A-accrued-bonus/cover.jpg (designed, hook + #20); QC 10/10 | HEART | 43.3 s | queued for 2026-12-16 12:30 ET |
+| 2026-12-17 | kinetic-20261217-A-lease-ebitda | Superday in 40s #21 (series no 21): Same $10M of rent. EBITDA jumps $10M. How? IFRS 16: the lease goes on the balance sheet (lease asset, lease liability), the rent becomes depreciation and interest, both below EBITDA, so EBITDA $50M to $60M; cash still $10M; add the lease liability to EV (rules from the IFRS Foundation Effects Analysis; example numbers ours). Kinetic Reel, RENDER_VERSION kinetic-1.3, slot A 12:30 ET, not a trial; scenes chat, list, arrows (lanes on their spoken word, new), bridge ($M values, new), circles, balance lock (EV = EBITDA, locks on "match"); track Corporate by Eliveta (Pixabay); cover build/out/kinetic-20261217-A-lease-ebitda/cover.jpg (designed, hook + #21); QC 10/10; hook 4.95 s | HEART | 42.7 s | queued for 2026-12-17 12:30 ET |
 
 ### Results, Reels of 11 and 12 Dec (read 15 Dec from performance.md, Graph API via publish.py, updated 14 Dec 17:35 UTC; comments include our own first comment; follows per Reel not available from the API)
 
@@ -95,3 +96,11 @@
 | w7-nol-tax-hk1 (12 Dec C) | 1,133 | 1,266 | 14.9 s | 33% | 5 | 2 | 1.8 | 1 |
 
 Followers (performance.md): 491 (11 Dec) to 509 (14 Dec): +3, +12, +3.
+
+### Results, Reel of 15 Dec (read 17 Dec from performance.md, Graph API via publish.py, updated 16 Dec 17:35 UTC, about 29 h after posting; the 48 h read was not yet available to this run, no Graph token in the build session; comments include our own first comment)
+
+| Reel | Reach | Views | Avg watch | Watch / length | Saves | Shares | Shares per 1,000 reached | Comments |
+|---|---|---|---|---|---|---|---|---|
+| #19 kinetic-20261215-A-asset-sale (15 Dec A, first Kinetic Reel) | 115 | 149 | 5.4 s | 12% | 0 | 0 | 0.0 | 1 |
+
+Followers (performance.md): 509 (14 Dec) to 511 (15 Dec) to 510 (16 Dec): +2, -1.

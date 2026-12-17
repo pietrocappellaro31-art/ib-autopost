@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-1.2"
+RENDER_VERSION = "kinetic-1.3"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -538,11 +538,15 @@ class Arrows(Scene):
     def __init__(self, data, beat):
         super().__init__(data, beat)
         self.lanes = []                      # dict(frm, to, label, start, side)
-        self._add(data, beat["start"])
+        self._add(data, beat)
 
-    def _add(self, data, start):
+    def _add(self, data, beat):
+        # 17 Dec 2026: a lane may name its spoken `word` (as list rows and bridge steps do); it then starts on that
+        # word instead of at a fixed `at` offset from the beat start.
+        start, wt = beat["start"], beat.get("word_t", {})
         for i, ln in enumerate(data["lanes"]):
-            st = start + ln.get("at", .25 + i * .9)
+            w = norm_tok(ln["word"]) if ln.get("word") else None
+            st = wt[w] - .15 if w in wt else start + ln.get("at", .25 + i * .9)
             self.lanes.append(dict(ln, start=st))
             if i == 0:
                 self.events.append((st + .05, "zip", 1.0))      # only when the arrow mode changes
@@ -551,7 +555,7 @@ class Arrows(Scene):
 
     def continue_with(self, data, beat):
         super().continue_with(data, beat)
-        self._add(data, beat["start"])
+        self._add(data, beat)
 
     def draw(self, cv, t):
         c = cv.ctx
@@ -734,7 +738,7 @@ class Bridge(Scene):
     def fmt(self, v, total):
         u = self.data.get("unit", "$")
         sign = "" if total else ("+" if v > 0 else "-")
-        return f"{sign}{u}{abs(v):g}"
+        return f"{sign}{u}{abs(v):g}{self.data.get('suffix', '')}"     # 17 Dec: suffix "M" -> "$50M"
 
     def draw(self, cv, t):
         c = cv.ctx
@@ -859,6 +863,13 @@ def num_words(n):
 
 def speak_token(tok):
     """How the narrator says one on-screen token (the screen keeps the digits; the words are the same words, §3)."""
+    # 17 Dec 2026: "$10M" / "$2B" / "$500K" are said "ten million dollars", "two billion dollars", ...
+    m = re.fullmatch(r"([^\w$+-]*)([+-]?)\$(\d+)([MBK])(\W*)", tok)
+    if m:
+        pre, sign, whole, suf, post = m.groups()
+        words = ("minus " if sign == "-" else "plus " if sign == "+" else "") + num_words(int(whole))
+        words += " " + {"M": "million", "B": "billion", "K": "thousand"}[suf] + " dollars"
+        return (pre + words + post).split()
     m = re.fullmatch(r"([^\w$+-]*)([+-]?)\$(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d\d))?(\W*)", tok)
     if m:
         pre, sign, whole, cents, post = m.groups()
@@ -1760,10 +1771,26 @@ def cli(script, check=None):
         import music_library as ML
         last = HERE / "last_track.json"
         prev = json.load(open(last)).get("id") if last.exists() else None
+        # 17 Dec 2026: last_track.json is not in the repo (each run is a fresh clone), so the previous video's track
+        # also comes from library.json `used` (the last short that is not this slug)
+        shorts = [u for u in ML.load()["used"] if u.get("kind") == "short" and u.get("slug") != script["slug"]]
+        prev = prev or (shorts[-1]["id"] if shorts else None)
         pick = ML.pick(a.mood, "short", script["slug"], record=False)
         ids = [pick["id"]] + pick.get("others", [])
         tid = next(i for i in ids if i != prev)
         script["music"] = track_music(tid)
+    if not a.only_stills and not (HERE / "last_track.json").exists():
+        shorts = [u for u in __import__("music_library").load()["used"] if u.get("kind") == "short"
+                  and u.get("slug") != script["slug"]]
+        if shorts:                                   # seed the music QC's "previous video" from the library
+            json.dump(dict(id=shorts[-1]["id"], slug=shorts[-1]["slug"]), open(HERE / "last_track.json", "w"))
     r = render(script, stills=json.loads(a.stills) if a.stills else None, only_stills=a.only_stills)
+    if not a.only_stills and r["qc"].get("pass") and script.get("music"):
+        import datetime, music_library as ML          # 17 Dec 2026: record every passed render's track (kind short)
+        lib = ML.load()
+        lib["used"] = [u for u in lib["used"] if u.get("slug") != script["slug"]] + [dict(
+            date=str(datetime.date.today()), slug=script["slug"], kind="short", id=script["music"]["id"],
+            mood=a.mood if not a.track else "track")]
+        ML.save(lib)
     print(json.dumps({k: (str(v) if isinstance(v, pathlib.Path) else v) for k, v in r.items()}, indent=1, default=str))
     return r

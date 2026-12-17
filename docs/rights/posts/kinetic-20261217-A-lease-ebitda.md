@@ -1,0 +1,16 @@
+# kinetic-20261217-A-lease-ebitda (Instagram Reel, Kinetic standard, Superday in 40s #21)
+
+- Platform: Instagram Reel, posted automatically by publish.py on 17 Dec 2026 at 12:30 ET (slot A), normal Reel (not a trial), with the AI label and the first comment. The same file is the YouTube Short (uploaded by Pietro by hand).
+- Concept: a superday technical, IFRS 16 leases and EBITDA. Our example: rent $10M a year, EBITDA $50M before IFRS 16; the lease goes on the balance sheet (lease asset, lease liability), the rent is replaced by depreciation and interest, both below EBITDA, so EBITDA $60M; cash paid to the landlord unchanged ($10M); add the lease liability to EV so EV / EBITDA stays consistent. Comment bonus: year-one net income.
+- Source for the rules (opened in this run, 17 Dec 2026): IFRS Foundation, "IFRS 16 Leases, Effects Analysis" (https://www.ifrs.org/-/media/project/leases/ifrs/published-documents/ifrs16-effects-analysis.pdf): lessees "recognise lease assets and lease liabilities in the balance sheet"; IFRS 16 "replaces the straight-line operating lease expense ... with a depreciation charge for the lease asset ... and an interest expense on the lease liability"; "EBITDA applying IFRS 16 excludes all expenses related to leases"; "effective from 1 January 2019"; the FASB model reports lease expenses "typically on a straight-line basis" within operating costs (caption's US GAAP line).
+- Our arithmetic: docstring and check() in build/kinetic/ep_20261217_A_lease_ebitda.py (asserted at build time). The $10M / $50M figures are our example, stated in the caption.
+- Script: ours. On-screen words are the narration (Kinetic standard).
+- Voice: HEART, synthetic (Kokoro af_heart, Apache 2.0, speed 0.9), the engine's locked narrator. "IFRS" phonemes added by hand (letter by letter). Recogniser WER 0.012 (one "lease" heard as "least").
+- Music: in the file, Pietro's library: "Corporate" by Eliveta, Pixabay Content License (class LICENSED_FOR_ALL_REQUIRED_PLATFORMS), sha256 checked, ducked under the voice. Credited in the caption. Last used 11 Dec. No Instagram track on top. Audio never committed.
+- Sound effects: synthesised in build/kinetic/engine.py (sfx()).
+- Visuals and fonts: ours, drawn in build/kinetic/engine.py (new 17 Dec: arrows lanes on their spoken word, "$50M" bridge values). Source Serif 4, IBM Plex Sans (SIL OFL). No logos, no photos, no real person's likeness.
+- Educational only; no advice or promised return.
+- Disclosure: caption ends with "Narration: AI-generated voice; script is our original work."; Instagram's AI label recommended ON (a synthetic narrator over a fully generated picture; a viewer could take the voice for a person).
+- Approval: automatic posting per Pietro's 16 Nov decision; this checklist is the gate.
+
+Release checklist: original value PASS (IFRS 16 / leases not a Reel topic in the last 60 days); facts PASS (rules quoted from the IFRS Foundation page opened in the run, our arithmetic asserted, example figures labelled); rights PASS; music licensed for all platforms PASS; voice HEART PASS; reconstructions N/A; AI label recommended ON PASS; sponsorship / unaffiliated bank N/A; title, cover, caption, hashtags accurate PASS (cover = the hook); caption ig-human 80.9 PASS; engine QC 10/10 PASS (kinetic-1.3); Pietro's approval: standing (16 Nov).
