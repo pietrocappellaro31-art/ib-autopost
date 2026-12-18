@@ -11,7 +11,12 @@ ending, except for deliberate series elements (kicker, brand colours and fonts, 
 | 17 Dec | kinetic-20261217-A-lease-ebitda | Kinetic explainer | Interviewer chat + question | Statements as boxes | Chat, list, bars | chat, list, arrows, bridge, circles, lock | Bridge | Balance lock + follow card | Same |
 | 18 Dec | studio-goodwill (not posted) | 3D studio | Cracked glass slab on ceramic tower, cash below | Glass = goodwill, bills = cash | Tower, glass, bills, ledger, coins, scale | shatter, rewind, ledger, coins, bank, scale, daylight payoff | Coins cancel to $0 | Payoff type + 5 s close | Continuous camera |
 | 18 Dec | studio-microsoft (not posted) | 3D studio, real case | Same tower and glass with real figures | Same | Same | Same, shorter | Same | Same, 3 s close | Continuous camera + 2 hard cuts |
+| 18 Dec | studio-twoclocks (not posted, REJECTED) | Hybrid: 3D hero + licensed clips + 2D editorial chart | Cracked cyan phone, −$7.5B top-left | Two clocks: cash vs profit on a timeline | Phone, calendar clip, signing clip, two-rail chart | crack, detail, calendar, 2015 struck/2014, chart, payoff on phone | Two-clocks chart | Payoff type over phone + one ask (3.9 s) | Hard cuts |
 
 **Audit, 18 Dec:** the three daily Reels are the same video with different text (same scene sequence, hook form and
 ending), and the two studio films share one world. From 19 Dec every row must show real differences; a deliberately
 recurring element is named as such.
+
+**Audit, 18 Dec (after studio-twoclocks):** the independent review found the third film of the day repeats the second's
+case and moral (Microsoft/Nokia, "the cash left at the deal"). New rule in practice: the creative-distance test covers
+the story and the moral, not only the visuals. Next production: a different case and a different lesson.
