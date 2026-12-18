@@ -7,3 +7,4 @@ __pycache__/
 build/music_library/audio/
 build/pictures/
 site/dist/
+build/studio/node_modules/

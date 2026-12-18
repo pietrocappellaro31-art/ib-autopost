@@ -1,0 +1,353 @@
+"""Studio film driver (18 Dec 2026, Pietro's "Million-View Content Studio" protocol v2.0).
+
+A real-time 3D scene (three.js, rendered headless in Chrome with software WebGL) filmed frame by frame. This module
+does everything around the picture: narration (locked narrator HEART), word-timed events, the page clock, frame
+capture to ffmpeg, the sound design (synthesised, one sound per physical event, impacts from the page's own physics),
+the mix and the checks.
+
+    python3 build/studio/film.py goodwill [--stills '{"name": t}'] [--from s --to s]
+"""
+import argparse, base64, functools, http.server, json, math, pathlib, re, subprocess, sys, threading, time
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+BUILD = HERE.parent
+sys.path.insert(0, str(BUILD))
+from kinetic import engine as E          # noqa: E402  narration, word timing, wav helpers, loudness
+
+SR = E.SR
+FPS = 30
+
+
+# ---------------------------------------------------------------- the film's words
+FILMS = {
+    "goodwill": dict(
+        slug="studio-goodwill",
+        page="goodwill.html",
+        music=dict(id="leberch-suspense-cinematic-248035", start=3.0),
+        lines=[
+            dict(key="L1", say="Your company just lost a hundred dollars of profit. Not one dollar left the bank. How?"),
+            dict(key="L2", say="Rewind. You paid five hundred for a company whose net assets are worth four hundred. "
+                               "The extra hundred is goodwill.", pause=.25),
+            dict(key="L3", say="Now goodwill is impaired by a hundred. No tax deduction, so net income falls a hundred.",
+                 pause=.15),
+            dict(key="L4", say="But no cash moved. The cash flow statement adds the hundred back.", pause=.2),
+            dict(key="L4b", say="Cash: unchanged.", pause=.5),
+            dict(key="L5", say="On the balance sheet, goodwill falls a hundred. So do retained earnings. Still balanced.",
+                 pause=.2),
+            dict(key="L6", say="An accounting loss isn't always a cash loss.", pause=.6),
+            dict(key="L7", say="Share this with a friend who has a superday coming up. Follow for more videos like this.",
+                 pause=.3),
+        ],
+        # caption display: spoken number phrases shown as figures
+        display=[("a hundred dollars", "$100"), ("five hundred", "$500"), ("four hundred", "$400"),
+                 ("a hundred", "$100"), ("hundred", "$100")],
+    )
+}
+
+
+def norm(w):
+    return re.sub(r"[^a-z0-9']", "", w.lower())
+
+
+def timeline(film, work):
+    lines = [dict(say=l["say"]) for l in film["lines"]]
+    voice = E.narrate(lines, work, E.BRAND["narrator"]["name"])
+    starts, times = E.word_times(voice, [l.get("pause", 0) for l in film["lines"]])
+    ends = [ws[-1][2] for ws in times]
+    words = {}
+    for i, (l, ws) in enumerate(zip(film["lines"], times)):
+        words[l["key"]] = [dict(w=w, n=norm(w), a=round(a, 3), b=round(b, 3)) for w, a, b in ws]
+    # captions: number phrases kept whole and shown as figures; sentences split into balanced chunks of <= 7 words,
+    # breaking after a comma where one sits near the middle
+    toks = []
+    for ws in times:
+        line = [[w, a, b] for w, a, b in ws]
+        for phrase, fig in sorted(film["display"], key=lambda d: -len(d[0].split())):
+            pw = phrase.split()
+            q = 0
+            while q <= len(line) - len(pw):
+                if [norm(x[0]) for x in line[q:q + len(pw)]] == [norm(x) for x in pw]:
+                    tail = re.sub(r"^[\w']+", "", line[q + len(pw) - 1][0])          # keep the punctuation
+                    head = fig if not line[q][0][0].isupper() else fig[0].upper() + fig[1:]
+                    line[q:q + len(pw)] = [[head + tail, line[q][1], line[q + len(pw) - 1][2]]]
+                q += 1
+        toks.append(line)
+    def split(sent):
+        if len(sent) <= 7:
+            return [sent]
+        commas = [i + 1 for i, x in enumerate(sent[:-1]) if x[0].endswith((",", ":", ";"))]
+        mid = len(sent) / 2
+        cut = min(commas, key=lambda c: abs(c - mid)) if commas and min(abs(c - mid) for c in commas) <= 2.5 else math.ceil(mid)
+        return split(sent[:cut]) + split(sent[cut:])
+    caps = []
+    for line in toks:
+        sent = []
+        for w in line:
+            sent.append(w)
+            if w[0].endswith((".", "?", "!")):
+                caps += split(sent)
+                sent = []
+        if sent:
+            caps += split(sent)
+    cap_out = [dict(text=" ".join(w[0] for w in c), a=round(c[0][1], 3), b=round(c[-1][2], 3)) for c in caps]
+    for i in range(len(cap_out) - 1):                       # each caption holds until the next one starts
+        cap_out[i]["b"] = max(cap_out[i]["b"], min(cap_out[i + 1]["a"] - .05, cap_out[i]["b"] + .6))
+    total = round(ends[-1] + 1.2, 3)
+    tl = dict(lines={l["key"]: dict(a=round(s, 3), b=round(e, 3)) for l, s, e in zip(film["lines"], starts, ends)},
+              words=words, captions=cap_out, total=total)
+    return voice, starts, tl
+
+
+# ---------------------------------------------------------------- the page
+class Page:
+    def __init__(self, film, tl):
+        import os
+        from playwright.sync_api import sync_playwright
+        h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(BUILD))
+        h.log_message = lambda *a: None
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.pw = sync_playwright().start()
+        self.b = self.pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=[
+            "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
+            "--disable-background-networking", "--disable-component-update", "--no-first-run"])
+        self.p = self.b.new_page(viewport=dict(width=1080, height=1920))
+        self.log = []
+        self.p.on("console", lambda m: self.log.append(m.text))
+        self.p.on("pageerror", lambda e: self.log.append("PAGEERROR " + str(e)))
+        port = self.srv.server_address[1]
+        self.p.goto(f"http://127.0.0.1:{port}/studio/{film['page']}")
+        self.p.evaluate(f"window.TL = {json.dumps(tl)}")
+        self.p.evaluate("window.boot()")
+        self.p.wait_for_function("window.ready === true", timeout=120000)
+
+    def frame(self, t, cover=False):
+        url = self.p.evaluate(f"renderAt({t:.5f}, {{cover: {str(cover).lower()}, q: .95}})")
+        return base64.b64decode(url.split(",", 1)[1])
+
+    def events(self):
+        return self.p.evaluate("window.EVENTS")
+
+    def close(self):
+        self.b.close()
+        self.pw.stop()
+        self.srv.shutdown()
+
+
+# ---------------------------------------------------------------- sound design
+rng = np.random.default_rng(7)
+
+
+def _t(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def _bp(x, lo, hi):
+    """Band-pass by FFT masking (cheap, phase-clean)."""
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    X[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(X, len(x)).astype(np.float32)
+
+
+def snd(name, g=1.0):
+    if name == "crack":                      # glass fracture: a sharp transient, bright noise, a body thud
+        t = _t(.5)
+        n = _bp(rng.standard_normal(len(t)), 2500, 9000) * np.exp(-t / .045)
+        click = np.exp(-t / .004) * np.sin(2 * np.pi * 3200 * t)
+        thud = .5 * np.sin(2 * np.pi * 95 * t) * np.exp(-t / .09)
+        x = .7 * n / (abs(n).max() + 1e-9) + .6 * click + thud
+    elif name == "shard":                    # one shard landing: small inharmonic glass partials
+        t = _t(.25)
+        f0 = rng.uniform(2600, 5200)
+        x = sum(np.sin(2 * np.pi * f0 * k * t) * np.exp(-t / rng.uniform(.03, .08)) / k for k in (1, 2.31, 3.9))
+        x = x + .3 * _bp(rng.standard_normal(len(t)), 3000, 8000) * np.exp(-t / .01)
+    elif name == "rewind":                   # reverse swell: noise and glints played backwards into the moment
+        t = _t(1.0)
+        n = _bp(rng.standard_normal(len(t)), 800, 7000) * (t / t[-1]) ** 2.2
+        gl = sum(np.sin(2 * np.pi * rng.uniform(2500, 6000) * t) * np.exp(-((t - rng.uniform(.4, .98)) / .02) ** 2)
+                 for _ in range(10))
+        x = .5 * n / (abs(n).max() + 1e-9) + .25 * gl
+    elif name == "glow":                     # a slab lighting up: soft low tone
+        t = _t(.9)
+        x = (np.sin(2 * np.pi * 196 * t) + .5 * np.sin(2 * np.pi * 294 * t)) * np.minimum(1, t / .08) * np.exp(-t / .35) * .4
+    elif name == "type":                     # a ledger line set in ink
+        t = _t(.12)
+        x = _bp(rng.standard_normal(len(t)), 1500, 6000) * np.exp(-t / .012) * .8 + .3 * np.sin(2 * np.pi * 900 * t) * np.exp(-t / .02)
+    elif name == "slide":                    # a coin sliding across paper
+        t = _t(.45)
+        env = np.sin(np.pi * t / t[-1]) ** .7
+        x = _bp(rng.standard_normal(len(t)), 1200, 4500) * env * .5
+    elif name == "clink":                    # two coins meeting: metallic partials and a soft body
+        t = _t(1.2)
+        x = sum(np.sin(2 * np.pi * 1850 * k * t) * np.exp(-t / (.5 / k)) / k for k in (1, 2.76, 5.4, 8.9))
+        x = x * .5 + .5 * np.sin(2 * np.pi * 120 * t) * np.exp(-t / .08)
+    elif name == "zero":                     # the resolution: a warm fifth that blooms
+        t = _t(1.6)
+        x = sum(np.sin(2 * np.pi * f * t) for f in (523.25, 784.0, 1046.5)) * np.minimum(1, t / .03) * np.exp(-t / .6) * .35
+    elif name == "creak":                    # the scale beam tilting
+        t = _t(.7)
+        x = _bp(rng.standard_normal(len(t)), 180, 650) * np.sin(np.pi * t / t[-1]) * .6
+    elif name == "settle":                   # pans settling level
+        t = _t(.6)
+        x = np.sin(2 * np.pi * 70 * t) * np.exp(-t / .12) * .8
+    elif name == "lock":
+        x = E.sfx("lock")
+    elif name == "dissolve":                 # the equity slice leaving: an airy fall
+        t = _t(.8)
+        x = _bp(rng.standard_normal(len(t)), 400, 3000) * np.exp(-t / .25) * np.minimum(1, t / .05) * .4
+    elif name == "light":                    # the world turning to daylight
+        t = _t(1.8)
+        x = sum(np.sin(2 * np.pi * f * t) for f in (261.6, 392.0, 523.3, 659.3)) * (np.minimum(1, t / .7)) * np.exp(-np.maximum(0, t - .7) / .5) * .18
+    else:
+        raise KeyError(name)
+    x = np.asarray(x, np.float32)
+    return x / (abs(x).max() + 1e-9) * .9 * g
+
+
+def mix(work, voice, starts, events, total, music, silence):
+    n = int((total + .5) * SR)
+    v = np.zeros(n, np.float32)
+    for m, s in zip(voice, starts):
+        x = E.read_wav_mono(m["wav"])
+        i = int(s * SR)
+        v[i:i + len(x)] += x[:max(0, n - i)]
+    fx = np.zeros(n, np.float32)
+    for t, name, g in events:
+        x = snd(name, g)
+        i = int(max(0, t) * SR)
+        fx[i:i + len(x)] += x[:max(0, n - i)]
+    win = int(.05 * SR)
+    env = np.sqrt(np.convolve(v * v, np.ones(win, np.float32) / win, mode="same"))
+    speaking = np.convolve((env > .01).astype(np.float32), np.ones(int(.15 * SR), np.float32) / int(.15 * SR), mode="same")
+    fx *= 1 - .45 * np.clip(speaking, 0, 1)
+    E.write_wav(work / "voice.wav", v)
+    E.write_wav(work / "sfx.wav", fx * .5)
+    vf = "volume=%.2fdB" % (-16 - E.measure_i(work / "voice.wav"))
+    mus = work / "music_norm.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(music["start"]), "-i", music["file"], "-t", str(total + .5),
+                    "-af", "dynaudnorm,loudnorm=I=-12:TP=-2,afade=t=in:d=0.4,afade=t=out:st=%.2f:d=1.2" % (total - .9),
+                    "-ar", str(SR), "-ac", "2", str(mus)], check=True)
+    # deliberate silence: the music drops out before the payoff line and returns under it (studio protocol §17)
+    a, b = silence
+    vol = ("volume='if(between(t,%.2f,%.2f),max(0,1-(t-%.2f)/0.35),if(between(t,%.2f,%.2f),(t-%.2f)/0.9,1))':eval=frame"
+           % (a, b, a, b, b + .9, b))
+    fc = ("[0:a]%s,asplit=2[vo][sc];[1:a]%s,volume=-16dB[mb];[mb][sc]sidechaincompress=threshold=0.06:ratio=2.5:"
+          "attack=30:release=400[duck];[vo][duck][2:a]amix=inputs=3:normalize=0:duration=longest[m]" % (vf, vol))
+    out = work / "mix.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(work / "voice.wav"), "-i", str(mus), "-i", str(work / "sfx.wav"),
+                    "-filter_complex", fc, "-map", "[m]", "-ar", str(SR), str(out)], check=True)
+    p1 = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json",
+                         "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
+    final = work / "mix_norm.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af",
+                    "volume=%.2fdB,alimiter=limit=0.84:attack=2:release=60:level=false" % (-14 - float(j["input_i"])),
+                    "-ar", str(SR), str(final)], check=True)
+    return final
+
+
+# ---------------------------------------------------------------- checks
+def check(final, work, film, tl):
+    res = {}
+    pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)],
+                                   capture_output=True, text=True).stdout)
+    vs = [s for s in pr["streams"] if s["codec_type"] == "video"][0]
+    au = [s for s in pr["streams"] if s["codec_type"] == "audio"][0]
+    res["specs"] = dict(ok=vs["width"] == 1080 and vs["height"] == 1920 and vs["r_frame_rate"] == "30/1"
+                        and vs["codec_name"] == "h264" and au["codec_name"] == "aac" and au["sample_rate"] == "48000",
+                        detail=f'{vs["width"]}x{vs["height"]} {vs["r_frame_rate"]} {vs["codec_name"]} / {au["codec_name"]} {au["sample_rate"]}')
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(final), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    j = json.loads(p[p.rindex("{"):p.rindex("}") + 1])
+    res["loudness"] = dict(ok=abs(float(j["input_i"]) + 14) <= 1 and float(j["input_tp"]) <= -1.0,
+                           detail=f'{float(j["input_i"]):.1f} LUFS, TP {float(j["input_tp"]):.1f} dBTP')
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(final), "-f", "f32le", "-ac", "2", "-"],
+                                     capture_output=True).stdout, np.float32)
+    res["clipping"] = dict(ok=int((abs(x) >= .999).sum()) == 0, detail=f"peak {abs(x).max():.3f}")
+    from voice_check import transcribe, wer
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(final), "-ac", "1", "-ar", "16000", str(work / "heard.wav")], check=True)
+    heard = transcribe(str(work / "heard.wav"))
+    said = " ".join(l["say"] for l in film["lines"])
+    def plain(s):
+        s = s.lower().replace("super day", "superday").replace("$", " $")
+        return " ".join(t for t in re.findall(r"[a-z']+", s) if t not in ("hundred", "five", "four", "dollars", "a", "and"))
+    w = float(wer(plain(said), plain(heard)))
+    res["narration"] = dict(ok=w <= .03, detail=f"recogniser WER {w:.3f} on words (numbers excluded); heard: {heard}")
+    return res
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("film")
+    ap.add_argument("--stills")
+    ap.add_argument("--from", dest="t0", type=float)
+    ap.add_argument("--to", dest="t1", type=float)
+    ap.add_argument("--tag", default="")
+    ap.add_argument("--cover", type=float)
+    a = ap.parse_args()
+    film = FILMS[a.film]
+    work = BUILD / "out" / film["slug"]
+    work.mkdir(parents=True, exist_ok=True)
+    voice, starts, tl = timeline(film, work)
+    json.dump(tl, open(work / "timeline.json", "w"), indent=1)
+    page = Page(film, tl)
+    try:
+        if a.cover is not None:
+            (work / "cover.jpg").write_bytes(page.frame(a.cover, cover=True))
+            print(work / "cover.jpg")
+            return
+        if a.stills:
+            for name, t in json.loads(a.stills).items():
+                (work / f"style_{name}.jpg").write_bytes(page.frame(t))
+            print(json.dumps(dict(total=tl["total"], lines=tl["lines"], log=page.log[-8:]), indent=1))
+            return
+        t0 = a.t0 or 0.0
+        t1 = min(a.t1 or tl["total"], tl["total"])
+        vid = work / f"video{a.tag}.mp4"
+        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-",
+                                "-c:v", "libx264", "-preset", "medium", "-b:v", "12M", "-maxrate", "14M", "-bufsize", "24M",
+                                "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                                str(vid)], stdin=subprocess.PIPE)
+        clock = time.time()
+        n = int(round((t1 - t0) * FPS))
+        for i in range(n):
+            enc.stdin.write(page.frame(t0 + i / FPS))
+            if i % 150 == 0:
+                print(f"frame {i}/{n} {time.time() - clock:.0f}s", flush=True)
+        enc.stdin.close()
+        enc.wait()
+        events = page.events()
+    finally:
+        page.close()
+    if a.t0 is not None or a.t1 is not None:
+        print(json.dumps(dict(video=str(vid), log=[l for l in page.log if "GPU stall" not in l][-8:])))
+        return
+    music = dict(film["music"])
+    lib = json.load(open(BUILD / "music_library" / "library.json"))
+    tr = next(t for t in lib["tracks"] if t["id"] == music["id"])
+    music["file"] = str(BUILD / "music_library" / "audio" / tr["file"])
+    six = tl["lines"]["L6"]["a"]
+    audio = mix(work, voice, starts, [(e["t"], e["s"], e.get("g", 1.0)) for e in events], tl["total"], music, (six - .75, six))
+    final = work / f"{film['slug']}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-i", str(audio), "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-shortest", str(final)], check=True)
+    srt = []
+    def ts(x):
+        ms = int(round(x * 1000))
+        return "%02d:%02d:%02d,%03d" % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, ms % 1000)
+    for k, c in enumerate(tl["captions"], 1):
+        srt.append(f"{k}\n{ts(c['a'])} --> {ts(c['b'] + .15)}\n{c['text']}\n")
+    (work / f"{film['slug']}.srt").write_text("\n".join(srt))
+    res = check(final, work, film, tl)
+    credit = re.search(r'"(Music: [^"]+)"', tr.get("note", ""))
+    res["music"] = dict(ok=True, detail=credit.group(1) if credit else tr["title"])
+    json.dump(res, open(work / "checks.json", "w"), indent=1)
+    print(json.dumps(dict(final=str(final), checks=res, log=[l for l in page.log if "GPU stall" not in l][-5:]), indent=1))
+
+
+if __name__ == "__main__":
+    main()
