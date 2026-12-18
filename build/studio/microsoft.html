@@ -1,0 +1,654 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Microsoft: a $2.1B loss, $6.7B paid out</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+/* Studio film, 18 Dec 2026: "$100 disappears from profit, but not a dollar leaves the bank."
+   One lit world, filmed by a single camera: a tower of four ceramic $100 slabs (net assets) under a frosted-glass
+   $100 slab (goodwill, intangible); a bank of banded bills (cash) that never moves; a paper ledger on the floor
+   where the statements are set in ink; two coins that cancel; a balance scale that tips and settles.
+   window.renderAt(t) draws the frame at time t (seconds) from window.TL (word-timed by film.py) and returns a JPEG. */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1080, H = 1920;
+const C = { ink: '#0A0A0A', paper: '#F7F5F2', red: '#D93A12', teal: '#5EC8B4', redInk: '#B8300E', tealInk: '#23806F',
+            grey: '#8E8A84', cream: '#EDE6D3' };
+
+// ---------------------------------------------------------------- easing (studio protocol §12)
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t, dX = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 6; i++) { const d = dX(t); if (Math.abs(d) < 1e-6) break; t -= (X(t) - x) / d; } return Y(Math.min(1, Math.max(0, t))); };
+}
+const eIn = bez(.16, 1, .3, 1), eTr = bez(.65, 0, .35, 1), eNat = bez(.4, 0, .2, 1);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, d) => clamp((t - a) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+function spring(t, t0, from, to, w = 9, z = .42) {   // damped settle toward `to`, used for the scale beam
+  if (t <= t0) return from;
+  const s = t - t0, wd = w * Math.sqrt(1 - z * z);
+  return to + (from - to) * Math.exp(-z * w * s) * (Math.cos(wd * s) + z * w / wd * Math.sin(wd * s));
+}
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+// ---------------------------------------------------------------- word times
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+function wt(key, word, nth = 0, end = false) {
+  const ws = TL.words[key]; let k = 0;
+  for (const x of ws) if (x.n === norm(word)) { if (k === nth) return end ? x.b : x.a; k++; }
+  console.log('missing word', key, word, nth); return TL.lines[key].a;
+}
+const L = k => TL.lines[k];
+
+// ---------------------------------------------------------------- renderer, world
+let R, scene, cam, out, octx, T = {};
+const EVENTS = []; window.EVENTS = EVENTS;
+const ev = (t, s, g = 1) => EVENTS.push({ t: +t.toFixed(3), s, g });
+
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); draw && draw(g, c);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  tx.anisotropy = R.capabilities.getMaxAnisotropy(); return { c, g, tx };
+}
+const mats = {};
+function makeMaterials() {
+  mats.ceramic = new THREE.MeshPhysicalMaterial({ color: 0xD9D1C2, roughness: .5, clearcoat: .35, clearcoatRoughness: .35 });
+  mats.glass = new THREE.MeshPhysicalMaterial({ color: 0xd8f1ec, roughness: .04, metalness: 0, transparent: true, opacity: .3,
+    clearcoat: 1, clearcoatRoughness: .04, ior: 1.5, specularIntensity: 1, envMapIntensity: 2.4, depthWrite: false, side: THREE.DoubleSide });
+  mats.glassEdge = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 });
+  mats.bill = new THREE.MeshStandardMaterial({ color: 0xE6DECA, roughness: .78 });
+  mats.band = new THREE.MeshStandardMaterial({ color: 0x5EC8B4, roughness: .55 });
+  mats.metal = new THREE.MeshStandardMaterial({ color: 0xBDB7AC, metalness: 1, roughness: .32 });
+  mats.metalDark = new THREE.MeshStandardMaterial({ color: 0x6E6A64, metalness: 1, roughness: .4 });
+  mats.graphite = new THREE.MeshPhysicalMaterial({ color: 0x34373C, roughness: .42, metalness: .35, clearcoat: .2 });
+  mats.floor = new THREE.MeshStandardMaterial({ color: 0x1d1a17, roughness: .92 });
+}
+
+// ---------------------------------------------------------------- objects
+const OBJ = {};
+function slab(w, h, d, mat, r = .028) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, r), mat);
+  m.castShadow = m.receiveShadow = true;
+  if (mat === mats.glass) { m.receiveShadow = false; m.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w - .01, h - .01, d - .01)), mats.glassEdge)); }
+  return m;
+}
+function engrave(mesh, w, h, d, text, color = 'rgba(20,20,20,.5)') {  // a figure set into the front face
+  const { tx } = canvasTex(512, 128, (g) => {
+    g.font = '600 60px IBSans'; g.fillStyle = color; g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.letterSpacing = '6px'; g.fillText(text, 490, 66);
+  });
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w * .96, w * .96 / 4), new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: .6 }));
+  p.position.set(0, 0, d / 2 + .002); p.scale.setScalar(Math.min(1, (h * .9) / (w * .96 / 4)));
+  mesh.add(p); return p;
+}
+
+// shards: the glass slab's front face triangulated on a jittered grid, each triangle extruded through the depth.
+function fracture(w, h, d, cols, rows, layers, seed) {
+  const r = rng(seed), P = [];
+  for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
+    const edgeX = i === 0 || i === cols, edgeY = j === 0 || j === rows;
+    P.push([-w / 2 + w * i / cols + (edgeX ? 0 : (r() - .5) * w / cols * .7), -h / 2 + h * j / rows + (edgeY ? 0 : (r() - .5) * h / rows * .7)]);
+  }
+  const tris = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const a = j * (cols + 1) + i, b = a + 1, c = a + cols + 1, e = c + 1;
+    if (r() < .5) { tris.push([P[a], P[b], P[e]], [P[a], P[e], P[c]]); } else { tris.push([P[a], P[b], P[c]], [P[b], P[e], P[c]]); }
+  }
+  const shards = [], ld = d / layers;
+  for (const t of tris) for (let k = 0; k < layers; k++) {
+    const sh = new THREE.Shape(); sh.moveTo(t[0][0], t[0][1]); sh.lineTo(t[1][0], t[1][1]); sh.lineTo(t[2][0], t[2][1]); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: ld * .97, bevelEnabled: false });
+    const cx = (t[0][0] + t[1][0] + t[2][0]) / 3, cy = (t[0][1] + t[1][1] + t[2][1]) / 3, cz = -d / 2 + k * ld + ld / 2;
+    g.translate(-cx, -cy, -d / 2 + k * ld - cz);
+    shards.push({ geo: g, rest: new THREE.Vector3(cx, cy, cz) });
+  }
+  return { shards, tris };
+}
+function crackTexture(w, h, tris, origin) {   // the fracture lines themselves, revealed from the point of impact
+  const S = 640 / w, cw = 640, ch = Math.round(h * S);
+  const T = canvasTex(cw, ch);
+  const segs = [];
+  for (const t of tris) for (let k = 0; k < 3; k++) {
+    const a = t[k], b = t[(k + 1) % 3];
+    if ((Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(Math.abs(a[0]) - w / 2) < 1e-6) || (Math.abs(a[1] - b[1]) < 1e-6 && Math.abs(Math.abs(a[1]) - h / 2) < 1e-6)) continue;
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    segs.push({ a, b, dist: Math.hypot(m[0] - origin[0], m[1] - origin[1]) });
+  }
+  const maxd = Math.max(...segs.map(s => s.dist));
+  T.draw = (p) => {
+    const g = T.g; g.clearRect(0, 0, cw, ch);
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2.2; g.lineCap = 'round';
+    for (const s of segs) {
+      const k = clamp((p * maxd * 1.25 - s.dist) / (maxd * .25)); if (k <= 0) continue;
+      const X = v => (v[0] + w / 2) * S, Y = v => (h / 2 - v[1]) * S;
+      g.beginPath(); g.moveTo(X(s.a), Y(s.a)); g.lineTo(lerp(X(s.a), X(s.b), k), lerp(Y(s.a), Y(s.b), k)); g.stroke();
+    }
+    T.tx.needsUpdate = true;
+  };
+  return T;
+}
+
+// physics: gravity, floor bounces, spin, friction; sampled at 120 Hz so any frame can be drawn in any order
+function simulate(starts, vels, spins, dur, floor, seed, onImpact) {
+  const r = rng(seed), dt = 1 / 240, n = Math.ceil(dur / dt), keep = 2, out = starts.map(() => []);
+  const st = starts.map((p, i) => ({ p: p.clone(), v: vels[i].clone(), w: spins[i].clone(), q: new THREE.Quaternion(), hit: false, rest: false }));
+  const tmp = new THREE.Quaternion();
+  for (let s = 0; s <= n; s++) {
+    st.forEach((o, i) => {
+      if (s % keep === 0) out[i].push([o.p.x, o.p.y, o.p.z, o.q.x, o.q.y, o.q.z, o.q.w]);
+      if (o.rest) return;
+      o.v.y -= 9.8 * dt; o.p.addScaledVector(o.v, dt);
+      const wl = o.w.length();
+      if (wl > 1e-4) { tmp.setFromAxisAngle(o.w.clone().divideScalar(wl), wl * dt); o.q.premultiply(tmp); }
+      const fy = floor + .03;
+      if (o.p.y < fy) {
+        o.p.y = fy;
+        if (o.v.y < -.7) onImpact && onImpact(s * dt, -o.v.y);
+        o.v.y = -o.v.y * .26; o.v.x *= .5; o.v.z *= .5; o.w.multiplyScalar(.45);
+        if (Math.abs(o.v.y) < .25) { o.v.y = 0; o.v.multiplyScalar(.9); o.w.multiplyScalar(.85); if (o.v.length() < .02) o.rest = true; }
+      }
+    });
+  }
+  return out;
+}
+function sample(track, tau) {
+  const f = clamp(tau * 120, 0, track.length - 1), i = Math.floor(f), k = f - i, a = track[i], b = track[Math.min(i + 1, track.length - 1)];
+  return { p: new THREE.Vector3(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)),
+           q: new THREE.Quaternion(a[3], a[4], a[5], a[6]).slerp(new THREE.Quaternion(b[3], b[4], b[5], b[6]), k) };
+}
+
+// ---------------------------------------------------------------- ledger: the statements, set in ink on paper
+const LED = { w: 2.0, h: 2.8, cw: 1400, ch: 1960 };
+function drawLedger(t) {
+  const g = LED.g, cw = LED.cw;
+  g.fillStyle = '#F2EDE2'; g.fillRect(0, 0, cw, LED.ch);
+  g.drawImage(LED.fibre, 0, 0);
+  const M = 95;
+  const setLine = (y, a, label, val, valColor, bold, rule) => {           // a line set left to right in 0.28 s
+    const k = eNat(prog(t, a, .28)); if (k <= 0) return;
+    g.save(); g.beginPath(); g.rect(0, y - 70, M + (cw - 2 * M) * k + 4, 110); g.clip();
+    g.fillStyle = '#16140F'; g.font = (bold ? '600 ' : '400 ') + '80px IBSans'; g.textBaseline = 'alphabetic'; g.fillText(label, M, y);
+    g.fillStyle = valColor || '#16140F'; g.font = '700 96px IBSerif'; g.textAlign = 'right'; g.fillText(val, cw - M, y); g.textAlign = 'left';
+    if (rule) { g.fillStyle = valColor; g.fillRect(cw - M - 300, y + 26, 300, 8); }
+    g.restore();
+  };
+  const head = (y, a, txt) => {
+    const k = eNat(prog(t, a, .3)); if (k <= 0) return;
+    g.globalAlpha = k; g.fillStyle = '#16140F'; g.font = '600 56px IBSans'; g.letterSpacing = '10px'; g.fillText(txt, M, y); g.letterSpacing = '0px';
+    g.fillRect(M, y + 26, (cw - 2 * M) * k, 3); g.globalAlpha = 1;
+  };
+  head(330, T.ledIS - .4, 'INCOME STATEMENT');
+  setLine(500, T.ledImp, 'Impairment', '(100)', C.redInk);
+  setLine(640, T.ledTax, 'Tax deduction', '0', '#16140F');
+  const kr = eNat(prog(t, T.ledNI - .2, .3)); if (kr > 0) { g.fillStyle = '#16140F'; g.fillRect(cw - M - 300, 700, 300 * kr, 5); }
+  setLine(810, T.ledNI, 'Net income', '(100)', C.redInk, true, true);
+  head(1120, T.ledCF, 'CASH FLOW');
+  setLine(1290, T.cfNI, 'Net income', '(100)', C.redInk);
+  setLine(1430, T.cfAdd, 'Add back', '100', C.tealInk);
+  const kz = eNat(prog(t, T.cfZero - .2, .3)); if (kz > 0) { g.fillStyle = '#16140F'; g.fillRect(cw - M - 300, 1490, 300 * kz, 5); }
+  setLine(1600, T.cfZero, 'Cash', '0', C.tealInk, true, true);
+  LED.tx.needsUpdate = true;
+}
+function ledgerPoint(u, v, y = 0) {   // canvas pixel -> world point on the paper
+  return new THREE.Vector3((u / LED.cw - .5) * LED.w, (.5 - v / LED.ch) * LED.h, y).applyMatrix4(OBJ.paper.matrixWorld);
+}
+
+// ---------------------------------------------------------------- coins
+function coinFace(fill, ink, text) {
+  return canvasTex(512, 512, g => {
+    g.fillStyle = fill; g.beginPath(); g.arc(256, 256, 256, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 10; g.beginPath(); g.arc(256, 256, 222, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = ink; g.font = '700 150px IBSerif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 262);
+  }).tx;
+}
+function coin(face) {
+  const top = new THREE.MeshStandardMaterial({ map: face, roughness: .35, metalness: .25 });
+  top.map.center.set(.5, .5); top.map.rotation = Math.PI / 2;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .05, 72), [mats.metal, top, mats.metalDark]);
+  m.castShadow = m.receiveShadow = true; return m;
+}
+
+// ---------------------------------------------------------------- build
+async function boot() {
+  const ff = [['IBSerif', '../fonts/serif700.woff2', '700'], ['IBSerifI', '../fonts/serif600i.woff2', '600'],
+              ['IBSans', '../fonts/sans600.woff2', '600'], ['IBSans', '../fonts/sans400.woff2', '400']];
+  for (const [n, u, w] of ff) { const f = new FontFace(n, `url(${u})`, { weight: w }); await f.load(); document.fonts.add(f); }
+
+  R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R.setSize(W, H); R.setPixelRatio(1);
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.outputColorSpace = THREE.SRGBColorSpace;
+  out = document.createElement('canvas'); out.width = W; out.height = H; octx = out.getContext('2d', { willReadFrequently: true });
+  document.body.appendChild(out);
+
+  scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(R);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.background = new THREE.Color(0x121010);
+  scene.fog = new THREE.Fog(0x121010, 15, 36);
+  cam = new THREE.PerspectiveCamera(34, W / H, .05, 60);
+  makeMaterials();
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mats.floor);
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const key = new THREE.SpotLight(0xFFE6CC, 2.4, 0, .7, .85, 0);
+  key.position.set(3.2, 6.8, 4.6); key.target.position.set(.4, .6, .9);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .02;
+  key.shadow.camera.near = 2; key.shadow.camera.far = 22;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0xCFE2FF, .7); rim.position.set(-4, 4.5, -5); scene.add(rim);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x2a2018, .22); scene.add(hemi);
+  const flash = new THREE.PointLight(0xffffff, 0, 3.5, 2); scene.add(flash);
+  const sweep = new THREE.SpotLight(0xCFF5EC, 0, 0, .16, .9, 0); sweep.position.set(1.4, 3.2, 3.2); scene.add(sweep, sweep.target); OBJ.sweep = sweep;
+  OBJ.lights = { key, rim, hemi, flash };
+
+  // the company: four ceramic $100 slabs (net assets, $400) under the glass $100 slab (goodwill): the $500 price
+  const tower = new THREE.Group(); scene.add(tower); OBJ.tower = tower;
+  OBJ.ceramics = [];
+  for (let i = 0; i < 4; i++) {
+    const s = slab(1.6, .4, 1.0, mats.ceramic.clone()); s.position.y = .2 + i * .42; tower.add(s); OBJ.ceramics.push(s);
+    engrave(s, 1.6, .4, 1.0, '$100');
+  }
+  const GY = .2 + 4 * .42;
+  OBJ.glass = slab(1.6, .4, 1.0, mats.glass, .03); OBJ.glass.position.y = GY; OBJ.glass.castShadow = true; tower.add(OBJ.glass);
+  const fr = fracture(1.6, .4, 1.0, 5, 2, 2, 11);
+  OBJ.crack = crackTexture(1.6, .4, fr.tris, [.25, .08]);
+  const cp = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .4), new THREE.MeshBasicMaterial({ map: OBJ.crack.tx, transparent: true, depthWrite: false }));
+  cp.position.z = .503; OBJ.glass.add(cp);
+  OBJ.shards = fr.shards.map(s => { const m = new THREE.Mesh(s.geo, mats.glass); m.castShadow = true; m.visible = false; m.add(new THREE.LineSegments(new THREE.EdgesGeometry(s.geo), mats.glassEdge)); scene.add(m); return { m, rest: s.rest.clone().add(new THREE.Vector3(0, GY, 0)) }; });
+
+  // the bank: banded bundles of bills. They never move.
+  const bank = new THREE.Group(); bank.position.set(1.42, 0, 1.62); bank.rotation.y = -.38; scene.add(bank); OBJ.bank = bank;
+  const r = rng(5);
+  const billTop = canvasTex(512, 236, g => {
+    g.fillStyle = '#E8E1CE'; g.fillRect(0, 0, 512, 236);
+    g.strokeStyle = 'rgba(35,128,111,.55)'; g.lineWidth = 5; g.strokeRect(16, 16, 480, 204); g.lineWidth = 2; g.strokeRect(28, 28, 456, 180);
+    g.fillStyle = 'rgba(35,128,111,.6)'; g.font = '700 64px IBSerif'; g.fillText('100', 40, 92); g.textAlign = 'right'; g.fillText('100', 472, 196);
+    g.beginPath(); g.arc(256, 118, 52, 0, Math.PI * 2); g.lineWidth = 3; g.stroke();
+  }).tx;
+  const topMat = new THREE.MeshStandardMaterial({ map: billTop, roughness: .75 });
+  const bundle = (x, y, z, ry) => {
+    const b = new THREE.Group(); b.position.set(x, y, z); b.rotation.y = ry; bank.add(b);
+    for (let i = 0; i < 16; i++) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(.78, .016, .36), [mats.bill, mats.bill, topMat, mats.bill, mats.bill, mats.bill]);
+      m.position.set((r() - .5) * .012, .008 + i * .0168, (r() - .5) * .01); m.rotation.y = (r() - .5) * .025;
+      m.castShadow = m.receiveShadow = true; b.add(m);
+    }
+    const band = new THREE.Mesh(new THREE.BoxGeometry(.14, .275, .372), mats.band); band.position.y = .135; band.castShadow = true; b.add(band);
+  };
+  bundle(-.42, 0, 0, 0); bundle(.42, 0, .02, .03); bundle(0, .272, .01, -.06);
+
+  // the ledger
+  LED.fibre = document.createElement('canvas'); LED.fibre.width = LED.cw; LED.fibre.height = LED.ch;
+  { const g = LED.fibre.getContext('2d'), rr = rng(9); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(90,70,40,${rr() * .05})`; g.fillRect(rr() * LED.cw, rr() * LED.ch, 1 + rr() * 3, 1); } }
+  const lt = canvasTex(LED.cw, LED.ch); LED.g = lt.g; LED.tx = lt.tx;
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(LED.w, LED.h), new THREE.MeshStandardMaterial({ map: lt.tx, roughness: .92 }));
+  paper.rotation.x = -Math.PI / 2; paper.rotation.z = .1; paper.position.set(-1.45, .004, 2.45); paper.receiveShadow = true;
+  scene.add(paper); OBJ.paper = paper; paper.updateMatrixWorld();
+
+  // coins
+  OBJ.coinRed = coin(coinFace(C.red, C.paper, '−$100'));
+  OBJ.coinTeal = coin(coinFace(C.teal, C.ink, '+$100'));
+  OBJ.coinZero = coin(coinFace('#F2EDE2', C.ink, '$0'));
+  [OBJ.coinRed, OBJ.coinTeal, OBJ.coinZero].forEach(c => { c.visible = false; scene.add(c); });
+  OBJ.ripple = new THREE.Mesh(new THREE.RingGeometry(.2, .225, 96), new THREE.MeshBasicMaterial({ color: 0x5EC8B4, transparent: true, opacity: 0, depthWrite: false }));
+  OBJ.ripple.rotation.x = -Math.PI / 2; scene.add(OBJ.ripple);
+
+  // the balance scale (3/4 view): assets on the left pan, liabilities + equity on the right
+  const sc = new THREE.Group(); sc.position.set(3.7, 0, -.7); sc.rotation.y = -.42; scene.add(sc); OBJ.scale = sc;
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.36, .42, .07, 64), mats.metalDark); base.position.y = .035; base.castShadow = base.receiveShadow = true; sc.add(base);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, 1.62, 32), mats.metal); post.position.y = .86; post.castShadow = true; sc.add(post);
+  const beam = new THREE.Group(); beam.position.y = 1.68; sc.add(beam); OBJ.beam = beam;
+  const bar = slab(1.8, .055, .08, mats.metal, .02); beam.add(bar);
+  const pivot = new THREE.Mesh(new THREE.SphereGeometry(.06, 32, 16), mats.metal); beam.add(pivot);
+  OBJ.pans = [-.86, .86].map(x => {
+    const g = new THREE.Group(); sc.add(g);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .62, 12), mats.metalDark); rod.position.y = .31; rod.castShadow = true; g.add(rod);
+    const pan = new THREE.Mesh(new THREE.CylinderGeometry(.36, .31, .04, 64), mats.metal); pan.castShadow = pan.receiveShadow = true; g.add(pan);
+    return { g, x };
+  });
+  const L0 = OBJ.pans[0].g, R0 = OBJ.pans[1].g;
+  const a1 = slab(.5, .3, .4, mats.ceramic); a1.position.y = .17; L0.add(a1);
+  OBJ.gw = slab(.5, .22, .4, mats.glass, .02); OBJ.gw.position.y = .17 + .15 + .115; L0.add(OBJ.gw);
+  const l1 = slab(.5, .3, .4, mats.graphite); l1.position.y = .17; R0.add(l1);
+  const e1 = slab(.5, .11, .4, mats.ceramic); e1.position.y = .17 + .15 + .06; R0.add(e1);
+  OBJ.re = slab(.5, .11, .4, mats.ceramic.clone()); OBJ.re.position.y = .17 + .15 + .12 + .06; R0.add(OBJ.re);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(.5, .022, .004), new THREE.MeshStandardMaterial({ color: 0xD93A12, roughness: .5 }));
+  stripe.position.set(0, 0, .202); OBJ.re.add(stripe);
+  const fg = fracture(.5, .22, .4, 3, 2, 1, 23);
+  OBJ.gwShards = fg.shards.map(s => { const m = new THREE.Mesh(s.geo, mats.glass); m.castShadow = true; m.visible = false; m.add(new THREE.LineSegments(new THREE.EdgesGeometry(s.geo), mats.glassEdge)); scene.add(m); return { m, rest: s.rest.clone() }; });
+
+  timing();
+  physics();
+  window.ready = true;
+}
+window.boot = boot;
+
+// ---------------------------------------------------------------- the timeline (all from spoken words)
+function timing() {
+  T.s1 = .42;                                    // the loss: the glass breaks at 0.42 s, the cash stays still
+  T.same = wt('L1', 'same'); T.opl = wt('L1', 'operating'); T.bankW = T.same + .5; T.L2 = L('L2').a; T.noncash = wt('L2', 'noncash');
+  T.rew = L('L3').a - .05;                       // "Shrink it": the glass flies back together as our $100 example
+  T.s2 = wt('L3', 'no');
+  T.ledIS = T.s2 + .25; T.ledImp = T.s2 + .7; T.ledTax = Math.max(wt('L3', 'deduction') + .15, T.ledImp + .35); T.ledNI = wt('L3', 'minus');
+  T.ledCF = L('L4').a - .1; T.cfNI = L('L4').a; T.cfAdd = wt('L4', 'adds');
+  T.red = L('L4').a + .1; T.teal = wt('L4', 'adds') + .05; T.hit = wt('L4', 'back');
+  T.cfZero = T.hit + .35; T.unch = wt('L4', 'zero');
+  T.scaleCam = L('L5').a - .45; T.gwOff = wt('L5', 'goodwill'); T.reOff = wt('L5', 'retained'); T.lock = wt('L5', 'balanced');
+  T.day = L('L6').a - .75; T.L6 = L('L6').a; T.L7 = L('L7').a;
+  T.cashCam = 1e9; T.paid = 1e9; T.net = 1e9; T.gwl = 1e9;
+  ev(T.s1, 'crack', .9); ev(T.noncash, 'type', .7); ev(T.rew, 'rewind', .7); ev(T.rew + .95, 'glow', .45);
+  ev(T.s2 - .05, 'crack', .85);
+  [T.ledImp, T.ledTax, T.ledNI, T.cfNI, T.cfAdd].forEach(t => ev(t, 'type', .55));
+  ev(T.red, 'slide', .5); ev(T.teal, 'slide', .6); ev(T.hit, 'clink', .8); ev(T.hit + .04, 'zero', .6); ev(T.cfZero, 'type', .5);
+  ev(T.gwOff, 'crack', .55); ev(T.gwOff + .05, 'creak', .6); ev(T.reOff, 'dissolve', .6); ev(T.reOff + .1, 'creak', .5);
+  ev(T.reOff + .75, 'settle', .7); ev(T.lock, 'lock', .7); ev(T.day, 'light', .6);
+}
+function physics() {
+  const r = rng(3), GY = .2 + 4 * .42;
+  // S1: outward and down, away from the bank (the cash is never touched)
+  const v1 = OBJ.shards.map(s => new THREE.Vector3(s.rest.x * .7 + (r() - .5) * .5, .9 + r() * 1.4, -2.0 + r() * 1.0 + s.rest.z * .6));
+  const w1 = OBJ.shards.map(() => new THREE.Vector3(r() - .5, r() - .5, r() - .5).multiplyScalar(14));
+  const imp = (base, cap) => { let n = 0; return (t, v) => { if (n++ < cap) ev(base + t, 'shard', clamp(v / 5, .15, .7)); }; };
+  OBJ.sim1 = simulate(OBJ.shards.map(s => s.rest), v1, w1, 3.2, 0, 1, imp(T.s1, 14));
+  // S2: onto the ledger
+  const target = new THREE.Vector3(-1.1, 0, .82);
+  const v2 = OBJ.shards.map(s => { const d = target.clone().sub(s.rest); return new THREE.Vector3(d.x / .78 + (r() - .5) * .6, 1.0 + r() * .5, d.z / .78 + (r() - .5) * .45); });
+  const w2 = OBJ.shards.map(() => new THREE.Vector3(r() - .5, r() - .5, r() - .5).multiplyScalar(12));
+  OBJ.sim2 = simulate(OBJ.shards.map(s => s.rest), v2, w2, 3.2, .004, 2, imp(T.s2, 14));
+  // S3: the goodwill block on the scale's left pan, off the pan to the floor
+  OBJ.scale.updateMatrixWorld(true); OBJ.pans[0].g.position.set(-.86, 1.68 - .62 - .02, 0); OBJ.scale.updateMatrixWorld(true);
+  const gwWorld = OBJ.gw.getWorldPosition(new THREE.Vector3());
+  OBJ.gwBase = gwWorld;
+  const v3 = OBJ.gwShards.map(s => new THREE.Vector3(-1.2 - r() * 1.2, .9 + r() * .8, (r() - .3) * 1.6).applyAxisAngle(new THREE.Vector3(0, 1, 0), -.42));
+  const w3 = OBJ.gwShards.map(() => new THREE.Vector3(r() - .5, r() - .5, r() - .5).multiplyScalar(12));
+  OBJ.sim3 = simulate(OBJ.gwShards.map(s => gwWorld.clone().add(s.rest.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), -.42))), v3, w3, 3, 0, 3, imp(T.gwOff, 8));
+}
+
+// ---------------------------------------------------------------- the camera: one continuous move through the world
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function shots() {
+  return [
+    { t: -1, d: 0, pos: V(2.05, 1.75, 10.2), tgt: V(-.15, 1.95, .9), fov: 34 },                    // the paradox: objects low, the figures above
+    { t: T.opl, d: 0, pos: V(1.15, 2.05, 3.4), tgt: V(-.15, 1.72, .2), fov: 30 },                   // cut: close on the empty top (the value has gone)
+    { t: T.opl + .05, d: 2.6, pos: V(.95, 2.0, 3.0), tgt: V(-.2, 1.7, .2), fov: 30, ease: 'nat' },  // a slow creep in
+    { t: T.same - .05, d: 0, pos: V(2.3, 2.7, 4.75), tgt: V(1.3, .1, 1.05), fov: 32 },              // cut: down onto the untouched bills
+    { t: T.same, d: 3.0, pos: V(2.2, 2.5, 4.5), tgt: V(1.3, .1, 1.05), fov: 32, ease: 'nat' },       // a slow creep in
+    { t: T.L2 - .1, d: 2.6, pos: V(-2.7, 3.3, 9.6), tgt: V(-.75, 1.35, -.2), fov: 34, ease: 'nat' }, // round the tower: the wreckage behind it
+    { t: T.rew, d: 1.0, pos: V(1.3, 2.35, 6.4), tgt: V(0, 1.75, .3), fov: 34, arc: .2 },            // the slab flies back: our $100
+    { t: T.s2 - .2, d: 1.0, pos: V(1.2, 5.4, 8.2), tgt: V(-.75, .55, 1.4), fov: 36 },               // it breaks onto the ledger
+    { t: T.s2 + .7, d: 1.0, pos: V(-1.47, 4.75, 3.85), tgt: V(-1.47, 0, 1.9), fov: 36 },            // the income statement
+    { t: L('L4').a - .45, d: 1.0, pos: V(-1.47, 4.4, 5.45), tgt: V(-1.47, 0, 3.4), fov: 36 },       // cash flow: the coins
+    { t: T.scaleCam, d: 1.2, pos: V(3.05, 1.75, 8.1), tgt: V(3.62, 1.02, -.7), fov: 34, arc: .25 }, // the scale
+    { t: T.day, d: 1.4, pos: V(2.05, 1.6, 10.6), tgt: V(-.05, 1.62, .9), fov: 34, arc: .15 },       // back to the opening frame, in daylight
+  ];
+}
+let SHOTS;
+function camera(t) {
+  SHOTS = SHOTS || shots();
+  if (window.CAM0) { SHOTS[0].pos = V(...window.CAM0.pos); SHOTS[0].tgt = V(...window.CAM0.tgt); SHOTS[0].fov = window.CAM0.fov; window.CAM0 = null; }
+  let p = SHOTS[0].pos.clone(), g = SHOTS[0].tgt.clone(), f = SHOTS[0].fov;
+  for (let i = 1; i < SHOTS.length; i++) {
+    const s = SHOTS[i]; if (t < s.t) break;
+    const k = (s.ease === 'nat' ? eNat : eTr)(prog(t, s.t, s.d));
+    const lift = (s.arc || 0) * Math.sin(Math.PI * k);
+    p = p.lerp(s.pos, k); p.y += lift; g = g.lerp(s.tgt, k); f = lerp(f, s.fov, k);
+  }
+  // slow motivated drift inside each shot (a dolly of a few centimetres), never a shake
+  const drift = .06 * Math.sin(t * .35);
+  p.x += drift * .5; p.z -= .04 * Math.sin(t * .23);
+  cam.position.copy(p); cam.fov = f; cam.updateProjectionMatrix(); cam.lookAt(g);
+}
+
+// ---------------------------------------------------------------- the world's light
+function world(t) {
+  const day = eTr(prog(t, T.day, 1.4));
+  const bg = new THREE.Color(0x121010).lerp(new THREE.Color(0xE9E3D8), day);
+  scene.background = bg; scene.fog.color.copy(bg);
+  mats.floor.color.set(0x1d1a17).lerp(new THREE.Color(0xDCD4C6), day);
+  const { key, rim, hemi, flash } = OBJ.lights;
+  // income statement warmer, cash flow cooler, daylight soft and even
+  const warm = prog(t, L('L3').a - .3, .8) * (1 - prog(t, L('L4').a - .2, .8));
+  const cool = prog(t, L('L4').a - .2, .8) * (1 - prog(t, T.scaleCam, .8));
+  key.color.set(0xFFE6CC).lerp(new THREE.Color(0xFFD2B8), warm * .8).lerp(new THREE.Color(0xE4F4F0), cool * .7);
+  key.intensity = lerp(2.4, 1.6, day); key.penumbra = lerp(.85, 1, day);
+  key.position.set(lerp(3.2, 4.6, prog(t, T.scaleCam - .2, 1.2)), 6.8, 4.6);
+  key.target.position.copy(t < T.scaleCam ? V(.4, .6, .9) : V(.4, .6, .9).lerp(V(3.4, .8, -.5), eTr(prog(t, T.scaleCam - .2, 1.2))));
+  key.target.updateMatrixWorld();
+  hemi.intensity = lerp(.22, 1.15, day); rim.intensity = lerp(.7, .25, day);
+  scene.environmentIntensity = lerp(.45, .9, day);
+  R.toneMappingExposure = lerp(1.0, 1.05, day);
+  // flashes: the fracture, the coins meeting
+  const f1 = Math.exp(-Math.max(0, t - T.s1) / .08) * (t >= T.s1 ? 1 : 0), f2 = Math.exp(-Math.max(0, t - T.s2) / .08) * (t >= T.s2 ? 1 : 0);
+  const f3 = Math.exp(-Math.max(0, t - T.hit) / .14) * (t >= T.hit ? 1 : 0);
+  flash.intensity = 3.5 * f1 + 3.5 * f2 + 2.5 * f3;
+  const sw = prog(t, T.bankW - .25, 1.1);                       // a light passes over the bills: they have not moved
+  OBJ.sweep.intensity = 2.2 * Math.sin(Math.PI * sw);
+  OBJ.sweep.target.position.set(lerp(.7, 2.2, eTr(sw)), .25, lerp(1.45, 1.75, sw)); OBJ.sweep.target.updateMatrixWorld();
+  flash.color.set(f3 > .01 ? 0x8FE3D3 : 0xffffff);
+  if (t < T.s2 + .3) flash.position.set(0, 2.1, .9); else flash.position.copy(T.hitPos || V(0, 0, 0)).add(V(0, .3, 0));
+}
+
+// ---------------------------------------------------------------- objects over time
+const tmpV = new THREE.Vector3();
+function objects(t) {
+  const GY = .2 + 4 * .42;
+  // the goodwill slab and its shards
+  let intact = true, sim = null, tau = 0;
+  if (t < T.rew) { if (t >= T.s1) { intact = false; sim = OBJ.sim1; tau = t - T.s1; } }
+  else if (t < T.rew + 1.0) { intact = false; sim = OBJ.sim1; tau = (T.rew - T.s1) * (1 - eTr(prog(t, T.rew, 1.0))); }     // played backwards
+  else if (t >= T.s2) { intact = false; sim = OBJ.sim2; tau = t - T.s2; }
+  OBJ.glass.visible = intact;
+  OBJ.shards.forEach((s, i) => {
+    s.m.visible = !intact;
+    if (!intact) { const k = sample(sim[i], tau); s.m.position.copy(k.p); s.m.quaternion.copy(k.q); }
+  });
+  // cracks: visible at frame 0 and growing to the fracture; again just before the impairment
+  let cr = 0;
+  if (t < T.s1) cr = .38 + .62 * (t / T.s1);
+  else if (t > T.s2 - .3 && t < T.s2) cr = prog(t, T.s2 - .3, .3);
+  OBJ.crack.draw(cr);
+  // the ceramic slabs light up as they are named (net assets)
+  OBJ.ceramics.forEach((s, i) => {
+    const k = Math.exp(-Math.max(0, t - (T.net + i * .07)) / .45) * (t >= T.net + i * .07 ? 1 : 0);
+    s.material.emissive.set(0xFFE2C0); s.material.emissiveIntensity = .35 * k;
+  });
+  // ledger
+  drawLedger(t);
+  // coins: the signature exchange
+  const cRed = OBJ.coinRed, cTeal = OBJ.coinTeal, cZero = OBJ.coinZero;
+  const pRedStart = ledgerPoint(1060, 1265, .03), pTealStart = ledgerPoint(1650, 1800, .03);
+  const hit = ledgerPoint(700, 1800, .03); T.hitPos = hit;
+  const meetL = hit.clone().add(V(-.205, 0, 0)), meetR = hit.clone().add(V(.205, 0, 0));
+  cRed.visible = t >= T.red && t < T.hit + .12; cTeal.visible = t >= T.teal && t < T.hit + .12;
+  if (cRed.visible) {
+    const up = eIn(prog(t, T.red, .35));
+    const go = t < T.hit - .55 ? 0 : eTr(prog(t, T.hit - .55, .55));
+    const back = t > T.hit - .7 && t < T.hit - .55 ? Math.sin(Math.PI * prog(t, T.hit - .7, .15)) * .05 : 0;    // anticipation
+    const hover = pRedStart.clone().lerp(ledgerPoint(780, 1360, .03), up);
+    cRed.position.copy(hover).lerp(meetL, go); cRed.position.y = .03 + .22 * up * (1 - go) + .025;
+    cRed.position.x -= back; cRed.rotation.set(0, 0, 0);
+  }
+  if (cTeal.visible) {
+    const sl = eIn(prog(t, T.teal, .5));
+    const go = t < T.hit - .55 ? 0 : eTr(prog(t, T.hit - .55, .55));
+    const mid = pTealStart.clone().lerp(meetR.clone().add(V(.35, 0, .05)), sl);
+    cTeal.position.copy(mid).lerp(meetR, go); cTeal.position.y = .028;
+    cTeal.rotation.set(0, 0, 0);
+  }
+  const sq = t >= T.hit && t < T.hit + .12 ? Math.sin(Math.PI * prog(t, T.hit, .12)) : 0;
+  [cRed, cTeal].forEach(c => c.scale.set(1 + .18 * sq, 1 - .4 * sq, 1 + .18 * sq));
+  cZero.visible = t >= T.hit + .06;
+  if (cZero.visible) {
+    const k = prog(t, T.hit + .06, .55), e = eIn(k);
+    cZero.position.copy(hit); cZero.position.y = .03 + .32 * Math.sin(Math.PI * clamp(k * 1.1)) ;
+    cZero.rotation.set(Math.PI * 2 * eTr(k), 0, 0);
+    const s = .6 + .4 * e; cZero.scale.set(s, s, s);
+  }
+  const rk = prog(t, T.hit, .6);
+  OBJ.ripple.position.copy(hit).setY(.006); OBJ.ripple.scale.setScalar(1 + 2.6 * eIn(rk)); OBJ.ripple.material.opacity = t >= T.hit ? .75 * (1 - rk) * (1 - rk) : 0;
+  // the scale: goodwill leaves the left pan (left rises), retained earnings leave the right (level again)
+  let th = 0;
+  th = spring(t, T.gwOff + .05, 0, .16, 7, .38);
+  if (t > T.reOff + .1) th = spring(t, T.reOff + .1, spring(T.reOff + .1, T.gwOff + .05, 0, .16, 7, .38), 0, 7.5, .45);
+  OBJ.beam.rotation.z = -th;
+  OBJ.pans.forEach(p => {
+    const x = p.x * Math.cos(th), y = 1.68 - p.x * Math.sin(th);
+    p.g.position.set(x, y - .62 - .02, 0);
+  });
+  OBJ.scale.updateMatrixWorld(true);
+  OBJ.gw.visible = t < T.gwOff;
+  OBJ.gwShards.forEach((s, i) => {
+    s.m.visible = t >= T.gwOff;
+    if (s.m.visible) { const k = sample(OBJ.sim3[i], t - T.gwOff); s.m.position.copy(k.p); s.m.quaternion.copy(k.q); }
+  });
+  const rk2 = prog(t, T.reOff, .7);
+  OBJ.re.visible = rk2 < 1;
+  OBJ.re.position.x = .9 * eTr(rk2); OBJ.re.position.y = .17 + .15 + .12 + .06 - .55 * eTr(rk2) * eTr(rk2);
+  OBJ.re.rotation.z = -.9 * eTr(rk2);
+  OBJ.re.material.transparent = rk2 > 0; OBJ.re.material.opacity = 1 - eTr(prog(t, T.reOff + .25, .45));
+}
+
+// ---------------------------------------------------------------- typography: part of the picture, not a subtitle bar
+function proj(v) { tmpV.copy(v).project(cam); return [(tmpV.x * .5 + .5) * W, (-tmpV.y * .5 + .5) * H]; }
+const cx = (x, half) => clamp(x, 90 + half, 1080 - 170 - half);
+function txt(g, s, x, y, font, color, a = 1, align = 'left', ls = 0) {
+  if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = font; g.fillStyle = color; g.textAlign = align;
+  g.letterSpacing = ls + 'px'; g.fillText(s, x, y); g.restore();
+}
+function enter(t, a, d = .32) { const k = eIn(prog(t, a, d)); return [k, 18 * (1 - k)]; }
+function overlay(t, cover) {
+  const g = octx, day = eTr(prog(t, T.day, 1.4));
+  const ink = day > .5 ? C.ink : C.paper, sub = day > .5 ? '#55514B' : '#A9A39A';
+  // the paradox, at frame 0: a real loss and a real payout in the same quarter (Microsoft FY15 Q4 earnings release)
+  const op1 = 1 - eNat(prog(t, T.L2 - .25, .3));
+  const scrim = (t >= T.same - .05 ? 1 : 0) * op1;               // the bills shot: a soft fall-off behind the figures
+  if (scrim > 0 && !cover) {
+    const gr = g.createLinearGradient(0, 0, 0, 900);
+    gr.addColorStop(0, 'rgba(8,7,6,.86)'); gr.addColorStop(.62, 'rgba(8,7,6,.6)'); gr.addColorStop(1, 'rgba(8,7,6,0)');
+    g.save(); g.globalAlpha = scrim; g.fillStyle = gr; g.fillRect(0, 0, W, 900); g.restore();
+  }
+  if (op1 > 0 && !cover) {
+    const jolt = t >= T.s1 ? 7 * Math.exp(-(t - T.s1) / .09) * Math.sin((t - T.s1) * 90) : 0;
+    const sh = eTr(prog(t, T.same - .1, .6));
+    txt(g, 'OPERATING LOSS', 92, 352, '600 34px IBSans', sub, op1 * (1 - .55 * sh), 'left', 8);
+    txt(g, '−$2.1B', 84 + jolt, 500, '700 160px IBSerif', C.red, op1 * (1 - .55 * sh));
+    const cs = Math.round(lerp(160, 190, sh));
+    txt(g, 'PAID TO SHAREHOLDERS, SAME QUARTER', 92, 588, '600 34px IBSans', sub, op1, 'left', 8);
+    txt(g, '$6.7B', 84, 600 + cs * .92, `700 ${cs}px IBSerif`, C.teal, op1);
+  }
+  // the loss, explained: a write-down Microsoft itself called non-cash
+  const op2 = enter(t, T.L2)[0] * (1 - eNat(prog(t, T.rew - .2, .3)));
+  if (op2 > 0) {
+    txt(g, 'WRITE-DOWN · NOKIA DEAL', 92, 352, '600 34px IBSans', sub, op2, 'left', 8);
+    txt(g, '−$7.5B', 84, 520, '700 184px IBSerif', C.red, op2);
+    const [kn, dn] = enter(t, T.noncash, .25);
+    txt(g, 'Non-cash.', 84, 700 + dn, '600 150px IBSerifI', C.teal, op2 * kn);
+    txt(g, 'Microsoft FY15 Q4 earnings release, 21 Jul 2015', 92, 770 + dn, '400 26px IBSans', sub, op2 * kn, 'left', 1);
+  }
+  // our example: the glass is $100 of goodwill
+  const op3 = enter(t, T.rew + .7)[0] * (1 - eNat(prog(t, T.s2 - .15, .2)));
+  if (op3 > 0) {
+    txt(g, 'OUR EXAMPLE', 92, 352, '600 34px IBSans', sub, op3, 'left', 8);
+    txt(g, 'Goodwill', 84, 470, '700 120px IBSerif', C.paper, op3);
+    txt(g, '$100', 84, 600, '600 130px IBSerifI', C.teal, op3);
+  }
+  // balance sheet labels on the scale
+  if (t > T.scaleCam + .5 && t < T.day + .4) {
+    const fade = enter(t, T.scaleCam + .6)[0] * (1 - eNat(prog(t, T.day, .4)));
+    const lp = proj(OBJ.pans[0].g.getWorldPosition(new THREE.Vector3()).add(V(0, .9, 0)));
+    const rp = proj(OBJ.pans[1].g.getWorldPosition(new THREE.Vector3()).add(V(0, .9, 0)));
+    lp[0] = cx(lp[0], 90); rp[0] = cx(rp[0], 130);
+    txt(g, 'ASSETS', lp[0], lp[1], '600 32px IBSans', sub, fade, 'center', 7);
+    txt(g, 'LIABILITIES', rp[0], rp[1] - 40, '600 32px IBSans', sub, fade, 'center', 7);
+    txt(g, '+ EQUITY', rp[0], rp[1], '600 32px IBSans', sub, fade, 'center', 7);
+    const [ka] = enter(t, T.gwOff + .1), [kb] = enter(t, T.reOff + .1);
+    const lb = proj(OBJ.pans[0].g.getWorldPosition(new THREE.Vector3()).add(V(0, -.18, 0)));
+    const rb = proj(OBJ.pans[1].g.getWorldPosition(new THREE.Vector3()).add(V(0, -.18, 0)));
+    lb[0] = cx(lb[0], 120); rb[0] = cx(rb[0], 175);
+    txt(g, '−$100', lb[0], lb[1] + 84, '700 92px IBSerif', C.red, fade * ka, 'center');
+    txt(g, 'GOODWILL', lb[0], lb[1] + 128, '600 28px IBSans', sub, fade * ka, 'center', 6);
+    txt(g, '−$100', rb[0], rb[1] + 84, '700 92px IBSerif', C.red, fade * kb, 'center');
+    txt(g, 'RETAINED EARNINGS', rb[0], rb[1] + 128, '600 28px IBSans', sub, fade * kb, 'center', 6);
+    txt(g, 'LIABILITIES UNCHANGED', rb[0], rb[1] + 172, '600 27px IBSans', sub, fade * kb * .9, 'center', 4);
+    const [kl] = enter(t, T.lock);
+    if (kl > 0) {
+      const bl = proj(OBJ.beam.localToWorld(V(-.9, 0, 0))), br = proj(OBJ.beam.localToWorld(V(.9, 0, 0)));
+      g.save(); g.globalAlpha = fade * kl * .9; g.fillStyle = C.teal; g.fillRect(Math.min(bl[0], br[0]) - 60, (bl[1] + br[1]) / 2 - 1.5, Math.abs(br[0] - bl[0]) * kl + 120, 3); g.restore();
+      txt(g, 'Still balanced.', 540, 395, '600 96px IBSerifI', C.teal, fade * kl, 'center');
+    }
+  }
+  // the payoff: the spoken sentences are the composition, set word by word
+  if (t > T.L6 - .1 && !cover) {
+    const ws = TL.words['L6'], fs = 92, lh = 104, maxw = 830;
+    g.font = `700 ${fs}px IBSerif`;
+    let x = 90, y = 380;
+    ws.forEach((wd, k) => {
+      const w = wd.w, wdt = g.measureText(w + ' ').width;
+      if (k > 0 && /[.]$/.test(ws[k - 1].w)) { x = 90; y += lh * 1.45; }
+      else if (x + g.measureText(w).width > 90 + maxw) { x = 90; y += lh; }
+      const e = eIn(prog(t, wd.a - .04, .34));
+      const col = /^cash/i.test(w) ? C.tealInk : /^write-down/i.test(w) ? C.redInk : C.ink;
+      g.save(); g.beginPath(); g.rect(0, y - fs * 1.05, W, fs * 1.32); g.clip();
+      txt(g, w, x, y + 34 * (1 - e), `700 ${fs}px IBSerif`, col, e);
+      g.restore();
+      x += wdt;
+    });
+    txt(g, '@investmentbankinginterviews', 92, y + 90, '600 30px IBSans', '#55514B', enter(t, T.L7 + .2)[0], 'left', 2);
+  }
+  // series mark: small, first seconds only
+  const sm = 1 - eNat(prog(t, 2.4, .5));
+  if (sm > 0 && !cover) txt(g, 'MICROSOFT · Q4 FISCAL 2015', 92, 262, '600 26px IBSans', sub, sm * .9, 'left', 7);
+  // captions: secondary, for sound-off viewing; the pictures carry the explanation
+  if (!cover) for (const c of TL.captions) {
+    if (t < c.a - .04 || t > c.b + .12) continue;
+    if (t >= T.L6 - .1 && t < T.L7 - .1) continue;                     // the payoff sentence is already on screen
+    const a = eNat(prog(t, c.a - .04, .12)) * (1 - prog(t, c.b, .12));
+    const dy = 8 * (1 - eNat(prog(t, c.a - .04, .12)));
+    g.save(); g.font = '600 46px IBSans';
+    const words = c.text.split(' '), lines = []; let cur = '';
+    for (const w of words) { const s = (cur + ' ' + w).trim(); if (g.measureText(s).width > 800 && cur) { lines.push(cur); cur = w; } else cur = s; }
+    lines.push(cur); g.restore();
+    const y0 = 1408 - (lines.length - 1) * 58;
+    const pxb = g.getImageData(100, y0 - 44, 820, 58 * lines.length + 20).data; let lb = 0, nb = 0;
+    for (let q = 0; q < pxb.length; q += 64) { lb += .2126 * pxb[q] + .7152 * pxb[q + 1] + .0722 * pxb[q + 2]; nb++; }
+    g.save(); g.globalAlpha = a; g.fillStyle = lb / nb > 135 ? C.tealInk : C.teal; g.fillRect(92, y0 - 38 + dy, 5, 44 + (lines.length - 1) * 58); g.restore();
+    const px = g.getImageData(100, y0 - 44, 820, 58 * lines.length + 20).data;
+    let lum = 0, n = 0;
+    for (let q = 0; q < px.length; q += 64) { lum += .2126 * px[q] + .7152 * px[q + 1] + .0722 * px[q + 2]; n++; }
+    const light = lum / n > 135;                                   // ink on light ground, paper on dark
+    const col = light ? C.ink : C.paper;
+    g.save(); g.shadowColor = light ? 'rgba(255,250,240,.95)' : 'rgba(0,0,0,.85)'; g.shadowBlur = 22;
+    lines.forEach((l, i) => txt(g, l, 114, y0 + i * 58 + dy, '600 46px IBSans', col, a));
+    lines.forEach((l, i) => txt(g, l, 114, y0 + i * 58 + dy, '600 46px IBSans', col, a * .6));
+    g.restore();
+  }
+}
+const GY_TOP = .2 + 4 * .42 + .2;
+
+// ---------------------------------------------------------------- one frame
+window.renderAt = (t, opts = {}) => {
+  world(t); objects(t); camera(t);
+  R.render(scene, cam);
+  octx.drawImage(R.domElement, 0, 0);
+  // lens: a soft vignette, stronger in the dark act
+  const day = eTr(prog(t, T.day, 1.4));
+  const vg = octx.createRadialGradient(W / 2, H * .45, H * .25, W / 2, H * .5, H * .78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${lerp(.42, .12, day)})`);
+  octx.fillStyle = vg; octx.fillRect(0, 0, W, H);
+  overlay(t, opts.cover);
+  if (opts.cover) cover(octx);
+  return out.toDataURL('image/jpeg', opts.q || .93);
+};
+function cover(g) {
+  txt(g, 'SUPERDAY IN 40S', 92, 330, '600 30px IBSans', '#A9A39A', 1, 'left', 8);
+  txt(g, 'A $2.1B loss.', 86, 470, '700 132px IBSerif', C.paper, 1);
+  txt(g, '$6.7B paid out.', 86, 610, '600 122px IBSerifI', C.teal, 1);
+}
+</script>
+</body></html>
