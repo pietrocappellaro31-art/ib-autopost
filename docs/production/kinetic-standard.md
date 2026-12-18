@@ -95,3 +95,10 @@ another 6 dB while the narrator speaks, and a QC check `voice_tail` (the closing
    YouTube Short), `<slug>.srt` and `cover.jpg`. If it says LOAD THE TRACK FIRST, load it with ib-music-access.
 4. Queue: `python3 build/reel_queue.py <slug> --slot A --cover build/out/<slug>/cover.jpg --title "<hook>"
    --caption build/captions/<slug>.txt --comment "<bonus question>"`. Do not run yt_short_from_reel.py.
+
+## 18 Dec: studio standard (Pietro's Master System Prompt v1.0)
+
+Reference example: `build/kinetic/ex_20261218_goodwill.py` and `docs/production/examples/2026-12-18-goodwill-studio-example.md`
+(pre-production questions, three hooks considered, storyboard table, the 100-point QA rubric with evidence).
+Engine `kinetic-1.4`: `hero` scene (huge numbers, complete at frame 0 with SCRIPT `first_zoom=False`), `pause_before`
+on a beat (held silence up to 0.8 s before a turn), chat text 42 px, delivery encode 12 Mbps (max 14).
