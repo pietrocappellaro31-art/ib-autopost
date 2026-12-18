@@ -162,8 +162,10 @@ def narration(lines, work, voice_name=None):
     from voice_clone import make_voice, narrator
     from voice_check import transcribe, wer
     import wave
-    if not asks_follow(lines[-1]):
-        raise SystemExit(f"REEL RULES: the last spoken line must ask for the follow (e.g. {FOLLOW_LINE!r}); it is {lines[-1]!r}")
+    # 18 Dec (Pietro, studio standard v4 §17): the close is ONE ask, a share ask or a follow ask, not both
+    import re
+    if not (asks_follow(lines[-1]) or re.search(r"\b(send|share) this\b", lines[-1].lower())):
+        raise SystemExit(f"REEL RULES: the last spoken line must end on one ask (share or follow); it is {lines[-1]!r}")
     import os
     if os.environ.get("IB_HOOK_LINE"):            # 3 Dec hook trials (build/recut_hook.py): the first line replaced
         lines = [os.environ["IB_HOOK_LINE"]] + list(lines[1:])

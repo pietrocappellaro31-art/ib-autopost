@@ -2,6 +2,16 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 18 Dec 2026: Virality standard v4 for every video
+
+- Pietro sent the "Mandatory Virality Override v4.0" (supersedes earlier production instructions where they conflict).
+  Written as `docs/production/virality-standard.md`; the daily Reel task now runs its concept gate, attention timeline,
+  duration test and v4 scoring.
+- Its §17 (one short ask, no simulated follow buttons, no multiple consecutive asks) replaces the 14 Dec close
+  ("Share this ... Follow for more videos like this." plus the follow card): Kinetic `kinetic-2.0` ends on ONE spoken
+  ask, "Send this to a friend with a superday coming up.", captioned, with the handle shown for the last 0.5 s.
+  `reel_film.narration` now accepts a closing share ask or follow ask.
+
 ## 14 Dec 2026 (22:02 Rome): one Kinetic Reel a day, nothing else
 
 - Pietro: "The format should be this from now on, and there is no need for any other different video. These will be
