@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-1.3"
+RENDER_VERSION = "kinetic-1.4"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -369,7 +369,7 @@ class Chat(Scene):
         c.rectangle(x0 + 30, y0 + 104, w - 60, 2)
         c.fill()
         # bubbles stack from the bottom up, like a phone
-        size = 36
+        size = 42                    # 18 Dec: phone readability (studio standard §13, captions 44 to 64, labels 28 to 42)
         maxw = 520
         items = []
         for m in self.msgs:
@@ -809,8 +809,53 @@ class Bridge(Scene):
                     c.stroke()
 
 
+class Hero(Scene):
+    """18 Dec 2026 (studio standard §5: frame zero carries the proposition): an editorial hero frame of one to three
+    huge numbers, each with a small letter-spaced label. As the first scene (with SCRIPT first_zoom=False) it is
+    complete at frame 0, no entrance. A row with `word` gets a teal underline drawn on that spoken word.
+    data: rows=[dict(label, value, role "text"|"emphasis", word?)], size (default 200)."""
+    kind = "hero"
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.t0 = beat["start"]
+        wt = beat.get("word_t", {})
+        self.marks = {}
+        for i, r in enumerate(data["rows"]):
+            if r.get("word") and norm_tok(r["word"]) in wt:
+                self.marks[i] = wt[norm_tok(r["word"])]
+                self.events.append((self.marks[i], "tick", .8))
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        rows = self.data["rows"]
+        size = self.data.get("size", 200)
+        rh = int(46 + size * 1.2 + 70)                       # label + number + air: rows never touch
+        y = 680 - rh * len(rows) // 2 + 40                   # optical centre below the series header
+        x = 140
+        for i, r in enumerate(rows):
+            a = 1.0 if self.t0 <= 0 else ease_out(prog(t, self.t0 + .08 * i, .35))      # 80 ms stagger, §12
+            dy = 0 if self.t0 <= 0 else 24 * (1 - a)
+            cv.text(r["label"].upper(), "headline", 34, "secondary", x + 6, y + dy, alpha=a, tracking=8)
+            role = "emphasis" if r.get("role") == "emphasis" else "display"
+            col = "emphasis" if r.get("role") == "emphasis" else "text"
+            cv.text(r["value"], role, size, col, x, y + 46 + dy, alpha=a)
+            if i in self.marks:                                        # underline drawn on the spoken word
+                k = ease_out(prog(t, self.marks[i], .35))
+                if k > 0:
+                    wv = font(role, size).getlength(r["value"])
+                    cv.color("accent2", .95)
+                    cv.rrect(x + 4, y + 46 + size * 1.16, (wv - 8) * k, 9, 4.5)
+                    c.fill()
+            if i < len(rows) - 1:                                      # hairline between rows
+                cv.color("secondary", .35 * a)
+                c.rectangle(x + 6, y + rh - 26, 800, 2)
+                c.fill()
+            y += rh
+
+
 SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock,
-          "bridge": Bridge}
+          "bridge": Bridge, "hero": Hero}
 
 
 # ---------------------------------------------------------------- stage transforms (§5.2)
@@ -916,11 +961,14 @@ def narrate(beats, work, voice_name):
     return narration(lines, work, voice_name=voice_name)
 
 
-def word_times(voice):
-    """Absolute word times per beat from the TTS lines (Parakeet word timestamps; even spread as fallback)."""
+def word_times(voice, pauses=None):
+    """Absolute word times per beat from the TTS lines (Parakeet word timestamps; even spread as fallback).
+    pauses[i]: extra silence before line i (18 Dec: a deliberate held beat before a turn, studio standard §7)."""
     starts, t = [], 0.0
     out = []
     for i, m in enumerate(voice):
+        if i and pauses:
+            t += pauses[i]
         ws = m["text"].split()
         heard = m.get("words") or []
         first = heard[0][1] if heard else .05
@@ -1409,7 +1457,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
         b["say"] = speak(b["show"])[0]                                   # the say line is the show line, spoken
     voice_name = BRAND["narrator"]["name"]
     voice = narrate(beats, work, voice_name)
-    starts, times = word_times(voice)
+    starts, times = word_times(voice, [min(.8, float(b.get("pause_before", 0))) for b in beats])
     ends = [starts[i + 1] for i in range(len(starts) - 1)] + [starts[-1] + voice[-1]["dur"]]
     beat_spans = [dict(start=0.0 if i == 0 else starts[i] - .12, end=(starts[i + 1] - .12) if i + 1 < len(starts) else 1e9,
                        word_t={norm_tok(w): a for w, a, z in reversed(times[i])})
@@ -1491,7 +1539,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     # video
     vid = work / "video.mp4"
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "12M", "-maxrate", "14M", "-bufsize", "24M",
                              "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
     caps.boxes = []
     for i in range(nframes):
