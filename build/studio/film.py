@@ -66,6 +66,38 @@ FILMS = {
         display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
                  ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
     ),
+    "twoclocks": dict(
+        # Sources (opened 18 Dec 2026): Microsoft FY15 Q4 earnings release, 21 Jul 2015 ("$7.5 billion non-cash
+        # impairment charge related to assets associated with the acquisition of the Nokia Devices and Services
+        # business"); Microsoft, 25 Apr 2014 ("completed its acquisition of the Nokia Devices and Services business");
+        # Microsoft, 3 Sep 2013 ("a total transaction price of EUR 5.44 billion in cash"; the 2014 release notes
+        # adjustments to the deal before closing, so the film shows 5.44bn only as the price agreed in 2013).
+        slug="studio-twoclocks", page="phone.html", tail=.6,
+        music=dict(id="atlasaudio-motivation-631931", start=3.0),
+        lines=[
+            dict(key="L1", say="Microsoft wrote off seven point five billion dollars on its Nokia phones. "
+                               "So when did Microsoft's cash actually go?"),
+            dict(key="L2", say="Not in twenty fifteen. It went in twenty fourteen, when Microsoft paid for the deal, in cash.",
+                 pause=.1),
+            dict(key="L3", say="Buying moved the cash. The write-down moved only profit, so the cash flow statement adds it "
+                               "back, and cash doesn't move.", pause=.15),
+            dict(key="L4", say="Cash pays when you buy. Profit pays when you admit it.", pause=.3),
+            dict(key="L5", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("seven point five billion dollars", "$7.5 billion"), ("twenty fifteen", "2015"), ("twenty fourteen", "2014")],
+    ),
+    "twoclocks_short": dict(
+        slug="studio-twoclocks-short", page="phone.html",
+        music=dict(id="atlasaudio-motivation-631931", start=3.0),
+        lines=[
+            dict(key="L1", say="Microsoft wrote off seven point five billion dollars on its Nokia phones. When did the cash go?"),
+            dict(key="L2", say="In twenty fourteen, when it paid for the deal, in cash.", pause=.1),
+            dict(key="L3", say="The write-down moved profit, not cash.", pause=.1),
+            dict(key="L4", say="Cash pays when you buy. Profit pays when you admit it.", pause=.25),
+            dict(key="L5", say="Send this to a friend with a superday coming up.", pause=.2),
+        ],
+        display=[("seven point five billion dollars", "$7.5 billion"), ("twenty fifteen", "2015"), ("twenty fourteen", "2014")],
+    ),
 }
 
 
@@ -74,6 +106,11 @@ def norm(w):
 
 
 def timeline(film, work):
+    # 18 Dec: the narrator (Kokoro through voice.py) SKIPS digits silently ("Not in 2015" was spoken "Not in").
+    # Every number in a say line must be written as words; the captions show figures through film["display"].
+    for l in film["lines"]:
+        if re.search(r"\d", l["say"]):
+            raise SystemExit(f"NARRATION: write numbers as words (the voice skips digits): {l['say']!r}")
     lines = [dict(say=l["say"]) for l in film["lines"]]
     voice = E.narrate(lines, work, E.BRAND["narrator"]["name"])
     starts, times = E.word_times(voice, [l.get("pause", 0) for l in film["lines"]])
@@ -116,7 +153,7 @@ def timeline(film, work):
     cap_out = [dict(text=" ".join(w[0] for w in c), a=round(c[0][1], 3), b=round(c[-1][2], 3)) for c in caps]
     for i in range(len(cap_out) - 1):                       # each caption holds until the next one starts
         cap_out[i]["b"] = max(cap_out[i]["b"], min(cap_out[i + 1]["a"] - .05, cap_out[i]["b"] + .6))
-    total = round(ends[-1] + 1.2, 3)
+    total = round(ends[-1] + film.get("tail", 1.2), 3)
     tl = dict(lines={l["key"]: dict(a=round(s, 3), b=round(e, 3)) for l, s, e in zip(film["lines"], starts, ends)},
               words=words, captions=cap_out, total=total)
     return voice, starts, tl
@@ -299,7 +336,11 @@ def check(final, work, film, tl):
                 "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
         return " ".join(t for t in re.findall(r"[a-z']+", s) if t not in nums)     # numbers: digits vs words
     w = float(wer(plain(said), plain(heard)))
-    res["narration"] = dict(ok=w <= .03, detail=f"recogniser WER {w:.3f} on words (numbers excluded); heard: {heard}")
+    years = re.findall(r"twenty (fifteen|fourteen|thirteen|sixteen)", said.lower())
+    want = {"fifteen": "2015", "fourteen": "2014", "thirteen": "2013", "sixteen": "2016"}
+    missing = [want[y] for y in years if want[y] not in heard]
+    res["narration"] = dict(ok=w <= .03 and not missing,
+                            detail=f"recogniser WER {w:.3f} on words (numbers excluded); years missing: {missing or 'none'}; heard: {heard}")
     return res
 
 

@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Two clocks: the phone</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+/* Two clocks (18 Dec 2026): the hero object only. A 2010s-style polycarbonate phone (bright cyan, no logo, no
+   product marketing) lying on a dark slate desk; its screen cracks. Shots: 'open' (macro, the crack runs from 0.3 s),
+   'payoff' (already cracked; the camera rises and pulls back while the light warms). Typography is added by cut.py. */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, d) => clamp((t - a) / d);
+const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, easeOut = x => 1 - Math.pow(1 - x, 3);
+function rng(s) { s >>>= 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+let R, scene, cam, crack, key, warm;
+
+function crackTexture() {                       // a real spider-web fracture: radial cracks + rings, from one impact
+  const c = document.createElement('canvas'); c.width = 900; c.height = 1800;
+  const g = c.getContext('2d'), r = rng(7), ox = 610, oy = 560;
+  const rays = [];
+  for (let i = 0; i < 17; i++) {
+    const a = i / 17 * Math.PI * 2 + (r() - .5) * .3, pts = [[ox, oy]];
+    let x = ox, y = oy, ang = a;
+    for (let s = 0; s < 14; s++) { const L = 40 + r() * 90; ang += (r() - .5) * .35; x += Math.cos(ang) * L; y += Math.sin(ang) * L; pts.push([x, y]); }
+    rays.push(pts);
+  }
+  const rings = [];
+  for (const rad of [55, 120, 210, 330]) {
+    const seg = [];
+    for (let i = 0; i < rays.length; i++) {
+      const p = rays[i], q = rays[(i + 1) % rays.length], k = Math.min(p.length - 1, Math.round(rad / 75));
+      if (r() < .72) seg.push([p[k], q[k]]);
+    }
+    rings.push({ rad, seg });
+  }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  tex.draw = (p) => {
+    g.clearRect(0, 0, 900, 1800);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    const reach = p * 1500;
+    for (const pts of rays) {
+      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+      let d = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        if (d + L > reach) { const k = (reach - d) / L; g.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k); break; }
+        g.lineTo(pts[i][0], pts[i][1]); d += L;
+      }
+      g.stroke();
+    }
+    for (const ring of rings) {
+      if (reach < ring.rad * 1.3) continue;
+      g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.6;
+      for (const [a, b] of ring.seg) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    }
+    if (p > 0) { const gr = g.createRadialGradient(ox, oy, 0, ox, oy, 70); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(ox - 80, oy - 80, 160, 160); }
+    tex.needsUpdate = true;
+  };
+  return tex;
+}
+
+function boot() {
+  R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(R.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x0d0c0b);
+  scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+  scene.environmentIntensity = .55;
+  cam = new THREE.PerspectiveCamera(30, W / H, .05, 40);
+  // the desk: dark slate with a faint grain
+  const dc = document.createElement('canvas'); dc.width = dc.height = 1024; const dg = dc.getContext('2d'), r = rng(3);
+  dg.fillStyle = '#2a2724'; dg.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 9000; i++) { dg.fillStyle = `rgba(${r() < .5 ? 255 : 0},${r() < .5 ? 250 : 0},${r() < .5 ? 240 : 0},${r() * .05})`; dg.fillRect(r() * 1024, r() * 1024, 1 + r() * 2, 1 + r() * 2); }
+  const dt = new THREE.CanvasTexture(dc); dt.wrapS = dt.wrapT = THREE.RepeatWrapping; dt.repeat.set(4, 4); dt.colorSpace = THREE.SRGBColorSpace;
+  const desk = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: dt, roughness: .82 }));
+  desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; scene.add(desk);
+  // the phone: bright polycarbonate unibody, black glass front, a camera bump and buttons; no logo
+  const phone = new THREE.Group(); scene.add(phone);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(.72, .09, 1.42, 6, .045),
+    new THREE.MeshPhysicalMaterial({ color: 0x00A6CF, roughness: .38, clearcoat: 1, clearcoatRoughness: .12, sheen: .2 }));
+  body.position.y = .045; body.castShadow = body.receiveShadow = true; phone.add(body);
+  const glass = new THREE.Mesh(new RoundedBoxGeometry(.66, .012, 1.3, 4, .006),
+    new THREE.MeshPhysicalMaterial({ color: 0x050607, roughness: .05, metalness: .1, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }));
+  glass.position.y = .093; phone.add(glass);
+  crack = crackTexture();
+  const cp = new THREE.Mesh(new THREE.PlaneGeometry(.62, 1.24), new THREE.MeshBasicMaterial({ map: crack, transparent: true, depthWrite: false }));
+  cp.rotation.x = -Math.PI / 2; cp.position.y = .1; phone.add(cp);
+  for (const [x, z, w] of [[.366, -.25, .16], [.366, .05, .07]]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.018, .03, w), new THREE.MeshStandardMaterial({ color: 0x0b0b0b, roughness: .4 }));
+    b.position.set(x, .05, z); phone.add(b);
+  }
+  phone.rotation.y = -.32; phone.position.set(0, 0, 0);
+  key = new THREE.SpotLight(0xffffff, 3.2, 0, .5, .8, 0); key.position.set(-1.6, 3.2, 1.6); key.target.position.set(0, 0, 0);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0x9fd6ff, .8); rim.position.set(2, 1.2, -2.5); scene.add(rim);
+  warm = new THREE.PointLight(0xffb070, 0, 6, 2); warm.position.set(1.2, 1.4, 1.4); scene.add(warm);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1410, .25));
+  window.ready = true;
+}
+
+window.renderAt = (t, o = {}) => {
+  const shot = o.shot || 'open';
+  if (shot === 'open') {                 // macro: low over the glass; the crack runs at 0.3 s
+    crack.draw(.22 + .76 * easeOut(prog(t, .3, .6)));                  // a first fracture is visible at frame 0
+    const k = easeIO(prog(t, 0, 3.2));
+    cam.position.set(.42 - .04 * k, 1.75 - .12 * k, 1.05 - .06 * k); cam.lookAt(-.02, 0, -.6);
+    warm.intensity = 0; key.color.set(0xeef6ff);
+  } else if (shot === 'detail') {       // the cut on "Nokia phones": tight on the fracture, sliding across it
+    crack.draw(1);
+    const k = easeIO(prog(t, 0, o.dur || 2));
+    cam.position.set(.62 - .14 * k, 1.0 - .08 * k, .32 - .08 * k); cam.lookAt(.12 - .04 * k, .09, -.3);
+    warm.intensity = 0; key.color.set(0xeef6ff);
+  } else {                               // payoff: cracked, the camera rises and pulls back, the light warms
+    crack.draw(1);
+    const k = easeIO(prog(t, 0, o.dur || 4));
+    cam.position.set(.5 + .25 * k, .9 + 1.0 * k, 1.25 + .7 * k); cam.lookAt(0, 0, -.05 + .1 * k);
+    warm.intensity = 1.6 * k; key.color.set(0xeef6ff).lerp(new THREE.Color(0xffe2c4), k);
+  }
+  R.render(scene, cam);
+  return R.domElement.toDataURL('image/jpeg', .95);
+};
+window.boot = boot;
+</script>
+</body></html>
