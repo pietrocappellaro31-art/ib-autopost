@@ -17,6 +17,10 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 18 Dec (Pietro, v5.2): reuse the infrastructure, never the creative execution. Before each video read
+  `docs/production/repetition-register.md`; real-world cases first; authentic licensed imagery from the IB Picture
+  Library via the Kinetic `footage` scene where it helps; a compulsory shorter edit; an independent review by a fresh
+  subagent; two scores; a Creative Compliance Report in `docs/daily/compliance/`. All in `virality-standard.md`.**
 - **From 18 Dec (Pietro): EVERY video follows `docs/production/virality-standard.md` (his "Virality Override v4"):
   concept gate with five angles and a specific share reason before any script, a second-by-second attention timeline,
   the shortest duration that lands, and ONE short closing ask with no follow card (the Kinetic engine, `kinetic-2.0`,
