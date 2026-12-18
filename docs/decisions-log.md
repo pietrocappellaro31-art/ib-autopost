@@ -2,6 +2,18 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 18 Dec 2026 (10:23 Rome): v5.2 "Creative Originality, Authenticity & Editorial Precision"
+
+- Pietro sent master prompt v5.2 (supersedes conflicting earlier instructions). Audit: the 15 to 17 Dec Reels shared one
+  scene sequence, hook form and ending ("a previous video with different text"), and the two studio films shared one
+  world. Implemented in the system, not only in the docs:
+  - Kinetic `kinetic-2.1` `footage` scene: licensed library clips and photos, full-bleed and graded;
+  - `docs/production/repetition-register.md` with the creative distance test;
+  - the v5.2 section of `virality-standard.md`;
+  - `docs/daily/compliance/TEMPLATE.md`;
+  - the daily task rewritten (real-world first, format choice, asset plan, shorter edit, a fresh-subagent review, two
+    scores, compliance report).
+
 ## 18 Dec 2026: Virality standard v4 for every video
 
 - Pietro sent the "Mandatory Virality Override v4.0" (supersedes earlier production instructions where they conflict).

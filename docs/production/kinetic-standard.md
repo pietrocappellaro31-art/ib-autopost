@@ -108,3 +108,12 @@ on a beat (held silence up to 0.8 s before a turn), chat text 42 px, delivery en
 The §7 outro (follow card, tap, fill, "FOLLOW FOR MORE") and the two-line close are retired. The engine appends ONE ask
 (`share_line`, default "Send this to a friend with a superday coming up."), captions it, fades the handle in under the
 last words and ends 0.7 s after them. Everything else in this file stands, under `virality-standard.md`.
+
+## 18 Dec: kinetic-2.1 `footage` scene (v5.2)
+
+`visual=dict(type="footage", src="build/picture_library/<file>", start=<s>, focus=(x, y), sub=<label>, head=<line>,
+role="display"|"emphasis", color=<role>, word=<spoken word>, place="top"|"low", credit=<source line>)`. Library items
+come from the IB Picture Library artifact (rights in its pictures.json); download only what the video uses into the
+gitignored `build/picture_library/`. The scene cuts in hard, drifts slowly toward its focus, grades the picture to the
+brand and lays a quiet field behind the type and the captions. Look at every clip before using it: reject unrelated
+text, places or products.
