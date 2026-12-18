@@ -43,7 +43,29 @@ FILMS = {
         # caption display: spoken number phrases shown as figures
         display=[("a hundred dollars", "$100"), ("five hundred", "$500"), ("four hundred", "$400"),
                  ("a hundred", "$100"), ("hundred", "$100")],
-    )
+    ),
+    "microsoft": dict(
+        # Sources (opened 18 Dec 2026): Microsoft FY15 Q4 earnings release, 21 Jul 2015 (operating loss $(2.1) billion;
+        # "$7.5 billion non-cash impairment charge related to assets associated with the acquisition of the Nokia
+        # Devices and Services (NDS) business"; "returned $6.7 billion to shareholders in the form of share repurchases
+        # and dividends" during the quarter); Microsoft, 3 Sep 2013: "a total transaction price of EUR 5.44 billion in
+        # cash". The $100 mechanism is our own illustrative example (no tax deduction assumed).
+        slug="studio-microsoft",
+        page="microsoft.html",
+        music=dict(id="leberch-suspense-cinematic-248035", start=3.0),
+        lines=[
+            dict(key="L1", say="Microsoft once posted a two point one billion dollar operating loss. "
+                               "Same quarter, it paid shareholders six point seven billion."),
+            dict(key="L2", say="The loss? A seven point five billion write-down on its Nokia deal. Non-cash.", pause=.15),
+            dict(key="L3", say="Shrink it to a hundred. No tax deduction: net income, minus a hundred.", pause=.2),
+            dict(key="L4", say="Cash flow adds it back. Cash: zero change.", pause=.1),
+            dict(key="L5", say="Goodwill and retained earnings both fall. Still balanced.", pause=.15),
+            dict(key="L6", say="The cash left when Microsoft paid for the deal. The write-down just admits it.", pause=.55),
+            dict(key="L7", say="Send this to a friend with a superday coming up.", pause=.25),
+        ],
+        display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
+                 ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
+    ),
 }
 
 
@@ -244,7 +266,7 @@ def mix(work, voice, starts, events, total, music, silence):
     j = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
     final = work / "mix_norm.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af",
-                    "volume=%.2fdB,alimiter=limit=0.84:attack=2:release=60:level=false" % (-14 - float(j["input_i"])),
+                    "volume=%.2fdB,alimiter=limit=0.78:attack=1:release=60:level=false" % (-14 - float(j["input_i"])),
                     "-ar", str(SR), str(final)], check=True)
     return final
 
@@ -273,7 +295,9 @@ def check(final, work, film, tl):
     said = " ".join(l["say"] for l in film["lines"])
     def plain(s):
         s = s.lower().replace("super day", "superday").replace("$", " $")
-        return " ".join(t for t in re.findall(r"[a-z']+", s) if t not in ("hundred", "five", "four", "dollars", "a", "and"))
+        nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
+                "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
+        return " ".join(t for t in re.findall(r"[a-z']+", s) if t not in nums)     # numbers: digits vs words
     w = float(wer(plain(said), plain(heard)))
     res["narration"] = dict(ok=w <= .03, detail=f"recogniser WER {w:.3f} on words (numbers excluded); heard: {heard}")
     return res
@@ -288,6 +312,7 @@ def main():
     ap.add_argument("--to", dest="t1", type=float)
     ap.add_argument("--tag", default="")
     ap.add_argument("--cover", type=float)
+    ap.add_argument("--remix", action="store_true", help="rebuild the sound and re-mux onto the rendered picture")
     a = ap.parse_args()
     film = FILMS[a.film]
     work = BUILD / "out" / film["slug"]
@@ -296,7 +321,10 @@ def main():
     json.dump(tl, open(work / "timeline.json", "w"), indent=1)
     page = Page(film, tl)
     try:
-        if a.cover is not None:
+        if a.remix:
+            events = page.events()
+            vid = work / "video.mp4"
+        elif a.cover is not None:
             (work / "cover.jpg").write_bytes(page.frame(a.cover, cover=True))
             print(work / "cover.jpg")
             return
@@ -305,22 +333,23 @@ def main():
                 (work / f"style_{name}.jpg").write_bytes(page.frame(t))
             print(json.dumps(dict(total=tl["total"], lines=tl["lines"], log=page.log[-8:]), indent=1))
             return
-        t0 = a.t0 or 0.0
-        t1 = min(a.t1 or tl["total"], tl["total"])
-        vid = work / f"video{a.tag}.mp4"
-        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-",
-                                "-c:v", "libx264", "-preset", "medium", "-b:v", "12M", "-maxrate", "14M", "-bufsize", "24M",
-                                "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-                                str(vid)], stdin=subprocess.PIPE)
-        clock = time.time()
-        n = int(round((t1 - t0) * FPS))
-        for i in range(n):
-            enc.stdin.write(page.frame(t0 + i / FPS))
-            if i % 150 == 0:
-                print(f"frame {i}/{n} {time.time() - clock:.0f}s", flush=True)
-        enc.stdin.close()
-        enc.wait()
-        events = page.events()
+        if not a.remix:
+            t0 = a.t0 or 0.0
+            t1 = min(a.t1 or tl["total"], tl["total"])
+            vid = work / f"video{a.tag}.mp4"
+            enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-",
+                                    "-c:v", "libx264", "-preset", "medium", "-b:v", "12M", "-maxrate", "14M", "-bufsize", "24M",
+                                    "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                                    str(vid)], stdin=subprocess.PIPE)
+            clock = time.time()
+            n = int(round((t1 - t0) * FPS))
+            for i in range(n):
+                enc.stdin.write(page.frame(t0 + i / FPS))
+                if i % 150 == 0:
+                    print(f"frame {i}/{n} {time.time() - clock:.0f}s", flush=True)
+            enc.stdin.close()
+            enc.wait()
+            events = page.events()
     finally:
         page.close()
     if a.t0 is not None or a.t1 is not None:
