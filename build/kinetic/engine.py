@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-2.0"
+RENDER_VERSION = "kinetic-2.1"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -270,6 +270,10 @@ class Canvas:
     def array(self):
         self.surf.flush()
         arr = np.ndarray((H, W, 4), np.uint8, self.surf.get_data()).copy()   # BGRA premultiplied
+        if getattr(self, "under", None) is not None:                         # a full-bleed picture under the drawing
+            base = np.dstack([self.under, np.full((H, W), 255, np.uint8)])
+            blend_premult(base, arr, 0, 0)
+            arr = base
         for spr, x, y, a in self.texts:
             blend_premult(arr, spr, x, y, a)
         return arr
@@ -854,8 +858,81 @@ class Hero(Scene):
             y += rh
 
 
+class Footage(Scene):
+    """18 Dec 2026 (studio standard v5.2 §3, §5): authentic, licensed imagery full-bleed: a clip or a photo from the
+    IB Picture Library (rights recorded in its pictures.json), cover-cropped to 9:16, graded to the brand, with ONE
+    dominant typographic message. A full-bleed scene cuts in hard (no 0.9x entrance) and drifts only toward its focus.
+    data: src (local file), start (s into the clip), focus (x, y in 0..1), head (big line), sub (small label above),
+    role ("display"|"emphasis"), color (brand role), word (spoken word that brings the type in), place ("top"|"low"),
+    credit (small source line, optional)."""
+    kind = "footage"
+    full = True
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.t0 = beat["start"]
+        span = min(25.0, max(1.0, (beat.get("end", self.t0 + 8) if beat.get("end", 1e9) < 1e8 else self.t0 + 8) - self.t0 + 1.0))
+        self.frames = self._load(data["src"], float(data.get("start", 0)), span)
+        wt = beat.get("word_t", {})
+        self.type_t = wt.get(norm_tok(data.get("word", "")), self.t0 + .15)
+
+    def _load(self, src, start, span):
+        """Decoded once at 720x1280 (cover-crop about the focus), graded; upscaled per frame."""
+        fx, fy = self.data.get("focus", (.5, .5))
+        is_img = src.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+        if is_img:
+            img = cv2.imread(src)
+            frames = [img]
+        else:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", src, "-t", "%.2f" % span,
+                                  "-vf", "fps=30", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "3", "-"],
+                                 capture_output=True, check=True).stdout
+            frames, i = [], 0
+            while True:
+                a = raw.find(b"\xff\xd8", i)
+                b = raw.find(b"\xff\xd9", a + 2)
+                if a < 0 or b < 0:
+                    break
+                frames.append(cv2.imdecode(np.frombuffer(raw[a:b + 2], np.uint8), cv2.IMREAD_COLOR))
+                i = b + 2
+        out = []
+        lut = np.clip(np.arange(256) * .74, 0, 255).astype(np.uint8)        # the brand grade: quieter, warmer shadows
+        for f in frames:
+            h, w = f.shape[:2]
+            sc = max(720 / w, 1280 / h) * 1.06                               # room for the drift
+            f = cv2.resize(f, (int(w * sc + .5), int(h * sc + .5)), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
+            h, w = f.shape[:2]
+            x0 = int(clamp(fx * w - 360, 0, w - 720)); y0 = int(clamp(fy * h - 640, 0, h - 1280))
+            f = cv2.LUT(f[y0:y0 + 1280, x0:x0 + 720], lut)
+            out.append(f)
+        return out
+
+    def draw(self, cv, t):
+        k = t - self.t0
+        f = self.frames[min(len(self.frames) - 1, max(0, int(k * 30)))] if len(self.frames) > 1 else self.frames[0]
+        z = 1 + .05 * smoothstep(clamp(k / 6))                               # a slow drift toward the focus
+        big = cv2.resize(f, (int(W * z), int(H * z)), interpolation=cv2.INTER_LINEAR)
+        oy, ox = (big.shape[0] - H) // 2, (big.shape[1] - W) // 2
+        img = big[oy:oy + H, ox:ox + W].copy()
+        # scrims: the type and the captions get a quiet field; the picture keeps its middle
+        top = np.linspace(.62, 0, 700, dtype=np.float32)[:, None, None]
+        img[:700] = (img[:700] * (1 - top)).astype(np.uint8)
+        low = np.linspace(0, .7, 760, dtype=np.float32)[:, None, None]
+        img[H - 760:] = (img[H - 760:] * (1 - low)).astype(np.uint8)
+        cv.under = img
+        e = ease_out(prog(t, self.type_t - .05, .3))
+        if e > 0 and self.data.get("head"):
+            y = 470 if self.data.get("place", "top") == "top" else 1080
+            if self.data.get("sub"):
+                cv.text(self.data["sub"].upper(), "headline", 32, "secondary", 92, y - 150 + 20 * (1 - e), alpha=e, tracking=8)
+            cv.text(self.data["head"], self.data.get("role", "display"), self.data.get("size", 150),
+                    self.data.get("color", "text"), 86, y - 120 + 20 * (1 - e), alpha=e)
+        if self.data.get("credit"):
+            cv.text(self.data["credit"], "regular", 24, "secondary", 92, 1418, alpha=.8)
+
+
 SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock,
-          "bridge": Bridge, "hero": Hero}
+          "bridge": Bridge, "hero": Hero, "footage": Footage}
 
 
 # ---------------------------------------------------------------- stage transforms (§5.2)
@@ -1510,6 +1587,8 @@ def render(script, out_dir=None, stills=None, only_stills=False):
             s.draw(cv, t)
             layer = cv.array()
             ent = prog(t, a0, .45) if k > 0 else 1.0                 # §5.2 entrance 0.9 -> 1.0, blur 10 -> 0
+            if getattr(s, "full", False):
+                ent = 1.0                                            # v5.2: authentic picture cuts in hard
             if k == 0:
                 ent = prog(t, 0, .45) if script.get("first_zoom", True) else 1.0
             ek = ease_in_out(ent)
@@ -1518,7 +1597,9 @@ def render(script, out_dir=None, stills=None, only_stills=False):
             blur = 10 * (1 - ek)
             alpha = ek
             tilt = 24 * (1 - ease_out(ent)) if s.tilt else 0
-            if t > a1:                                               # exit: fly past the camera
+            if t > a1 and getattr(s, "full", False):                 # full-bleed: a 0.2 s dissolve under the next scene
+                alpha *= 1 - prog(t, a1, .2)
+            elif t > a1:                                             # exit: fly past the camera
                 xk = ease_in(prog(t, a1, .45))
                 scale *= 1 + .14 * xk
                 blur = max(blur, 12 * xk)
