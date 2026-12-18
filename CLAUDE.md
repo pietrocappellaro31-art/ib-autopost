@@ -17,6 +17,10 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 18 Dec (Pietro): EVERY video follows `docs/production/virality-standard.md` (his "Virality Override v4"):
+  concept gate with five angles and a specific share reason before any script, a second-by-second attention timeline,
+  the shortest duration that lands, and ONE short closing ask with no follow card (the Kinetic engine, `kinetic-2.0`,
+  ends 0.7 s after "Send this to a friend with a superday coming up."). This replaces the 14 Dec two-line close.**
 - **From 15 Dec (Pietro, 14 Dec, 22:02 Rome): ONE Kinetic Reel a day, slot A 12:30 ET, and NOTHING ELSE: no second
   Reel, no hook trial, no format trial (stopped early), no carousels (posts.json "carousels_paused"), no Stories
   ("stories_paused"). publish.py caps Reels at 1 a day. Every line below about other slots, trials, carousels or

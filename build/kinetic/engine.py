@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-1.4"
+RENDER_VERSION = "kinetic-2.0"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -1164,6 +1164,20 @@ class Captions:
 
 
 # ---------------------------------------------------------------- outro (§7, "Follow Masterclass", 3.4 s)
+class EndMark:
+    """v4 §17: the brand, integrated and brief: the handle fades in under the last words; no card, no button, no fill."""
+    def __init__(self, start):
+        self.start = start
+        self.events = []
+
+    def apply(self, frame, t, scene_frame_fn=None):
+        k = ease_out(prog(t, self.start, .4))
+        if k <= 0:
+            return
+        spr = text_sprite(BRAND["handle"], "headline", 32, rgb("secondary"), 2)
+        blend(frame, spr, 540 - spr.shape[1] // 2, 1388 - PAD, k)
+
+
 class Outro:
     def __init__(self, start):
         self.start = start
@@ -1447,12 +1461,10 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     work = pathlib.Path(out_dir or REPO / "build" / "out" / slug)
     work.mkdir(parents=True, exist_ok=True)
     beats = [dict(b) for b in script["beats"]]
-    # §3 + Pietro 14 Dec: the closing pair is appended automatically, the share ask then the follow ask. The tap of
-    # the outro lands on "Follow". An episode may set its own share_line (the default fits every interview topic).
-    share = script.get("share_line", BRAND.get("share_line", "Share this with a friend who has a superday coming up."))
-    follow = BRAND.get("follow_line", "Follow for more videos like this.")
-    if "follow for more" not in beats[-1]["show"].lower():
-        beats[-1]["show"] = beats[-1]["show"].rstrip() + " " + share + " " + follow
+    # Studio standard v4 §17 (Pietro, 18 Dec): ONE short ask, integrated, then end. No follow card, no second ask.
+    # An episode may set its own share_line (the default fits every interview topic).
+    share = script.get("share_line", BRAND.get("share_line", "Send this to a friend with a superday coming up."))
+    beats[-1]["show"] = beats[-1]["show"].rstrip() + " " + share
     for b in beats:
         b["say"] = speak(b["show"])[0]                                   # the say line is the show line, spoken
     voice_name = BRAND["narrator"]["name"]
@@ -1462,11 +1474,11 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     beat_spans = [dict(start=0.0 if i == 0 else starts[i] - .12, end=(starts[i + 1] - .12) if i + 1 < len(starts) else 1e9,
                        word_t={norm_tok(w): a for w, a, z in reversed(times[i])})
                   for i in range(len(beats))]
-    # outro timing (§7)
-    fw = [w for w in times[-1] if norm_tok(w[0]) == "follow"]
-    follow_t = fw[-1][1] if fw else ends[-1] - 1.0
-    outro_start = max(beat_spans[-1]["start"] + .6, follow_t - 1.0)
-    total = max(ends[-1] + HOLD_AFTER, outro_start + 3.4 + .4)
+    # the ask: its first word starts the close; the film ends 0.7 s after the last word (handle shown, nothing else)
+    n_ask = len(speak(share)[0].split())
+    follow_t = times[-1][-n_ask][1]
+    outro_start = follow_t
+    total = ends[-1] + .7
     nframes = int(math.ceil(total * FPS))
     # scenes with continuations
     scenes, owner = [], []
@@ -1482,8 +1494,8 @@ def render(script, out_dir=None, stills=None, only_stills=False):
         idx = [i for i, o in enumerate(owner) if o == k]
         scene_spans.append((beat_spans[idx[0]]["start"], beat_spans[idx[-1]]["end"]))
     caps = Captions(beats, starts, times)
-    caps.cut = outro_start
-    outro = Outro(outro_start)
+    caps.cut = 1e9                                                     # the ask is captioned like every other line
+    outro = EndMark(ends[-1] - .5)
     bg = Background(script.get("series_role", "Superday in 40s"))
     series_label = f"{script['series']} #{script['episode']}"
 
@@ -1492,7 +1504,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
         # stage: current scene (+ the outgoing one flying past the camera)
         for k, s in enumerate(scenes):
             a0, a1 = scene_spans[k]
-            if not (a0 - .01 <= t <= min(a1, outro_start + .5) + .45):
+            if not (a0 - .01 <= t <= min(a1, total) + .45):
                 continue
             cv = Canvas()
             s.draw(cv, t)
@@ -1556,7 +1568,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     final = work / f"{slug}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-i", str(audio), "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-shortest", str(final)], check=True)
-    srt = write_srt(work / f"{slug}.srt", beats, times, outro_start)
+    srt = write_srt(work / f"{slug}.srt", beats, times, total)
     report = qc(final, srt, beats, voice, caps, outro_start, script, work)
     json.dump(dict(render_version=RENDER_VERSION, slug=slug, voice=voice_name, total=total, outro_start=outro_start,
                    follow_t=follow_t, qc=report), open(work / "render.json", "w"), indent=1)
@@ -1736,7 +1748,7 @@ def qc(final, srt, beats, voice, caps, outro_start, script, work):
     gaps = [g for g in gaps if g[0] < outro_start - .1 and g[1] < outro_start]
     res["silence"] = dict(ok=not gaps, detail=f"{len(gaps)} gaps over 1.2 s before the outro" + (f": {gaps}" if gaps else ""))
     x0, y0, x1, y1 = SAFE_BOX
-    bad = [b for b in caps.boxes if b[0] < outro_start and (b[1] < x0 - 1 or b[2] < y0 - 1 or b[3] > x1 + 1 or b[4] > y1 + 1)]
+    bad = [b for b in caps.boxes if (b[1] < x0 - 1 or b[2] < y0 - 1 or b[3] > x1 + 1 or b[4] > y1 + 1)]
     res["safe_zone"] = dict(ok=not bad, detail=f"{len(caps.boxes)} word boxes checked, {len(bad)} outside" + (f" e.g. {bad[0]}" if bad else ""))
     srt_words = [w for line in srt.read_text().splitlines() if line and not line[0].isdigit() for w in line.split()]
     show_words = [strip_show(w) for b in beats for w in b["show"].split()][:len(srt_words)]   # cues stop at the outro
@@ -1772,13 +1784,13 @@ def qc(final, srt, beats, voice, caps, outro_start, script, work):
                             "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
         x = np.frombuffer(x, np.float32)
         return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
-    ft = outro_start + 1.0
+    ft = outro_start
     v = read_wav_mono(work / "voice.wav")
     loud = np.nonzero(np.abs(v) > .02)[0]
     vend = max(ft + .5, loud[-1] / SR) if len(loud) else ft + 1.0     # to the narrator's last sound
     rest = lvl(final, .3, outro_start - .3) - lvl(work / "voice.wav", .3, outro_start - .3)
     tail = lvl(final, ft, vend) - lvl(work / "voice.wav", ft, vend)
-    res["voice_tail"] = dict(ok=bool(tail >= rest - 3), detail=f'closing "Follow for more..." gain {tail - rest:+.1f} dB against the rest of the narration')
+    res["voice_tail"] = dict(ok=bool(tail >= rest - 3), detail=f'closing ask gain {tail - rest:+.1f} dB against the rest of the narration')
     res["pass"] = all(v["ok"] for k, v in res.items() if isinstance(v, dict))
     return res
 

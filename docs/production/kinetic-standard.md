@@ -102,3 +102,9 @@ Reference example: `build/kinetic/ex_20261218_goodwill.py` and `docs/production/
 (pre-production questions, three hooks considered, storyboard table, the 100-point QA rubric with evidence).
 Engine `kinetic-1.4`: `hero` scene (huge numbers, complete at frame 0 with SCRIPT `first_zoom=False`), `pause_before`
 on a beat (held silence up to 0.8 s before a turn), chat text 42 px, delivery encode 12 Mbps (max 14).
+
+## 18 Dec: kinetic-2.0 (virality standard v4)
+
+The §7 outro (follow card, tap, fill, "FOLLOW FOR MORE") and the two-line close are retired. The engine appends ONE ask
+(`share_line`, default "Send this to a friend with a superday coming up."), captions it, fades the handle in under the
+last words and ends 0.7 s after them. Everything else in this file stands, under `virality-standard.md`.
