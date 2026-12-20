@@ -13,6 +13,7 @@ ending, except for deliberate series elements (kicker, brand colours and fonts, 
 | 18 Dec | studio-microsoft (not posted) | 3D studio, real case | Same tower and glass with real figures | Same | Same | Same, shorter | Same | Same, 3 s close | Continuous camera + 2 hard cuts |
 | 18 Dec | studio-twoclocks (not posted, REJECTED) | Hybrid: 3D hero + licensed clips + 2D editorial chart | Cracked cyan phone, −$7.5B top-left | Two clocks: cash vs profit on a timeline | Phone, calendar clip, signing clip, two-rail chart | crack, detail, calendar, 2015 struck/2014, chart, payoff on phone | Two-clocks chart | Payoff type over phone + one ask (3.9 s) | Hard cuts |
 
+| 20 Dec | studio-breakfee (not posted) | 3D studio, real case, no real images | Paradox line over one $1B block crossing a brass line | Deal as 20 $1B blocks; fee crosses buyer/seller line | Taupe table, brass line, ivory/slate blocks, red barrier | cross, land, clause, wait (barrier, months), sink, cross | 19 sink, 1 crosses | Takeaway over the lone block + one ask (3.6 s) | Hard cuts |
 **Audit, 18 Dec:** the three daily Reels are the same video with different text (same scene sequence, hook form and
 ending), and the two studio films share one world. From 19 Dec every row must show real differences; a deliberately
 recurring element is named as such.
@@ -20,3 +21,7 @@ recurring element is named as such.
 **Audit, 18 Dec (after studio-twoclocks):** the independent review found the third film of the day repeats the second's
 case and moral (Microsoft/Nokia, "the cash left at the deal"). New rule in practice: the creative-distance test covers
 the story and the moral, not only the visuals. Next production: a different case and a different lesson.
+
+**Audit, 20 Dec (after studio-breakfee):** the story and lesson are new, but reviewers see the white $-block and the
+serif end card as a channel template (films goodwill, microsoft, breakfee). Next production: a different hero material
+or object and a different end composition.

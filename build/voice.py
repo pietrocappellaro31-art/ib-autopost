@@ -30,6 +30,8 @@ DIR = os.environ.get("KOKORO_DIR", "")
 PHONEMES = {
     "microsoft": "mˈIkɹəsˌɔft",        # 18 Dec: studio film
     "nokia": "nˈOkiə",
+    "figma": "fˈɪɡmə",                 # 20 Dec: break fee film
+    "adobe": "ədˈObi",
     "non": "nˈɑn",                      # non-cash
     "ifrs": "ˈI ˈɛf ˈɑɹ ˈɛs",           # 17 Dec (#21): IFRS 16, letter by letter
     "nyu": "ˈɛn wˈI jˈu",               # 4 Dec (#21): New York University, letter by letter
