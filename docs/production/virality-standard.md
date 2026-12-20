@@ -120,11 +120,10 @@ v5.2 supersedes conflicting lines above. **Reuse the infrastructure, never the c
 4. **Visual world and asset plan** (§4, §7): written in the episode docstring before building:
    - hero objects, environment, camera, light, graphic system and the signature sequence;
    - for each asset: its purpose, source, rights and how it is made.
-   Authentic imagery comes from the IB Picture Library artifact (`b88aa1e8-c602-45cb-91dd-943a47c37985`;
-   `pictures.json` records source and licence for every item), used through the Kinetic `footage` scene. Never use
-   product marketing images, and never imagery that is not in the library or not cleared. Look at every clip first:
-   reject anything that shows unrelated text, places or products (e.g. "signing_documents" shows a home-insurance form,
-   so it is not an acquisition). If the ideal asset does not exist, design a meaningful alternative and say so.
+   **No real images (Pietro, 20 Dec):** no photos, no stock footage, no library clips. Every frame is made by us: 3D
+   renders (`build/studio/`), drawn diagrams and Kinetic scenes. Real-world cases stay (real figures, dated and
+   sourced); they are shown through our own objects, documents redrawn as typography and data drawn to scale. The
+   Kinetic `footage` scene and the IB Picture Library are not used.
 5. **Subject recognition test** (§2): with all text and voice removed, would the pictures still belong to this subject?
    If not, rethink.
 
@@ -167,7 +166,6 @@ v5.2 supersedes conflicting lines above. **Reuse the infrastructure, never the c
 - **Automatic rejections** (§27), in addition to v4:
   - looks like a previous video with different text;
   - generic imagery;
-  - authentic imagery not considered;
   - an unchanged opening composition;
   - a delayed payoff;
   - a long ending;

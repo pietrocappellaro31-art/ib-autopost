@@ -109,7 +109,7 @@ The §7 outro (follow card, tap, fill, "FOLLOW FOR MORE") and the two-line close
 (`share_line`, default "Send this to a friend with a superday coming up."), captions it, fades the handle in under the
 last words and ends 0.7 s after them. Everything else in this file stands, under `virality-standard.md`.
 
-## 18 Dec: kinetic-2.1 `footage` scene (v5.2)
+## 18 Dec: kinetic-2.1 `footage` scene (v5.2). NOT USED from 20 Dec (Pietro: no real images)
 
 `visual=dict(type="footage", src="build/picture_library/<file>", start=<s>, focus=(x, y), sub=<label>, head=<line>,
 role="display"|"emphasis", color=<role>, word=<spoken word>, place="top"|"low", credit=<source line>)`. Library items
