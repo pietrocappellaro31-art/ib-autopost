@@ -66,6 +66,42 @@ FILMS = {
         display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
                  ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
     ),
+    "breakfee": dict(
+        # Sources (opened 20 Dec 2026): Adobe Form 8-K, 15 Sep 2022 (merger agreement: "a reverse termination fee of
+        # $1 billion in cash" if antitrust approvals fail); Adobe, 15 Sep 2022 ("for approximately $20 billion in cash
+        # and stock"); Adobe and Figma, 18 Dec 2023 (agreed to terminate: "no clear path to receive necessary regulatory
+        # approvals from the European Commission and the UK Competition and Markets Authority"); Adobe 10-Q for the
+        # quarter to 31 May 2024 ("approximately half cash and half stock"; "we paid Figma a termination fee of
+        # $1 billion"). 15 Sep 2022 to 17 Dec 2023 = 15 months.
+        slug="studio-breakfee", page="bar.html", tail=.3,
+        music=dict(id="joyinsound-finance-vision-386026", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought. Why?"),
+            dict(key="L2", say="In twenty twenty two, Adobe agreed to buy Figma for about twenty billion dollars.",
+                 pause=.1),
+            dict(key="L3", say="The contract had a reverse termination fee. If antitrust approvals fail, the buyer pays "
+                               "one billion dollars, in cash.", pause=.1),
+            dict(key="L4", say="Europe and the UK pushed back. Fifteen months later, the deal was dead, and Adobe paid.", pause=.1),
+            dict(key="L5", say="A reverse break fee is the buyer insuring the seller against regulators.", pause=.15),
+            dict(key="L6", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("twenty billion dollars", "$20 billion"),
+                 ("twenty twenty two", "2022"), ("fifteen months", "15 months")],
+    ),
+    "breakfee_short": dict(
+        slug="studio-breakfee-short", page="bar.html", tail=.3,
+        music=dict(id="joyinsound-finance-vision-386026", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought. Why?"),
+            dict(key="L2", say="It agreed to buy Figma for about twenty billion dollars.", pause=.1),
+            dict(key="L3", say="The contract said: if antitrust approvals fail, the buyer pays the seller one billion dollars.",
+                 pause=.1),
+            dict(key="L4", say="The deal died, and Adobe paid.", pause=.1),
+            dict(key="L5", say="A reverse break fee: the buyer insures the seller against regulators.", pause=.15),
+            dict(key="L6", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("twenty billion dollars", "$20 billion")],
+    ),
     "twoclocks": dict(
         # Sources (opened 18 Dec 2026): Microsoft FY15 Q4 earnings release, 21 Jul 2015 ("$7.5 billion non-cash
         # impairment charge related to assets associated with the acquisition of the Nokia Devices and Services
@@ -333,12 +369,18 @@ def check(final, work, film, tl):
     def plain(s):
         s = s.lower().replace("super day", "superday").replace("$", " $")
         nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
-                "three", "four", "five", "six", "seven", "eight", "nine", "ten"}
+                "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
+                "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty"}
         return " ".join(t for t in re.findall(r"[a-z']+", s) if t not in nums)     # numbers: digits vs words
     w = float(wer(plain(said), plain(heard)))
-    years = re.findall(r"twenty (fifteen|fourteen|thirteen|sixteen)", said.lower())
-    want = {"fifteen": "2015", "fourteen": "2014", "thirteen": "2013", "sixteen": "2016"}
-    missing = [want[y] for y in years if want[y] not in heard]
+    units = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9)
+    teens = dict(ten=10, eleven=11, twelve=12, thirteen=13, fourteen=14, fifteen=15, sixteen=16, seventeen=17, eighteen=18, nineteen=19)
+    years = []
+    for m in re.finditer(r"twenty (twenty(?: (?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|"
+                         r"fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\b", said.lower()):
+        p_ = m.group(1).split()
+        years.append(str(2000 + (teens[p_[0]] if p_[0] in teens else 20 + (units[p_[1]] if len(p_) > 1 else 0))))
+    missing = [y for y in years if y not in heard]
     res["narration"] = dict(ok=w <= .03 and not missing,
                             detail=f"recogniser WER {w:.3f} on words (numbers excluded); years missing: {missing or 'none'}; heard: {heard}")
     return res

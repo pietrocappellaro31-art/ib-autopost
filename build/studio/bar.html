@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Break fee: the table</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+/* Break fee (20 Dec 2026): a high-key negotiation table split by a brass line. Near side = the buyer, far side = the
+   seller. The deal is 20 blocks of $1B (approximately $20B, about half cash and half stock: 10 ivory cash blocks,
+   10 slate stock blocks). No logos, no real images; typography is added by breakfee.py.
+   Shots: 'hook' (one cash block slides over the line, empty table), 'deal' (the 20 blocks land), 'wait' (the light
+   cools while months pass), 'break' (19 blocks sink into the table, the one cash block crosses), 'payoff'. */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, d) => clamp((t - a) / d);
+const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeIn = x => x * x * x;
+function rng(s) { s >>>= 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+let R, scene, cam, key, cool, blocks = [], FEE;
+const COLS = 4, ROWS = 5, BW = .26, BH = .1, BD = .17, SX = .31, SZ = .22, Z0 = .44;   // grid on the buyer side
+
+function faceTex(bg, fg) {                        // "$1B" engraved on the top face
+  const c = document.createElement('canvas'); c.width = 520; c.height = 340; const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 520, 340);
+  g.font = '700 150px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = 'rgba(255,255,255,.25)'; g.fillText('$1B', 262, 182);
+  g.fillStyle = fg; g.fillText('$1B', 260, 178);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+function boot() {
+  R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(R.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4baac);
+  scene.fog = new THREE.Fog(0xc4baac, 4.5, 10);
+  scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+  scene.environmentIntensity = .7;
+  cam = new THREE.PerspectiveCamera(40, W / H, .05, 40);
+  // the table: pale warm felt with a faint weave
+  const tc = document.createElement('canvas'); tc.width = tc.height = 1024; const tg = tc.getContext('2d'), r = rng(11);
+  tg.fillStyle = '#7a7065'; tg.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 14000; i++) { const v = r() < .5 ? 255 : 90; tg.fillStyle = `rgba(${v},${v},${v},${r() * .05})`; tg.fillRect(r() * 1024, r() * 1024, 1 + r() * 3, 1); }
+  const tt = new THREE.CanvasTexture(tc); tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(6, 6); tt.colorSpace = THREE.SRGBColorSpace;
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: tt, roughness: .92 }));
+  table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table);
+  // the brass line: buyer (near) | seller (far)
+  const brass = new THREE.Mesh(new THREE.BoxGeometry(8, .01, .035), new THREE.MeshStandardMaterial({ color: 0xd9a64a, metalness: 1, roughness: .22 }));
+  brass.position.set(0, .004, 0); brass.receiveShadow = true; scene.add(brass);
+  // the regulators' barrier: a red wall that rises along the brass line
+  window.BAR = new THREE.Mesh(new THREE.BoxGeometry(2.4, .16, .03), new THREE.MeshStandardMaterial({ color: 0xb3341c, roughness: .5 }));
+  BAR.position.set(0, .08, -.04); BAR.castShadow = true; scene.add(BAR);
+  // the blocks: 10 cash (ivory), 10 stock (slate)
+  const geo = new RoundedBoxGeometry(BW, BH, BD, 4, .012);
+  const cashSide = new THREE.MeshStandardMaterial({ color: 0xefe8da, roughness: .55 });
+  const stockSide = new THREE.MeshStandardMaterial({ color: 0x2c3850, roughness: .42, metalness: .15 });
+  const cashTop = new THREE.MeshStandardMaterial({ map: faceTex('#efe8da', '#6e5220'), roughness: .55 });
+  const stockTop = new THREE.MeshStandardMaterial({ map: faceTex('#2c3850', '#e9e2d2'), roughness: .45, metalness: .15 });
+  const r2 = rng(5);
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const row = Math.floor(i / COLS), col = i % COLS, cash = row < 2 || (row === 2 && col < 2);   // 10 and 10
+    const m = cash ? [cashSide, cashSide, cashTop, cashSide, cashSide, cashSide] : [stockSide, stockSide, stockTop, stockSide, stockSide, stockSide];
+    const b = new THREE.Mesh(geo, m); b.castShadow = b.receiveShadow = true;
+    b.home = new THREE.Vector3((col - (COLS - 1) / 2) * SX, BH / 2, Z0 + row * SZ);
+    b.delay = r2() * .5; b.row = row; b.col = col; b.cash = cash;
+    scene.add(b); blocks.push(b);
+  }
+  FEE = blocks[1];                                 // a cash block from the front row (nearest the line)
+  FEE.material = FEE.material.map(m => m.clone());  // its own materials, so it can glow alone
+  key = new THREE.SpotLight(0xfff4e6, 5.5, 0, .6, .7, 0); key.position.set(-1.8, 4.2, 2.4); key.target.position.set(0, 0, .3);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.radius = 4; scene.add(key, key.target);
+  cool = new THREE.DirectionalLight(0x9ec4ff, 0); cool.position.set(2.5, 3, -2); scene.add(cool);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b0a4, .55));
+  window.ready = true;
+}
+
+function place(state, t, o) {
+  // state: 'gone' (only FEE, on the seller side), 'land' (blocks drop in), 'set', 'break'
+  for (const b of blocks) {
+    b.visible = true; b.position.copy(b.home); b.rotation.set(0, 0, 0);
+    if (state === 'gone') { b.visible = b === FEE; }
+    else if (state === 'land') {
+      const k = easeOut(prog(t, .15 + b.row * .12 + b.delay * .3, .45));
+      b.position.y = BH / 2 + (1 - k) * 1.6; b.visible = k > 0;
+      b.rotation.y = (1 - k) * (b.delay - .25) * 1.2;
+    } else if (state === 'break' && b !== FEE) {
+      const k = easeIn(prog(t, o.sink + b.delay * .5, .8));         // sink into the table, staggered
+      b.position.y = BH / 2 - k * (BH + .02);
+      b.visible = k < .999;
+    }
+  }
+}
+
+const STAGE = new THREE.Vector3(0, BH / 2, .2);     // pulled out of the deal, waiting by the line
+function feeAt(x0z, t, a, d) {                    // FEE slides from the stage over the line to the seller side
+  const k = easeIO(prog(t, a, d));
+  const z = STAGE.z + (-.55 - STAGE.z) * k;
+  FEE.position.set(0, BH / 2 + Math.sin(k * Math.PI) * .12, z);
+  FEE.rotation.y = Math.sin(k * Math.PI) * .08;
+}
+
+window.renderAt = (t, o = {}) => {
+  const shot = o.shot || 'hook', d = o.dur || 3;
+  cool.intensity = 0; key.color.set(0xfff4e6); key.intensity = 5.5; scene.background.set(0xc4baac); scene.fog.color.set(0xc4baac);
+  for (const m of FEE.material) m.emissive.set(0x000000);
+  BAR.scale.y = .001; BAR.visible = false;
+  if (shot === 'hook') {                           // low, close: the single block slides across the brass line
+    place('gone', t, o);
+    const kh = easeIO(prog(t, 0, 1.6));               // starts in view, just on the buyer side of the line
+    FEE.position.set(0, BH / 2 + Math.sin(kh * Math.PI) * .04, .3 - .85 * kh); FEE.rotation.y = Math.sin(kh * Math.PI) * .08;
+    const k = easeIO(prog(t, 0, d));
+    cam.position.set(.18 - .08 * k, 1.05 - .05 * k, 1.35 - .1 * k); cam.lookAt(0, 0, -.32 - .05 * k);
+  } else if (shot === 'deal') {                    // the 20 blocks land; the camera pulls up to show all of it
+    place('land', t, o);
+    const k = easeIO(prog(t, 0, d));
+    cam.position.set(.3 - .3 * k, 2.6 + .5 * k, 3.4 + .2 * k); cam.lookAt(0, 0, -.35);
+  } else if (shot === 'clause') {                  // the contract: the one block that is the fee lifts and glows
+    place('set', t, o);
+    const k = easeIO(prog(t, 0, d)), kl = easeOut(prog(t, o.lift ?? 99, .6));
+    const ko = easeIO(prog(t, (o.lift ?? 99) + .35, .9));
+    FEE.position.lerpVectors(FEE.home, STAGE, ko); FEE.position.y = BH / 2 + .22 * kl * (1 - ko * .85);
+    for (const m of FEE.material) m.emissive.set(0x6a4a10).multiplyScalar(kl * .9);
+    cam.position.set(0, 3.1 - .35 * k, 3.6 - .45 * k); cam.lookAt(0, 0, -.35);
+  } else if (shot === 'wait') {                    // nothing moves but time: the light cools, a slow orbit
+    place('set', t, o); FEE.position.copy(STAGE);
+    BAR.visible = true; BAR.scale.y = Math.max(.001, easeOut(prog(t, .2, .8)));
+    const k = easeIO(prog(t, 0, d));
+    cam.position.set(0 + .45 * k, 3.1 - .2 * k, 3.6 - .2 * k); cam.lookAt(0, 0, -.35);
+    key.color.set(0xfff4e6).lerp(new THREE.Color(0xc8dcff), k); key.intensity = 5.5 - 1.6 * k; cool.intensity = 1.2 * k;
+    scene.background.set(0xc4baac).lerp(new THREE.Color(0xb9c2cf), k); scene.fog.color.copy(scene.background);
+  } else if (shot === 'break') {                   // 19 sink, then the fee crosses; the camera follows it over the line
+    place('break', t, { sink: o.sink ?? .1 });
+    const fa = o.fee ?? 1.2;
+    BAR.visible = true; BAR.scale.y = Math.max(.001, 1 - easeIn(prog(t, fa - .45, .4)));
+    if (t < fa) FEE.position.copy(STAGE);
+    feeAt(0, t, fa, 1.3);
+    const k = easeIO(prog(t, 0, d)), kf = easeIO(prog(t, fa, 1.6));
+    cam.position.set(.45 - .25 * kf, 2.9 - 1.9 * kf, 3.4 - 2.2 * kf); cam.lookAt(0, 0, -.35 - .45 * kf);
+    const c = 1 - prog(t, fa - .2, .8);            // the cool light lifts as the money moves
+    key.color.set(0xc8dcff).lerp(new THREE.Color(0xfff4e6), 1 - c); cool.intensity = 1.2 * c; key.intensity = 3.9 + 1.6 * (1 - c);
+    scene.background.set(0xb9c2cf).lerp(new THREE.Color(0xc4baac), 1 - c); scene.fog.color.copy(scene.background);
+  } else {                                         // payoff: the lone block on the seller side; the camera rises
+    place('gone', t, o); feeAt(0, 9, 0, 1);
+    const k = easeIO(prog(t, 0, d));
+    cam.position.set(.2 + .1 * k, 1.0 + .45 * k, 1.2 + .35 * k); cam.lookAt(0, 0, -.8 - .05 * k);
+  }
+  if (BAR.scale.y < .03) BAR.visible = false;
+  R.render(scene, cam);
+  const pa = new THREE.Vector3(-3, 0, 0).project(cam), pb = new THREE.Vector3(3, 0, 0).project(cam);
+  const sx = v => (v.x + 1) / 2 * W, sy = v => (1 - v.y) / 2 * H;
+  window.LINE = [sx(pa), sy(pa), sx(pb), sy(pb)];          // the brass line on screen, for the 2D labels
+  return R.domElement.toDataURL('image/jpeg', .95);
+};
+window.boot = boot;
+</script>
+</body></html>
