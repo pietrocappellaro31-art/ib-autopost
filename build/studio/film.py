@@ -66,6 +66,68 @@ FILMS = {
         display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
                  ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
     ),
+    "figma2": dict(
+        # Sources (opened 20 Dec 2026): Adobe 8-K 15 Sep 2022 (reverse termination fee of $1 billion in cash on antitrust
+        # failure); Adobe 15 Sep 2022 (approximately $20 billion in cash and stock); Adobe 10-K FY2023 Note 3 (approximately
+        # half cash and half stock; mutual termination agreement 17 Dec 2023; paid Figma a $1 billion termination fee on
+        # 20 Dec 2023); Adobe and Figma 18 Dec 2023 (no clear path to EC and UK CMA approvals); UK CMA case page
+        # (provisional findings of competition concerns 28 Nov 2023); European Commission Statement of Objections 17 Nov 2023.
+        slug="studio-figma2", page="deal.html", tail=0.5, cta_text="Send this to someone who thinks failed deals cost nothing.",
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought.", pause=.1),
+            dict(key="L2", say="It agreed to buy Figma for about twenty billion dollars.",
+                 pause=.1),
+            dict(key="L3", say="But the contract held a separate promise. If antitrust approval failed, Adobe would owe Figma "
+                               "a billion dollars.", pause=.1),
+            dict(key="L4", say="Europe and the UK raised competition concerns. The companies walked away.", pause=.15),
+            dict(key="L5", say="The deal died. The promise survived. Adobe paid.", pause=.15),
+            dict(key="L6", say="Even when a deal dies, its obligations can survive.", pause=.2),
+            dict(key="L7", say="Send this to someone who thinks failed deals cost nothing.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("twenty billion dollars", "$20 billion"), ("twenty twenty two", "2022")],
+    ),
+    "figma2_ib": dict(
+        # Sources (opened 20 Dec 2026): Adobe 8-K 15 Sep 2022 (reverse termination fee of $1 billion in cash on antitrust
+        # failure); Adobe 15 Sep 2022 (approximately $20 billion in cash and stock); Adobe 10-K FY2023 Note 3 (approximately
+        # half cash and half stock; mutual termination agreement 17 Dec 2023; paid Figma a $1 billion termination fee on
+        # 20 Dec 2023); Adobe and Figma 18 Dec 2023 (no clear path to EC and UK CMA approvals); UK CMA case page
+        # (provisional findings of competition concerns 28 Nov 2023); European Commission Statement of Objections 17 Nov 2023.
+        slug="studio-figma2-ib", page="deal.html", tail=0.5, cta_text="Send this to someone preparing for an IB interview.",
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought.", pause=.1),
+            dict(key="L2", say="It agreed to buy Figma for about twenty billion dollars.",
+                 pause=.1),
+            dict(key="L3", say="But the contract held a separate promise. If antitrust approval failed, Adobe would owe Figma "
+                               "a billion dollars.", pause=.1),
+            dict(key="L4", say="Europe and the UK raised competition concerns. The companies walked away.", pause=.15),
+            dict(key="L5", say="The deal died. The promise survived. Adobe paid.", pause=.15),
+            dict(key="L6", say="Even when a deal dies, its obligations can survive.", pause=.2),
+            dict(key="L7", say="Send this to someone preparing for an investment banking interview.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("twenty billion dollars", "$20 billion"), ("twenty twenty two", "2022")],
+    ),
+    "figma2_nocta": dict(
+        # Sources (opened 20 Dec 2026): Adobe 8-K 15 Sep 2022 (reverse termination fee of $1 billion in cash on antitrust
+        # failure); Adobe 15 Sep 2022 (approximately $20 billion in cash and stock); Adobe 10-K FY2023 Note 3 (approximately
+        # half cash and half stock; mutual termination agreement 17 Dec 2023; paid Figma a $1 billion termination fee on
+        # 20 Dec 2023); Adobe and Figma 18 Dec 2023 (no clear path to EC and UK CMA approvals); UK CMA case page
+        # (provisional findings of competition concerns 28 Nov 2023); European Commission Statement of Objections 17 Nov 2023.
+        slug="studio-figma2-nocta", page="deal.html", tail=1.2, cta_text="",
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought.", pause=.1),
+            dict(key="L2", say="It agreed to buy Figma for about twenty billion dollars.",
+                 pause=.1),
+            dict(key="L3", say="But the contract held a separate promise. If antitrust approval failed, Adobe would owe Figma "
+                               "a billion dollars.", pause=.1),
+            dict(key="L4", say="Europe and the UK raised competition concerns. The companies walked away.", pause=.15),
+            dict(key="L5", say="The deal died. The promise survived. Adobe paid.", pause=.15),
+            dict(key="L6", say="Even when a deal dies, its obligations can survive.", pause=.2),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("twenty billion dollars", "$20 billion"), ("twenty twenty two", "2022")],
+    ),
     "breakfee": dict(
         # Sources (opened 20 Dec 2026): Adobe Form 8-K, 15 Sep 2022 (merger agreement: "a reverse termination fee of
         # $1 billion in cash" if antitrust approvals fail); Adobe, 15 Sep 2022 ("for approximately $20 billion in cash

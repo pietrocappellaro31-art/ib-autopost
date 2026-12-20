@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Adobe-Figma V2: the deal world</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+/* Adobe-Figma V2 (20 Dec 2026). One continuous world on a deep navy stage; no logos, no real images.
+   ADOBE  : a precision-machined navy tower with gold rings (left).
+   FIGMA  : an ivory cluster with its own OWNERSHIP piece (a keystone) that never leaves Figma (right).
+   BRIDGE : the PROPOSED consideration, 20 segments of $1B built from window.TL.data (cash = champagne metal,
+            stock = navy), drawn as a ghost (translucent + bright edges): proposed, never paid.
+   GATES  : two amber review gates over the bridge (European Commission, UK CMA): concerns, not a prohibition.
+   CONDUIT: a separate gold line UNDER the bridge holding one SOLID $1B unit (the same size as one bridge segment,
+            so 1 of 20 = 5% reads directly) in a locked clasp: the conditional reverse termination fee.
+   CONTRACT (treatment 2): a merger agreement plate with an inset gold fee plate that separates from it.
+   The compositor drives every state through renderAt(t, o) so outgoing compositions become incoming ones. */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeIO = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+let R, scene, cam, segs = [], unit, clasp, conduit, conduitMat, gates = [], keystone, contract, feePlate, mergerPlate, curve;
+const AX = -.78, FX = .78, DECK_Y = .5, X0 = -.54, X1 = .54, LANE = .15;
+
+function label(txt, w, h, font, fg, bg) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); }
+  g.font = font; g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+  txt.split('\n').forEach((l, i, a) => g.fillText(l, w / 2, h / 2 + (i - (a.length - 1) / 2) * h / (a.length + .6)));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+function boot() {
+  const D = (window.TL && window.TL.data) || { total: 20, cash: 10, stock: 10, fee: 1 };
+  R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(R.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x0e1729); scene.fog = new THREE.Fog(0x0e1729, 7, 16);
+  scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .6;
+  cam = new THREE.PerspectiveCamera(42, W / H, .05, 60);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x0c1424, roughness: .85, metalness: 0, envMapIntensity: .25 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const gold = new THREE.MeshStandardMaterial({ color: 0xd4a44c, metalness: 1, roughness: .25 });
+  const navy = new THREE.MeshStandardMaterial({ color: 0x24365c, metalness: .35, roughness: .3 });
+  const ivory = new THREE.MeshStandardMaterial({ color: 0xf1ead9, roughness: .45 });
+  // ADOBE: stepped machined discs with gold rings
+  const adobe = new THREE.Group(); adobe.position.x = AX; scene.add(adobe);
+  const plA = new THREE.Mesh(new THREE.CylinderGeometry(.3, .32, .05, 64), ivory); plA.position.y = .025; plA.receiveShadow = true; adobe.add(plA);
+  for (let i = 0; i < 8; i++) {
+    const r = .22 - i * .016, y = .05 + i * .1 + .045;
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .085, 64), navy); d.position.y = y; d.castShadow = d.receiveShadow = true; adobe.add(d);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r + .004, .006, 8, 64), gold); ring.rotation.x = Math.PI / 2; ring.position.y = y + .045; adobe.add(ring);
+  }
+  // FIGMA: an ivory cluster of rounded pillars around a disc, plus its ownership keystone
+  const figma = new THREE.Group(); figma.position.x = FX; scene.add(figma);
+  const plF = new THREE.Mesh(new THREE.CylinderGeometry(.3, .32, .05, 64), ivory); plF.position.y = .025; plF.receiveShadow = true; figma.add(plF);
+  const pil = new THREE.MeshStandardMaterial({ color: 0xe9dfc8, roughness: .4 });
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * Math.PI * 2, h = .32 + (i % 3) * .1;
+    const p = new THREE.Mesh(new THREE.CapsuleGeometry(.05, h, 8, 24), pil); p.position.set(Math.cos(a) * .13, .05 + h / 2 + .065, Math.sin(a) * .17);
+    p.castShadow = p.receiveShadow = true; figma.add(p);
+  }
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .5, 48), new THREE.MeshStandardMaterial({ color: 0xc9b27a, metalness: .6, roughness: .3 }));
+  core.position.y = .3; core.castShadow = true; figma.add(core);
+  keystone = new THREE.Mesh(new RoundedBoxGeometry(.16, .06, .18, 4, .02), new THREE.MeshStandardMaterial({ color: 0xf6f0e2, roughness: .3, emissive: 0x000000 }));
+  keystone.castShadow = true; scene.add(keystone);
+  // BRIDGE: the proposed consideration, one segment per $1B
+  const per = Math.ceil(D.total / 2), sw = (X1 - X0) / per;
+  window.SW = sw;
+  for (let i = 0; i < D.total; i++) {
+    const cash = i < D.cash, col = cash ? i : i - D.cash;
+    const m = new THREE.MeshStandardMaterial({ color: cash ? 0xe8c070 : 0x2f62c8, metalness: cash ? .7 : .2, roughness: .3, transparent: true, opacity: .5, depthWrite: false });
+    const g = new THREE.BoxGeometry(sw * .9, .04, LANE * .9);
+    const s = new THREE.Mesh(g, m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: cash ? 0xffd27a : 0x7fb0ff, transparent: true, opacity: .95 }));
+    s.add(e); s.home = new THREE.Vector3(X0 + sw * (col + .5), DECK_Y, cash ? LANE / 2 : -LANE / 2); s.i = col; s.cash = cash; scene.add(s); segs.push(s);
+  }
+  // GATES: European Commission, UK CMA
+  for (const gx of [-.2, .2]) {
+    const g = new THREE.Group(); g.position.x = gx; scene.add(g);
+    const bronze = new THREE.MeshStandardMaterial({ color: 0x8a6a3a, metalness: .8, roughness: .35 });
+    for (const z of [-.2, .2]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.035, .5, .035), bronze); p.position.set(0, DECK_Y + .25 - .02, z); g.add(p); }
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .42), new THREE.MeshStandardMaterial({ color: 0xffa53a, emissive: 0x6a3300, roughness: .4 })); g.add(bar); g.bar = bar;
+    const top = new THREE.Mesh(new THREE.BoxGeometry(.035, .035, .44), bronze); top.position.set(0, DECK_Y + .48, 0); g.add(top);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(.035, 24, 16), new THREE.MeshStandardMaterial({ color: 0x5a4320, emissive: 0x000000, roughness: .3 }));
+    lamp.position.set(0, DECK_Y + .54, 0); g.add(lamp); g.lamp = lamp; gates.push(g);
+  }
+  // CONDUIT: the separate, conditional payment path under the bridge
+  curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-.5, .03, .5), new THREE.Vector3(-.15, .03, .55), new THREE.Vector3(.15, .03, .55), new THREE.Vector3(.5, .03, .5)]);
+  conduitMat = new THREE.MeshStandardMaterial({ color: 0xb08a3e, metalness: 1, roughness: .3, emissive: 0x000000, transparent: true, opacity: .55 });
+  conduit = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, .012, 12, false), conduitMat); scene.add(conduit);
+  const faceT = label('$1B', 256, 128, '700 84px Georgia, serif', '#3d2a08', '#e2b85a');
+  const um = new THREE.MeshStandardMaterial({ color: 0xe2b85a, metalness: 1, roughness: .2, emissive: 0x000000 });
+  unit = new THREE.Mesh(new RoundedBoxGeometry(sw * .9, .05, LANE * .9, 3, .01), [um, um, new THREE.MeshStandardMaterial({ map: faceT, metalness: .6, roughness: .3 }), um, um, um]);
+  unit.castShadow = true; scene.add(unit);
+  clasp = new THREE.Mesh(new THREE.TorusGeometry(.085, .01, 12, 48), gold); clasp.castShadow = true; scene.add(clasp);
+  // the APPROVAL gate on the conduit, wired to the fee's clasp: approval fails -> the wire snaps -> the clasp opens
+  window.AGATE = new THREE.Group(); scene.add(AGATE); AGATE.position.set(-.18, 0, .55);
+  const am = new THREE.MeshStandardMaterial({ color: 0x9a7740, metalness: .8, roughness: .35 });
+  for (const x of [-.07, .07]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.016, .16, .016), am); p.position.set(x, .08, 0); AGATE.add(p); }
+  const ab = new THREE.Mesh(new THREE.BoxGeometry(.16, .016, .016), am); ab.position.y = .16; AGATE.add(ab);
+  window.WIRE = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 8), new THREE.MeshStandardMaterial({ color: 0xffd27a, metalness: 1, roughness: .2, emissive: 0x3a2a08 }));
+  scene.add(WIRE);
+  // CONTRACT (treatment 2)
+  contract = new THREE.Group(); scene.add(contract);
+  mergerPlate = new THREE.Mesh(new RoundedBoxGeometry(.9, .02, .63, 3, .008), [ivory, ivory,
+    new THREE.MeshStandardMaterial({ map: label('MERGER AGREEMENT\nacquisition of Figma\napprox. $20 billion\n(cash and stock)', 1000, 700, '600 64px Georgia, serif', '#1d2a44', '#f1ead9'), roughness: .5, transparent: true }), ivory, ivory, ivory]);
+  mergerPlate.castShadow = true; contract.add(mergerPlate);
+  feePlate = new THREE.Mesh(new RoundedBoxGeometry(.34, .03, .14, 3, .01), [gold, gold,
+    new THREE.MeshStandardMaterial({ map: label('TERMINATION FEE  $1B', 680, 280, '700 66px Georgia, serif', '#3d2a08', '#e2b85a'), metalness: .6, roughness: .3 }), gold, gold, gold]);
+  feePlate.castShadow = true; contract.add(feePlate);
+  // light
+  const key = new THREE.SpotLight(0xfff1dc, 14, 0, .32, .75, 0); key.position.set(-1.6, 5.5, 3.0); key.target.position.set(0, .3, 0);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.radius = 5; scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0x8fb4ff, 1.4); rim.position.set(3, 2.5, -3); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x0b1020, .5));
+  window.ready = true;
+}
+
+const CAMS = {   // [position, look-at]
+  wide:    [[0, 1.85, 5.5], [0, .72, 0]],
+  open:    [[.1, 1.35, 4.6], [0, .6, .05]],
+  bridge:  [[-.25, 1.05, 1.85], [-.05, .58, 0]],
+  conduit: [[.12, .42, 1.25], [-.36, .1, .5]],
+  agate:   [[.15, .4, 1.2], [-.22, .1, .52]],
+  landed:  [[.62, .5, 1.45], [.45, .12, .45]],
+  gate:    [[.1, 1.05, 2.7], [0, .78, 0]],
+  follow:  [[-.12, .6, 1.45], [-.32, .06, .5]],
+  final:   [[0, 1.65, 4.8], [0, .66, .1]],
+  macro:   [[-.2, .22, .95], [-.45, .06, .5]],
+  contract:[[0, 1.7, 2.6], [0, .62, 0]],
+};
+function camAt(a, b, k) {
+  const A = CAMS[a], B = CAMS[b || a], e = easeIO(k);
+  const p = new THREE.Vector3(...A[0]).lerp(new THREE.Vector3(...B[0]), e), l = new THREE.Vector3(...A[1]).lerp(new THREE.Vector3(...B[1]), e);
+  cam.position.copy(p); cam.lookAt(l);
+}
+const proj = v => { const q = v.clone().project(cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+
+window.renderAt = (t, o = {}) => {
+  // o: build, retract, gates, concern, open, travel, lit, contract, split, cam:{a,b,k}, drift
+  const mode = o.mode || 'deal';
+  const build = o.build ?? 0, retract = o.retract ?? 0, travel = o.travel ?? 0;
+  for (const s of segs) {
+    const n = segs.length;
+    const per = n / 2;
+    const kb = easeOut(clamp(build * (per + 3) / 3 - s.i / 3));                 // extend from Adobe outward
+    const kr = easeIO(clamp(retract * (per + 4) / 4 - (per - 1 - s.i) / 4));   // retract from the Figma end
+    const k = kb * (1 - kr);
+    s.position.set(AX + .2 + (s.home.x - AX - .2) * kb, s.home.y, s.home.z);
+    s.scale.set(Math.max(.01, kb), 1, 1);
+    const kf = clamp(retract * 1.6 - (s.i / per) * .6 - (s.cash ? 0 : .08));      // the deal collapses: segments fall
+    if (kf > 0) { const f = kf * kf; s.position.y = s.home.y - f * .62; s.rotation.set(f * (s.cash ? 1.2 : -1.1), 0, f * (s.i % 2 ? .9 : -.7)); s.material.opacity = .5 * (1 - kf); }
+    else { s.rotation.set(0, 0, 0); s.material.opacity = .5; }
+    s.visible = kb > .01 && kf < .99 && mode === 'deal';
+  }
+  keystone.position.set(FX, .74 + Math.sin(t * 1.6) * .01, 0); keystone.rotation.y = .3;
+  keystone.visible = mode === 'deal';
+  const gk = o.gates ?? 0;
+  gates.forEach((g, i) => { g.visible = gk > .01 && mode === 'deal'; g.scale.y = Math.max(.01, easeOut(clamp(gk * 2 - i * .5)));
+    const kc = clamp((o.concern ?? 0) * 2 - i * .6);
+    g.lamp.material.emissive.set(0xffa53a).multiplyScalar(1.6 * kc);
+    g.bar.position.y = DECK_Y + .44 - .34 * easeOut(kc); g.bar.visible = kc > .01; });
+  // conduit and the fee unit
+  const lit = o.lit ?? 0;
+  conduit.visible = mode === 'deal';
+  conduitMat.opacity = .45 + .55 * lit; conduitMat.emissive.set(0xffc35a).multiplyScalar(.9 * lit);
+  const tr = easeIO(travel), p = curve.getPointAt(tr), tg = curve.getTangentAt(Math.min(.999, tr + .001));
+  unit.position.set(p.x, p.y + .05, p.z); unit.rotation.y = -Math.atan2(tg.z, tg.x);
+  unit.visible = mode === 'deal';
+  unit.material[0].emissive.set(0xffb840).multiplyScalar(.35 * lit);
+  const op = easeOut(o.open ?? 0), c0 = curve.getPointAt(0);
+  clasp.position.set(c0.x, c0.y + .05 + op * .28, c0.z); clasp.rotation.set(Math.PI / 2 * (1 - op) + op * .2, op * 1.2, 0);
+  clasp.visible = mode === 'deal' && op < .98; clasp.scale.setScalar(1 - .6 * op);
+  { const ag = o.agate ?? 0, ws = o.wire ?? 0;
+    AGATE.visible = mode === 'deal' && ag > .01; AGATE.scale.y = Math.max(.01, easeOut(ag));
+    const a = new THREE.Vector3(c0.x, c0.y + .1 + op * .28, c0.z), b = new THREE.Vector3(-.18, .16, .55);
+    const len = a.distanceTo(b) * clamp(ws), mid = a.clone().lerp(b, clamp(ws) / 2);
+    WIRE.visible = mode === 'deal' && ws > .01 && (o.snap ?? 0) < .5; WIRE.scale.y = Math.max(.001, len);
+    WIRE.position.copy(mid); WIRE.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); }
+  // contract treatment
+  contract.visible = mode === 'contract';
+  if (mode === 'contract') {
+    const sp = o.split ?? 0, kf = easeIO(o.feeTravel ?? 0);
+    contract.position.set(0, .5, 0);
+    mergerPlate.position.set(0, easeOut(sp) * .55, 0); mergerPlate.rotation.x = -.35 * easeOut(sp);
+    for (const m of mergerPlate.material) { m.transparent = true; m.opacity = 1 - clamp((sp - .35) / .55); }
+    mergerPlate.visible = sp < .99;
+    feePlate.position.set(.28 + kf * (FX - .28), .035 - easeOut(sp) * .02 - kf * .52, .2 + kf * .15);
+  }
+  camAt(o.cam?.a || 'wide', o.cam?.b, o.cam?.k ?? 0);
+  if (o.drift) { cam.position.x += Math.sin(t * .35) * .04 * o.drift; }
+  R.render(scene, cam);
+  window.ANCH = { adobe: proj(new THREE.Vector3(AX, .95, 0)), figma: proj(new THREE.Vector3(FX, .95, 0)),
+    adobeBase: proj(new THREE.Vector3(AX, 0, .45)), figmaBase: proj(new THREE.Vector3(FX, 0, .45)),
+    gate0: proj(new THREE.Vector3(-.2, DECK_Y + .6, 0)), gate1: proj(new THREE.Vector3(.2, DECK_Y + .6, 0)),
+    unit: proj(unit.position), agate: proj(new THREE.Vector3(-.18, .2, .55)), deck: proj(new THREE.Vector3(0, DECK_Y, 0)), key: proj(keystone.position),
+    cash: proj(new THREE.Vector3(X1 + .02, DECK_Y, LANE / 2)), stock: proj(new THREE.Vector3(X1 + .02, DECK_Y, -LANE / 2)) };
+  return R.domElement.toDataURL('image/jpeg', .95);
+};
+window.boot = boot;
+</script>
+</body></html>

@@ -164,7 +164,9 @@ def narration(lines, work, voice_name=None):
     import wave
     # 18 Dec (Pietro, studio standard v4 §17): the close is ONE ask, a share ask or a follow ask, not both
     import re
-    if not (asks_follow(lines[-1]) or re.search(r"\b(send|share) this\b", lines[-1].lower())):
+    import os
+    no_ask = os.environ.get("REEL_NO_ASK") == "1"          # 20 Dec: Pietro's V2 brief asks for a controlled no-CTA variant
+    if not no_ask and not (asks_follow(lines[-1]) or re.search(r"\b(send|share) this\b", lines[-1].lower())):
         raise SystemExit(f"REEL RULES: the last spoken line must end on one ask (share or follow); it is {lines[-1]!r}")
     import os
     if os.environ.get("IB_HOOK_LINE"):            # 3 Dec hook trials (build/recut_hook.py): the first line replaced
