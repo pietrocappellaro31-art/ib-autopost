@@ -2,6 +2,13 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 20 Dec 2026 (21:56 Rome): no real images
+
+- Pietro: "I would like to keep videos without real images - so work on all that but no real images." Every video is
+  made only of our own renders, drawings and typography: no photos, stock footage or IB Picture Library clips (the
+  Kinetic `footage` scene is retired). The rest of v5.2 stands (real cases with sourced figures, shorter edit,
+  independent review, two scores, compliance report). The daily task prompt was updated to match.
+
 ## 18 Dec 2026 (10:23 Rome): v5.2 "Creative Originality, Authenticity & Editorial Precision"
 
 - Pietro sent master prompt v5.2 (supersedes conflicting earlier instructions). Audit: the 15 to 17 Dec Reels shared one
