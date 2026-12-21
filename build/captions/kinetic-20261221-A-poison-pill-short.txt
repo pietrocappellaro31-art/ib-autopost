@@ -1,0 +1,26 @@
+Superday in 40s #22: Musk owned 9.2% of Twitter. The board drew a line at 15%.
+
+Cross that line without the board's OK and every other shareholder gets a right to buy stock worth twice what they pay for it. Everyone but you. The buyer's own rights are void. That's a poison pill, or in the filings, a shareholder rights plan.
+
+We've kept our example simple, one new share per right: 100 shares, he gets to 15. The other 85 each buy one more. Now there are 185 shares and his 15 are about 8%. He didn't sell a thing.
+
+So why did Twitter still end up sold? A pill doesn't block a takeover. It forces the buyer to deal with the board. Musk offered $54.20 a share in cash on 13 April 2022. The pill came on 15 April. On 25 April the board agreed to sell at $54.20 a share, about $44 billion in total. It's the same price he'd offered before the pill even existed.
+
+Sources, SEC filings:
+Musk Schedule 13G, filed 4 Apr 2022: https://www.sec.gov/Archives/edgar/data/1418091/000110465922041911/tm2211482d1_sc13g.htm
+Musk 13D/A with the offer letter, 13 Apr 2022: https://www.sec.gov/Archives/edgar/data/1418091/000110465922045641/tm2212748d1_sc13da.htm
+Twitter 8-K, rights plan, 15 Apr 2022: https://www.sec.gov/Archives/edgar/data/1418091/000119312522107462/d296740d8k.htm
+Twitter release, deal, 25 Apr 2022: https://www.sec.gov/Archives/edgar/data/1418091/000119312522117720/d319190dex991.htm
+
+Educational only. Not affiliated with Twitter, X or Elon Musk.
+
+Your turn: in our example, what if each right bought two new shares instead of one? Where does his 15 end up?
+
+Send this to your M&A friend.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: The Numbers by ChestnutMusicStudios (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #mergersandacquisitions #ibinterview #finance

@@ -117,3 +117,15 @@ come from the IB Picture Library artifact (rights in its pictures.json); downloa
 gitignored `build/picture_library/`. The scene cuts in hard, drifts slowly toward its focus, grades the picture to the
 brand and lays a quiet field behind the type and the captions. Look at every clip before using it: reject unrelated
 text, places or products.
+
+## 21 Dec: kinetic-2.2, `stake` and `filing` scenes (real cases, no real images)
+
+- `stake`: `visual=dict(type="stake", total, held, held_word?, held_from?, new_from?, line?, line_word?, line_at_start?,
+  line_label?, label?, badge?, source?, word?, rows?, ghost_to?, ghost_word?)`. Share tiles filled column by column, so a
+  holder's share is a width; the readout is computed from the tiles. Consecutive stake beats continue one field: count,
+  tile size and shape (`rows`) tween on `word`. `badge` is the large example label (v5.2 §15).
+- `filing`: `visual=dict(type="filing", pages=[dict(word?, header, quote, size?, mark?, mark_word?, note?, stamp?,
+  stamp_word?)])`. A real document as typography: exact quote (newlines allowed), teal marker on a spoken word, a stamp,
+  pages turning on their spoken word. Never a picture of the document.
+- Narration: "9.2%" = "nine point two percent", "M&A" = "M and A". QC .srt check fixed for cues starting with a digit.
+

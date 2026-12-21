@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-2.1"
+RENDER_VERSION = "kinetic-2.2"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -931,8 +931,260 @@ class Footage(Scene):
             cv.text(self.data["credit"], "regular", 24, "secondary", 92, 1418, alpha=.8)
 
 
+class Stake(Scene):
+    exit_dur = .2
+    """21 Dec 2026: the ownership strip. A field of share tiles filled column by column (`rows` high, default 5), so a
+    holder's share of the company is literally the share of the field's width. The holder's tiles are red, newly
+    issued tiles teal, the rest quiet. A big readout above gives the holder's percentage, computed from the tiles on
+    screen (never typed in). Optional: a dashed threshold line after `line` tiles (drawn on `line_word`, labelled
+    `line_label`). A following "stake" beat continues the same field: tile size, count and readout tween on `word`.
+    data: total, held (may be fractional), held_word?, held_from?, new_from?, line?, line_word?, line_at_start?,
+    line_label?, label, badge?, source?, word?, rows?, ghost_to? + ghost_word? (outlined tiles: the step not yet taken)"""
+    kind = "stake"
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.segs = []
+        self._add(data, beat, first=True)
+
+    def _add(self, data, beat, first=False):
+        wt = beat.get("word_t", {})
+        w = lambda key, d: wt.get(norm_tok(data[key]), d) if data.get(key) else d
+        st = beat["start"]
+        seg = dict(data, start=w("word", st + (0 if first else .1)), held_t=w("held_word", st + .1),
+                   line_t=w("line_word", st + .2), ghost_t=w("ghost_word", 1e9))
+        prev = self.segs[-1] if self.segs else None
+        if prev is None or prev["held"] != seg["held"]:
+            self.events.append((seg["held_t"], "tick", .9))
+        if data.get("ghost_to"):
+            self.events.append((seg["ghost_t"], "zip", .7))
+        if prev is not None and prev["total"] != seg["total"]:
+            self.events.append((seg["start"], "whoosh", .8))
+            self.events.append((seg["start"] + .9, "ding2", .9))
+        if data.get("line") and (prev is None or not prev.get("line")):
+            self.events.append((seg["line_t"], "zip", .8))
+        self.segs.append(seg)
+
+    def continue_with(self, data, beat):
+        self._add(data, beat)
+        self.beat = dict(start=self.beat["start"], end=beat["end"])
+
+    X0, Y0, MAXW, MAXH = 150, 750, 760, 290          # 21 Dec review: the field fills the stage (tiles may be tall)
+
+    def layout(self, seg):
+        rows = seg.get("rows", 5)
+        cols = math.ceil(seg["total"] / rows)
+        return rows, min(80.0, self.MAXW / max(1, cols))
+
+    def tile_h(self, rows, s):
+        return min(self.MAXH / rows, s * 2.2)
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        j = max(i for i, s in enumerate(self.segs) if i == 0 or t >= s["start"] - .5)
+        cur, prev = self.segs[j], self.segs[j - 1] if j else None
+        k = ease_in_out(prog(t, cur["start"], .9)) if prev else 1.0
+        tot0 = prev["total"] if prev else cur["total"]
+        h0 = prev["held"] if prev else float(cur.get("held_from", 0.0))
+        if prev is None and self.beat["start"] <= 0 and not cur.get("held_word"):
+            hk = 1.0                                           # the hook: complete at frame 0
+        else:
+            hk = ease_out(prog(t, cur["held_t"], .8)) if (prev is None or prev["held"] != cur["held"]) else 1.0
+        held_v = h0 + (cur["held"] - h0) * hk
+        x0, y0 = self.X0, self.Y0
+        rows_c, s_c = self.layout(cur)
+        rows_p, s_p = self.layout(prev) if prev else (rows_c, s_c)
+        lab = cur.get("label", "")
+        if cur.get("badge"):                                    # v5.2 §15: an example is said AND shown, large
+            bw = font("headline", 40).getlength(cur["badge"]) + 48
+            cv.color("accent2", .95)
+            cv.rrect(x0 - 4, 268, bw, 66, 14)
+            c.fill()
+            cv.text(cur["badge"], "headline", 40, "background", x0 + 20, 301, anchor="lm")
+        elif lab:
+            cv.text(lab.upper(), "headline", 34, "secondary", x0, 272, tracking=6)
+        if cur.get("source"):                                   # under the label, never near the captions
+            cv.text(cur["source"], "regular", 28, "secondary", x0, 318 if not cur.get("badge") else 344)
+        shown_total = tot0 + (cur["total"] - tot0) * ease_in_out(prog(t, cur["start"] + .2, .9)) if prev else cur["total"]
+        pct = 100.0 * held_v / max(1e-6, shown_total)
+        txt = f"{pct:.1f}".rstrip("0").rstrip(".") + "%"
+        cv.text(txt, "display", 230, "text", x0 - 8, 375)
+        n_max = int(math.ceil(max(cur["total"], tot0)))
+        new_from = cur.get("new_from", 10 ** 9)
+        for i in range(n_max):
+            a, sc = 1.0, 1.0
+            if prev and i >= tot0:                                  # new tiles pop in, in order
+                ti = cur["start"] + .25 + .8 * (i - tot0) / max(1, cur["total"] - tot0)
+                p = prog(t, ti, .25)
+                if p <= 0:
+                    continue
+                sc, a = (back_out(p, 1.6) if p < 1 else 1.0), p
+                kk = 1.0
+            else:
+                kk = k
+            if not prev and i >= cur["total"]:
+                continue
+            cp, rp = divmod(i, rows_p)
+            cc, rc = divmod(i, rows_c)
+            th_p, th_c = self.tile_h(rows_p, s_p), self.tile_h(rows_c, s_c)
+            s = s_p + (s_c - s_p) * kk                              # the field reflows to its new shape
+            th = th_p + (th_c - th_p) * kk
+            x = x0 + (cp * s_p + (cc * s_c - cp * s_p) * kk)
+            y = y0 + (rp * th_p + (rc * th_c - rp * th_p) * kk)
+            gap = max(2.0, s * .16)
+            sz, szh = (s - gap) * sc, (th - gap) * sc
+            ox, oy = gap / 2 + (s - gap - sz) / 2, gap / 2 + (th - gap - szh) / 2
+            cv.color("accent2", .6 * a) if i >= new_from else cv.color("secondary", .26 * a)
+            cv.rrect(x + ox, y + oy, sz, szh, max(2, sz * .18))
+            c.fill()
+            if cur.get("ghost_to") and cur["held"] <= i < cur["ghost_to"]:     # the step he could take: outlined
+                gk = prog(t, cur["ghost_t"] + .08 * (i - math.floor(cur["held"])), .25)
+                if gk > 0:
+                    cv.color("accent", .9 * gk)
+                    c.set_line_width(3)
+                    cv.rrect(x + ox + 1.5, y + oy + 1.5, sz - 3, szh - 3, max(2, sz * .18))
+                    c.stroke()
+            fill = clamp(held_v - i)                                # the holder's tiles: red, partial for a fraction
+            if fill > 0:
+                cv.color("accent", a)
+                c.save()
+                c.rectangle(x + ox, y + oy + szh * (1 - fill), sz, szh * fill + 1)
+                c.clip()
+                cv.rrect(x + ox, y + oy, sz, szh, max(2, sz * .18))
+                c.fill()
+                c.restore()
+        if cur.get("line"):
+            lk = ease_out(prog(t, cur["line_t"], .5)) if (prev is None or not prev.get("line")) else 1.0
+            if cur.get("line_at_start"):
+                lk = 1.0                                        # drawn at frame 0; it pulses on its word instead
+                pk = prog(t, cur["line_t"], .6)
+                if 0 < pk < 1:
+                    lxp = x0 + math.ceil(cur["line"] / rows_c) * s_c
+                    cv.color("accent", .5 * (1 - pk))
+                    c.rectangle(lxp - 14 * ease_out(pk), y0 - 50, 28 * ease_out(pk), rows_c * self.tile_h(rows_c, s_c) + 74)
+                    c.fill()
+            if lk > 0:
+                lx = x0 + math.ceil(cur["line"] / rows_c) * s_c
+                ytop, ybot = y0 - 50, y0 + rows_c * self.tile_h(rows_c, s_c) + 24
+                cv.color("accent", .95)
+                c.set_line_width(5)
+                c.set_dash([14, 10])
+                c.move_to(lx, ybot)
+                c.line_to(lx, ybot - (ybot - ytop) * lk)
+                c.stroke()
+                c.set_dash([])
+                if cur.get("line_label"):
+                    cv.text(cur["line_label"], "headline", 38, "text", lx + 16, ytop + 6, alpha=lk, anchor="lb")
+
+
+
+class Filing(Scene):
+    exit_dur = .2
+    """21 Dec 2026: a real document redrawn as typography (v5.2: never a picture of it). A paper card with the
+    filer, form and date in a letter-spaced header, an exact quotation in serif, a teal marker drawn behind the
+    `mark` words on `mark_word`, and an optional red stamp on `stamp_word`. Several `pages` turn on their spoken
+    `word` (the old page lifts away, the next rises). data: pages=[dict(word?, header, quote, size?, mark?,
+    mark_word?, note?, stamp?, stamp_word?)]."""
+    kind = "filing"
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        wt = beat.get("word_t", {})
+        get = lambda w, d: wt.get(norm_tok(w), d) if w else d
+        self.pages = []
+        for i, pg in enumerate(data["pages"]):
+            st = get(pg.get("word"), beat["start"]) - (0 if i == 0 else .1)
+            if i == 0:
+                st = beat["start"]
+            p = dict(pg, start=st, mark_t=get(pg.get("mark_word"), st + .5), stamp_t=get(pg.get("stamp_word"), 1e9))
+            self.pages.append(p)
+            if i:
+                self.events.append((st, "swoop", .8))
+            if pg.get("mark"):
+                self.events.append((p["mark_t"], "tick", .8))
+            if pg.get("stamp"):
+                self.events.append((p["stamp_t"] + .05, "click", 1.0))
+
+    def _page(self, cv, pg, t, a, dy):
+        c = cv.ctx
+        X0, X1, Y0 = 110, 910, 360 + dy
+        size = pg.get("size", 70)
+        lines = [ln for par in pg["quote"].split("\n") for ln in wrap(par, "emphasis", size, X1 - X0 - 110)]
+        notes = wrap(pg["note"], "headline", 38, X1 - X0 - 110) if pg.get("note") else []
+        lh = size * 1.28
+        Y1 = Y0 + 150 + lh * len(lines) + 52 * len(notes) + (30 if notes else 0) + 60
+        cv.color("text", a)
+        cv.rrect(X0, Y0, X1 - X0, Y1 - Y0, 22)
+        c.fill()
+        cv.color("accent", a)                                   # a red spine: the filing tab
+        cv.rrect(X0, Y0, 14, Y1 - Y0, 7)
+        c.fill()
+        hs = 26
+        while hs > 18 and font("headline", hs).getlength(pg["header"].upper()) + len(pg["header"]) * 5 > X1 - X0 - 110:
+            hs -= 1                                                # the header always fits the card
+        cv.text(pg["header"].upper(), "headline", hs, (60, 58, 56), X0 + 55, Y0 + 52, alpha=a, tracking=5)
+        cv.color((10, 10, 10), .18 * a)
+        c.rectangle(X0 + 55, Y0 + 100, X1 - X0 - 110, 2)
+        c.fill()
+        f = font("emphasis", size)
+        mark = pg.get("mark", "").split()
+        mk = ease_out(prog(t, pg["mark_t"], .45)) if mark else 0
+        y = Y0 + 135
+        words_all = " ".join(lines).split()
+        # positions of the marked words (first occurrence of the sequence)
+        midx = set()
+        if mark:
+            norm = lambda w: re.sub(r"\W", "", w.lower())
+            for i in range(len(words_all) - len(mark) + 1):
+                if [norm(w) for w in words_all[i:i + len(mark)]] == [norm(w) for w in mark]:
+                    midx = set(range(i, i + len(mark)))
+                    break
+        wi = 0
+        sp = f.getlength(" ")
+        for ln in lines:
+            x = X0 + 55
+            for w in ln.split():
+                wl = f.getlength(w)
+                if wi in midx and mk > 0:
+                    order = sorted(midx).index(wi) / max(1, len(midx))
+                    kk = clamp((mk - order * .6) / .4)
+                    cv.color("accent2", .55 * a)
+                    c.rectangle(x - 4, y + size * .18, (wl + 8) * kk, size * 1.0)
+                    c.fill()
+                cv.text(w, "emphasis", size, (10, 10, 10), x, y, alpha=a)
+                x += wl + sp
+                wi += 1
+            y += lh
+        for n_i, nl in enumerate(notes):
+            cv.text(nl, "headline", 38, (40, 38, 36), X0 + 55, y + 22 + 52 * n_i, alpha=a)
+        sk = prog(t, pg["stamp_t"], .3)
+        if pg.get("stamp") and sk > 0:
+            e = back_out(sk, 1.8) if sk < 1 else 1.0
+            sw = font("headline", 40).getlength(pg["stamp"]) + 60
+            cx, cy = X1 - sw / 2 - 30, Y1 + 10
+            c.save()
+            c.translate(cx, cy)
+            c.rotate(-0.07)
+            c.scale(1.6 - .6 * e, 1.6 - .6 * e)
+            cv.color("accent", a * min(1, sk * 3))
+            cv.rrect(-sw / 2, -42, sw, 84, 12)
+            c.fill()
+            c.restore()
+            cv.text(pg["stamp"], "headline", 40 * (1.6 - .6 * e), "text", cx, cy, alpha=a * min(1, sk * 3), anchor="cm")
+
+    def draw(self, cv, t):
+        for i, pg in enumerate(self.pages):
+            nxt = self.pages[i + 1]["start"] if i + 1 < len(self.pages) else 1e9
+            if t < pg["start"] - .01 or t > nxt + .4:
+                continue
+            ent = 1.0 if i == 0 else ease_out(prog(t, pg["start"] + .3, .4))     # the old page is gone first
+            ex = ease_in(prog(t, nxt, .3))
+            self._page(cv, pg, t, ent * (1 - ex), 80 * (1 - ent) - 120 * ex)
+
+
 SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock,
-          "bridge": Bridge, "hero": Hero, "footage": Footage}
+          "bridge": Bridge, "hero": Hero, "footage": Footage,
+          "stake": Stake, "filing": Filing}
 
 
 # ---------------------------------------------------------------- stage transforms (§5.2)
@@ -985,6 +1237,9 @@ def num_words(n):
 
 def speak_token(tok):
     """How the narrator says one on-screen token (the screen keeps the digits; the words are the same words, §3)."""
+    m = re.fullmatch(r"(\W*)M&A(\W*)", tok)          # 21 Dec 2026: Kokoro read "M&A" as "Emma"
+    if m:
+        return (m.group(1) + "M and A" + m.group(2)).split()
     # 17 Dec 2026: "$10M" / "$2B" / "$500K" are said "ten million dollars", "two billion dollars", ...
     m = re.fullmatch(r"([^\w$+-]*)([+-]?)\$(\d+)([MBK])(\W*)", tok)
     if m:
@@ -1001,6 +1256,9 @@ def speak_token(tok):
     m = re.fullmatch(r"(\W*)(\d+)%(\W*)", tok)
     if m:
         return (m.group(1) + num_words(m.group(2)) + " percent" + m.group(3)).split()
+    m = re.fullmatch(r"(\W*)(\d+)\.(\d)%(\W*)", tok)          # 21 Dec 2026: "9.2%" = "nine point two percent"
+    if m:
+        return (m.group(1) + num_words(m.group(2)) + " point " + ONES[int(m.group(3))] + " percent" + m.group(4)).split()
     m = re.fullmatch(r"(\W*)(\d{1,3}(?:,\d{3})+|\d+)(\W*)", tok)
     if m:
         return (m.group(1) + num_words(int(m.group(2).replace(",", ""))) + m.group(3)).split()
@@ -1561,7 +1819,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     scenes, owner = [], []
     for i, b in enumerate(beats):
         sc = b["visual"]
-        if scenes and scenes[-1].kind == sc["type"] and sc["type"] in ("arrows", "circles"):
+        if scenes and scenes[-1].kind == sc["type"] and sc["type"] in ("arrows", "circles", "stake"):
             scenes[-1].continue_with(sc, beat_spans[i])
         else:
             scenes.append(SCENES[sc["type"]](sc, beat_spans[i]))
@@ -1600,7 +1858,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
             if t > a1 and getattr(s, "full", False):                 # full-bleed: a 0.2 s dissolve under the next scene
                 alpha *= 1 - prog(t, a1, .2)
             elif t > a1:                                             # exit: fly past the camera
-                xk = ease_in(prog(t, a1, .45))
+                xk = ease_in(prog(t, a1, getattr(s, "exit_dur", .45)))   # 21 Dec: stake / filing leave fast
                 scale *= 1 + .14 * xk
                 blur = max(blur, 12 * xk)
                 alpha *= 1 - xk
@@ -1831,7 +2089,9 @@ def qc(final, srt, beats, voice, caps, outro_start, script, work):
     x0, y0, x1, y1 = SAFE_BOX
     bad = [b for b in caps.boxes if (b[1] < x0 - 1 or b[2] < y0 - 1 or b[3] > x1 + 1 or b[4] > y1 + 1)]
     res["safe_zone"] = dict(ok=not bad, detail=f"{len(caps.boxes)} word boxes checked, {len(bad)} outside" + (f" e.g. {bad[0]}" if bad else ""))
-    srt_words = [w for line in srt.read_text().splitlines() if line and not line[0].isdigit() for w in line.split()]
+    # 21 Dec 2026: a cue may start with a digit ("8%."): skip only index lines and timing lines
+    srt_words = [w for line in srt.read_text().splitlines() if line and not line.strip().isdigit() and "-->" not in line
+                 for w in line.split()]
     show_words = [strip_show(w) for b in beats for w in b["show"].split()][:len(srt_words)]   # cues stop at the outro
     res["captions_file"] = dict(ok=srt_words == show_words, detail=f"{len(srt_words)} words in the .srt, {len(show_words)} spoken")
     from voice_check import wer
