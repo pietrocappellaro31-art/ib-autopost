@@ -20,15 +20,30 @@ F, E = C.F, C.E
 CTA = {"general": "Send this to someone who thinks failed deals cost nothing.",
        "ib": "Send this to someone preparing for an IB interview.",
        "none": ""}
-SLUG = {"general": "studio-figma3", "ib": "studio-figma3-ib", "none": "studio-figma3-nocta"}
+SLUG = {"general": "studio-figma31", "ib": "studio-figma31-ib", "none": "studio-figma31-nocta"}
+SAFE_L, SAFE_T, SAFE_R, SAFE_B = 90, 220, 910, 1440      # the Kinetic engine's safe box (Instagram UI)
 
 
 def lab(f, s, size, color, x, y, a, anchor="c", track=3):
     if anchor == "c":
-        half = E.font("headline", size).getlength(s) / 2 + track * len(s) / 2 + 20
-        x = min(max(x, half + 24), W - half - 24)          # keep the whole label in frame
+        half = E.font("headline", size).getlength(s) / 2 + track * len(s) / 2 + 10
+        x = min(max(x, SAFE_L + half), SAFE_R - half)      # V3.1: whole label inside the platform-safe box
+    y = min(max(y, SAFE_T), SAFE_B - size)
     if -200 < x < W + 200 and 120 < y < H - 120:
         text(f, s, "headline", size, color, x, y, a, anchor=anchor, tracking=track, shadow=DARK)
+
+
+def tag(f, top, big, c1, c2, x, y, a):
+    """A two-line outcome tag on a dark plate (readable over the set)."""
+    if a <= .003:
+        return
+    w1 = E.font("headline", 28).getlength(top) + 2 * len(top); w2 = E.font("display", 46).getlength(big)
+    w = max(w1, w2) + 40; x = min(max(x, SAFE_L + w / 2), SAFE_R - w / 2)
+    x0, y0, x1, y1 = int(x - w / 2), int(y - 8), int(x + w / 2), int(y + 92)
+    roi = f[y0:y1, x0:x1]; plate = roi.copy(); plate[:] = (40, 26, 14)
+    cv2.addWeighted(plate, .78 * a, roi, 1 - .78 * a, 0, roi)
+    text(f, top, "headline", 28, c1, x, y, a, anchor="c", tracking=2)
+    text(f, big, "display", 46, c2, x, y + 30, a, anchor="c")
 
 
 def render(cta="general", stills=None, t_from=None, base=None):
@@ -53,7 +68,7 @@ def render(cta="general", stills=None, t_from=None, base=None):
         o = dict(build=0, retract=0, gates=0, concern=0, lower=0, open=0, lit=.2, travel=0, dim=0, feeLight=0, pulse=0)
         if t < T["L2"]:                                    # opening: the $1B, already at Figma; pull back to both companies
             o.update(open=1, lit=1, travel=1, feeLight=.6)
-            o["cam"] = dict(a="landed", b="open2", k=prog(t, .35, 1.3))
+            o["cam"] = dict(a="landed", b="open2", k=prog(t, .35, 1.3)) if t < 1.65 else dict(a="open2", b="open3", k=prog(t, 1.65, 2.6))
             return o
         o["build"] = prog(t, T["agreed"], max(1.0, T["dollars"] - T["agreed"]))
         o["lit"] = .25 + .45 * prog(t, T["fee3"] - .2, .5)
@@ -73,14 +88,15 @@ def render(cta="general", stills=None, t_from=None, base=None):
             o["feeLight"] = .5 + .5 * prog(t, T["pay0"] - .3, .4)
             o["travel"] = prog(t, T["pay0"], T["land"] - T["pay0"])
             o["pulse"] = prog(t, T["land"], .9)
+            o["halo"] = prog(t, T["land"] + .2, .5)
 
         # camera
         if t < T["L3"]:
-            o["cam"] = dict(a="open2", b="wide", k=prog(t, T["L2"], 1.2))
+            o["cam"] = dict(a="open3", b="wide", k=prog(t, T["L2"], 1.2))
         elif t < T["L4"]:
-            o["cam"] = dict(a="wide", b="wide", k=0)
+            o["cam"] = dict(a="wide", b="feepush", k=prog(t, T["fee3"] - .3, T["L4"] - T["fee3"] + .3))   # toward the fee path
         elif t < T["called"] - .2:
-            o["cam"] = dict(a="wide", b="gate", k=prog(t, T["L4"], 1.4))
+            o["cam"] = dict(a="feepush", b="gate", k=prog(t, T["L4"], 1.4))
         elif t < T["L5"] - .15:
             o["cam"] = dict(a="gate", b="wide", k=prog(t, T["called"] - .2, 1.3))
         else:
@@ -103,6 +119,10 @@ def render(cta="general", stills=None, t_from=None, base=None):
         o = state(t)
         f = p3.frame(t, "x", mode="deal", **o)
         A = page.p.evaluate("window.ANCH")
+        if t >= T["land"] - .2:
+            ao = ease_out(prog(t, T["land"] - .2, .35))
+            tag(f, "$20B ACQUISITION", "CANCELLED", IVORY, (190, 196, 210), A["deck"][0], A["deck"][1] - 70, ao)
+            tag(f, "$1B TERMINATION FEE", "PAID", GOLD, GOLD, A["deck"][0], A["unit"][1] - 150, ao)
         if t < T["L2"]:
             text(f, "Adobe paid $1 billion", "display", fit("Adobe paid $1 billion", "display", 112, 900), IVORY, 88, 230, 1, shadow=DARK)
             text(f, "for a company it never bought.", "emphasis", 66, IVORY, 92, 372, 1, shadow=DARK)
@@ -143,21 +163,17 @@ def render(cta="general", stills=None, t_from=None, base=None):
             lab(f, "$1B", 46, GOLD, A["unit"][0], A["unit"][1] - 100, a * ease_out(prog(t, T["pay0"], .3)))
         else:
             a = ease_out(prog(t, T["L5"] - .15, .2))
-            y = block(f, "The deal died.", "display", 84, IVORY, 84, 210, a)
+            y = block(f, "The deal died.", "display", 76, IVORY, 88, 230, a, width=820)
             a2 = ease_out(prog(t, T["survived"] - .5, .3))
-            y = block(f, "The payment obligation survived.", "display", 84, GOLD, 84, y, a2)
+            y = block(f, "The payment obligation survived.", "display", 92, GOLD, 84, y + 4, a2, width=900)
             ad = ease_out(prog(t, T["survived"] + .2, .35))
-            y = block(f, "Reverse termination fee: an agreed payment the buyer may owe if specified conditions prevent closing.",
-                      "headline", 38, IVORY, 92, y + 20, ad)
-            lab(f, "NO ACQUISITION", 34, MUTED, A["deck"][0], A["deck"][1] - 60, a)
+            block(f, "Reverse termination fee: an agreed payment the buyer may owe if specified conditions prevent closing.",
+                  "headline", 34, MUTED, 92, y + 18, ad, width=800)
             if CTA[cta]:
                 ac = ease_out(prog(t, T["survived"] - .2, .3))
-                lines = wrap(CTA[cta], "headline", 50, 900)
+                lines = wrap(CTA[cta], "headline", 46, 810)
                 for i, ln in enumerate(lines):
-                    text(f, ln, "headline", 50, IVORY, 92, 1540 + i * 62, ac, shadow=DARK)
-                text(f, "@investmentbankinginterviews", "headline", 32, MUTED, 92, 1540 + len(lines) * 62 + 12, ac, tracking=2)
-            else:
-                text(f, "@investmentbankinginterviews", "headline", 32, MUTED, 92, 1660, a, tracking=2)
+                    text(f, ln, "headline", 46, IVORY, 92, SAFE_B - 6 - (len(lines) - i) * 56, ac, shadow=DARK)
         return f
 
     events = [(.05, "clink", .5), (T["agreed"], "settle", .5), (T["dollars"] - .2, "clink", .5),

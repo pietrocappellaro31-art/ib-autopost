@@ -120,6 +120,8 @@ function boot() {
   window.FEEL = new THREE.SpotLight(0xffd58a, 0, 0, .35, .6, 0); FEEL.position.set(0, 2.6, 2.2); FEEL.target.position.set(0, .05, .5); scene.add(FEEL, FEEL.target);
   window.RING = new THREE.Mesh(new THREE.TorusGeometry(.1, .008, 12, 64), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true }));
   RING.rotation.x = Math.PI / 2; scene.add(RING);
+  window.HALO = new THREE.Mesh(new THREE.RingGeometry(.085, .15, 64), new THREE.MeshBasicMaterial({ color: 0xffc85a, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  HALO.rotation.x = -Math.PI / 2; scene.add(HALO);
   // light
   const key = new THREE.SpotLight(0xfff1dc, 14, 0, .32, .75, 0); key.position.set(-1.6, 5.5, 3.0); key.target.position.set(0, .3, 0);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.radius = 5; scene.add(key, key.target);
@@ -135,7 +137,9 @@ const CAMS = {   // [position, look-at]
   conduit: [[.12, .42, 1.25], [-.36, .1, .5]],
   agate:   [[.15, .4, 1.2], [-.22, .1, .52]],
   landed:  [[.66, .3, 1.02], [.5, .1, .5]],
-  end:     [[0, 1.75, 5.6], [0, .9, 0]],
+  end:     [[0, 1.75, 5.6], [0, .52, 0]],
+  feepush: [[0, 1.6, 4.85], [0, .58, .22]],
+  open3:   [[.05, 1.5, 4.75], [0, .57, .1]],
   open2:   [[.1, 1.45, 4.3], [0, .55, .1]],
   gate:    [[1.25, 1.25, 2.3], [-.05, .8, -.05]],
   follow:  [[-.12, .6, 1.45], [-.32, .06, .5]],
@@ -196,7 +200,9 @@ window.renderAt = (t, o = {}) => {
     WIRE.position.copy(mid); WIRE.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); }
   FEEL.intensity = 9 * (o.feeLight ?? 0);
   { const pr = clamp(o.pulse ?? 0); RING.visible = mode === 'deal' && pr > 0 && pr < 1; const e = curve.getPointAt(1);
-    RING.position.set(e.x, .035, e.z); RING.scale.setScalar(1 + 5 * easeOut(pr)); RING.material.opacity = 1 - pr; }
+    RING.position.set(e.x, .035, e.z); RING.scale.setScalar(1 + 5 * easeOut(pr)); RING.material.opacity = 1 - pr;
+    const hk = clamp(o.halo ?? 0); HALO.visible = mode === 'deal' && hk > 0; HALO.position.set(e.x, .03, e.z); HALO.material.opacity = .75 * hk;
+    if (hk > 0) { FEEL.target.position.set(e.x, .05, e.z); FEEL.position.set(e.x - .3, 2.4, e.z + 1.6); } else { FEEL.target.position.set(0, .05, .5); FEEL.position.set(0, 2.6, 2.2); } }
   // contract treatment
   contract.visible = mode === 'contract';
   if (mode === 'contract') {
