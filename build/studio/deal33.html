@@ -1,0 +1,213 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Adobe-Figma V3.3: the hall</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+/* V3.3 (21 Dec 2026). A financial hall: lacquered navy stone floor, an ivory colonnade, gold inlay. No logos, no real
+   images; no size means anything financially.
+   ADOBE : a faceted navy monolith with gold ribs.     FIGMA: an ivory pavilion of petals around a gold core.
+   ARCH  : the PROPOSED $20B. 20 glass units (10 cash, 10 stock) fly out of Adobe and assemble; a keystone (closing)
+           descends. Two ivory pylons (EC, UK CMA) swing amber arms that hold the keystone up: the arch cannot close.
+   RAIL  : the separate CONDITIONAL fee. The $1B coin rides upright in a gold carriage; clamps lock it; when the fee
+           comes due it accelerates to Figma and docks. The units fly back into Adobe as the deal is called off. */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeIO = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIn = x => Math.pow(clamp(x), 2.2);
+let R, scene, cam, units = [], keystone, pylons = [], coin, carriage, jaws = [], pulse, dockGlow, figCore, petals = [], key, coinLight;
+const AX = -.62, FX = .62, ARC_R = .47, ARC_Y = .12, GAP = .12, RAIL_Z = .56, RX0 = -.48, RX1 = .5, CR = .1;
+const ADOBE_TOP = new THREE.Vector3(AX, .95, 0);
+
+function ctex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+
+function coinFace(bump) {         // engraved face; the same drawing doubles as a bump map for relief
+  return ctex(1024, 1024, (g, w) => {
+    const c = w / 2;
+    if (bump) { g.fillStyle = '#808080'; g.fillRect(0, 0, w, w); }
+    else { const gr = g.createRadialGradient(c * .8, c * .7, 30, c, c, c); gr.addColorStop(0, '#f8dc94'); gr.addColorStop(.7, '#d6a64e'); gr.addColorStop(1, '#a87a2a');
+      g.fillStyle = gr; g.fillRect(0, 0, w, w); }
+    const ink = bump ? '#ffffff' : '#6a4810', deep = bump ? '#202020' : 'rgba(80,55,12,.35)';
+    g.strokeStyle = deep; g.lineWidth = 1.6;
+    for (let i = 0; i < 120; i++) { const a = i / 120 * 6.283; g.beginPath(); g.ellipse(c + Math.cos(a) * 70, c + Math.sin(a) * 70, 250, 250, 0, 0, 6.283); g.stroke(); }
+    g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.arc(c, c, 455, 0, 6.283); g.stroke();
+    g.lineWidth = 5; g.beginPath(); g.arc(c, c, 340, 0, 6.283); g.stroke();
+    g.font = '600 56px Georgia, serif'; g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const txt = 'REVERSE TERMINATION FEE  \u2022  PAID IN CASH  \u2022  ';
+    for (let i = 0; i < txt.length; i++) { const a = -Math.PI / 2 - Math.PI * .9 + i / txt.length * 6.283;
+      g.save(); g.translate(c + Math.cos(a) * 395, c + Math.sin(a) * 395); g.rotate(a + Math.PI / 2); g.fillText(txt[i], 0, 0); g.restore(); }
+    g.font = '700 290px Georgia, serif';
+    if (!bump) { g.fillStyle = 'rgba(255,245,210,.6)'; g.fillText('$1B', c + 6, c + 18); }
+    g.fillStyle = ink; g.fillText('$1B', c, c + 10);
+  });
+}
+
+function boot() {
+  const D = (window.TL && window.TL.data) || { total: 20, cash: 10, stock: 10 };
+  R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.08; R.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(R.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x060b17); scene.fog = new THREE.Fog(0x060b17, 3.2, 7.2);
+  scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .5;
+  cam = new THREE.PerspectiveCamera(38, W / H, .03, 60);
+  const gold = new THREE.MeshStandardMaterial({ color: 0xd8a94f, metalness: 1, roughness: .2 });
+  const ivory = new THREE.MeshStandardMaterial({ color: 0xefe6d2, roughness: .42 });
+  const hallIvory = new THREE.MeshStandardMaterial({ color: 0x9a927f, roughness: .55 });
+  const lacquer = new THREE.MeshStandardMaterial({ color: 0x172a4f, metalness: .5, roughness: .16 });
+  // floor: lacquered navy stone, faint veins, a gold inlay line under the rail
+  const ft = ctex(2048, 2048, (g, w) => { const gr = g.createLinearGradient(0, 0, w, w); gr.addColorStop(0, '#081125'); gr.addColorStop(1, '#050a17');
+    g.fillStyle = gr; g.fillRect(0, 0, w, w); let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(160,180,230,${.03 + r() * .05})`; g.lineWidth = .8 + r() * 2.2; g.beginPath();
+      let x = r() * w, y = r() * w; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - .5) * 500; y += (r() - .3) * 400; g.quadraticCurveTo(x + (r() - .5) * 200, y, x, y); } g.stroke(); } });
+  ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(3, 3);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: ft, roughness: .26, metalness: .3, envMapIntensity: .45 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  // the hall: an ivory colonnade with an entablature and gold bands
+  for (let i = -5; i <= 5; i++) { const x = i * .48;
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(.055, .062, 2.2, 32), hallIvory); col.position.set(x, 1.1, -2.2); col.receiveShadow = true; scene.add(col);
+    for (const [y, r] of [[.04, .085], [2.16, .08]]) { const cap = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .06, 32), hallIvory); cap.position.set(x, y, -2.2); scene.add(cap);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(r * .92, .006, 8, 32), gold); band.rotation.x = Math.PI / 2; band.position.set(x, y + .035, -2.2); scene.add(band); } }
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(5.6, .14, .24), hallIvory); beam.position.set(0, 2.27, -2.2); scene.add(beam);
+  const inlay = new THREE.Mesh(new THREE.BoxGeometry(5.6, .012, .01), gold); inlay.position.set(0, 2.24, -2.07); scene.add(inlay);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(8, 4), new THREE.MeshStandardMaterial({ color: 0x0c1734, roughness: .8 })); wall.position.set(0, 1.5, -2.6); scene.add(wall);
+  for (const z of [RAIL_Z + .12, RAIL_Z - .12]) { const l = new THREE.Mesh(new THREE.BoxGeometry(1.3, .002, .006), gold); l.position.set(0, .001, z); scene.add(l); }
+  function plinth(x) { const g = new THREE.Group(); g.position.x = x; scene.add(g);
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.26, .29, .055, 8), ivory); p.rotation.y = Math.PI / 8; p.position.y = .0275; p.castShadow = p.receiveShadow = true; g.add(p);
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(.265, .265, .008, 8), gold); r.rotation.y = Math.PI / 8; r.position.y = .058; g.add(r); return g; }
+  // ADOBE: a faceted monolith (hexagonal lathe) with gold ribs on its edges and two gold bands
+  const A = plinth(AX);
+  const prof = [[0, .06], [.2, .06], [.2, .1], [.165, .2], [.14, .55], [.11, .86], [.07, .95], [0, 1.02]].map(p => new THREE.Vector2(p[0], p[1]));
+  const mono = new THREE.Mesh(new THREE.LatheGeometry(prof, 6), lacquer); mono.castShadow = mono.receiveShadow = true; A.add(mono);
+  for (let k = 0; k < 6; k++) { const ph = k / 6 * Math.PI * 2;
+    for (let s = 2; s < prof.length - 2; s++) { const a = prof[s], b = prof[s + 1];
+      const pa = new THREE.Vector3(a.x * Math.sin(ph), a.y, a.x * Math.cos(ph)), pb = new THREE.Vector3(b.x * Math.sin(ph), b.y, b.x * Math.cos(ph));
+      const rib = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, pa.distanceTo(pb), 8), gold);
+      rib.position.copy(pa).add(pb).multiplyScalar(.5); rib.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pb.clone().sub(pa).normalize()); A.add(rib); } }
+  for (const [y, r] of [[.55, .141], [.86, .111]]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.03, r * 1.03, .02, 6), gold); b.position.y = y; A.add(b); }
+  const crown = new THREE.Mesh(new THREE.OctahedronGeometry(.045), gold); crown.position.y = 1.07; crown.scale.y = 1.6; A.add(crown);
+  // FIGMA: an ivory pavilion of petals around a gold core
+  const Fg = plinth(FX);
+  for (let i = 0; i < 10; i++) {
+    const pet = new THREE.Mesh(new THREE.SphereGeometry(.24, 24, 16, 0, Math.PI / 6.5, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xf2ead8, roughness: .35, side: THREE.DoubleSide, emissive: 0x000000 }));
+    pet.position.y = .06; pet.rotation.y = i / 10 * Math.PI * 2; pet.rotation.z = .12; pet.castShadow = pet.receiveShadow = true; Fg.add(pet); petals.push(pet); }
+  figCore = new THREE.Mesh(new THREE.SphereGeometry(.065, 32, 16), new THREE.MeshStandardMaterial({ color: 0xe0b458, metalness: .9, roughness: .18, emissive: 0x000000 }));
+  figCore.position.y = .16; Fg.add(figCore);
+  // ARCH units: 20 x $1B of proposed consideration
+  const per = D.total / 2, span = Math.PI / 2 - GAP;
+  for (let i = 0; i < D.total; i++) {
+    const left = i < per, k = left ? i : i - per, cash = i < D.cash;
+    const th = left ? Math.PI - (k + .5) / per * span : (k + .5) / per * span;
+    const g = new RoundedBoxGeometry(ARC_R * span / per * .92, .1, .2, 2, .01);
+    const m = new THREE.MeshStandardMaterial({ color: cash ? 0xf0cf8a : 0x4f86e8, metalness: cash ? .6 : .2, roughness: .15, transparent: true, opacity: .5, depthWrite: false, emissive: cash ? 0x3a2808 : 0x0a1a40 });
+    const u = new THREE.Mesh(g, m);
+    u.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(ARC_R * span / per * .92, .1, .2)), new THREE.LineBasicMaterial({ color: cash ? 0xffe2a6 : 0xa8c8ff, transparent: true })));
+    u.home = new THREE.Vector3(Math.cos(th) * ARC_R, ARC_Y + Math.sin(th) * ARC_R, 0); u.th = th; u.k = k; u.left = left;
+    u.order = k * 2 + (left ? 0 : 1); scene.add(u); units.push(u);
+  }
+  keystone = new THREE.Mesh(new THREE.CylinderGeometry(.075, .05, .12, 4), new THREE.MeshStandardMaterial({ color: 0xf8f3e8, roughness: .3, transparent: true }));
+  keystone.rotation.y = Math.PI / 4; keystone.castShadow = true; scene.add(keystone);
+  // REVIEW PYLONS: European Commission (left), UK CMA (right); each swings an amber arm under the keystone
+  for (const side of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(side * .3, 0, -.28); scene.add(g);
+    const bronze = new THREE.MeshStandardMaterial({ color: 0x7a5426, metalness: .75, roughness: .3 });
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(.04, .86, .04), bronze); shaft.position.y = .43; shaft.castShadow = true; g.add(shaft);
+    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(.03), gold); cap.position.y = .9; g.add(cap);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(.022, 16, 12), new THREE.MeshStandardMaterial({ color: 0x6a4a18, emissive: 0x000000 })); lamp.position.y = .84; g.add(lamp);
+    const pivot = new THREE.Group(); pivot.position.y = .7; g.add(pivot);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(.3, .026, .03), new THREE.MeshStandardMaterial({ color: 0xe08a1e, emissive: 0x3a1800, metalness: .3, roughness: .35 }));
+    arm.position.x = -side * .15; pivot.add(arm);
+    g.pivot = pivot; g.lamp = lamp; g.side = side; g.visible = false; pylons.push(g);
+  }
+  // RAIL, CARRIAGE, COIN
+  const rail = new THREE.MeshStandardMaterial({ color: 0xc19445, metalness: 1, roughness: .25, emissive: 0x000000 }); window.RAILM = rail;
+  for (const dz of [-.035, .035]) { const r = new THREE.Mesh(new THREE.BoxGeometry(RX1 - RX0 + .16, .01, .012), rail); r.position.set((RX0 + RX1) / 2, .006, RAIL_Z + dz); r.receiveShadow = true; scene.add(r); }
+  const dock = new THREE.Mesh(new THREE.CylinderGeometry(.09, .1, .02, 48), gold); dock.position.set(RX1 + .02, .01, RAIL_Z); scene.add(dock);
+  carriage = new THREE.Group(); scene.add(carriage);
+  const sled = new THREE.Mesh(new RoundedBoxGeometry(.2, .025, .1, 3, .01), gold); sled.position.y = .02; sled.castShadow = true; carriage.add(sled);
+  const cradle = new THREE.Mesh(new THREE.TorusGeometry(CR * 1.04, .01, 12, 48, Math.PI * .7), gold); cradle.rotation.z = Math.PI + Math.PI * .15; cradle.position.y = CR + .035; carriage.add(cradle);
+  const face = new THREE.MeshStandardMaterial({ map: coinFace(false), bumpMap: coinFace(true), bumpScale: 2.2, metalness: .9, roughness: .24 });
+  const edge = new THREE.MeshStandardMaterial({ color: 0xcf9c43, metalness: 1, roughness: .3 });
+  const pr = [[0, -.017], [CR * .86, -.017], [CR * .9, -.021], [CR, -.018], [CR, .018], [CR * .9, .021], [CR * .86, .017], [0, .017]].map(p => new THREE.Vector2(p[0], p[1]));
+  const body = new THREE.Mesh(new THREE.LatheGeometry(pr, 120), edge); body.rotation.x = Math.PI / 2;
+  const f1 = new THREE.Mesh(new THREE.CircleGeometry(CR * .865, 120), face); f1.position.z = .0175;
+  const f2 = f1.clone(); f2.rotation.y = Math.PI; f2.position.z = -.0175;
+  const reeds = new THREE.Mesh(new THREE.CylinderGeometry(CR * 1.002, CR * 1.002, .028, 180, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xc5913a, metalness: 1, roughness: .38, bumpMap: ctex(512, 8, (g, w) => { for (let i = 0; i < 90; i++) { g.fillStyle = i % 2 ? '#fff' : '#000'; g.fillRect(i * w / 90, 0, w / 90, 8); } }), bumpScale: 3 }));
+  reeds.rotation.x = Math.PI / 2;
+  coin = new THREE.Group(); coin.add(body, f1, f2, reeds); coin.traverse(o => { if (o.isMesh) o.castShadow = true; }); coin.position.y = CR + .04; carriage.add(coin);
+  for (const s of [-1, 1]) { const j = new THREE.Mesh(new THREE.TorusGeometry(CR * 1.12, .011, 12, 32, Math.PI * .28), gold); j.position.y = CR + .04; j.castShadow = true; carriage.add(j); j.side = s; jaws.push(j); }
+  pulse = new THREE.Mesh(new THREE.RingGeometry(.12, .14, 96), new THREE.MeshBasicMaterial({ color: 0xffcf6a, transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false }));
+  pulse.rotation.x = -Math.PI / 2; scene.add(pulse);
+  // light
+  key = new THREE.SpotLight(0xfff0d8, 15, 0, .45, .7, 0); key.position.set(-1.5, 4.4, 3.0); key.target.position.set(0, .35, .2);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.radius = 6; scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0x86a6ff, 1.4); rim.position.set(2.5, 2.4, -2.2); scene.add(rim);
+  const wash = new THREE.SpotLight(0xffd9a0, 2.2, 0, .9, 1, 0); wash.position.set(0, 3.5, -1.0); wash.target.position.set(0, 1.2, -2.2); scene.add(wash, wash.target);
+  coinLight = new THREE.SpotLight(0xffcf80, 0, 0, .28, .7, 0); scene.add(coinLight, coinLight.target);
+  scene.add(new THREE.HemisphereLight(0xb6c6ff, 0x080c18, .42));
+  window.ready = true;
+}
+
+const CAMS = {
+  open:   [[-.2, .3, 1.25], [.15, .14, RAIL_Z]],
+  wide:   [[0, 1.15, 4.4], [0, .62, 0]],
+  arch:   [[-.05, .5, 2.8], [0, .66, 0]],
+  lock:   [[-.25, .5, 1.45], [-.42, .14, RAIL_Z]],
+  review: [[.05, .85, 2.3], [0, .72, 0]],
+  wide2:  [[0, 1.2, 4.3], [0, .58, .1]],
+  final:  [[.1, .95, 3.85], [.1, .47, .15]],
+};
+function camAt(a, b, k) { const A = CAMS[a], B = CAMS[b || a], e = easeIO(k);
+  cam.position.copy(new THREE.Vector3(...A[0]).lerp(new THREE.Vector3(...B[0]), e)); cam.lookAt(new THREE.Vector3(...A[1]).lerp(new THREE.Vector3(...B[1]), e)); }
+const proj = v => { const q = v.clone().project(cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+
+window.renderAt = (t, o = {}) => {
+  // o: build, keyDown, arms, concern, keyAway, retract, lock, unlock, travel, lit, pulse, glow, cam, track, drift
+  const n = units.length, build = o.build ?? 0, retract = o.retract ?? 0;
+  for (const u of units) {
+    const ka = easeOut(clamp(build * (n + 4) / 4 - u.order / 4));                     // fly out of Adobe, in order
+    const kr = easeIO(clamp(retract * (n + 5) / 5 - (n - 1 - u.order) / 5));          // fly back, last in first out
+    const k = ka * (1 - kr);
+    const from = ADOBE_TOP, to = u.home, mid = from.clone().lerp(to, .5); mid.y += .35;
+    const p = from.clone().multiplyScalar((1 - k) * (1 - k)).add(mid.clone().multiplyScalar(2 * k * (1 - k))).add(to.clone().multiplyScalar(k * k));
+    u.position.copy(p); u.rotation.set(0, 0, (u.th - Math.PI / 2) * k + (1 - k) * 1.2);
+    u.scale.setScalar(.35 + .65 * k); u.visible = k > .02;
+    u.material.opacity = .5 * Math.min(1, k * 1.5); u.children[0].material.opacity = Math.min(1, k * 1.5);
+  }
+  const kd = easeOut(o.keyDown ?? 0), kaw = easeIO(o.keyAway ?? 0);
+  keystone.position.set(0, .76 + .45 * (1 - kd) + .55 * kaw, 0); keystone.material.opacity = 1 - kaw;
+  keystone.visible = (o.keyDown ?? 0) > 0 && kaw < .99;
+  const am = easeOut(o.arms ?? 0);
+  pylons.forEach((g, i) => { g.visible = am > .01; g.scale.y = Math.min(1, am * 1.5);
+    g.pivot.rotation.z = g.side * (Math.PI / 2) * (1 - am) - g.side * .02 + g.side * .5 * kaw;
+    g.lamp.material.emissive.set(0xffa53a).multiplyScalar(1.8 * clamp((o.concern ?? 0) * 1.6 - i * .4) * (1 - kaw)); });
+  // carriage and coin
+  const tr = o.travel ?? 0, te = tr < .6 ? easeIn(tr / .6) * .6 : .6 + easeOut((tr - .6) / .4) * .4;   // accelerate, then brake
+  const x = RX0 + (RX1 - RX0) * te;
+  carriage.position.set(x, 0, RAIL_Z); carriage.rotation.y = 0;
+  coin.rotation.set(0, -.18, Math.sin(clamp(tr) * Math.PI) * -.06);               // leans into the move, no spin
+  const lk = easeOut(o.lock ?? 0), ul = easeOut(o.unlock ?? 0), jw = lk * (1 - ul);
+  jaws.forEach(j => { j.visible = (o.lock ?? 0) > 0; j.rotation.set(0, 0, Math.PI / 2 + j.side * (Math.PI * .35 + (1 - jw) * .9)); j.position.y = CR + .04 + (1 - jw) * .05; });
+  const lit = o.lit ?? 0; RAILM.emissive.set(0xffb040).multiplyScalar(.7 * lit);
+  coinLight.intensity = 14 * lit; coinLight.position.set(x - .25, 1.9, RAIL_Z + 1.3); coinLight.target.position.set(x, .1, RAIL_Z);
+  const pk = clamp(o.pulse ?? 0); pulse.visible = pk > 0 && pk < 1; pulse.position.set(RX1 + .02, .025, RAIL_Z); pulse.scale.setScalar(1 + 1.1 * easeOut(pk)); pulse.material.opacity = (1 - pk) * .9;
+  const gl = clamp(o.glow ?? 0); figCore.material.emissive.set(0xffb040).multiplyScalar(.8 * gl);
+  petals.forEach(p => p.material.emissive.set(0x5a3a0c).multiplyScalar(gl * .6));
+  camAt(o.cam?.a || 'wide', o.cam?.b, o.cam?.k ?? 0);
+  if (o.track) { const k = easeIO(o.track), tp = new THREE.Vector3(x - .32, .34, RAIL_Z + .78), tl = new THREE.Vector3(x + .12, .16, RAIL_Z - .1);
+    const d = new THREE.Vector3(); cam.getWorldDirection(d); const cl = d.multiplyScalar(2).add(cam.position); cam.position.lerp(tp, k); cam.lookAt(cl.lerp(tl, k)); }
+  if (o.drift) cam.position.x += Math.sin(t * .4) * .03 * o.drift;
+  R.render(scene, cam);
+  window.ANCH = { adobe: proj(new THREE.Vector3(AX, 0, .3)), figma: proj(new THREE.Vector3(FX, 0, .3)), coin: proj(new THREE.Vector3(x, CR + .04, RAIL_Z)),
+    pyl0: proj(new THREE.Vector3(-.3, .95, -.28)), pyl1: proj(new THREE.Vector3(.3, .95, -.28)), apex: proj(new THREE.Vector3(0, ARC_Y + ARC_R, 0)) };
+  return R.domElement.toDataURL('image/jpeg', .95);
+};
+window.boot = boot;
+</script>
+</body></html>
