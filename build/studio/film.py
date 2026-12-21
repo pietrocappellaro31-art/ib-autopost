@@ -66,6 +66,24 @@ FILMS = {
         display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
                  ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
     ),
+    "figma3": dict(
+        # V3 (21 Dec 2026). Sources: Adobe release 15 Sep 2022; Adobe 8-K 15 Sep 2022 (reverse termination fee on specified
+        # antitrust conditions); mutual termination agreement dated 17 Dec 2023, Section 5 (Parent shall pay ... within three
+        # Business Days ... One Billion Dollars ... the Termination Fee, in cash by wire); Adobe and Figma 18 Dec 2023; Adobe
+        # 10-K FY2023 Note 3 (paid 20 Dec 2023); UK CMA case page (provisional concerns 28 Nov 2023); EC SO 17 Nov 2023.
+        # The CTA is on screen only (identical narration and duration across the three variants).
+        slug="studio-figma3", page="deal.html", tail=1.9,
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought.", pause=.05),
+            dict(key="L2", say="In twenty twenty two, it agreed to buy Figma for twenty billion dollars.", pause=.05),
+            dict(key="L3", say="But the contract included a fee, owed only under specified conditions.", pause=.05),
+            dict(key="L4", say="European and UK regulators raised concerns. The companies called off the deal, and the fee came due.",
+                 pause=.1),
+            dict(key="L5", say="The deal died. The payment obligation survived.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("twenty billion dollars", "$20 billion"), ("twenty twenty two", "2022")],
+    ),
     "figma2": dict(
         # Sources (opened 20 Dec 2026): Adobe 8-K 15 Sep 2022 (reverse termination fee of $1 billion in cash on antitrust
         # failure); Adobe 15 Sep 2022 (approximately $20 billion in cash and stock); Adobe 10-K FY2023 Note 3 (approximately
