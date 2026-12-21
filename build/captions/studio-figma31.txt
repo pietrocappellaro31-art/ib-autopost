@@ -1,0 +1,19 @@
+Adobe paid $1 billion for a company it never bought.
+
+In 2022 Adobe agreed to buy Figma for about $20 billion. But the merger agreement had a reverse termination fee: a payment the buyer may owe if specified conditions stop the deal from closing. European and UK regulators raised competition concerns, the companies called it off on 17 Dec 2023, and Adobe paid Figma $1 billion on 20 Dec. The deal died. The payment didn't.
+
+If you're preparing for M&A interviews, this is a clause you'll want to be able to explain.
+
+Send this to someone who thinks failed deals cost nothing.
+
+Sources:
+Adobe, deal announcement (15 Sep 2022): https://news.adobe.com/news/news-details/2022/adobe-to-acquire-figma
+Adobe Form 8-K, merger agreement summary (15 Sep 2022): https://www.sec.gov/Archives/edgar/data/796343/000114036122033413/ny20005310x2_8k.htm
+UK CMA case page (provisional findings 28 Nov 2023): https://www.gov.uk/cma-cases/adobe-slash-figma-merger-inquiry
+Adobe and Figma, termination announcement (18 Dec 2023): https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement
+Mutual termination agreement (17 Dec 2023): https://www.sec.gov/Archives/edgar/data/796343/000079634323000254/mutualterminationagreement.htm
+Adobe Form 10-K, fiscal 2023, Note 3 (payment on 20 Dec 2023): https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm
+
+Music: Suspense Cinematic by Leberch (Pixabay). Narration: AI-generated voice; script is our original work. Graphics are original illustrations, not real buildings or logos.
+
+#investmentbanking #mergersandacquisitions #finance #ibinterview
