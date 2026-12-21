@@ -66,6 +66,19 @@ FILMS = {
         display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
                  ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
     ),
+    "figma33": dict(
+        # V3.3 (21 Dec 2026), sources as figma3. CTA on screen only.
+        slug="studio-figma33", page="deal33.html", tail=1.25,
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought.", pause=.05),
+            dict(key="L2", say="It agreed to buy Figma for twenty billion.", pause=.05),
+            dict(key="L3", say="The contract set a billion dollar fee, owed only under specified conditions.", pause=.05),
+            dict(key="L4", say="Regulators raised concerns. The deal was called off, and the fee came due.", pause=.08),
+            dict(key="L5", say="The deal died. The payment obligation survived.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
+    ),
     "figma32": dict(
         # V3.2 (21 Dec 2026), sources as figma3. CTA on screen only.
         slug="studio-figma32", page="deal32.html", tail=1.45,
