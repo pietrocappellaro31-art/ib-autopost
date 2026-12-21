@@ -66,6 +66,20 @@ FILMS = {
         display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
                  ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
     ),
+    "figma32": dict(
+        # V3.2 (21 Dec 2026), sources as figma3. CTA on screen only.
+        slug="studio-figma32", page="deal32.html", tail=1.45,
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe paid one billion dollars for a company it never bought.", pause=.05),
+            dict(key="L2", say="It agreed to buy Figma for twenty billion.", pause=.05),
+            dict(key="L3", say="The contract set a one billion dollar fee, owed only under specified conditions.", pause=.05),
+            dict(key="L4", say="Regulators raised concerns. The deal was called off, and the fee came due.", pause=.1),
+            dict(key="L5", say="The deal died. The payment obligation survived.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty twenty two", "2022"),
+                 ("twenty billion", "$20 billion")],
+    ),
     "figma3": dict(
         # V3 (21 Dec 2026). Sources: Adobe release 15 Sep 2022; Adobe 8-K 15 Sep 2022 (reverse termination fee on specified
         # antitrust conditions); mutual termination agreement dated 17 Dec 2023, Section 5 (Parent shall pay ... within three
