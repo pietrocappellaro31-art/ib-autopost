@@ -66,6 +66,19 @@ FILMS = {
         display=[("two point one billion dollar", "$2.1 billion"), ("six point seven billion", "$6.7 billion"),
                  ("seven point five billion", "$7.5 billion"), ("minus a hundred", "minus $100"), ("a hundred", "$100")],
     ),
+    "figma36": dict(
+        # V3.6 (21 Dec 2026): the living merger agreement (fig36.py), sources as figma3. CTA on screen only.
+        slug="studio-figma36", page=None, tail=1.15,
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe never bought Figma. It still paid one billion dollars.", pause=.05),
+            dict(key="L2", say="It agreed to buy Figma for about twenty billion.", pause=.05),
+            dict(key="L3", say="The contract included a conditional one billion dollar termination fee.", pause=.05),
+            dict(key="L4", say="Regulators raised concerns. The deal was called off, and the fee came due.", pause=.08),
+            dict(key="L5", say="The deal died. The payment obligation survived.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
+    ),
     "figma35": dict(
         # V3.5 (21 Dec 2026): vertical 2.5D animation (fig35.py), sources as figma3. CTA on screen only.
         slug="studio-figma35", page=None, tail=1.15,
@@ -421,6 +434,13 @@ def snd(name, g=1.0):
     elif name == "settle":                   # pans settling level
         t = _t(.6)
         x = np.sin(2 * np.pi * 70 * t) * np.exp(-t / .12) * .8
+    elif name == "paper":                    # a page turning: crisp onset, airy rustle
+        t = _t(.32)
+        x = _bp(rng.standard_normal(len(t)), 1800, 9000) * np.exp(-t / .06) * np.minimum(1, t / .006)
+        x = x + .4 * _bp(rng.standard_normal(len(t)), 400, 1600) * np.sin(np.pi * t / t[-1]) ** 2
+    elif name == "stamp":                    # a rubber stamp hitting paper on a desk
+        t = _t(.5)
+        x = .9 * np.sin(2 * np.pi * 82 * t) * np.exp(-t / .07) + .5 * _bp(rng.standard_normal(len(t)), 300, 2500) * np.exp(-t / .03)
     elif name == "lock":
         x = E.sfx("lock")
     elif name == "dissolve":                 # the equity slice leaving: an airy fall
