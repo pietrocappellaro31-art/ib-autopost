@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-2.2"
+RENDER_VERSION = "kinetic-2.3"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -1182,9 +1182,300 @@ class Filing(Scene):
             self._page(cv, pg, t, ent * (1 - ex), 80 * (1 - ent) - 120 * ex)
 
 
+class Deadline(Scene):
+    exit_dur = .25
+    """22 Dec 2026: a conditional payment against a calendar (CVRs, earnouts, milestones, expiry dates). Two hero objects:
+    a paper TICKET (the right itself: stub with its name, a huge cash value, the exact terms as fine print, a
+    perforation it tears along) and a day RULER (one tick per day, month labels) with a solid red deadline WALL, an
+    event PIN, and a red GAP band that grows day by day from the wall to the pin with a live "N DAYS LATE" counter.
+    A `moral` replaces the ticket with one large typographic message. Consecutive "deadline" beats continue one
+    world; each element appears on its spoken word in the beat that introduces it.
+    data: axis=(start "YYYY-MM-DD", end), ticket=dict(stub, stub_sub?, label, value, terms?, source?)?,
+    value?, value_word?, wall=dict(date, label, sub, word?)?, pin=dict(date, label, sub, word?)?, gap_word?,
+    gap_label? ("DAYS LATE"), tear_word?, after=dict(quote, source, word?)?, moral=dict(label?, text, word?)?,
+    sweep? (a cursor runs along the ruler through the beat)"""
+    kind = "deadline"
+    TX0, TX1, TY0, TY1, PERF = 90, 910, 270, 740, 290
+    AX0, AX1, AY = 130, 910, 1030
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        import datetime as _dt
+        self._dt = _dt
+        self.st = {}
+        self.vals = []                  # (t, from, to)
+        self.sweeps = []                # (t0, t1)
+        self.flashes = []               # (element, t)
+        self.base = dict(data)
+        self._add(data, beat, first=True)
+
+    def _d(self, s):
+        return self._dt.date.fromisoformat(s)
+
+    def _add(self, data, beat, first=False):
+        wt = beat.get("word_t", {})
+        st = beat["start"]
+        w = lambda key, d: wt.get(norm_tok(data[key]), d) if data.get(key) else d
+        wo = lambda obj, d: wt.get(norm_tok(obj["word"]), d) if obj.get("word") else d
+        for el in ("ticket", "wall", "pin", "after", "moral"):
+            if data.get(el) and el not in self.st:
+                t = 0.0 if (first and st <= 0 and not data[el].get("word")) else wo(data[el], st + .1)
+                self.st[el] = dict(data[el], t=t)
+                if el in ("wall", "pin"):
+                    self.events.append((t, "zip" if el == "wall" else "tick", .9))
+                if el == "moral":
+                    self.events.append((t, "whoosh", .7))
+        if data.get("terms") and "ticket" in self.st:          # the fine print arrives on its word
+            self.st["ticket"]["terms"] = data["terms"]
+            self.st["ticket"]["terms_t"] = w("terms_word", st + .3)
+        if data.get("rows") and "ticket" in self.st:           # a checklist of conditions on the ticket
+            self.st["ticket"]["rows"] = [dict(r, t=w("rows_word", st + .2) + .12 * i,
+                                              mark_t=wt.get(norm_tok(r["mark_word"]), 1e9) if r.get("mark_word") else 1e9)
+                                         for i, r in enumerate(data["rows"])]
+            for r in self.st["ticket"]["rows"]:
+                if r["mark_t"] < 1e9:
+                    self.events.append((r["mark_t"], "tick" if r.get("mark") == "check" else "click", .8))
+        for r in self.st.get("ticket", {}).get("rows", []):     # marks may land in a later beat
+            if r["mark_t"] >= 1e9 and r.get("mark_word") and norm_tok(r["mark_word"]) in wt:
+                r["mark_t"] = wt[norm_tok(r["mark_word"])]
+                self.events.append((r["mark_t"], "tick" if r.get("mark") == "check" else "click", .8))
+        if data.get("source") and "ticket" in self.st:
+            self.st["ticket"]["source"] = data["source"]
+        if "axis" in data and "axis" not in self.st:
+            self.st["axis"] = dict(a=self._d(data["axis"][0]), b=self._d(data["axis"][1]), t=-1.0 if first else st)
+        if "value" in data:
+            prev = self.vals[-1][2] if self.vals else self.st.get("ticket", {}).get("value", data["value"])
+            if not self.vals:
+                self.vals.append((-1.0, prev, prev))
+            if prev != data["value"]:
+                t = w("value_word", st + .1)
+                self.vals.append((t, prev, data["value"]))
+                self.events.append((t, "tick", .8))
+            elif not self.vals:
+                self.vals.append((-1.0, data["value"], data["value"]))
+        if data.get("gap_word") and "gap" not in self.st:
+            t = w("gap_word", st + .2)
+            self.st["gap"] = dict(t=t, label=data.get("gap_label", "DAYS LATE"))
+            self.events.append((t, "whoosh", .6))
+        if data.get("tear_word") and "tear" not in self.st:
+            t = w("tear_word", st + .3)
+            self.st["tear"] = dict(t=t)
+            self.events.append((t, "swoop", 1.0))
+        for el, word in data.get("flash", []):                 # re-point at an element on its word
+            ft = wt.get(norm_tok(word), st + .2)
+            self.flashes.append((el, ft))
+            self.events.append((ft, "tick", .7))
+        if data.get("sweep"):
+            self.sweeps.append((st, beat["end"] if beat["end"] < 1e8 else st + 4))
+
+    def continue_with(self, data, beat):
+        self._add(data, beat)
+        self.beat = dict(start=self.beat["start"], end=beat["end"])
+
+    def x_of(self, d):
+        ax = self.st["axis"]
+        f = (self._d(d) - ax["a"]).days / max(1, (ax["b"] - ax["a"]).days)
+        return self.AX0 + (self.AX1 - self.AX0) * f
+
+    def value_at(self, t):
+        v = self.vals[0][1] if self.vals else self.st.get("ticket", {}).get("value", 0)
+        for (t0, a, b) in self.vals:
+            if t >= t0:
+                k = ease_out(prog(t, t0, .55))
+                v = round(a + (b - a) * k)
+        return v
+
+    def _ticket(self, cv, t, a):
+        c = cv.ctx
+        tk = self.st["ticket"]
+        X0, X1, Y0, Y1, P = self.TX0, self.TX1, self.TY0, self.TY1, self.PERF
+        tear = self.st.get("tear")
+        tk_t = prog(t, tear["t"], .9) if tear else 0.0
+        e = ease_in(tk_t)
+        # the stub, until it has served (it clears 1.3 s after the tear)
+        if tear:
+            a *= 1 - ease_in(prog(t, tear["t"] + 1.3, .35))
+        if a <= .003:
+            return
+        cv.color("text", a)
+        cv.rrect(X0, Y0, P - X0, Y1 - Y0, 20)
+        c.fill()
+        cv.color("accent", a)
+        c.rectangle(X0 + 22, Y0 + 26, 10, Y1 - Y0 - 52)
+        c.fill()
+        sx = (X0 + 40 + P) / 2                                     # centred between the red bar and the perforation
+        cv.text(tk["stub"], "display", 64, (10, 10, 10), sx, (Y0 + Y1) / 2 - 30, alpha=a, anchor="cm")
+        for i, part in enumerate(tk.get("stub_sub", "").split(": ") if tk.get("stub_sub") else []):
+            cv.text(part, "headline", 22, (70, 68, 66), sx, (Y0 + Y1) / 2 + 28 + 30 * i, alpha=a, anchor="cm", tracking=3)
+        # the main body: falls away on the tear
+        if e < 1:
+            ab = a * (1 - e)
+            dx, dy, rot = 30 * e, 620 * e * e, .07 * e
+            c.save()
+            c.translate(P + dx, Y1 + dy)
+            c.rotate(rot)
+            c.translate(-P, -Y1)
+            cv.color("text", ab)
+            cv.rrect(P, Y0, X1 - P, Y1 - Y0, 20)
+            c.fill()
+            c.restore()
+            ta = ab                                            # 22 Dec review: the print falls WITH the paper
+            v = self.value_at(t)
+            vtxt = f"${v}"
+            col = (10, 10, 10) if v else rgb("accent")
+            cv.text(tk["label"].upper(), "headline", 30, (70, 68, 66), P + 44 + dx, Y0 + 34 + dy, alpha=ta, tracking=5)
+            vs = 190 if tk.get("rows") and t >= tk["rows"][0]["t"] - .3 else 250
+            cv.text(vtxt, "display", vs, col, P + 40 + dx, Y0 + 52 + dy, alpha=ta)
+            for i, r in enumerate(tk.get("rows", [])):
+                rk = ease_out(prog(t, r["t"], .35))
+                if rk <= 0:
+                    continue
+                ry = Y0 + 272 + 60 * i + dy + 14 * (1 - rk)
+                rx = P + 44 + dx
+                cv.color((10, 10, 10), .14 * ta * rk)
+                c.rectangle(rx, ry - 8, X1 - P - 80, 2)
+                c.fill()
+                cv.text(r["name"], "headline", 40, (10, 10, 10), rx, ry, alpha=ta * rk)
+                cv.text(r["sub"], "regular", 28, (70, 68, 66), rx + 230, ry + 8, alpha=ta * rk)
+                mk = prog(t, r["mark_t"], .3)
+                if mk > 0:
+                    e2 = back_out(mk, 1.8) if mk < 1 else 1.0
+                    cx, cy = X1 - 52 + dx, ry + 24
+                    good = r.get("mark") == "check"
+                    cv.color("accent2" if good else "accent", ta)
+                    c.arc(cx, cy, 24 * e2, 0, 2 * math.pi)
+                    c.fill()
+                    cv.color("text", ta)
+                    c.set_line_width(5)
+                    if good:
+                        c.move_to(cx - 10, cy)
+                        c.line_to(cx - 3, cy + 8)
+                        c.line_to(cx + 11, cy - 9)
+                    else:
+                        c.move_to(cx - 9, cy - 9)
+                        c.line_to(cx + 9, cy + 9)
+                        c.move_to(cx + 9, cy - 9)
+                        c.line_to(cx - 9, cy + 9)
+                    c.stroke()
+            if tk.get("terms"):
+                fk = ease_out(prog(t, tk.get("terms_t", -1), .5))
+                lines = wrap(tk["terms"], "emphasis", 32, X1 - P - 90)
+                cv.color((10, 10, 10), .18 * ta * fk)
+                c.rectangle(P + 44, Y0 + 326 + dy, X1 - P - 90, 2)
+                c.fill()
+                for i, ln in enumerate(lines):
+                    cv.text(ln, "emphasis", 32, (40, 38, 36), P + 44 + dx, Y0 + 340 + 38 * i + dy, alpha=ta * fk)
+        # perforation and notches, drawn over both halves
+        cv.color("background", a)
+        for yy in (Y0, Y1):
+            c.arc(P, yy, 24, 0, 2 * math.pi)
+            c.fill()
+        cv.color((10, 10, 10), .35 * a * (1 - e))
+        c.set_line_width(3)
+        c.set_dash([8, 9])
+        c.move_to(P, Y0 + 30)
+        c.line_to(P, Y1 - 30)
+        c.stroke()
+        c.set_dash([])
+        if tk.get("source"):
+            cv.text(tk["source"], "regular", 30, "secondary", X0, Y1 + 18, alpha=a * (1 - e))
+        af = self.st.get("after")
+        if af:
+            k = ease_out(prog(t, af["t"], .5))
+            if k > 0:
+                lines = wrap(af["quote"], "emphasis", 46, X1 - P - 60)
+                for i, ln in enumerate(lines):
+                    cv.text(ln, "emphasis", 46, "text", P + 40, Y0 + 40 + 58 * i + 20 * (1 - k), alpha=a * k)
+                cv.text(af["source"], "regular", 26, "secondary", P + 40, Y0 + 60 + 58 * len(lines), alpha=a * k)
+
+    def draw(self, cv, t):
+        c = cv.ctx
+        mo = self.st.get("moral")
+        mk = ease_out(prog(t, mo["t"], .45)) if mo else 0.0
+        if "ticket" in self.st and mk < 1:
+            self._ticket(cv, t, 1 - mk)
+        if mo and mk > 0:
+            y = self.TY0 + 10 + 30 * (1 - mk)
+            if mo.get("label"):
+                cv.text(mo["label"].upper(), "headline", 34, "accent2", self.TX0, y, alpha=mk, tracking=6)
+                y += 70
+            for i, ln in enumerate(wrap(mo["text"], "display", 104, self.TX1 - self.TX0)):
+                cv.text(ln, "display", 104, "text", self.TX0 - 4, y + 120 * i, alpha=mk)
+        if "axis" not in self.st:
+            return
+        ax = self.st["axis"]
+        if t < ax["t"]:
+            return
+        dim = (1 - .72 * mk) * ease_out(prog(t, ax["t"], .4))
+        days = (ax["b"] - ax["a"]).days
+        gfade = 1 - ease_out(prog(t, self.st["gap"]["t"], .3)) if "gap" in self.st else 1.0   # month names give way
+        # the ruler: one tick per day, a taller tick and a label on each month's first day
+        for i in range(days + 1):
+            d = ax["a"] + self._dt.timedelta(days=i)
+            x = self.AX0 + (self.AX1 - self.AX0) * i / days
+            first = d.day == 1
+            cv.color("secondary", (.85 if first else .35) * dim)
+            hh = 26 if first else 10
+            c.rectangle(x - (1.5 if first else 1), self.AY - hh, 3 if first else 2, hh)
+            c.fill()
+            if d.day == 15:                                   # month names mid-month, clear of any wall on the 1st
+                cv.text(d.strftime("%b").upper(), "headline", 30, "secondary", x, self.AY + 14, alpha=dim * gfade, anchor="ct", tracking=4)
+        cv.color("text", .55 * dim)
+        c.rectangle(self.AX0, self.AY, self.AX1 - self.AX0, 3)
+        c.fill()
+        for (s0, s1) in self.sweeps:                       # a cursor walks the calendar
+            if s0 <= t <= s1 + .3:
+                f = clamp((t - s0) / max(.5, s1 - s0))
+                x = self.AX0 + (self.AX1 - self.AX0) * smoothstep(f)
+                cv.color("text", .8 * dim * (1 - clamp((t - s1) / .3)))
+                c.rectangle(x - 1.5, self.AY - 60, 3, 60)
+                c.fill()
+        wl, pn, gp = self.st.get("wall"), self.st.get("pin"), self.st.get("gap")
+        if wl and pn and gp:                               # the gap grows day by day, counted
+            xw, xp = self.x_of(wl["date"]), self.x_of(pn["date"])
+            ndays = (self._d(pn["date"]) - self._d(wl["date"])).days
+            k = ease_in_out(prog(t, gp["t"], .8))
+            if k > 0:
+                cv.color("accent", .9 * dim)
+                c.rectangle(xw, self.AY - 34, (xp - xw) * k, 40)
+                c.fill()
+                n = max(1, int(round(ndays * k)))
+                cv.text(f"{n} {gp['label']}", "headline", 46, "text", (xw + xp) / 2, self.AY + 64, alpha=dim * min(1, k * 4), anchor="cm")
+        if wl:
+            k = ease_out(prog(t, wl["t"], .4)) if wl["t"] > 0 else 1.0
+            x = self.x_of(wl["date"])
+            top, bot = self.AY - 150, self.AY + 40
+            cv.color("accent", dim)
+            c.rectangle(x - 6, bot - (bot - top) * k, 12, (bot - top) * k)
+            c.fill()
+            cv.text(wl["label"].upper(), "headline", 30, "secondary", x - 22, top + 2, alpha=k * dim, anchor="rt", tracking=4)
+            cv.text(wl["sub"], "headline", 48, "text", x - 22, top + 40, alpha=k * dim, anchor="rt")
+        for el, ft in self.flashes:
+            fk = prog(t, ft, .7)
+            if 0 < fk < 1 and el in self.st and el in ("wall", "pin"):
+                x = self.x_of(self.st[el]["date"])
+                r = 20 + 70 * ease_out(fk)
+                cv.color("accent" if el == "wall" else "accent2", .8 * (1 - fk) * dim)
+                c.set_line_width(5)
+                c.arc(x, self.AY - 60, r, 0, 2 * math.pi)
+                c.stroke()
+        if pn:
+            k = ease_out(prog(t, pn["t"], .45))
+            x = self.x_of(pn["date"])
+            yy = self.AY - 14 - 120 * (1 - k) ** 2
+            if k > 0:
+                cv.color("accent2", dim * min(1, k * 2))
+                c.rectangle(x - 2, yy - 90, 4, 90)
+                c.fill()
+                c.arc(x, yy, 15, 0, 2 * math.pi)
+                c.fill()
+                cv.text(pn["label"].upper(), "headline", 30, "accent2", x, yy - 196, alpha=k * dim, anchor="ct", tracking=4)
+                cv.text(pn["sub"], "headline", 48, "text", x, yy - 158, alpha=k * dim, anchor="ct")
+
+
 SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock,
           "bridge": Bridge, "hero": Hero, "footage": Footage,
-          "stake": Stake, "filing": Filing}
+          "stake": Stake, "filing": Filing, "deadline": Deadline}
 
 
 # ---------------------------------------------------------------- stage transforms (§5.2)
@@ -1235,6 +1526,20 @@ def num_words(n):
     raise ValueError(n)
 
 
+ORD = {1: "first", 2: "second", 3: "third", 5: "fifth", 8: "eighth", 9: "ninth", 12: "twelfth"}
+
+
+def ordinal_words(n):
+    if n in ORD:
+        return ORD[n]
+    if n < 20:
+        return ONES[n] + "th"
+    t, o = divmod(n, 10)
+    if o == 0:
+        return TENS[t][:-1] + "ieth"
+    return TENS[t] + "-" + ordinal_words(o)
+
+
 def speak_token(tok):
     """How the narrator says one on-screen token (the screen keeps the digits; the words are the same words, §3)."""
     m = re.fullmatch(r"(\W*)M&A(\W*)", tok)          # 21 Dec 2026: Kokoro read "M&A" as "Emma"
@@ -1259,6 +1564,16 @@ def speak_token(tok):
     m = re.fullmatch(r"(\W*)(\d+)\.(\d)%(\W*)", tok)          # 21 Dec 2026: "9.2%" = "nine point two percent"
     if m:
         return (m.group(1) + num_words(m.group(2)) + " point " + ONES[int(m.group(3))] + " percent" + m.group(4)).split()
+    m = re.fullmatch(r"(\W*)(19|20)(\d\d)(\W*)", tok)     # 22 Dec 2026: a bare 1900-2099 is a year: "twenty nineteen"
+    if m:
+        hi, lo = num_words(int(m.group(2))), int(m.group(3))
+        tail = ("hundred" if lo == 0 and m.group(2) == "19" else ("" if lo == 0 else ("oh " + ONES[lo] if lo < 10 else num_words(lo))))
+        if m.group(2) == "20" and lo < 10:
+            hi, tail = "two thousand", ("" if lo == 0 else ONES[lo])
+        return (m.group(1) + hi + " " + tail + m.group(4)).split()
+    m = re.fullmatch(r"(\W*)(\d{1,2})(st|nd|rd|th)(\W*)", tok)       # 22 Dec 2026: "31st" = "thirty-first"
+    if m:
+        return (m.group(1) + ordinal_words(int(m.group(2))) + m.group(4)).split()
     m = re.fullmatch(r"(\W*)(\d{1,3}(?:,\d{3})+|\d+)(\W*)", tok)
     if m:
         return (m.group(1) + num_words(int(m.group(2).replace(",", ""))) + m.group(3)).split()
@@ -1269,7 +1584,7 @@ def speak_token(tok):
 # (a verb after an amount, "$100 comes in", keeps "dollars").
 DOLLAR_NOUNS = {"bonus", "machine", "loan", "bond", "stock", "share", "check", "cost", "expense", "fee", "bill",
                 "deal", "company", "payment", "dividend", "salary", "sale", "asset", "item", "gift", "ticket", "coupon",
-                "pass", "note", "order", "staff", "price", "investment", "contract", "invoice", "purchase", "truck"}
+                "pass", "note", "order", "staff", "price", "right", "investment", "contract", "invoice", "purchase", "truck"}
 
 
 def speak(show):
@@ -1323,6 +1638,7 @@ def word_times(voice, pauses=None):
 
 
 NUMWORDS = set(ONES) | set(TENS) | {"hundred", "thousand", "dollars", "percent", "minus", "plus"}
+NUMWORDS |= {ordinal_words(i) for i in range(1, 32)}          # 22 Dec 2026: "fifth" is heard as "5th"
 
 
 def _nw(w):
@@ -1819,7 +2135,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     scenes, owner = [], []
     for i, b in enumerate(beats):
         sc = b["visual"]
-        if scenes and scenes[-1].kind == sc["type"] and sc["type"] in ("arrows", "circles", "stake"):
+        if scenes and scenes[-1].kind == sc["type"] and sc["type"] in ("arrows", "circles", "stake", "deadline"):
             scenes[-1].continue_with(sc, beat_spans[i])
         else:
             scenes.append(SCENES[sc["type"]](sc, beat_spans[i]))
@@ -2027,6 +2343,7 @@ def mix(work, voice, starts, events, total, script):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(work / "voice.wav"), "-i", str(work / "sfx.wav"),
                         "-filter_complex", fc, "-map", "[m]", "-ar", str(SR), str(out)], check=True)
     # two-pass loudnorm to -14 LUFS, TP -1, LRA 7 (§2)
+    # 22 Dec 2026: limit 0.84 -> 0.78, attack 2 -> 1 ms (a sharp tear sound overshot to -0.1 dBTP after AAC)
     p1 = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json",
                          "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(p1[p1.rindex("{"):p1.rindex("}") + 1])
@@ -2034,7 +2351,7 @@ def mix(work, voice, starts, events, total, script):
     # second pass: one fixed gain to -14 LUFS plus a true-peak limiter (loudnorm silently turns dynamic when the
     # range is wide, which faded the end of the voice)
     gain = -14 - float(j["input_i"])
-    af = "volume=%.2fdB,alimiter=limit=0.84:attack=2:release=60:level=false" % gain
+    af = "volume=%.2fdB,alimiter=limit=0.78:attack=1:release=60:level=false" % gain
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af", af, "-ar", str(SR), str(final)], check=True)
     return final
 

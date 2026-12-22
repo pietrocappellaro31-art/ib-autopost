@@ -63,6 +63,12 @@ PHONEMES = {
     "poorer": "pˈʊɹəɹ",
     # 12 Dec (Reel #18, the SAFE cap)
     "combinator's": "kˈɑmbənˌAtəɹz",
+    # 22 Dec (Reel #23, BMS / Celgene CVR)
+    "celgene": "sˈɛlʤin",
+    "celgene's": "sˈɛlʤinz",
+    "myers": "mˈIəɹz",
+    "fda": "ˈɛf dˈi ˈA",
+    "breyanzi": "bɹAˈænzi",
     # 26 Nov (first full-frame Reel)
     "superday": "sˈupəɹdˌA",
     # 23 Nov (YouTube #16, Enron): names and words the dictionary lacks
