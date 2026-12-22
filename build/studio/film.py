@@ -92,6 +92,32 @@ FILMS = {
         ],
         display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
     ),
+    "figma80": dict(
+        # V8.0 (22 Dec 2026): the unfinished bridge at dusk (fig80.py), V3.9 script, sources as figma3. CTA on screen only.
+        slug="studio-figma80", page=None, tail=1.45,
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe never bought Figma. It still paid one billion dollars.", pause=.05),
+            dict(key="L2", say="It offered about twenty billion.", pause=.05),
+            dict(key="L3", say="Plus a conditional billion dollar termination fee.", pause=.05),
+            dict(key="L4", say="Regulators raised concerns. The deal was called off.", pause=.2),
+            dict(key="L5", say="The deal died. The payment obligation survived.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
+    ),
+    "figma60": dict(
+        # V6.0 (22 Dec 2026): the newspaper that becomes a paper world (fig60.py), V3.9 script, sources as figma3. CTA on screen only.
+        slug="studio-figma60", page=None, tail=1.45,
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe never bought Figma. It still paid one billion dollars.", pause=.05),
+            dict(key="L2", say="It offered about twenty billion.", pause=.05),
+            dict(key="L3", say="Plus a conditional billion dollar termination fee.", pause=.05),
+            dict(key="L4", say="Regulators raised concerns. The deal was called off.", pause=.2),
+            dict(key="L5", say="The deal died. The payment obligation survived.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
+    ),
     "figma70": dict(
         # V7.0 (22 Dec 2026): the newspaper world, engraved architecture (fig70.py), V3.9 script, sources as figma3. CTA on screen only.
         slug="studio-figma70", page=None, tail=1.45,
