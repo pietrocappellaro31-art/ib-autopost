@@ -92,6 +92,17 @@ FILMS = {
         ],
         display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
     ),
+    "lbo4": dict(
+        # LBO V4 (22 Dec 2026): one committed state per year, bigger workshop/bank, doubling close (lbo4.py). CTA on screen.
+        slug="studio-lbo-double-v4", page=None, tail=2.6,
+        music=dict(id="atlasaudio-motivation-631931", start=0.0),
+        lines=[
+            dict(key="L1", say="Sold for exactly what they paid, and still doubled their money. Half equity, half debt.", pause=.05),
+            dict(key="L2", say="Each year, the business makes ten million in cash, and all of it repays debt.", pause=.05),
+            dict(key="L3", say="Same value. Zero debt. Equity doubled.", pause=.05),
+        ],
+        display=[("ten million", "$10 million")],
+    ),
     "lbo3": dict(
         # LBO V3 (22 Dec 2026): the medallion, the workshop and the bank (lbo3.py). Model locked in lbo3.MODEL. CTA on screen.
         slug="studio-lbo-double-v3", page=None, tail=2.0,
