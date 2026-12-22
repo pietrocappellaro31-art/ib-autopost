@@ -92,6 +92,18 @@ FILMS = {
         ],
         display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
     ),
+    "lbo1": dict(
+        # LBO 1 (22 Dec 2026): double the money without raising enterprise value (lbo1.py). Hypothetical, simplified model:
+        # EV 100 -> 100, debt 50 -> 0 repaid from the company's cash, equity 50 -> 100, gross 2.0x. CTA on screen only.
+        slug="studio-lbo-double", page=None, tail=1.6,
+        music=dict(id="atlasaudio-motivation-631931", start=0.0),
+        lines=[
+            dict(key="L1", say="Bought for a hundred million. Sold for a hundred million. The investors still doubled their money.", pause=.05),
+            dict(key="L2", say="Fifty million in, fifty borrowed. The company's own cash paid the debt down.", pause=.05),
+            dict(key="L3", say="Same value. Zero debt. Fifty became a hundred.", pause=.05),
+        ],
+        display=[("a hundred million", "$100 million"), ("fifty million", "$50 million")],
+    ),
     "figma100": dict(
         # V10.0 (22 Dec 2026): the engraved deal machine (fig100.py), V9.0 script. CTA on screen only.
         slug="studio-figma100", page=None, tail=1.6,
