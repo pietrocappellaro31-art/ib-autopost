@@ -149,12 +149,12 @@ def card():
         c.rectangle(60, y, w - 160 - (rng.integers(20, 200) if k % 4 == 3 else 0), 5); c.set_source_rgba(*rgba(INK, .3)); c.fill()
     g = cairo.LinearGradient(0, 380, 0, 660); g.add_color_stop_rgba(0, *rgba((236, 200, 120))); g.add_color_stop_rgba(1, *rgba((184, 132, 48)))
     c.rectangle(60, 380, w - 140, 280); c.set_source(g); c.fill()
-    c.arc(w / 2 - 10 + 200, 520, 96, 0, 2 * math.pi); c.set_source_rgba(*rgba((120, 82, 20), .6)); c.fill()
+    c.arc(w / 2 - 10 + 225, 520, 90, 0, 2 * math.pi); c.set_source_rgba(*rgba((120, 82, 20), .6)); c.fill()
     img = to_sprite(s)
     paste(img, tsprite("MERGER AGREEMENT  \u00b7  ILLUSTRATION", "headline", 22, INK, 4), (w - 20) / 2, 80)
-    paste(img, tsprite("\u00a7 TERMINATION FEE", "display", 44, (70, 44, 8), 2), 290, 470)
-    paste(img, tsprite("$1 billion", "display", 40, (70, 44, 8), 0), 250, 530)
-    paste(img, tsprite("conditional, separate", "headline", 24, (70, 44, 8), 2), 250, 584)
+    paste(img, tsprite("\u00a7 TERMINATION FEE", "display", 38, (70, 44, 8), 1), 245, 470)
+    paste(img, tsprite("$1 billion", "display", 40, (70, 44, 8), 0), 220, 530)
+    paste(img, tsprite("conditional, separate", "headline", 24, (70, 44, 8), 2), 220, 584)
     flap = np.zeros((300, w - 140, 4), np.uint8)
     sf, cf = surface(w - 140, 300)
     gg = cairo.LinearGradient(0, 0, 0, 300); gg.add_color_stop_rgba(0, *rgba((246, 240, 226))); gg.add_color_stop_rgba(1, *rgba((228, 220, 200)))
@@ -311,7 +311,7 @@ def render(stills=None):
         if t < T["s3a"]:
             return None                                                  # under the newspaper
         if t < T["s3b"]:                                                 # in the card's recess
-            return 540 + 190, 1140, COIN_R * 1.4, 12 + int(round(3 * math.sin(t * 1.6))), 1.0, 1.0
+            return 540 + 215, 1140, COIN_R * 1.3, 12 + int(round(3 * math.sin(t * 1.6))), 1.0, 1.0
         if t < T["drop0"]:                                               # set aside in the foreground
             k = eio(prog(t, T["s3b"], .5))
             return 800, 1420, COIN_R * (1.1 + .1 * k), 12, 1.0, 1.0
