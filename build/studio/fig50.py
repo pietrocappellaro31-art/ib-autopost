@@ -136,7 +136,7 @@ def render(stills=None):
              L3=L["L3"]["a"] - .05, cond=w("L3", "conditional"), fee=w("L3", "fee"),
              L4=L["L4"]["a"] - .05, concerns=w("L4", "concerns"), called=w("L4", "called"),
              L5=L["L5"]["a"] - .05, died=w("L5", "died"), survived=w("L5", "survived"))
-    T["in0"], T["in1"] = .5, 3.9                     # the pieces arrive
+    T["in0"], T["in1"] = 0.0, 3.9                     # the pieces arrive
     T["tab0"], T["tab1"] = T["L2"] - .35, T["bil"] + .1  # the $20B unfolds out of Adobe's edge
     T["roll0"], T["roll1"] = T["called"] + .05, T["called"] + .8
     T["part1"] = T["called"] + 1.3
@@ -172,7 +172,8 @@ def render(stills=None):
         if t < 2.0:                                                     # the hook: a huge coin, then into Adobe's pocket
             k = eio(prog(t, .9, 1.1))
             px, py = pocket(t)
-            return 540 + (px - 540) * k, 900 + (py - 900) * k, COIN_R * (4.0 + (1 - 4.0) * k), 12, 1.0
+            r0 = COIN_R * (4.6 - .6 * ease_out(prog(t, 0, .9)))           # settles in from the first frame
+            return 540 + (px - 540) * k, 900 + (py - 900) * k, r0 + (COIN_R - r0) * k, 12 + int(round(6 * (1 - prog(t, 0, .9)))), 1.0
         px, py = pocket(t)
         if t < T["go"]:
             lift = 14 * ease_out(prog(t, T["cond"] - .1, .4)) * (1 - prog(t, T["L4"], .3))
