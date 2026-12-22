@@ -129,3 +129,18 @@ text, places or products.
   pages turning on their spoken word. Never a picture of the document.
 - Narration: "9.2%" = "nine point two percent", "M&A" = "M and A". QC .srt check fixed for cues starting with a digit.
 
+
+## 22 Dec: kinetic-2.3, `deadline` scene (conditional payments against a calendar)
+
+- `deadline`: `visual=dict(type="deadline", axis=(start, end)?, ticket=dict(stub, stub_sub?, label, value, source?)?,
+  value?, value_word?, terms?, terms_word?, rows=[dict(name, sub, mark "check"|"cross", mark_word)]?, rows_word?,
+  wall=dict(date, label, sub, word?)?, pin=dict(date, label, sub, word?)?, gap_word?, gap_label?, tear_word?,
+  after=dict(quote, source, word?)?, moral=dict(label?, text, word?)?, flash=[(element, word)]?, sweep?, source?)`.
+  A paper ticket (the right itself; its value rolls on `value_word`; a checklist of conditions; it tears along the
+  perforation and the print falls with the paper) and a day ruler (one tick a day, month names mid-month) with a red
+  wall, a teal pin and a red gap that counts the days. Consecutive deadline beats continue one world; the ruler can
+  arrive in a later beat. For CVRs, earnouts, milestones, expiry dates, covenant deadlines.
+- Narration: a bare 1900 to 2099 is a year ("twenty nineteen", "two thousand eight"); "31st" = "thirty-first";
+  "$9 right" = "nine-dollar right".
+- Mix: true-peak limiter 0.78, 1 ms attack (a sharp tear sound reached -0.1 dBTP after AAC at 0.84).
+- QC: ordinals count as number words in the transcript check; recogniser spellings for Celgene and Breyanzi.

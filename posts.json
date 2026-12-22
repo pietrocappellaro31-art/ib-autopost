@@ -3179,6 +3179,26 @@
       "series_no": 22,
       "published_at_utc": "2026-12-21T17:34:58.213076+00:00",
       "first_comment_id": "17923007439469769"
+    },
+    {
+      "id": "reel-kinetic-20261222-A-cvr-deadline-short",
+      "type": "reel",
+      "scheduled_utc": "2026-12-22T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/kinetic-20261222-A-cvr-deadline-short",
+      "video": "kinetic-20261222-A-cvr-deadline-short.mp4",
+      "cover": "kinetic-20261222-A-cvr-deadline-short.jpg",
+      "master": "library",
+      "caption": "Superday in 40s #23: Celgene's owners had a right to $9 a share. It paid $0.\n\nWhen Bristol Myers Squibb bought Celgene in 2019, you got $50 in cash and one BMS share for each Celgene share. You also got one more thing: a contingent value right (CVR). It'd pay you $9 in cash, but only if three FDA approvals came in on time. And the terms didn't say most of them. They said \"all (but not less than all)\".\n\nZeposia made it. Abecma made it. Breyanzi's deadline was 31 December 2020. The FDA approved it on 5 February 2021, 36 days late. On 1 January 2021 the CVR agreement ended and the rights stopped being eligible for payment.\n\nWhy should you care? If you're in a deal where the buyer and the seller can't agree on price, a CVR is one way to close the gap. Part of the price only gets paid if something happens. I love this case because the drug did get approved, and the right still paid zero. The date was the deal.\n\nSources:\nBMS Form 8-K, 20 Nov 2019: https://www.sec.gov/Archives/edgar/data/14272/000114036119021048/form8k.htm\nBMS Form S-3ASR, 2020 (CVR milestone terms): https://www.sec.gov/Archives/edgar/data/14272/000114036120002402/nt10008329x1_s3asr.htm\nBMS Form 8-K, 4 Jan 2021: https://sec.gov/Archives/edgar/data/0000014272/000114036121000023/brhc10018575_8k.htm\nFDA, Breyanzi approval, 5 Feb 2021: https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-lisocabtagene-maraleucel-relapsed-or-refractory-large-b-cell-lymphoma\nEducational only. Not affiliated with Bristol Myers Squibb or Celgene.\n\nYour turn: the day before the deadline, would you have paid $9 for this right? What would you pay, and why?\n\nSend this to your superday friend.\n\nFollow @investmentbankinginterviews for a new IB interview question, worked out, every day.\n\nMusic: Suspense Cinematic by Leberch (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#investmentbanking #mergersandacquisitions #ibinterview #healthcare",
+      "first_comment": "Bonus: the day before the deadline, what would you have paid for this $9 right? Show your logic.",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "leberch-suspense-cinematic-248035",
+        "credit": "Music: Suspense Cinematic by Leberch (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 23
     }
   ],
   "reel_slots_et": {

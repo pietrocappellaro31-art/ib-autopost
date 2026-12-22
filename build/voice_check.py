@@ -64,6 +64,9 @@ def words(text):
     t = re.sub(r"\bsuper[ -]?day(s)?\b", r"superday\1", t)          # 30 Nov (IPO Reel): "superday" said right, written "Super Day"
     t = re.sub(r"\banderson('s)?\b", r"andersen\1", t)
     t = re.sub(r"\bfasto\b", "fastow", t)
+    t = re.sub(r"\b(selgene|selgenes|celgenes|sell gene's|sell genes)\b", "celgene's", t)   # 22 Dec (Reel #23): said right
+    t = re.sub(r"\b(selgene|selgen|celgen)\b", "celgene", t)
+    t = re.sub(r"\b(brayanzi|brianzi|breanzi)\b", "breyanzi", t)
     t = re.sub(r"\bunrealized\b", "unrealised", t)
     # 1 Dec (YouTube #18, Mississippi Bubble): French and Belgian names said right, spelled another way by the recogniser
     t = re.sub(r"\blivre\b", "livres", t)
