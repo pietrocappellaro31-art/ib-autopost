@@ -92,6 +92,16 @@ FILMS = {
         ],
         display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
     ),
+    "figma90": dict(
+        # V9.0 (22 Dec 2026): the agreement and the coin on an executive desk (fig90.py), three acts, shorter script. CTA on screen only.
+        slug="studio-figma90", page=None, tail=1.6,
+        music=dict(id="leberch-suspense-cinematic-248035", start=0.0),
+        lines=[
+            dict(key="L1", say="Adobe never bought Figma. It still paid one billion dollars. It offered about twenty billion, plus a conditional billion dollar fee.", pause=.1),
+            dict(key="L3", say="Regulators raised concerns. The deal died. The payment obligation survived.", pause=.05),
+        ],
+        display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
+    ),
     "figma80": dict(
         # V8.0 (22 Dec 2026): the unfinished bridge at dusk (fig80.py), V3.9 script, sources as figma3. CTA on screen only.
         slug="studio-figma80", page=None, tail=1.45,
