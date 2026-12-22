@@ -92,6 +92,17 @@ FILMS = {
         ],
         display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
     ),
+    "lbo3": dict(
+        # LBO V3 (22 Dec 2026): the medallion, the workshop and the bank (lbo3.py). Model locked in lbo3.MODEL. CTA on screen.
+        slug="studio-lbo-double-v3", page=None, tail=2.0,
+        music=dict(id="atlasaudio-motivation-631931", start=0.0),
+        lines=[
+            dict(key="L1", say="Sold for exactly what they paid, and still doubled their money. Half equity, half debt.", pause=.05),
+            dict(key="L2", say="Each year, the business makes ten million in cash, and all of it repays debt.", pause=.05),
+            dict(key="L3", say="Same value. Zero debt. Equity doubled.", pause=.05),
+        ],
+        display=[("ten million", "$10 million")],
+    ),
     "lbo2": dict(
         # LBO V2 (22 Dec 2026): the EV medallion (lbo2.py). Hypothetical model locked in lbo2.MODEL. CTA on screen only.
         slug="studio-lbo-double-v2", page=None, tail=2.3,
