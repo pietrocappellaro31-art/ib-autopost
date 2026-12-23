@@ -125,12 +125,12 @@ def check_caption(text):
         problems.append("missing the AI-narration line")
     if "—" in text:
         problems.append("em dash")
-    if FOLLOW_ASK not in text:
-        problems.append(f"missing the follow ask ('{FOLLOW_ASK} for ...', Pietro 23 Nov)")
-    # 10 Dec (Pietro: views stuck at 1,000 to 2,000): one line asking viewers to send the Reel to someone, since shares
-    # are what carry a Reel past its first test audience (ours: about 2 per 1,000 reached)
-    if not re.search(r"\b(send|share) (this|it)\b", text, re.I):
-        problems.append("missing the share line (e.g. 'Send this to a friend with a superday coming up.', 10 Dec)")
+    # 23 Dec (Pietro, Gazette constitution v1.0 §37): ONE principal call to action per caption; the share line
+    # ("Send this to a friend with a Superday coming up.") or a follow / save line, not a stack of asks
+    has_share = re.search(r"\b(send|share) (this|it)\b", text, re.I)
+    has_follow = FOLLOW_ASK in text or re.search(r"\b(follow|save) (this|for)\b", text, re.I)
+    if not (has_share or has_follow):
+        problems.append("missing the one call to action (share, save or follow line)")
     return problems
 
 
@@ -254,7 +254,7 @@ def main():
     same_day = [x for x in manifest["posts"] if x.get("type") == "reel"
                 and datetime.fromisoformat(x["scheduled_utc"]).replace(tzinfo=ZoneInfo("UTC")).astimezone(ET).date() == day]
     main_reels = [x for x in same_day if not x.get("trial")]
-    if not a.trial and len(main_reels) >= 2:        # 3 Dec (Pietro): two Reels a day again (12:30 and 18:00 ET)
+    if not a.trial and len(main_reels) >= 2:        # 23 Dec (Pietro, constitution v1.0): exactly two Reels a day, A 12:30 and B 18:00 ET
         sys.exit(f"NOT QUEUED: {', '.join(x['id'] for x in main_reels)} already on {day}; two Reels a day")
     if a.slot == "C" and not a.trial:               # 3 Dec (Pietro): slot C (21:00 ET) is only for the daily hook trial
         sys.exit("NOT QUEUED: slot C is the daily hook trial; pass --trial")

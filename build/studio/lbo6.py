@@ -321,6 +321,8 @@ def render(stills=None):
         f = .5 * eio(prog(t, T["eq_band"], .45))
         for p in PH:
             f += .1 * prog(t, p["band0"], p["band1"] - p["band0"])      # linear: complete exactly at the commit
+        if t >= T["covers"]:                                            # whole units only: each $1M unit turns at once, so
+            f = math.floor(f * 100 + 1e-6) / 100                        # the last unit of a year turns on the commit frame
         return f
 
     BG = environment()
