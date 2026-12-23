@@ -3231,7 +3231,7 @@
     "C": "21:00",
     "D": "15:30"
   },
-  "reel_slots_note": "14 Dec (Pietro): from 15 Dec ONE Kinetic Reel a day, slot A 12:30 ET (the 'Reel 12:30' publish trigger fires then). B, C and D stay defined but unused; publish.py caps Reels at 1 a day.",
+  "reel_slots_note": "23 Dec (Pietro, constitution v1.0): from 24 Dec TWO Reels a day, slot A 12:30 ET and slot B 18:00 ET (publish.py TWO_REELS_FROM). C and D stay defined but unused. Earlier: 14 Dec one Reel a day.",
   "carousels_paused": true,
   "carousels_paused_note": "14 Dec (Pietro): 'one video like this, and everything else is not needed.' Carousels paused again; the queued decks stay in posts.json (their dates will need moving if they ever return).",
   "reel_series": {

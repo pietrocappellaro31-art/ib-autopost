@@ -2,6 +2,22 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 23 Dec 2026 (20:55 Rome): Gazette constitution v1.0, two Reels a day, autonomous
+
+- Pietro sent the "Permanent Creative Constitution & Fully Autonomous Media Operating System V1.0". Written as
+  `docs/production/gazette-constitution.md` (wins over older standards where they conflict). In short: exactly TWO
+  original educational Reels a day (A 12:30 ET tutorial, B 18:00 ET complementary), each with a designed cover, its
+  own caption and 3 to 5 hashtags; nothing else is posted. Target 90+/100, publish from 80 with every hard gate
+  passed, never below 80. No routine approvals; Pietro hears only of emergencies, by email to
+  pietrocappellaro31@gmail.com. Seven editorial pillars; LBO V6 is the creative reference
+  (`docs/production/benchmark-lbo-v6.md`), its quality reproduced, never its story.
+- Implemented: publish.py caps Reels at 2 a day from 24 Dec (TWO_REELS_FROM); reel_queue.py asks for ONE call to
+  action in a caption (share, save or follow) instead of both the share and follow lines; `build/covers/cover_check.py`
+  (crop and thumbnail sheet, frame-grab refusal); the daily production task now runs twice a day (one Reel per slot)
+  and the publish task fires after both slots.
+- This replaces the 14 Dec "one Kinetic Reel a day" cap and the 18 Dec "ONE short closing ask" rule only where they
+  conflict (the one-ask rule stands; the Kinetic engine is no longer mandatory: each concept picks its own format).
+
 ## 20 Dec 2026 (21:56 Rome): no real images
 
 - Pietro: "I would like to keep videos without real images - so work on all that but no real images." Every video is
