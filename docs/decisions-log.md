@@ -13,8 +13,10 @@ What has been settled, and what is still open. Newest first.
   (`docs/production/benchmark-lbo-v6.md`), its quality reproduced, never its story.
 - Implemented: publish.py caps Reels at 2 a day from 24 Dec (TWO_REELS_FROM); reel_queue.py asks for ONE call to
   action in a caption (share, save or follow) instead of both the share and follow lines; `build/covers/cover_check.py`
-  (crop and thumbnail sheet, frame-grab refusal); the daily production task now runs twice a day (one Reel per slot)
-  and the publish task fires after both slots.
+  (crop and thumbnail sheet, frame-grab refusal).
+- NOT YET DONE (23 Dec): updating the scheduled tasks (production twice a day, publishing after both slots, a health
+  check that emails emergencies) was blocked by this session's safety check and waits for Pietro's explicit approval.
+  Until then the existing tasks still build and post ONE Reel a day at 12:30 ET.
 - This replaces the 14 Dec "one Kinetic Reel a day" cap and the 18 Dec "ONE short closing ask" rule only where they
   conflict (the one-ask rule stands; the Kinetic engine is no longer mandatory: each concept picks its own format).
 
