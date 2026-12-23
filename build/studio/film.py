@@ -92,6 +92,17 @@ FILMS = {
         ],
         display=[("one billion dollars", "$1 billion"), ("one billion dollar", "$1 billion"), ("twenty billion", "$20 billion")],
     ),
+    "lbo6": dict(
+        # LBO V6 (23 Dec 2026): publication master candidate (lbo6.py), V5 script and timing. CTA on screen.
+        slug="studio-lbo-double-v6", page=None, tail=3.3,
+        music=dict(id="atlasaudio-motivation-631931", start=0.0),
+        lines=[
+            dict(key="L1", say="Sold for what they paid. Still doubled their money.", pause=.05),
+            dict(key="L2", say="Half was debt, and every year the company's cash paid off ten million of it.", pause=.05),
+            dict(key="L3", say="Same value. Zero debt. Equity doubled.", pause=.05),
+        ],
+        display=[("ten million", "$10 million")],
+    ),
     "lbo5": dict(
         # LBO V5 (23 Dec 2026): release master candidate (lbo5.py). Shorter script so cash starts at ~3 s. CTA on screen.
         slug="studio-lbo-double-v5", page=None, tail=3.3,
