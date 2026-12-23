@@ -14,9 +14,17 @@ What has been settled, and what is still open. Newest first.
 - Implemented: publish.py caps Reels at 2 a day from 24 Dec (TWO_REELS_FROM); reel_queue.py asks for ONE call to
   action in a caption (share, save or follow) instead of both the share and follow lines; `build/covers/cover_check.py`
   (crop and thumbnail sheet, frame-grab refusal).
-- NOT YET DONE (23 Dec): updating the scheduled tasks (production twice a day, publishing after both slots, a health
-  check that emails emergencies) was blocked by this session's safety check and waits for Pietro's explicit approval.
-  Until then the existing tasks still build and post ONE Reel a day at 12:30 ET.
+- Pietro, 23 Dec 21:04 Rome, in chat: "Yes: update both scheduled tasks as you described, create the emergency-email
+  health check, and queue LBO V6 for 18:00 ET on 24 December. You have complete autonomy from now and approval over
+  everything from me." Done the same evening:
+  - "Gazette daily reels (A 05:49, B 13:49 ET)" (was "IG Reel (Kinetic, daily)"): one Reel per run, slot A then B,
+    to the constitution; queues automatically; no routine messages;
+  - "Gazette publish (12:33, 18:33 ET)" (was "Reel 12:30"): dispatches publish.yml after each slot, verifies, logs
+    emergencies;
+  - "Gazette health check (emergency email)" (new, 19:17 ET, has Gmail): the only task that emails Pietro, once per
+    incident, from docs/daily/emergencies.md;
+  - LBO V6 queued for 24 Dec 18:00 ET (slot B, reel/studio-lbo-double-v6, SHA-256 930f7bc5...7f8256cdb), so the
+    24 Dec 13:49 run finds slot B taken and stops.
 - This replaces the 14 Dec "one Kinetic Reel a day" cap and the 18 Dec "ONE short closing ask" rule only where they
   conflict (the one-ask rule stands; the Kinetic engine is no longer mandatory: each concept picks its own format).
 
