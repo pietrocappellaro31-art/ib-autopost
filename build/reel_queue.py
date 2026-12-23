@@ -251,7 +251,7 @@ def main():
         sys.exit("NOT QUEUED: " + "; ".join(problems))
     # 26 Nov: one Reel a day. 27 and 28 Nov (Pietro: "I want you to post two reels and one carousel per day"): two
     # Reels a day, publish.py's MAX_REELS_PER_EASTERN_DAY; refuse a third (publish.py would only hold it) and a taken slot
-    same_day = [x for x in manifest["posts"] if x.get("type") == "reel"
+    same_day = [x for x in manifest["posts"] if x.get("type") == "reel" and not x.get("deleted")   # 23 Dec: a Reel Pietro deleted frees its place
                 and datetime.fromisoformat(x["scheduled_utc"]).replace(tzinfo=ZoneInfo("UTC")).astimezone(ET).date() == day]
     main_reels = [x for x in same_day if not x.get("trial")]
     if not a.trial and len(main_reels) >= 2:        # 23 Dec (Pietro, constitution v1.0): exactly two Reels a day, A 12:30 and B 18:00 ET
