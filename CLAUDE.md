@@ -17,6 +17,11 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 23 Dec (Pietro, constitution v1.0): `docs/production/gazette-constitution.md` is the operating
+  configuration and wins over every line below where they conflict: TWO original educational Reels a day (A 12:30
+  ET, B 18:00 ET), each with a designed cover, its own caption and hashtags; 90+/100 target, 80 minimum with all hard
+  gates; no routine approvals, emergencies only (email). Creative reference: `docs/production/benchmark-lbo-v6.md`.
+  The 15 Dec "one Reel a day" line is history.**
 - **From 18 Dec (Pietro, v5.2): reuse the infrastructure, never the creative execution. Before each video read
   `docs/production/repetition-register.md`; real-world cases first; NO real images (Pietro, 20 Dec: no photos,
   stock footage or library clips; every frame is rendered or drawn by us); a compulsory shorter edit; an independent review by a fresh
