@@ -34,7 +34,9 @@ PHONEMES = {
     "adobe": "ədˈObi",
     "specified": "spˈɛsəfˌId",
     "non": "nˈɑn",                      # non-cash
-    "ifrs": "ˈI ˈɛf ˈɑɹ ˈɛs",           # 17 Dec (#21): IFRS 16, letter by letter
+    "ifrs": "ˈI ˈɛf ˈɑɹ ˈɛs",
+    "lvmh": "ˈɛl vˈi ˈɛm ˈAʧ",          # 23 Dec (#24): LVMH, letter by letter
+    "mac": "mˈæk",                     # 23 Dec (#24): the MAC clause, said as a word           # 17 Dec (#21): IFRS 16, letter by letter
     "nyu": "ˈɛn wˈI jˈu",               # 4 Dec (#21): New York University, letter by letter
     "voc": "vˈi ˈO sˈi",                 # 3 Dec (#20): the Dutch East India Company, letter by letter
     "harmensz": "hˈɑɹmənz",

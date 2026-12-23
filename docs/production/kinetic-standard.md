@@ -144,3 +144,11 @@ text, places or products.
   "$9 right" = "nine-dollar right".
 - Mix: true-peak limiter 0.78, 1 ms attack (a sharp tear sound reached -0.1 dBTP after AAC at 0.84).
 - QC: ordinals count as number words in the transcript check; recogniser spellings for Celgene and Breyanzi.
+
+## 23 Dec: kinetic-2.4, `board` scene (split-flap price and status board)
+
+- `board`: `visual=dict(type="board", header?, header_right?, rows=[dict(key, label, text, size "big"|"mid"|"status"|"small", tone "plain"|"red"|"teal", spin?, word?, align?, letters?, hidden?)], set=[dict(key, text, tone?, label?, word, delay?, roll_from?, roll_t0?)], focus?, pulse=dict(key, word)?, quote=dict(text, source, word?)?, source?, moral=dict(label?, text, word?, under?)?)`. A "?" cell spins until set; a change settles cell by cell with a falling flap; `roll_from` rolls a price to its new value (the motion is the change). Consecutive board beats continue one board. Red is a cell fill only. For repricings, raised or cut bids, deal status changes.
+- SCRIPT `caption_y`: a lower caption band (two lines at most, clamped 56 px above the IG UI zone) so the hero can fill the stage.
+- Canvas `over()`: shapes drawn after the text (hinge lines, flaps). Sfx "flap". Music QC: a `-short` edit counts as the same video.
+- Narration: "LVMH" letter by letter; "MAC" as a word.
+
