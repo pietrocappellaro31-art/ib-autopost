@@ -3245,7 +3245,8 @@
       "series_no": 25,
       "note": "23 Dec 21:08 Rome, Pietro: 'Post one video now' (an extra Reel today; two a day start 24 Dec). Deleted from Instagram by Pietro the same evening (too zoomed in); reposted as reel-studio-lbo-double-v6z, zoomed out to 90%.",
       "published_at_utc": "2026-12-23T20:09:47.832324+00:00",
-      "first_comment_id": "18441355021151659"
+      "first_comment_id": "18441355021151659",
+      "deleted": true
     },
     {
       "id": "reel-studio-lbo-double-v6z",
@@ -3266,7 +3267,10 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 26,
-      "note": "23 Dec 21:13 Rome, Pietro: repost V6 zoomed out a little (video and cover), replacing the deleted post."
+      "note": "23 Dec 21:13 Rome, Pietro: repost V6 zoomed out a little (video and cover), replacing the deleted post.",
+      "hold": true,
+      "deleted": true,
+      "superseded_note": "23 Dec 21:20 Rome: superseded by reel-studio-lbo-double-v6-safe (Pietro, 21:15: zoom out AND keep everything readable clear of Instagram's side rail, top and bottom bars); never posts."
     }
   ],
   "reel_slots_et": {
