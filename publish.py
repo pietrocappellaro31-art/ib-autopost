@@ -40,7 +40,7 @@ DEFAULT_SLOTS_ET = (clock(8, 0), clock(12, 30), clock(17, 30))
 # 22 Nov 2026 (Pietro): three Reels a day for the week of 22 to 29 Nov (slots A, B, C in posts.json reel_slots_et).
 # Per-day Reel cap overrides (Eastern date: cap). 6 Dec: Pietro asked for one Reel "today and two tonight" after the run
 # hit the usage limit; all three landed before midnight ET, inside 6 Dec's normal cap, so 7 Dec needs no override.
-REEL_CAP_OVERRIDE = {"2026-12-23": 2}   # 23 Dec (Pietro, 21:08 Rome): "Post one video now" (LBO V6, an extra Reel today)
+REEL_CAP_OVERRIDE = {"2026-12-23": 3}   # 23 Dec (Pietro, 21:08 Rome): "Post one video now" (LBO V6, an extra Reel today; 3 because Pietro deleted that post and asked for a zoomed-out repost)
 ONE_KINETIC_FROM = "2026-12-15"  # 14 Dec (Pietro): from this Eastern day ONE Reel a day (slot A, 12:30 ET)
 TWO_REELS_FROM = "2026-12-24"    # 23 Dec (Pietro, constitution v1.0): from this Eastern day TWO Reels a day (A 12:30, B 18:00 ET)
 MAX_REELS_PER_EASTERN_DAY = 4   # 10 Dec (Pietro): two main Reels (12:30, 18:00 ET), the format trial (15:30 ET, slot D) and the hook trial (21:00 ET); reel_queue enforces it
