@@ -1,0 +1,28 @@
+Superday in 40s #24: Why did LVMH pay $3.50 less a share than it signed for?
+
+In November 2019, LVMH agreed to buy Tiffany for $135 a share in cash. The deal was signed. It closed in January 2021 at $131.50.
+
+What happened in between? In September 2020, LVMH said it wouldn't be able to complete the deal. It argued that the period was "impacted by a Material Adverse Effect". That's the MAE, or MAC, clause: if something badly damages the target between signing and closing, the buyer may not have to close.
+
+Both sides went to court in Delaware. In October 2020 they settled at $131.50. Tiffany's chairman said the board wanted "to achieve certainty of closing."
+
+So the MAC claim didn't get LVMH out. It got $3.50 a share off. If an interviewer asks what a MAC clause is, that's the answer with a real deal behind it: it's a way out on paper, and a bargaining chip in practice.
+
+Sources:
+LVMH, 25 Nov 2019 ($135 a share): https://www.lvmh.com/en/publications/lvmh-reaches-agreement-with-tiffany-co-release
+LVMH, 9 Sep 2020: https://www.lvmh.com/en/publications/press-release-september-9th-2020
+LVMH, 10 Sep 2020 (Material Adverse Effect): https://uk.finance.yahoo.com/news/lvmh-intends-file-lawsuit-delaware-110900469.html
+Tiffany Form 8-K, 29 Oct 2020 ($131.50, settlement): https://www.sec.gov/Archives/edgar/data/98246/000119312520280456/d91099dex991.htm
+Tiffany Form 8-K, 7 Jan 2021 (completed): https://www.sec.gov/Archives/edgar/data/98246/000119312521004213/d301758dex991.htm
+The $3.50 gap is our arithmetic. Educational only. Not affiliated with LVMH or Tiffany & Co.
+
+Your turn: you're Tiffany's board in October 2020. Take $131.50 now, or fight in court for $135?
+
+Send this to your M&A group chat.
+
+Follow @investmentbankinginterviews for a new IB interview question, worked out, every day.
+
+Music: War Hearts by CloudSystem (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#investmentbanking #mergersandacquisitions #ibinterview #luxury

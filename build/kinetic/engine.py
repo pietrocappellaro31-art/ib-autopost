@@ -13,7 +13,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 import cairocffi as cairo
 
-RENDER_VERSION = "kinetic-2.3"
+RENDER_VERSION = "kinetic-2.4"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "build"))
@@ -267,6 +267,14 @@ class Canvas:
         self.texts.append((spr, x - ox - PAD, y - oy - PAD, alpha))
         return (x - ox, y - oy, tw, th)
 
+    def over(self):
+        """23 Dec 2026: a second drawing layer composited AFTER the text (hinge lines and flaps over glyphs)."""
+        if getattr(self, "_over", None) is None:
+            self._over = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            self._octx = cairo.Context(self._over)
+            self._octx.set_antialias(cairo.ANTIALIAS_BEST)
+        return self._octx
+
     def array(self):
         self.surf.flush()
         arr = np.ndarray((H, W, 4), np.uint8, self.surf.get_data()).copy()   # BGRA premultiplied
@@ -276,6 +284,9 @@ class Canvas:
             arr = base
         for spr, x, y, a in self.texts:
             blend_premult(arr, spr, x, y, a)
+        if getattr(self, "_over", None) is not None:
+            self._over.flush()
+            blend_premult(arr, np.ndarray((H, W, 4), np.uint8, self._over.get_data()).copy(), 0, 0)
         return arr
 
 
@@ -1473,9 +1484,239 @@ class Deadline(Scene):
                 cv.text(pn["sub"], "headline", 48, "text", x, yy - 158, alpha=k * dim, anchor="ct")
 
 
+class Board(Scene):
+    """23 Dec 2026: a split-flap price board, for a price or a status that changes over a deal's life (repricings,
+    bids raised, offers cut, a status SIGNED / CLAIMED / CLOSED). Rows of flap cells; a row spins (cells cycling)
+    until its spoken word, then settles cell by cell from the left with a falling flap. Consecutive "board" beats
+    continue one board. Red is a cell fill (white glyph), never a text colour on ink.
+    data: header?, header_right?, rows=[dict(key, label, text, size "big"|"mid"|"small", tone "plain"|"red"|"teal",
+    word?, spin? (spins from frame 0 until `word`), align "l"|"r", hidden? (appears on `word`))] (first beat),
+    set=[dict(key, text, tone?, label?, word, delay?)], focus=[keys] (others dim), focus_word?, pulse=dict(key, word),
+    quote=dict(text, source, word?), source? (a quiet source line when no quote is up), moral=dict(label?, text, word?)"""
+    kind = "board"
+    exit_dur = .25
+    X0, X1, Y0 = 90, 910, 268
+    SIZES = dict(big=(101, 136, 118, 8), mid=(66, 78, 72, 6), status=(62, 76, 62, 6), small=(50, 60, 50, 6))   # cell w, h, glyph, gap
+    LABEL_H, ROW_GAP, HEAD_H = 40, 22, 88
+    DIGITS, LETTERS = "0123456789", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    STEP = .07
+
+    def __init__(self, data, beat):
+        super().__init__(data, beat)
+        self.rows, self.order = {}, []
+        self.quotes, self.sources, self.focus, self.pulses = [], [], [], []
+        self.moral = None
+        self.header = (data.get("header"), data.get("header_right"))
+        self._add(data, beat, first=True)
+
+    def _t(self, beat, word, default):
+        return beat.get("word_t", {}).get(norm_tok(word), default) if word else default
+
+    def _change(self, row, t, text, tone=None, label=None, delay=0.0, roll_from=None):
+        t = t + delay
+        prev = row["hist"][-1] if row["hist"] else dict(t=-1e9, text=" " * len(text), tone=row["tone"])
+        row["hist"].append(dict(t=t, text=text, tone=tone or prev["tone"], label=label, prev=prev["text"],
+                                roll_from=roll_from))
+        n = len(text)
+        self.events.append((t, "flap", .55))
+        self.events.append((t + .3 + .06 * n, "tick", .8))
+
+    def _add(self, data, beat, first=False):
+        st = beat["start"]
+        for r in data.get("rows", []):
+            row = dict(r, hist=[], tone=r.get("tone", "plain"), t_in=-1.0 if first and not r.get("hidden") else
+                       self._t(beat, r.get("word"), st + .1))
+            row["spin_from"] = -1.0 if r.get("spin") else None
+            self.rows[r["key"]] = row
+            self.order.append(r["key"])
+            if r.get("spin"):
+                row["hist"].append(dict(t=-1e9, text=r.get("spin_text", "?" * len(r["text"])), tone=row["tone"],
+                                        label=None, prev=None))
+                self._change(row, self._t(beat, r.get("word"), st + .4), r["text"])
+            elif r.get("hidden"):
+                self._change(row, row["t_in"], r["text"])
+            else:
+                row["hist"].append(dict(t=-1e9, text=r["text"], tone=row["tone"], label=None, prev=None))
+        for u in data.get("set", []):
+            rf = None
+            if u.get("roll_from") is not None:          # 23 Dec review: a price ROLLS to its new value (the motion is the cut)
+                rf = (u["roll_from"], u.get("roll_t0", st + .1))
+                self.events.append((rf[1], "flap", .5))
+            self._change(self.rows[u["key"]], self._t(beat, u.get("word"), st + .2), u["text"], u.get("tone"),
+                         u.get("label"), u.get("delay", 0.0), rf)
+        if "focus" in data:
+            self.focus.append((self._t(beat, data.get("focus_word"), st), set(data["focus"])))
+        if data.get("pulse"):
+            pt = self._t(beat, data["pulse"].get("word"), st + .2)
+            self.pulses.append((data["pulse"]["key"], pt))
+        if data.get("quote"):
+            q = data["quote"]
+            self.quotes.append(dict(q, t=self._t(beat, q.get("word"), st + .15)))
+            self.events.append((self.quotes[-1]["t"], "click", .6))
+        if data.get("source"):
+            self.sources.append((st if not first else -1.0, data["source"]))
+        if data.get("moral"):
+            m = data["moral"]
+            self.quotes.append(dict(text="", source="", t=self._t(beat, m.get("word"), st + .1)))   # the quote clears
+            self.moral = dict(m, t=self._t(beat, m.get("word"), st + .1))
+            self.events.append((self.moral["t"], "whoosh", .7))
+
+    def continue_with(self, data, beat):
+        self._add(data, beat)
+        self.beat = dict(start=self.beat["start"], end=beat["end"])
+
+    def _state(self, row, t):
+        """(text shown per cell, tone, label, flap fraction per cell)"""
+        h = [x for x in row["hist"] if x["t"] <= t]
+        cur = h[-1] if h else row["hist"][0]
+        nxt = next((x for x in row["hist"] if x["t"] > t and x.get("roll_from")), None)
+        if nxt and t >= nxt["roll_from"][1]:                 # rolling: the value runs down (or up) to the new one
+            a, b = nxt["roll_from"][0], float(re.sub(r"[^\d.]", "", nxt["text"]))
+            k = ease_out(clamp((t - nxt["roll_from"][1]) / max(.1, nxt["t"] - nxt["roll_from"][1])))
+            txt = f"${a + (b - a) * k:.2f}".rjust(len(nxt["text"]))
+            label = next((x["label"] for x in reversed(h) if x.get("label")), row["label"])
+            return list(txt), nxt["tone"], label, [1.0] * len(txt)
+        text, n = cur["text"], len(cur["text"])
+        cells, flaps = [], []
+        for i, ch in enumerate(text):
+            settle = cur["t"] + .18 + .06 * i
+            fixed = ch in "$.,-−% "
+            if ch == "?" or (t < settle and not fixed and not cur.get("roll_from")):   # a rolled value lands, no scramble
+                pool = self.LETTERS if (ch.isalpha() and ch != "?") or row.get("letters") else self.DIGITS
+                k = int((t + 1.7 * i) / self.STEP)
+                cells.append(pool[((k * 7919 + i * 104729) % 9973) % len(pool)])
+                flaps.append(((t + 1.7 * i) / self.STEP) % 1.0)
+            else:
+                cells.append(ch)
+                flaps.append(clamp((t - settle) / .16) if t - settle < .16 and not fixed and not cur.get("roll_from") else 1.0)
+        label = next((x["label"] for x in reversed(h) if x.get("label")), row["label"])
+        return cells, cur["tone"], label, flaps
+
+    def _alpha_focus(self, key, t):
+        f = None
+        for (ft, keys) in self.focus:
+            if t >= ft:
+                f = keys
+        return 1.0 if f is None or key in f else .3
+
+    def draw(self, cv, t):
+        c, o = cv.ctx, cv.over()
+        under = bool(self.moral and self.moral.get("under"))
+        mk = ease_out(prog(t, self.moral["t"] + (.0 if under else .22), .4)) if self.moral else 0.0
+        a0 = 1 - ease_in_out(prog(t, self.moral["t"], .25)) if self.moral and not under else 1.0
+        if a0 > .01:
+            # the panel
+            y = self.Y0
+            ys = {}
+            yy = y + self.HEAD_H
+            for key in self.order:
+                cw, ch, gs, gap = self.SIZES[self.rows[key].get("size", "big")]
+                ys[key] = yy
+                yy += self.LABEL_H + ch + self.ROW_GAP
+            bot = yy + 6
+            cv.color("card", .96 * a0)
+            cv.rrect(self.X0, y, self.X1 - self.X0, bot - y, 22)
+            c.fill()
+            cv.color("secondary", .25 * a0)
+            c.set_line_width(2)
+            cv.rrect(self.X0, y, self.X1 - self.X0, bot - y, 22)
+            c.stroke()
+            hl, hr = self.header
+            if hl:
+                cv.text(hl, "headline", 42, "text", self.X0 + 30, y + 22, alpha=a0)
+            if hr:
+                cv.text(hr.upper(), "headline", 30, "secondary", self.X1 - 30, y + 30, alpha=a0, anchor="rt", tracking=4)
+            cv.color("secondary", .3 * a0)
+            c.rectangle(self.X0 + 30, y + self.HEAD_H - 14, self.X1 - self.X0 - 60, 2)
+            c.fill()
+            for key in self.order:
+                row = self.rows[key]
+                ra = a0 * self._alpha_focus(key, t) * (ease_out(prog(t, row["t_in"], .35)) if row["t_in"] > 0 else 1.0)
+                if ra <= .01:
+                    continue
+                cw, chh, gs, gap = self.SIZES[row.get("size", "big")]
+                cells, tone, label, flaps = self._state(row, t)
+                ry = ys[key]
+                cv.text(label.upper(), "headline", 30, "secondary", self.X0 + 30, ry, alpha=ra, tracking=5)
+                n = len(cells)
+                wtot = n * cw + (n - 1) * gap
+                x0 = self.X0 + 30 if row.get("align", "l") == "l" else self.X1 - 30 - wtot
+                cy0 = ry + self.LABEL_H
+                bgc = {"plain": (46, 47, 52), "red": rgb("accent"), "teal": rgb("accent2")}[tone]
+                fgc = (10, 10, 10) if tone == "teal" else rgb("text")
+                for i, chr_ in enumerate(cells):
+                    x = x0 + i * (cw + gap)
+                    if chr_ == " ":
+                        cv.color((22, 23, 26), ra)
+                        cv.rrect(x, cy0, cw, chh, 8)
+                        c.fill()
+                        continue
+                    cv.color(bgc, ra)
+                    cv.rrect(x, cy0, cw, chh, 8)
+                    c.fill()
+                    cv.text(chr_, "display", gs, fgc, x + cw / 2, cy0 + chh / 2 + 2, alpha=ra, anchor="cm")
+                    # hinge, over the glyph
+                    o.set_source_rgba(0, 0, 0, .55 * ra)
+                    o.rectangle(x, cy0 + chh / 2 - 1.5, cw, 3)
+                    o.fill()
+                    f = flaps[i]
+                    if f < 1:                                    # the falling flap: top half folds down to the hinge
+                        hh = (chh / 2) * (1 - ease_in(f))
+                        o.set_source_rgba(bgc[0] / 255 * .7, bgc[1] / 255 * .7, bgc[2] / 255 * .7, .92 * ra)
+                        o.rectangle(x, cy0 + chh / 2 - hh, cw, hh)
+                        o.fill()
+                for (pk, pt) in self.pulses:
+                    if pk == key:
+                        pk_ = prog(t, pt, .9)
+                        if 0 < pk_ < 1:
+                            gr = 6 + 12 * ease_out(pk_)
+                            cv.color("accent2" if tone != "red" else "text", .85 * (1 - pk_) * ra)
+                            c.set_line_width(5)
+                            cv.rrect(x0 - gr, cy0 - gr, wtot + 2 * gr, chh + 2 * gr, 12 + gr)
+                            c.stroke()
+            # the quote (a real document line, redrawn as type) or the quiet source line, under the board
+            q = None
+            for qq in self.quotes:
+                if t >= qq["t"]:
+                    q = qq
+            qy = bot + 18
+            if under and mk > 0:                             # 23 Dec review: the verdict sits UNDER the board, which stays
+                m = self.moral
+                yv = qy + 18 * (1 - mk)
+                if m.get("label"):
+                    cv.text(m["label"].upper(), "headline", 32, "accent2", self.X0 + 6, yv, alpha=mk, tracking=6)
+                    yv += 54
+                vs = 76                                       # one line, so the caption band stays clear
+                while vs > 48 and len(wrap(m["text"], "display", vs, self.X1 - self.X0 + 40)) > 1:
+                    vs -= 2
+                for i, ln in enumerate(wrap(m["text"], "display", vs, self.X1 - self.X0 + 40)):
+                    cv.text(ln, "display", vs, "text", self.X0 + 2, yv + int(vs * 1.16) * i, alpha=mk)
+            elif q and q["text"]:
+                k = ease_out(prog(t, q["t"], .4))
+                lines = wrap(q["text"], "emphasis", 42, self.X1 - self.X0 - 20)
+                for i, ln in enumerate(lines):
+                    cv.text(ln, "emphasis", 42, "text", self.X0 + 6, qy + 50 * i + 14 * (1 - k), alpha=a0 * k)
+                cv.text(q["source"], "regular", 30, "secondary", self.X0 + 6, qy + 50 * len(lines) + 6, alpha=a0 * k)
+            elif not q:
+                src = None
+                for (stt, s_) in self.sources:
+                    if t >= stt:
+                        src = s_
+                if src:
+                    cv.text(src, "regular", 30, "secondary", self.X0 + 6, qy, alpha=a0)
+        if self.moral and mk > 0 and not under:
+            m = self.moral
+            y = self.Y0 + 160 + 30 * (1 - mk)
+            if m.get("label"):
+                cv.text(m["label"].upper(), "headline", 34, "accent2", self.X0, y, alpha=mk, tracking=6)
+                y += 70
+            for i, ln in enumerate(wrap(m["text"], "display", 104, self.X1 - self.X0)):
+                cv.text(ln, "display", 104, "text", self.X0 - 4, y + 120 * i, alpha=mk)
+
+
 SCENES = {"chat": Chat, "list": RollList, "arrows": Arrows, "circles": Circles, "signature": BalanceLock,
           "bridge": Bridge, "hero": Hero, "footage": Footage,
-          "stake": Stake, "filing": Filing, "deadline": Deadline}
+          "stake": Stake, "filing": Filing, "deadline": Deadline, "board": Board}
 
 
 # ---------------------------------------------------------------- stage transforms (§5.2)
@@ -1692,6 +1933,9 @@ def phrases_of(show_tokens):
     return out
 
 
+CAPTION_Y = None
+
+
 def layout_phrase(tokens, hook):
     """Lines of (token, x, y, role, size) centred in the caption zone; hook 1.3x, shrink 7% steps to <= 4 lines."""
     base = 74
@@ -1714,12 +1958,14 @@ def layout_phrase(tokens, hook):
             curw += (sp if len(cur) > 1 else 0) + w
         if cur:
             lines.append((cur, curw))
-        if len(lines) <= 4 or scale <= .6 + 1e-6:
+        if len(lines) <= (2 if CAPTION_Y else 4) or scale <= .6 + 1e-6:      # 23 Dec: the low band holds two lines
             break
         scale = max(.6, scale * .93)
     lh = size * 1.18
     total = lh * len(lines)
     cy = 1205 if not hook else 1175
+    if CAPTION_Y:                                  # 23 Dec 2026: a lower caption band so a hero can fill the stage
+        cy = min(CAPTION_Y - (25 if hook else 0), H - SAFE["bottom"] - total / 2 - 56)   # 46 px rise + air
     y = cy - total / 2
     out = []
     x_left = SAFE["left"] + 10
@@ -2078,6 +2324,15 @@ def sfx(name):
     elif name == "whoosh":
         tt = t(.6)
         y = sweep_noise(.6, 150, 4000, 13) * np.sin(np.pi * tt / .6) ** 2 * 2.5
+    elif name == "flap":                                   # 23 Dec 2026: a split-flap rattle (about 14 flaps)
+        n = int(.6 * SR)
+        y = np.zeros(n)
+        rng = np.random.default_rng(21)
+        for k in range(14):
+            i0 = int((k * .04 + rng.uniform(0, .012)) * SR)
+            m = int(.018 * SR)
+            y[i0:i0 + m] += noise(m, 30 + k) * env(m, .0003, .003) * (1 - k / 18)
+        y = lowpass(y, 6000)
     elif name == "chime":
         tt = t(1.8)
         y = sum(np.sin(2 * np.pi * f * tt) * g * env(len(tt), .002, d) for f, g, d in
@@ -2112,6 +2367,8 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     work = pathlib.Path(out_dir or REPO / "build" / "out" / slug)
     work.mkdir(parents=True, exist_ok=True)
     beats = [dict(b) for b in script["beats"]]
+    global CAPTION_Y
+    CAPTION_Y = script.get("caption_y")
     # Studio standard v4 §17 (Pietro, 18 Dec): ONE short ask, integrated, then end. No follow card, no second ask.
     # An episode may set its own share_line (the default fits every interview topic).
     share = script.get("share_line", BRAND.get("share_line", "Send this to a friend with a superday coming up."))
@@ -2135,7 +2392,7 @@ def render(script, out_dir=None, stills=None, only_stills=False):
     scenes, owner = [], []
     for i, b in enumerate(beats):
         sc = b["visual"]
-        if scenes and scenes[-1].kind == sc["type"] and sc["type"] in ("arrows", "circles", "stake", "deadline"):
+        if scenes and scenes[-1].kind == sc["type"] and sc["type"] in ("arrows", "circles", "stake", "deadline", "board"):
             scenes[-1].continue_with(sc, beat_spans[i])
         else:
             scenes.append(SCENES[sc["type"]](sc, beat_spans[i]))
@@ -2429,8 +2686,9 @@ def qc(final, srt, beats, voice, caps, outro_start, script, work):
     res["voice"] = dict(ok=used == {BRAND["narrator"]["name"]}, detail=f"{used} (locked: {BRAND['narrator']['name']})")
     last = HERE / "last_track.json"
     rec = json.load(open(last)) if last.exists() else {}
-    if rec.get("slug") == script["slug"]:          # a re-render of the same video: compare with the video before it
-        rec = rec.get("before") or {}
+    base = lambda x: re.sub(r"-short$", "", x or "")
+    while rec and base(rec.get("slug")) == base(script["slug"]):   # a re-render or another edit of the same video
+        rec = rec.get("before") or {}                                # (23 Dec: the shorter edit): the video before
     prev = rec.get("id")
     cur = (script.get("music") or {}).get("id")
     res["music"] = dict(ok=bool(cur) and cur != prev, detail=f"{cur} (previous video: {prev})")
