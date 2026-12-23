@@ -3227,7 +3227,7 @@
     {
       "id": "reel-studio-lbo-double-v6",
       "type": "reel",
-      "scheduled_utc": "2026-12-24T23:00:00",
+      "scheduled_utc": "2026-12-23T20:05:00",
       "slot": "B",
       "media_branch": "reel/studio-lbo-double-v6",
       "video": "studio-lbo-double-v6.mp4",
@@ -3242,7 +3242,8 @@
         "credit": "Music: Motivation by Atlas Audio (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 25
+      "series_no": 25,
+      "note": "23 Dec 21:08 Rome, Pietro: 'Post one video now' (an extra Reel today; two a day start 24 Dec)."
     }
   ],
   "reel_slots_et": {
