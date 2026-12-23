@@ -42,6 +42,7 @@ DEFAULT_SLOTS_ET = (clock(8, 0), clock(12, 30), clock(17, 30))
 # hit the usage limit; all three landed before midnight ET, inside 6 Dec's normal cap, so 7 Dec needs no override.
 REEL_CAP_OVERRIDE = {}
 ONE_KINETIC_FROM = "2026-12-15"  # 14 Dec (Pietro): from this Eastern day ONE Reel a day (slot A, 12:30 ET)
+TWO_REELS_FROM = "2026-12-24"    # 23 Dec (Pietro, constitution v1.0): from this Eastern day TWO Reels a day (A 12:30, B 18:00 ET)
 MAX_REELS_PER_EASTERN_DAY = 4   # 10 Dec (Pietro): two main Reels (12:30, 18:00 ET), the format trial (15:30 ET, slot D) and the hook trial (21:00 ET); reel_queue enforces it
 ONE_REEL_FROM = "2026-11-27"     # before this Eastern day the earlier cap of 3 applies (26 Nov's slot C posts)
 # (26 Nov to 27 Nov the cap was 1; from 28 Nov it is 2. A day never posts more than 2.)
@@ -525,6 +526,8 @@ def apply_daily_cap(manifest, due, now):
     cap = MAX_REELS_PER_EASTERN_DAY if today.isoformat() >= ONE_REEL_FROM else 3
     if today.isoformat() >= ONE_KINETIC_FROM:     # 14 Dec (Pietro): one Kinetic Reel a day, nothing else
         cap = 1
+    if today.isoformat() >= TWO_REELS_FROM:       # 23 Dec (Pietro, Gazette constitution v1.0): exactly two Reels a day
+        cap = 2
     cap = REEL_CAP_OVERRIDE.get(today.isoformat(), cap)
     reel_allowance = max(cap - reels_today, 0)
     if len(reels) > reel_allowance:
