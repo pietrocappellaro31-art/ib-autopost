@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "gapgrowth": dict(
+        # 24 Dec 2026 slot B (rescue, Gazette constitution v1.0): the growth gap (build/studio/gapgrowth.py). CTA on screen.
+        slug="studio-growth-gap", page=None, tail=4.0,
+        music=dict(id="alex-morgan-corporate-business-background-568143", start=15.0),
+        lines=[
+            dict(key="L1", say="Growth doubles, from four percent to eight. Does terminal value double, or triple?", pause=.05),
+            dict(key="L2", say="Terminal value is next year's cash flow, divided by the gap between the discount rate and growth.", pause=.05),
+            dict(key="L3", say="Twelve million, over ten minus four. Two hundred million.", pause=.1),
+            dict(key="L4a", say="At five percent, two hundred forty.", pause=.0),
+            dict(key="L4b", say="Six, three hundred.", pause=.0),
+            dict(key="L4c", say="Seven, four hundred.", pause=.0),
+            dict(key="L4d", say="Eight, six hundred.", pause=.1),
+            dict(key="L5", say="It triples, because the gap fell from six to two.", pause=.1),
+            dict(key="L6", say="At nine, it doubles again. At ten, the formula breaks.", pause=.1),
+            dict(key="L7", say="Interview check: divide terminal value by EBITDA. With twenty five million, four percent growth implies eight times. Eight percent, twenty four times.", pause=.05),
+        ],
+        display=[("four percent", "4%"), ("twelve million", "$12 million"), ("two hundred million", "$200 million"), ("five percent", "5%"),
+                 ("two hundred forty", "$240 million"), ("three hundred", "$300 million"), ("four hundred", "$400 million"),
+                 ("six hundred", "$600 million")],
+    ),
     "tvglass": dict(
         # 24 Dec 2026 slot A (Gazette constitution v1.0): the terminal value glass (build/studio/tvglass.py). CTA on screen.
         slug="studio-tv-glass", page=None, tail=2.0,
