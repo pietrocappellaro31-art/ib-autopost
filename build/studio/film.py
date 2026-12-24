@@ -22,6 +22,22 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "ltmwindow": dict(
+        # 25 Dec 2026 slot A (built 24 Dec, Gazette constitution v1.0): the LTM window (build/studio/ltmwindow.py). CTA on screen.
+        slug="studio-ltm-window", page=None, tail=.7,
+        music=dict(id="paulyudin-motivation-motivation-music-573993", start=22.0),
+        lines=[
+            dict(key="L1", say="Last fiscal year's EBITDA, a hundred million. The newest quarter's EBITDA is thirty. Is LTM a hundred and ten, or a hundred and thirty?", pause=.05),
+            dict(key="L2", say="LTM is the last twelve months: four quarters, not five.", pause=.1),
+            dict(key="L3", say="So roll the window forward. Add the new thirty, and drop the old twenty.", pause=.1),
+            dict(key="L4", say="A hundred and ten. Last year, plus year to date, minus the same period last year.", pause=.15),
+            dict(key="L5", say="On one point one billion of enterprise value, LTM gives ten times. Last year gives eleven. The five quarter answer gives about eight and a half.", pause=.1),
+            dict(key="L6", say="Comparing companies? Calendarize them onto the same twelve months.", pause=.1),
+            dict(key="L7", say="Send this to a friend who would say a hundred and thirty.", pause=.05),
+        ],
+        display=[("a hundred million", "$100 million"), ("thirty", "$30 million"), ("a hundred and ten", "$110 million"),
+                 ("a hundred and thirty", "$130 million"), ("one point one billion", "$1.1 billion")],
+    ),
     "gapgrowth": dict(
         # 24 Dec 2026 slot B (rescue, Gazette constitution v1.0): the growth gap (build/studio/gapgrowth.py). CTA on screen.
         slug="studio-growth-gap", page=None, tail=4.0,
