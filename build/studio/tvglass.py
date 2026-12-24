@@ -72,8 +72,11 @@ def slices():
 
 SL = slices()
 assert abs(sum(s[1] for s in SL) - 100) < 1e-9
+G2 = .02                                            # sensitivity: 2% growth after year 5 (hypothetical)
+BUMP = CF * (1 + G2) / (R - G2) / (1 + R) ** 5 - CF / R / (1 + R) ** 5     # extra PV: 79.167 - 62.092 = 17.075
 FC = sum(s[1] for s in SL if s[2] == "fc")          # 37.908
 TV = sum(s[1] for s in SL if s[2] == "tv")          # 62.092
+assert abs(100 + BUMP - 117.0753) < 1e-3
 
 
 def eio(x):
@@ -126,10 +129,11 @@ def render(stills=None):
     total = tl["total"]
     T = dict(next=w("L1", "next"), makes=w("L2", "makes"), later=w("L2", "later"), at=w("L2", "less"), yr1=w("L2", "year", 1),
              y1=w("L2", "year"), nine=w("L2", "nine"), six=w("L2", "six"), every=w("L3", "everything"),
-             terminal=w("L3", "terminal"), today=w("L3", "today"), sixty=w("L3", "sixty"), dcf=w("L4", "in"), most=w("L4", "most"), so=w("L4", "so"))
+             terminal=w("L3", "terminal"), today=w("L3", "today"), sixty=w("L3", "sixty"), dcf=w("L4", "in"), most=w("L4", "most"), add=w("L5", "add"), grow=w("L5", "growth"), same=w("L5", "same"), sev=w("L5", "seventeen"), more=w("L1", "more"))
     T["drain"] = tl["lines"]["L2"]["a"] - .35
     T["shelf"] = T["makes"] - .1
-    T["cta"] = tl["lines"]["L4"]["b"] + .05
+    T["cta"] = tl["lines"]["L5"]["b"] + .05
+    T["bulge"] = T["sev"]                                          # the +2% growth slab commits on "seventeen"
     # landing schedule: year 1 lands on "nine", year 5 on "six"; the tail streams from "Everything" to "Today"
     land = [T["nine"]] + [lerp(T["nine"], T["six"], k / 4) for k in range(1, 5)]
     fly = [T["yr1"] - .05] + [land[k] - .5 for k in range(1, 5)]
@@ -186,11 +190,10 @@ def render(stills=None):
             col = MINT if kind == "fc" else AMBER
             if kind == "tv" and not hook:                                # "most of the value": the terminal part glows
                 col = mixc(col, (255, 230, 190), .45 * math.sin(math.pi * prog(t, T["most"] - .1, .9)))
-            if hook:
-                col = mixc(col, (70, 60, 84), .55 * lit) if kind == "tv" else col
-                if kind == "fc":                                        # "the next five years": each year lights in turn
-                    pk = prog(t, T["next"] + .16 * i, .5)
-                    col = mixc(col, (225, 255, 245), .6 * math.sin(math.pi * pk))
+            if hook:                                                    # one neutral glass: the split is the question, not shown
+                col = (118, 104, 140)
+                pk = prog(t, T["next"] + .02 * i, .6)                   # one light sweeps up the whole glass
+                col = mixc(col, (200, 190, 230), .5 * math.sin(math.pi * pk))
             gap = 2 if y1 - y0 > 6 else 0
             c.rectangle(GX0, y0 + gap / 2, GX1 - GX0, max(1, y1 - y0 - gap)); c.set_source_rgba(*rgba(col, .92)); c.fill()
             if y1 - y0 > 8:
@@ -238,6 +241,19 @@ def render(stills=None):
                 y0, y1 = src
                 c.set_dash([8, 6]); rrect(c, BX0, y0, BX1, y1, 10)
                 c.set_source_rgba(*rgba(CREAM, .55 * (1 - u / .6))); c.set_line_width(2); c.stroke(); c.set_dash([])
+        # the sensitivity beat: +2% growth after year 5 adds $17.1M on top of the glass (hypothetical)
+        if t >= T["add"] - .1:
+            ga = ease_out(prog(t, T["add"] - .1, .3))
+            top = GTOP - BUMP * PX
+            c.set_dash([10, 8]); rrect(c, GX0, top, GX1, GTOP, 8)
+            c.set_source_rgba(*rgba(AMBER, .8 * ga)); c.set_line_width(3); c.stroke(); c.set_dash([])
+            if t >= T["bulge"]:                                         # the slab exists only once committed
+                rrect(c, GX0, top, GX1, GTOP - 2, 8); c.set_source_rgba(*rgba(mixc(AMBER, (255, 214, 150), .3), .92)); c.fill()
+            elif t >= T["grow"]:                                        # in transit: rises from the stack with a bright rim
+                u = eio(prog(t, T["grow"], T["bulge"] - T["grow"]))
+                h = BUMP * PX * u
+                rrect(c, GX0 + 6, GTOP - h, GX1 - 6, GTOP - 2, 8); c.set_source_rgba(*rgba(AMBER, .7)); c.fill_preserve()
+                c.set_source_rgba(1, 1, 1, .75); c.set_line_width(3); c.stroke()
         # a slow light keeps passing over the glass
         g2 = (t / 1.8) % 1.0
         c.save(); c.rectangle(GX0, GTOP - 20, GX1 - GX0, GBOT - GTOP + 20); c.clip()
@@ -261,8 +277,8 @@ def render(stills=None):
             k = fc_fly[-1]
             u = (t - FLY[k]) / (LAND[k] - FLY[k])
             ta = min(1, u * 6)
-            text(img, f"YEAR {k + 1}", "headline", 40, CREAM, 900, 770, ta, anchor="r", tracking=2, shadow="dark")
-            text(img, f"$10M is {m1(SL[k][1])} today", "display", 50, IVORY, 900, 818, ta, anchor="r", shadow="dark")
+            text(img, f"YEAR {k + 1}", "headline", 40, CREAM, 850, 770, ta, anchor="r", tracking=2, shadow="dark")
+            text(img, f"$10M is {m1(SL[k][1])} today", "display", 50, IVORY, 850, 818, ta, anchor="r", shadow="dark")
         tl_fly = [k for k in flying if k >= 5]
         if tl_fly or (LAND[5] - .5 <= t < LAND[-1] + .3):
             nl = landed(t)                                              # the label follows the counter: years counted so far
@@ -270,66 +286,100 @@ def render(stills=None):
             lbl = f"COUNTED TO YEAR {max(5, nl)}"
             ta = 1 - prog(t, LAND[-1] - .2, .2)        # gone before the split labels commit
             if k == len(SL) - 1:
-                text(img, "YEAR 31", "headline", 48, AMBER, 900, 1090, ta, anchor="r", tracking=2, shadow="dark")
-                text(img, "TO FOREVER", "headline", 48, AMBER, 900, 1146, ta, anchor="r", tracking=2, shadow="dark")
+                text(img, "YEAR 31", "headline", 48, AMBER, 850, 1090, ta, anchor="r", tracking=2, shadow="dark")
+                text(img, "TO FOREVER", "headline", 48, AMBER, 850, 1146, ta, anchor="r", tracking=2, shadow="dark")
             else:
-                text(img, lbl, "headline", 44, AMBER, 900, 1100, ta, anchor="r", tracking=2, shadow="dark")
+                text(img, lbl, "headline", 44, AMBER, 850, 1100, ta, anchor="r", tracking=2, shadow="dark")
         # per-year labels beside the forecast slices (commit on landing), until the stream begins
         la = 1 - prog(t, T["every"] - .2, .3)
         if not hook and la > 0:
             for k in range(min(5, landed(t))):
                 y0, y1 = slot[k]
                 ka = ease_out(prog(t, LAND[k], .2)) * la
-                text(img, f"Y{k + 1}  {m1(SL[k][1])}", "headline", 36, MINT, GX1 + 24, (y0 + y1) / 2 - 22, ka, shadow="dark")
+                text(img, f"Y{k + 1}  {m1(SL[k][1])}", "headline", 44, MINT, GX1 + 24, (y0 + y1) / 2 - 22, ka, shadow="dark")
         # the readout over the glass: counted value today, from landed slices only
         if hook:
             ra = 1 - prog(t, T["drain"], .25)
-            text(img, "VALUE TODAY", "headline", 30, GREY, GX0 - 10, 548, ra, tracking=3, shadow="dark")
+            text(img, "VALUE TODAY", "headline", 34, GREY, GX0 - 10, 548, ra, tracking=3, shadow="dark")
             text(img, "$100.0M", "display", 64, IVORY, GX0 - 10, 576, ra, shadow="dark")
         elif t >= LAND[0]:
-            ra = ease_out(prog(t, LAND[0], .2))
+            ra = ease_out(prog(t, LAND[0], .2)) * (1 - prog(t, T["add"] - .45, .25))
             val = sum(SL[i][1] for i in range(landed(t)))
-            text(img, "VALUE TODAY", "headline", 30, GREY, GX0 - 10, 548, ra, tracking=3, shadow="dark")
+            text(img, "VALUE TODAY", "headline", 34, GREY, GX0 - 10, 548, ra, tracking=3, shadow="dark")
             text(img, "$100.0M" if landed(t) == len(SL) else m1(val), "display", 64, IVORY, GX0 - 10, 576, ra, shadow="dark")
         # the split labels (hook: forecast lit, the rest a question; close: both committed)
         if hook:
             a = lit * (1 - prog(t, T["drain"], .25))
-            cy = (slot[0][1] + slot[4][0]) / 2
-            text(img, "NEXT 5 YEARS", "headline", 38, MINT, GX1 + 34, cy - 74, a, tracking=3, shadow="dark")
-            text(img, m1(FC), "display", 96, MINT, GX1 + 34, cy - 30, a, shadow="dark")
-            cy2 = (slot[5][1] + GTOP) / 2
-            text(img, "EVERY YEAR AFTER", "headline", 38, GREY, GX1 + 34, cy2 - 74, a, tracking=3, shadow="dark")
-            text(img, "?", "display", 130, GREY, GX1 + 34, cy2 - 34, a, shadow="dark")
+            for ci, lab in enumerate(("MORE THAN 50%", "UNDER 40%")):    # the two answers, pulsing in turn
+                ca = a * ease_out(prog(t, .4 + .25 * ci, .3))
+                pul = .5 + .5 * math.sin(2 * math.pi * (t / 1.6 - ci / 2))
+                yy = 780 + ci * 170
+                sub, sc2 = surface()
+                rrect(sc2, GX1 + 34, yy, GX1 + 454, yy + 120, 26)
+                sc2.set_source_rgba(*rgba(mixc((60, 48, 76), (110, 92, 140), pul), .95 * ca)); sc2.fill_preserve()
+                sc2.set_source_rgba(*rgba(CREAM, .8 * ca)); sc2.set_line_width(3); sc2.stroke()
+                img = over(img, sub)
+                text(img, lab, "headline", fit(lab, "headline", 46, 380), CREAM, GX1 + 244, yy + 34, ca, anchor="c", tracking=2)
         elif t >= T["split"]:
             a = ease_out(prog(t, T["split"], .3))
+            RW = 420                                                    # right column ends at x 844: clear of the button rail
+            RX = GX1 + 34
+            fr = lambda txt, sz, role="headline": fit(txt, role, sz, RW)
+            gc = t >= T["bulge"]                                        # growth case committed: the panel follows the glass
+            dim = 1 - .6 * prog(t, T["add"], .3) if not gc else 1
+            fcv, tvv = (FC, TV) if not gc else (FC, TV + BUMP)
+            tot = fcv + tvv
+            pa = a * dim
             cy = (slot[0][1] + slot[4][0]) / 2
-            text(img, "YEARS 1 TO 5", "headline", 38, MINT, GX1 + 34, cy - 92, a, tracking=3, shadow="dark")
-            text(img, f"{FC:.0f}%", "display", 100, MINT, GX1 + 34, cy - 50, a, shadow="dark")
-            text(img, f"{m1(FC)} today", "headline", 44, IVORY, GX1 + 34, cy + 62, a, shadow="dark")
-            cy2 = (slot[5][1] + GTOP) / 2
+            text(img, "YEARS 1 TO 5", "headline", fr("YEARS 1 TO 5", 40), MINT, RX, cy - 96, pa, tracking=3, shadow="dark")
+            text(img, f"{100 * fcv / tot:.0f}%", "display", 100, MINT, RX, cy - 54, pa, shadow="dark")
+            text(img, f"{m1(fcv)} today", "headline", 46, IVORY, RX, cy + 60, pa, shadow="dark")
+            top = GTOP - (BUMP * PX if gc else 0)
+            cy2 = (slot[5][1] + top) / 2 + (40 if gc else 0)
             g = ease_out(prog(t, T["sixty"] - .1, .3))
-            text(img, "AFTER YEAR 5", "headline", 38, AMBER, GX1 + 34, cy2 - 130, a, tracking=3, shadow="dark")
-            text(img, f"{TV:.0f}%", "display", int(124 + 16 * g), AMBER, GX1 + 34, cy2 - 88, a, shadow="dark")
-            text(img, f"{m1(TV)} today", "headline", 48, IVORY, GX1 + 34, cy2 + 62, a, shadow="dark")
-            text(img, "= PV of the terminal value", "headline", 38, GREY, GX1 + 34, cy2 + 118, a, shadow="dark")
-            tq = ease_out(prog(t, T["sixty"] + .6, .3))
-            text(img, "Terminal value at year 5:", "headline", 40, IVORY, GX1 + 34, cy2 + 176, tq, shadow="dark")
-            text(img, "$10M / 10% = $100M", "headline", 40, IVORY, GX1 + 34, cy2 + 218, tq, shadow="dark")
+            text(img, "AFTER YEAR 5", "headline", fr("AFTER YEAR 5", 40), AMBER, RX, cy2 - 130, pa, tracking=3, shadow="dark")
+            text(img, f"{100 * tvv / tot:.0f}%", "display", int(124 + 16 * g), AMBER, RX, cy2 - 88, pa, shadow="dark")
+            text(img, f"{m1(tvv)} today", "headline", 48, IVORY, RX, cy2 + 62, pa, shadow="dark")
+            l = "= PV of the terminal value"
+            text(img, l, "headline", fr(l, 42), GREY, RX, cy2 + 118, pa, shadow="dark")
+            tq = ease_out(prog(t, T["sixty"] + .6, .3)) * dim
+            l1, l2 = ("Terminal value at year 5:", "$10M / 10% = $100M") if not gc else ("Terminal value at year 5:", "$10.2M / 8% = $127.5M")
+            text(img, l1, "headline", fr(l1, 44), IVORY, RX, cy2 + 176, tq, shadow="dark")
+            text(img, l2, "headline", fr(l2, 44), IVORY, RX, cy2 + 226, tq, shadow="dark")
+            if t >= T["add"] and not gc:
+                text(img, "NO GROWTH CASE", "headline", fr("NO GROWTH CASE", 34), GREY, RX, cy2 - 176, ease_out(prog(t, T["add"], .3)), tracking=2, shadow="dark")
+        if t >= T["add"]:
+            sa = ease_out(prog(t, T["add"], .3))
+            RX = GX1 + 34
+            text(img, "WITH 2% GROWTH", "headline", 40, AMBER, RX, 486, sa, tracking=2, shadow="dark")
+            text(img, "AFTER YEAR 5", "headline", 40, AMBER, RX, 532, sa, tracking=2, shadow="dark")
+            if t >= T["bulge"]:
+                v = 100 + BUMP
+            else:                                                       # counts in step with the rising slab (same u)
+                v = 100 + BUMP * eio(prog(t, T["grow"], T["bulge"] - T["grow"])) if t >= T["grow"] else 100.0
+            if t >= T["grow"]:                                          # no value is claimed before the slab starts to rise
+                text(img, "$117.1M" if t >= T["bulge"] else m1(min(v, 117.0)), "display", 84, IVORY, RX, 580, ease_out(prog(t, T["grow"], .2)), shadow="dark")
+            if t >= T["bulge"]:
+                text(img, f"+{m1(BUMP)}", "display", 46, INKD, (GX0 + GX1) / 2, GTOP - BUMP * PX / 2 - 26, 1, anchor="c")
         captions(img, t)
         z = 1 + .022 * t / total                                        # a slow, continuous push-in
         M = cv2.getRotationMatrix2D((540, 1000), 0, z)
         return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
-    X0, TW = 120, 770
+    X0, TW = 120, 730
 
     def captions(img, t):
         F_ = lambda txt, sz, role="display": fit(txt, role, sz, TW)
         if t < T["drain"] + .15:
             a = 1 - prog(t, T["drain"] - .05, .2)
-            text(img, "Worth $100M today.", "display", F_("Worth $100M today.", 88), IVORY, X0, 250, a, shadow="dark")
-            text(img, "Next 5 years: worth $37.9M today.", "display", F_("Next 5 years: worth $37.9M today.", 70), MINT, X0, 350, a, shadow="dark")
+            l1, l2 = "Worth $100M today.", "How much is the next 5 years?"
+            sz = F_(l2, 76)
+            text(img, l1, "display", sz, IVORY, X0, 250, a, shadow="dark")
+            text(img, l2, "display", sz, MINT, X0, 250 + sz + 8, a, shadow="dark")
+            l3 = "More than half? Or under 40%?"
+            text(img, l3, "display", F_(l3, 58), CREAM, X0, 250 + 2 * sz + 22, a * ease_out(prog(t, .9, .3)), shadow="dark")
             q = "Hypothetical company. Value = enterprise value."
-            text(img, q, "headline", F_(q, 38, "headline"), GREY, X0 + 4, 440, a * ease_out(prog(t, .6, .25)), shadow="dark")
+            text(img, q, "headline", F_(q, 38, "headline"), GREY, X0 + 4, 1456, a * ease_out(prog(t, .6, .25)), shadow="dark")
         elif t < T["every"] - .15:
             a = ease_out(prog(t, T["drain"] + .2, .25)) * (1 - prog(t, T["every"] - .35, .2))
             l1 = "$10M of cash a year. Forever."
@@ -338,32 +388,32 @@ def render(stills=None):
             text(img, l2, "display", F_(l2, 66), CREAM, X0, 340, a * ease_out(prog(t, T["later"] - .1, .2)), shadow="dark")
             q = "At 10%: divide by 1.1 for each year you wait."
             text(img, q, "headline", F_(q, 42, "headline"), IVORY, X0 + 4, 430, a * ease_out(prog(t, T["at"] - .1, .25)), shadow="dark")
-            q2 = "Unlevered free cash flow, no growth."
-            text(img, q2, "headline", F_(q, 40, "headline"), GREY, X0 + 4, 478, a * ease_out(prog(t, T["at"] + .2, .25)), shadow="dark")
+            q2 = "Hypothetical. Unlevered free cash flow, no growth."
+            text(img, q2, "headline", F_(q2, 38, "headline"), GREY, X0 + 4, 1456, a * ease_out(prog(t, T["at"] + .2, .25)), shadow="dark")
         elif t < T["dcf"] - .1:
-            a = ease_out(prog(t, T["every"] - .1, .2)) * (1 - prog(t, T["dcf"] - .3, .2))
+            a = ease_out(prog(t, T["every"] - .15, .12)) * (1 - prog(t, T["dcf"] - .3, .2))
             l1 = "Every year after year 5:"
             text(img, l1, "display", F_(l1, 76), IVORY, X0, 250, a, shadow="dark")
             l2 = "the terminal value."
             text(img, l2, "display", F_(l1, 76), AMBER, X0, 340, a * ease_out(prog(t, T["terminal"] - .1, .2)), shadow="dark")
         else:
             a = ease_out(prog(t, T["dcf"] - .1, .2))
-            sw = ease_out(prog(t, T["so"] - .1, .25))                     # the headline turns to the interview point
+            sw = ease_out(prog(t, T["add"] - .1, .25))                    # the headline turns to the sensitivity
             l1, l2 = "In a DCF, most of the value", "often sits after the forecast."
             sz = F_(l2, 70)
             text(img, l1, "display", sz, IVORY, X0, 250, a * (1 - sw), shadow="dark")
             text(img, l2, "display", sz, AMBER, X0, 334, a * (1 - sw), shadow="dark")
-            m1_, m2_ = "So the terminal assumptions", "drive the answer."
+            m1_, m2_ = "Small terminal assumptions", "move the whole answer."
             sz2 = F_(m1_, 70)
-            text(img, m1_, "display", sz2, IVORY, X0, 250 + 20 * (1 - sw), sw, shadow="dark")
-            text(img, m2_, "display", sz2, AMBER, X0, 334 + 20 * (1 - sw), sw, shadow="dark")
-            q = "Hypothetical. No growth, 10% rate."
-            text(img, q, "headline", fit(q, "headline", 36, 430), GREY, GX1 + 34, 1412, a * ease_out(prog(t, T["dcf"] + .6, .3)), shadow="dark")
+            text(img, m1_, "display", sz2, IVORY, X0, 250 + 20 * (1 - sw), sw * (1 - prog(t, T["cta"] - .2, .2)), shadow="dark")
+            text(img, m2_, "display", sz2, AMBER, X0, 334 + 20 * (1 - sw), sw * (1 - prog(t, T["cta"] - .2, .2)), shadow="dark")
+            q = "Hypothetical. 10% discount rate."
+            text(img, q, "headline", F_(q, 38, "headline"), GREY, X0 + 4, 1456, a * ease_out(prog(t, T["dcf"] + .6, .3)), shadow="dark")
             ac = ease_out(prog(t, T["cta"], .3))
             c1, c2 = "Send this to a friend", "with a Superday coming up."
-            cs = F_(c2, 44)
-            text(img, c1, "display", cs, CREAM, X0, 424, ac, shadow="dark")
-            text(img, c2, "display", cs, CREAM, X0, 424 + cs + 2, ac, shadow="dark")
+            cs = F_(c2, 64)
+            text(img, c1, "display", cs, CREAM, X0, 260, ac, shadow="dark")
+            text(img, c2, "display", cs, CREAM, X0, 260 + cs + 6, ac, shadow="dark")
 
     meta = dict(total=total, T={k: round(float(v), 2) for k, v in T.items()}, land=[round(float(x), 2) for x in LAND],
                 fly=[round(float(x), 2) for x in FLY], FC=FC, TV=TV)

@@ -3294,6 +3294,27 @@
       "note": "23 Dec 21:15 Rome, Pietro: repost V6 zoomed out (video and cover), readable on a phone clear of Instagram's side rail, top and bottom bars. Replaces the deleted post; posted now.",
       "published_at_utc": "2026-12-23T20:22:55.530246+00:00",
       "first_comment_id": "17988154920137789"
+    },
+    {
+      "id": "reel-studio-tv-glass",
+      "type": "reel",
+      "scheduled_utc": "2026-12-24T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/studio-tv-glass",
+      "video": "studio-tv-glass.mp4",
+      "cover": "studio-tv-glass.jpg",
+      "master": "library",
+      "caption": "How much of a DCF's value comes from the first five years? Often less than you'd guess.\n\nTake a hypothetical company that makes $10M of unlevered free cash flow a year, forever, with no growth. At a 10% discount rate it's worth $10M / 10% = $100M today.\n\nNow split that $100M. Years 1 to 5 are worth $37.9M today, because each year's $10M gets divided by 1.1 once more for every year you wait. Everything after year 5, the terminal value, is worth $62.1M today. That's 62% of the answer sitting after the forecast.\n\nThen add just 2% growth after year 5. The terminal value at year 5 becomes $10.2M / (10% - 2%) = $127.5M, worth $79.2M today, and the same company is worth $117.1M. Same forecast, a 17% higher answer.\n\nIn an interview, you'll often hear: what share of a DCF is the terminal value, and why does that matter? Say it's usually the majority, then explain why the growth rate and discount rate assumptions deserve the most scrutiny.\n\nSimplified example: real DCFs use changing cash flows, mid-year conventions and cross-checks like exit multiples. Not investment advice.\n\nSend this to a friend with a Superday coming up.\n\nMusic: Finance Vision by JoyInSound (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#DCF #Valuation #InvestmentBanking #FinanceInterview",
+      "first_comment": "Quick check: with no growth and a 10% rate, what share of this DCF is the terminal value?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "joyinsound-finance-vision-386026",
+        "credit": "Music: Finance Vision by JoyInSound (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 28,
+      "note": "24 Dec slot A recovered late (Pietro, 19:24 Rome: 'No slot should be skipped'): re-rendered to 82/100, no hard gate; posted on recovery."
     }
   ],
   "reel_slots_et": {

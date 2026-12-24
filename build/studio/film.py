@@ -25,16 +25,18 @@ FILMS = {
     "tvglass": dict(
         # 24 Dec 2026 slot A (Gazette constitution v1.0): the terminal value glass (build/studio/tvglass.py). CTA on screen.
         slug="studio-tv-glass", page=None, tail=2.0,
-        music=dict(id="sergepavkinmusic-time-151115", start=6.0),
+        music=dict(id="joyinsound-finance-vision-386026", start=24.0),   # 24 Dec re-render: Time was not in this workspace
         lines=[
-            dict(key="L1", say="This company is worth a hundred million dollars. The next five years are worth just thirty eight million.", pause=.05),
-            dict(key="L2", say="It makes ten million a year, forever. But later cash is worth less today. Year one is worth nine point one. Year five, six point two.", pause=.05),
+            dict(key="L1", say="This company is worth a hundred million dollars. How much comes from the next five years? More than half, or under forty percent?", pause=.05),
+            dict(key="L2", say="It makes ten million a year, forever. But with a ten percent discount rate, later cash is worth less today. Year one, nine point one. Year five, six point two.", pause=.05),
             dict(key="L3", say="Everything after year five is the terminal value. Today, it's worth sixty two million.", pause=.05),
-            dict(key="L4", say="In a DCF, most of the value often sits after the forecast, so the terminal assumptions drive the answer.", pause=.05),
+            dict(key="L4", say="In a DCF, most of the value often sits after the forecast.", pause=.05),
+            dict(key="L5", say="Add just two percent growth after year five, and the same company is worth a hundred and seventeen million.", pause=.05),
         ],
         display=[("a hundred million dollars", "$100 million"), ("thirty eight million", "$38 million"), ("ten million", "$10 million"),
                  ("ten percent", "10%"), ("nine point one", "$9.1 million"), ("six point two", "$6.2 million"),
-                 ("sixty two million", "$62 million")],
+                 ("sixty two million", "$62 million"), ("two percent", "2%"), ("forty percent", "40%"),
+                 ("a hundred and seventeen million", "$117 million")],
     ),
     "goodwill": dict(
         slug="studio-goodwill",
