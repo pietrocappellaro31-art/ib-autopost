@@ -22,6 +22,20 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "tvglass": dict(
+        # 24 Dec 2026 slot A (Gazette constitution v1.0): the terminal value glass (build/studio/tvglass.py). CTA on screen.
+        slug="studio-tv-glass", page=None, tail=2.0,
+        music=dict(id="sergepavkinmusic-time-151115", start=6.0),
+        lines=[
+            dict(key="L1", say="This company is worth a hundred million dollars. The next five years are worth just thirty eight million.", pause=.05),
+            dict(key="L2", say="It makes ten million a year, forever. But later cash is worth less today. Year one is worth nine point one. Year five, six point two.", pause=.05),
+            dict(key="L3", say="Everything after year five is the terminal value. Today, it's worth sixty two million.", pause=.05),
+            dict(key="L4", say="In a DCF, most of the value often sits after the forecast, so the terminal assumptions drive the answer.", pause=.05),
+        ],
+        display=[("a hundred million dollars", "$100 million"), ("thirty eight million", "$38 million"), ("ten million", "$10 million"),
+                 ("ten percent", "10%"), ("nine point one", "$9.1 million"), ("six point two", "$6.2 million"),
+                 ("sixty two million", "$62 million")],
+    ),
     "goodwill": dict(
         slug="studio-goodwill",
         page="goodwill.html",
@@ -735,7 +749,7 @@ def check(final, work, film, tl):
     heard = transcribe(str(work / "heard.wav"))
     said = " ".join(l["say"] for l in film["lines"])
     def plain(s):
-        s = s.lower().replace("super day", "superday").replace("$", " $")
+        s = s.lower().replace("super day", "superday").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
         nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
                 "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
                 "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty"}
