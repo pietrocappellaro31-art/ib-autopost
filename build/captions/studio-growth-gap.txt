@@ -1,0 +1,16 @@
+Growth goes from 4% to 8%. Does terminal value double or triple? It triples, and here's why.
+
+You've got the Gordon growth formula: terminal value = next year's cash flow / (discount rate - growth). Take a hypothetical $12M of cash flow and a 10% discount rate. At 4% growth the gap is 6%, so you get $12M / 6% = $200M. At 8%? The gap is 2%. That's $600M.
+
+Growth doubled. The gap fell to a third. So the value tripled, and each extra point added more than the last one did: +$40M, then +$60M, then +$100M, then +$200M. Push it to 9% and the gap halves again, which doubles the value to $1.2B. At 10% there's no gap at all, and the formula can't give you a finite answer.
+
+That's the interview point. Long-run growth has to stay well below the discount rate, and close to the economy's long-run growth. Want a quick sanity check? Divide terminal value by final-year EBITDA. With a hypothetical $25M of EBITDA, 4% growth implies 8x and 8% implies 24x. Would comparable companies really trade there?
+
+Simplified: cash flow is held at $12M as growth changes. In a real model, faster growth also needs more reinvestment. Not investment advice.
+
+Save this for your next DCF question.
+
+Music: Corporate Business Background by Alex Morgan (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#DCF #TerminalValue #Valuation #InvestmentBankingInterview
