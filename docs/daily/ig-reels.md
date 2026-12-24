@@ -153,3 +153,7 @@ studio-tv-glass ("the terminal value glass", pillar C, 30.8 s, Time by SergePavk
 ### 24 Dec slot A, recovered: studio-tv-glass published 18:39 UTC (18150769828596253)
 
 Re-rendered after the 79/100 reject (Pietro, 19:24 Rome: no slot is skipped). 38.3 s, pillar C, Finance Vision by JoyInSound, reel 82/100 (fresh reviewer, no gate), cover from the 62/38 frame, sha256 8aadd09f8eb19fc448f6e37f14f97c556e9ff37b7a9b4a285b620d8d7a47a8b4.
+
+### 24 Dec slot B (rescue, 13:49 ET run): studio-growth-gap queued for 18:00 ET (#29)
+
+Slot B of 24 Dec was empty (LBO V6, meant for it, posted early on 23 Dec), so it was built this run. Pillar F (complement to A's terminal value). 43.1 s, Corporate Business Background by Alex Morgan (Pixabay), reel 81/100 (ninth fresh reviewer, no hard gate), cover 82, sha256 45ef3253ebba61bc68b8b5e66981207b82c3b7be2031afd515fafea3ddf04767.
