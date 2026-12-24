@@ -2,6 +2,13 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 24 Dec 2026, 19:24 Rome: no slot is ever skipped; every Reel is built the day before
+
+Pietro, after slot A of 24 Dec was skipped at 79/100: "This should not be an excuse. If it is 79, you work and make it 80 and then post it. No slot should be skipped. Also, all videos should be made the day before so that you have enough time to keep working on it if you do not reach the right number immediately. No excuses from now on. Just work."
+
+- The 79/100 Reel (studio-tv-glass) was re-rendered the same evening: hook turned into a two-option quiz, a 2% growth sensitivity beat, every panel switching to the growth case on the same frame, text kept clear of the right-hand rail. Fresh reviews 65 (three gate failures, fixed) then 82/100 with no gate failure; published 18:39 UTC as 18150769828596253.
+- The production task now runs three times a day ET: 05:49 rescue and polish today's two, 13:49 builds TOMORROW's A, 21:49 builds TOMORROW's B. Every run rescues a missing slot first. A Reel under 80 is never posted and never abandoned: later runs keep improving it. Reserve target: two qualifying Reels. The 80 minimum and hard gates are unchanged.
+
 ## 23 Dec 2026 (20:55 Rome): Gazette constitution v1.0, two Reels a day, autonomous
 
 - Pietro sent the "Permanent Creative Constitution & Fully Autonomous Media Operating System V1.0". Written as
