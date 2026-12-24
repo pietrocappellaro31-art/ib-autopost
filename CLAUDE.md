@@ -17,6 +17,7 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 24 Dec (Pietro, 19:24 Rome): NO SLOT IS EVER SKIPPED and every Reel is built THE DAY BEFORE it posts (task runs 05:49 rescue/polish, 13:49 next-day A, 21:49 next-day B ET). Under 80 is never posted and never abandoned: keep improving it until it reaches 80 with every gate. `docs/decisions-log.md` 24 Dec.**
 - **From 23 Dec (Pietro, constitution v1.0): `docs/production/gazette-constitution.md` is the operating
   configuration and wins over every line below where they conflict: TWO original educational Reels a day (A 12:30
   ET, B 18:00 ET), each with a designed cover, its own caption and hashtags; 90+/100 target, 80 minimum with all hard

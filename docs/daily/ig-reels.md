@@ -149,3 +149,7 @@ Same age (about 29 h): #19 (43.3 s) 12%, #20 (43.3 s) 14%, #22 (30.2 s) 20%. #23
 
 studio-tv-glass ("the terminal value glass", pillar C, 30.8 s, Time by SergePavkinMusic, last used 10 Dec) scored 74 (two terminology gate failures), then 77, then 79/100 from three fresh reviewers, with no gate failure in the last two. That is under the constitution's 80 minimum, so it was not queued; docs/daily/reserve.md has no qualifying Reel, so the slot is skipped. Last render SHA-256 3af523768cf36723a1342c36fa69adb80c3e1a75f7c8dd08ccbe83b34ffd46b3 (not queued; MP4 kept out of main). Details: quality-log.md and compliance/studio-tv-glass.md.
 
+
+### 24 Dec slot A, recovered: studio-tv-glass published 18:39 UTC (18150769828596253)
+
+Re-rendered after the 79/100 reject (Pietro, 19:24 Rome: no slot is skipped). 38.3 s, pillar C, Finance Vision by JoyInSound, reel 82/100 (fresh reviewer, no gate), cover from the 62/38 frame, sha256 8aadd09f8eb19fc448f6e37f14f97c556e9ff37b7a9b4a285b620d8d7a47a8b4.
