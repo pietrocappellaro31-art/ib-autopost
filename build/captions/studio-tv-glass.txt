@@ -1,0 +1,18 @@
+How much of a DCF's value comes from the first five years? Often less than you'd guess.
+
+Take a hypothetical company that makes $10M of unlevered free cash flow a year, forever, with no growth. At a 10% discount rate it's worth $10M / 10% = $100M today.
+
+Now split that $100M. Years 1 to 5 are worth $37.9M today, because each year's $10M gets divided by 1.1 once more for every year you wait. Everything after year 5, the terminal value, is worth $62.1M today. That's 62% of the answer sitting after the forecast.
+
+Then add just 2% growth after year 5. The terminal value at year 5 becomes $10.2M / (10% - 2%) = $127.5M, worth $79.2M today, and the same company is worth $117.1M. Same forecast, a 17% higher answer.
+
+In an interview, you'll often hear: what share of a DCF is the terminal value, and why does that matter? Say it's usually the majority, then explain why the growth rate and discount rate assumptions deserve the most scrutiny.
+
+Simplified example: real DCFs use changing cash flows, mid-year conventions and cross-checks like exit multiples. Not investment advice.
+
+Send this to a friend with a Superday coming up.
+
+Music: Finance Vision by JoyInSound (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#DCF #Valuation #InvestmentBanking #FinanceInterview
