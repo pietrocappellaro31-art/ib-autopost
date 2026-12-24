@@ -134,3 +134,18 @@ Followers (performance.md): 509 (14 Dec) to 511 (15 Dec) to 510 (16 Dec): +2, -1
 | #22 kinetic-20261221-A-poison-pill-short (21 Dec A, 30.2 s), about 29 h | 119 | 143 | 6.1 s | 20% | 0 | 0 | 0.0 | 1 |
 
 Same age (about 29 h): #19 (43.3 s) 12%, #20 (43.3 s) 14%, #22 (30.2 s) 20%. #23 (22 Dec) is not yet 2 days old: read on 24 Dec. Followers (performance.md): 515 (21 Dec) to 517 (22 Dec): +2.
+
+### Results read 24 Dec (05:49 ET run; from performance.md, Graph API via publish.py, updated 23 Dec 17:35 UTC; no Graph token in the build session; comments include our own first comment)
+
+| Reel | Reach | Views | Avg watch | Watch / length | Saves | Shares | Shares per 1,000 reached | Comments |
+|---|---|---|---|---|---|---|---|---|
+| #23 kinetic-20261222-A-cvr-deadline-short (22 Dec A, 23.1 s), about 29 h | 113 | 129 | 2.8 s | 12% | 0 | 0 | 0.0 | 1 |
+| #22 kinetic-20261221-A-poison-pill-short (21 Dec A, 30.2 s), about 2 days | 121 | 145 | 6.1 s | 20% | 0 | 0 | 0.0 | 1 |
+| #21 kinetic-20261217-A-lease-ebitda (17 Dec A, 42.7 s), about 6 days | 132 | 154 | 4.1 s | 10% | 1 | 0 | 0.0 | 1 |
+
+#24 (23 Dec A) and the LBO V6 safe repost (23 Dec evening) were posted after the last performance.md write: not available yet, read on 25 Dec. Follows per Reel: not available (Graph API 400 for this media type). Followers (performance.md): 517 (22 Dec) to 518 (23 Dec): +1. Reading: the shorter #23 did not hold viewers longer (2.8 s average, 12%); people leave in the first 3 s whatever the length, so the opening is the lever, not the duration. The strongest Reels so far (#14, #6, #7: 1,200 to 1,500 reach) opened on a binary numeric technical question; the real-case openings of #22 to #24 stayed near 120 reach.
+
+### 24 Dec slot A (12:30 ET): no Reel (rejected at 79/100, reserve empty)
+
+studio-tv-glass ("the terminal value glass", pillar C, 30.8 s, Time by SergePavkinMusic, last used 10 Dec) scored 74 (two terminology gate failures), then 77, then 79/100 from three fresh reviewers, with no gate failure in the last two. That is under the constitution's 80 minimum, so it was not queued; docs/daily/reserve.md has no qualifying Reel, so the slot is skipped. Last render SHA-256 3af523768cf36723a1342c36fa69adb80c3e1a75f7c8dd08ccbe83b34ffd46b3 (not queued; MP4 kept out of main). Details: quality-log.md and compliance/studio-tv-glass.md.
+

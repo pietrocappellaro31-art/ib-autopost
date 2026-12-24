@@ -116,6 +116,12 @@ number with no source is cut.
 | 2026-12-22 | Reel (Superday in 40s #23, Kinetic, real case) | Contingent value right, Bristol Myers Squibb / Celgene (2019 to 2021): each Celgene share got $50 cash, one BMS share and a CVR paying $9 if three FDA approvals came on time, "all (but not less than all)" (BMS 8-K 20 Nov 2019; S-3ASR 2020); Zeposia (Mar 2020) and Abecma (by 27 Mar 2021, deadline 31 Mar 2021) made it; Breyanzi deadline 31 Dec 2020, approved 5 Feb 2021 (FDA), 36 days late; CVR agreement terminated 1 Jan 2021 (8-K 4 Jan 2021); paid $0. Lesson: a CVR bridges a price gap, and a missed date is worth zero |
 | 2026-12-23 | Reel (Superday in 40s #24, Kinetic, real case) | MAC / MAE clause: LVMH signed for Tiffany at $135 a share (25 Nov 2019), claimed a Material Adverse Effect (10 Sep 2020), settled at $131.50 "to achieve certainty of closing" (29 Oct 2020), closed 7 Jan 2021; $3.50 a share (our maths); not an exit, a discount |
 
+## Rejected (Reels)
+
+| Date | Topic | Why |
+|---|---|---|
+| 2026-12-24 | Terminal value share of a DCF: $10M a year forever at 10%, no growth = $100M; years 1 to 5 $37.9M (38%), PV of the terminal value $62.1M (62%) (studio-tv-glass) | 79/100 after two revisions (static hook that gives the split away, thin middle, no sensitivity beat); not posted, so not "Used"; may return revised |
+
 ## Ideas (YouTube long and Shorts)
 
 History of finance
