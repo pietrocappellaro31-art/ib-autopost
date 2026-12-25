@@ -1,0 +1,18 @@
+Your fund's deals make 2.0x. Do you get back 1.8x or 1.64x? One of them is a trap.
+
+Say you and the other investors pay in $100M (hypothetical). Management fees are 2% a year for 5 years, so $10M goes to the manager and only $90M actually gets invested. The deals double it to $180M. That's the 2.0x gross.
+
+Then the whole-fund waterfall runs. You get all $100M of paid-in capital back first, fees included. The $80M of profit left over splits 80/20: $64M to investors, $16M of carried interest to the manager. You end with $164M on $100M. That's 1.64x net.
+
+So where's 1.8x from? It takes the 20% carry but forgets the management fees: $100M doubled to $200M, minus $20M of carry, is $180M.
+
+In an interview, I'd say it like this: gross is what the deals made, on the money invested. Net is what investors keep, on the money they paid in. If someone quotes you a fund's return, ask which one it is.
+
+Simplified on purpose: fees for 5 years only, no hurdle shown. Hypothetical numbers for teaching, not investment advice.
+
+Send this to a friend with a superday coming up. Follow @investmentbankinginterviews for tomorrow's question.
+
+Music: Corporate by Eliveta (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#PrivateEquity #CarriedInterest #PrivateEquityInterview #FundReturns
