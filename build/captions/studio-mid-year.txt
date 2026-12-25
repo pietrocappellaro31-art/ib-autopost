@@ -1,0 +1,20 @@
+$100M of cash this year, 10% discount rate. Is the present value $90.9M or $95.3M?
+
+Both, honestly. It's about when you assume the cash shows up, and that's what we're testing.
+
+Year-end discounting treats every dollar like it lands on December 31, so you'd divide by 1.1 once: $90.9M.
+
+But your company doesn't get paid once a year. Cash comes in month by month, and if it's spread evenly, the balance point is the middle of the year. So the mid-year convention discounts half a year, not a full one: 100 / 1.1^0.5 = $95.3M.
+
+Every year shifts the same way (0.5, 1.5, 2.5 and so on). Five years of $100M go from about $379M to about $398M. That's roughly 4.9% more at a 10% rate.
+
+Here's the trap I'd watch for in an interview. If you use mid-year, a Gordon growth terminal value usually moves back half a year too. An exit multiple terminal value usually doesn't. It stays at the year-end.
+
+Hypothetical numbers for teaching. Not investment advice.
+
+Send this to a friend with a superday coming up. Follow @investmentbankinginterviews for the next one.
+
+Music: Inspiring Minimal by PenguinMusic (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#DCF #Valuation #FinancialModeling #InvestmentBankingInterview
