@@ -21,3 +21,7 @@ Evidence from the actual files only. Built in the 24 Dec 21:49 ET run.
 
 Scores: reel rubric 83/100, every hard gate passed. Cover 81/100 (drawn from the model, build/covers/forward_multiple_cover.py; cover_check mechanical gates OK).
 Repetition register row added: yes.
+
+## Polish, 25 Dec 05:49 ET run
+
+A fresh reviewer flagged the queued file's counter "12 x $100M = 12.0x" as a false equation and "you pay for growth" as a loose claim. Round 10 (46.4 s): counters read "12 of $100M fit: 12.0x" and "8 of $150M fit: 8.0x"; the L7 line now says "pricier on the last twelve months, cheaper on the next twelve, because we grow fifty percent and the peer grows five" (screen: "Why: we grow 50%, the peer 5%."); tiles land on their spoken words; row labels sit 20 px clear of the tiles and fade while rows swap; close "Say it: name the basis, LTM or NTM." Reel 80/100, no gate. Technical: -14.5 LUFS, TP -2.1 dBTP, transcript exact. Replaced on reel/studio-forward-multiple, SHA-256 dad90d6b44985d44b54c7d50054fa306882ddfd00800b579504beb2b319aacfb. Caption's growth sentence reworded.

@@ -21,3 +21,7 @@ Evidence from the actual files only. Built in the 24 Dec 13:49 ET run (18 review
 
 Scores: reel rubric 85/100, every hard gate passed. Cover 83/100 (drawn from the model, build/covers/ltm_window_cover.py; cover_check mechanical gates OK).
 Repetition register row added: yes.
+
+## Polish, 25 Dec 05:49 ET run
+
+Fresh reviewers on the queued file found the kicker running to x 990 (safe-area gate) and "calendarize" used for moving the December company onto the March year (misleading wording). Round 5 (42.3 s) fixes both: kicker "HYPOTHETICAL COMPS" inside x 860, the year-end segment cut, the running total counts in step with the frame's edges, the 5-quarter trap gets its own beat (FY frame hidden), verdict pills USE LTM / STALE / NEVER on their spoken words. Reel 83/100, no gate. Technical: -14.5 LUFS, TP -2.0 dBTP, transcript exact. Replaced on reel/studio-ltm-window, SHA-256 92af78a02a1c69c225dd1e68bfe4dc3f1480564bfa1628fdd5d1d15eb577cc9f. Caption's year-ends sentence reworded (no "calendarize").

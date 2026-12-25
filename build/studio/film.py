@@ -22,6 +22,24 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "midyear": dict(
+        # RESERVE (built 25 Dec 05:49 ET run; Gazette constitution v1.0): the mid-year convention (build/studio/midyear.py).
+        slug="studio-mid-year", page=None, tail=.8,
+        music=dict(id="penguinmusic-inspiring-minimal-434823", start=60.0),
+        lines=[
+            dict(key="L1", say="A hundred million of cash this year, at ten percent. Present value: ninety point nine, or ninety five point three?", pause=.1),
+            dict(key="L2", say="Year-end discounting puts every dollar on December thirty first. One full year: ninety point nine.", pause=.1),
+            dict(key="L3", say="But cash comes in all year, month by month. Balance the twelve months, and the middle is mid-year.", pause=.1),
+            dict(key="L4", say="So discount half a year, not a full one. Ninety five point three.", pause=.15),
+            dict(key="L5", say="Five years of a hundred, year-end: three seventy nine. Move each year back half a year: three ninety eight.", pause=.1),
+            dict(key="L6", say="That's the mid-year convention. At ten percent, about five percent more value.", pause=.1),
+            dict(key="L7", say="Interview trap: a growing perpetuity terminal value moves back half a year too. An exit multiple one usually doesn't.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("a hundred million", "$100 million"), ("ten percent", "10%"), ("ninety point nine", "$90.9 million"),
+                 ("ninety five point three", "$95.3 million"), ("three seventy nine", "$379 million"), ("three ninety eight", "$398 million"),
+                 ("five percent", "5%"), ("a hundred", "$100 million")],
+    ),
     "fwdtiles": dict(
         # 25 Dec 2026 slot B (built 24 Dec 21:49 ET run; Gazette constitution v1.0): forward vs trailing multiples
         # (build/studio/fwdtiles.py). Complement to slot A's LTM window. CTA on screen.
