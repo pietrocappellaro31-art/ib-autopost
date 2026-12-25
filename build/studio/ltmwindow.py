@@ -117,17 +117,17 @@ def render(stills=None):
     L = tl["lines"]
     T = {}
     T["o110"] = w("L1", "ten"); T["o130"] = w("L1", "thirty")
-    T["fy"] = w("L2", "hundred"); T["new"] = w("L2", "thirty")
+    T["fy"] = w("L2", "last"); T["new"] = w("L2", "thirty")
     T["l3"] = L["L3"]["a"]; T["four"] = w("L3", "four"); T["five"] = w("L3", "five")
     T["l4"] = L["L4"]["a"]; T["adds"] = w("L4", "comes"); T["drops"] = w("L4", "goes")
     T["ltm"] = max(L["L5"]["a"], T["drops"] + .9)
     T["f_fy"] = w("L5", "last"); T["f_ytd"] = w("L5", "plus"); T["f_prior"] = w("L5", "minus")
-    T["why"] = L["L6"]["a"]; T["ev"] = w("L6", "one")
+    T["ev"] = w("L6", "billion"); T["why"] = max(L["L6"]["a"], T["ev"] - .7)   # the LTM screen holds through "Now value it."
     T["c0"] = w("L6", "hundred"); T["m0"] = w("L6", "ten", 0)
     T["c1"] = w("L6", "stale"); T["m1"] = w("L6", "eleven")
     T["c2"] = w("L6", "five"); T["m2"] = w("L6", "eight")
-    T["pay"] = L["L7"]["a"] - .15; T["cal"] = w("L7", "calendarize"); T["same"] = w("L7", "same")
     T["cta"] = L["L8"]["a"] - .15
+    T["pay"] = T["cta"] + 10                     # round 5: the year-end segment is cut; the cards hand straight to the CTA
     BG = background()
 
     def window(t):
@@ -167,6 +167,8 @@ def render(stills=None):
                 c.set_source_rgba(*rgba(CORAL, .95 * k5 * alpha)); c.set_line_width(6); c.stroke(); c.set_dash([])
         # the gold window
         fa = ease_out(prog(t, T["fy"] - .15, .3)) * alpha
+        trap = ease_out(prog(t, T["five"] - .15, .15)) * (1 - prog(t, T["five"] + .7, .3))    # the trap gets its own clean beat
+        fa *= 1 - trap
         if fa > 0:
             wx0 = lerp(bx(0) - 12, bx(1) - 12, l)
             wx1 = lerp(bx(3) + BW + 12, bx(4) + BW + 12, r - 3)
@@ -190,7 +192,7 @@ def render(stills=None):
                 u = prog(t, k0 - .1, 1.6)
                 ytop = BASE - Q[i0][2] * PXV
                 y = ytop + 70 + 40 * (1 - ease_out(u)) if up else ytop + 40 + 160 * ease_out(u)
-                text(img, lab, "display", 76, INKD if up else colr, bx(i0) + BW / 2, y, alpha * (1 - prog(u, .75, .25)), anchor="c", shadow="dark")
+                text(img, lab, "display", 64, INKD if up else (255, 170, 160), bx(i0) + BW / 2, y, alpha * (1 - prog(u, .75, .25)), anchor="c", shadow=None if up else "dark")
         # window tag on the frame's top edge (hidden while the frame moves)
         moving = 0 < l < 1 or 3 < r < 4
         if l >= 1:
@@ -212,15 +214,19 @@ def render(stills=None):
             rrect(cc, cx - tw / 2, WY0 - 16, cx + tw / 2, WY0 + 60, 36); cc.set_source_rgba(*rgba(GOLD, ta)); cc.fill()
             img[:] = over(img, sub)
             text(img, tag, "headline", sz, INKD, cx, WY0 - 6, ta, anchor="c")
-        if T["five"] - .1 <= t < T["five"] + 1.0:                       # the trap's own tag, struck out
-            k5 = ease_out(prog(t, T["five"] - .1, .2)) * (1 - prog(t, T["five"] + .7, .3)) * alpha
+        early = T["o130"] - .1 <= t < T["fy"] - .2                       # the $130M option names its five quarters
+        if early or T["five"] - .1 <= t < T["five"] + 1.0:              # the trap's own tag, struck out on "five"
+            if early:
+                k5 = ease_out(prog(t, T["o130"] - .1, .3)) * (1 - prog(t, T["fy"] - .45, .25)) * alpha
+            else:
+                k5 = ease_out(prog(t, T["five"] - .1, .2)) * (1 - prog(t, T["five"] + .7, .3)) * alpha
             tag = "5 QUARTERS: $130M"
             tw = tw_(tag, "headline", 52) + 56
             sub, cc = surface()
             rrect(cc, 490 - tw / 2, WY0 - 16, 490 + tw / 2, WY0 + 60, 36); cc.set_source_rgba(*rgba(CORAL, k5)); cc.fill()
             img[:] = over(img, sub)
             text(img, tag, "headline", 52, INKD, 490, WY0 - 6, k5, anchor="c")
-            sx = ease_out(prog(t, T["five"] + .15, .25))
+            sx = 0 if early else ease_out(prog(t, T["five"] + .15, .25))
             sub, cc = surface()
             cc.move_to(490 - tw / 2 - 10, WY0 + 22); cc.line_to(490 - tw / 2 - 10 + (tw + 20) * sx, WY0 + 22)
             cc.set_source_rgba(*rgba(IVORY, k5)); cc.set_line_width(7); cc.stroke()
@@ -230,7 +236,7 @@ def render(stills=None):
         FF = lambda s_, sz: min(sz, fit(s_, "display", sz, TW))
         if t < L["L3"]["a"] - .1:
             a = 1 - prog(t, L["L3"]["a"] - .3, .2)
-            text(img, "COMPS QUESTION  |  HYPOTHETICAL", "headline", 50, MINT, X, 244, a, shadow="dark")
+            text(img, "HYPOTHETICAL COMPS", "headline", 50, MINT, X, 244, a, shadow="dark")
             text(img, "LTM EBITDA?", "display", 110, IVORY, X, 304, a, shadow="dark")
             res = 0.0
             for i, lab in enumerate(("$110M", "$130M")):
@@ -259,11 +265,13 @@ def render(stills=None):
                 l, r = window(t)
                 xo = 0
                 for s_, colr, k0 in (("100", IVORY, L["L4"]["a"]), ("+ 30", GOLD, T["adds"]), ("- 20", CORAL, T["drops"])):
-                    ka = ease_out(prog(t, k0 - .05, .2))
+                    ka = ease_out(prog(t, k0 - .05, .2))                 # each term appears on its word; the total slides over
                     text(img, s_, "display", 80, colr, X + xo, 490, a * ka, shadow="dark")
-                    xo += tw_(s_ + " ", "display", 80) + 8
-                if r >= 4 and l <= 0:
-                    text(img, "= 130", "display", 80, CORAL, X + xo, 490, a * ease_out(prog(t, T["adds"] + .5, .2)), shadow="dark")
+                    xo += (tw_(s_ + " ", "display", 80) + 8) * (ka if s_ != "100" else 1)
+                if r > 3:                                  # the running total counts in step with the frame's edges
+                    tot = int(round(FY + Q[4][2] * (r - 3) - Q[0][2] * l))
+                    colr = GOLD if l >= 1 else (CORAL if r >= 4 and l <= 0 else IVORY)
+                    text(img, f"= {tot}", "display", 80, colr, X + xo, 490, a * ease_out(prog(t, T["adds"] - .1, .15)), shadow="dark")
             else:
                 ka = ease_out(prog(t, T["ltm"], .25))
                 text(img, "LTM = $110M", "display", 116, GOLD, X, 244, a * ka, shadow="dark")
@@ -277,7 +285,7 @@ def render(stills=None):
     def multiples(img, t):
         if not (T["why"] - .3 <= t < T["pay"]):
             return
-        k = ease_out(prog(t, T["why"] - .1, .3)) * (1 - prog(t, T["pay"] - .4, .3))
+        k = ease_out(prog(t, T["why"] - .1, .3)) * (1 - prog(t, T["cta"] + .2, .3))
         text(img, "Same company:", "display", 90, IVORY, X, 250, k, shadow="dark")
         text(img, "EV / EBITDA", "display", 90, GOLD, X, 356, k * ease_out(prog(t, T["ev"] - .1, .25)), shadow="dark")
         ke = ease_out(prog(t, T["why"] - .1, .35))
@@ -294,23 +302,26 @@ def render(stills=None):
         for j, (lab, den, mult, colr) in enumerate(MULT):
             cx = 124 + j * 250 + cw / 2
             text(img, lab, "headline", min(52, fit(lab, "headline", 52, cw - 24)), colr, cx, 590, k * ke, anchor="c")
-            text(img, "$1.1B", "display", 66, IVORY, cx, 760, k * ke, anchor="c")
+            kv = ease_out(prog(t, T["ev"] + .12 * j, .3))
+            text(img, "$1.1B", "display", 66, IVORY, cx, 760 - 60 * (1 - kv), k * kv, anchor="c")
             # the EBITDA chip flies in from the window tag's place to the denominator
             c0 = T[f"c{j}"]
             u = eio(prog(t, c0 - .1, .55))
             sx, sy = 490, WY0 + 120
             x_, y_ = lerp(sx, cx, u), lerp(sy, 884, u)
             if t >= c0 - .1:
-                text(img, f"${den}M", "display", 66, colr if j else GOLD, x_, y_, k, anchor="c", shadow="dark")
+                text(img, f"${den}M", "display", min(66, fit(f"${den}M", "display", 66, cw - 40)), colr if j else GOLD, x_, y_, k, anchor="c", shadow="dark")
             km = ease_out(prog(t, T[f"m{j}"] - .08, .25))
             if u >= 1:
                 text(img, "=", "display", 66, GREY, cx, 990, k * km, anchor="c")
-                text(img, mult, "display", min(90, fit(mult, "display", 90, cw - 20)), colr if j else GOLD, cx, 1080, k * km, anchor="c")
-        kc = ease_out(prog(t, T["m0"] + .1, .3))
-        sub, cc = surface()
-        rrect(cc, 124, 1240, 124 + cw, 1316, 30); cc.set_source_rgba(*rgba(GOLD, k * kc)); cc.fill()
-        img[:] = over(img, sub)
-        text(img, "USE LTM", "headline", 50, INKD, 124 + cw / 2, 1250, k * kc, anchor="c")
+                text(img, mult, "display", min(90, fit(mult, "display", 90, cw - 44)), colr if j else GOLD, cx, 1080, k * km, anchor="c")
+        for j, (pl, colr, k0) in enumerate((("USE LTM", GOLD, T["m0"] + .1), ("STALE", GREY, T["c1"] - .1), ("NEVER", CORAL, T["c2"] - .1))):
+            kc = ease_out(prog(t, k0, .3))
+            x0 = 124 + j * 250
+            sub, cc = surface()
+            rrect(cc, x0, 1240, x0 + cw, 1316, 30); cc.set_source_rgba(*rgba(colr, k * kc)); cc.fill()
+            img[:] = over(img, sub)
+            text(img, pl, "headline", 50, INKD, x0 + cw / 2, 1250, k * kc, anchor="c")
         text(img, "Hypothetical EV of $1.1B.", "headline", 46, GREY, X, 1350, k * ke, shadow="dark")
 
     CQ = Q  # calendar quarters Q1 '25 .. Q1 '26
@@ -324,7 +335,7 @@ def render(stills=None):
         snap = eio(prog(t, T["same"] - .05, .6))
         a2 = ease_out(prog(t, T["cal"] - .05, .25))
         text(img, "Different year-ends?", "display", min(90, fit("Different year-ends?", "display", 90, TW)), IVORY, X, 250, k, shadow="dark")
-        text(img, "Calendarize.", "display", 90, GOLD, X, 352, k * a2, shadow="dark")
+        text(img, "Same 12 months.", "display", min(90, fit("Same 12 months.", "display", 90, TW)), GOLD, X, 352, k * a2, shadow="dark")
         rows = (("A: YEAR ENDS DEC", 0, 640), ("B: YEAR ENDS MAR", 1, 980))
         sub, cc = surface()
         for lab, f0, y in rows:
@@ -343,12 +354,12 @@ def render(stills=None):
                 text(img, yr, "headline", 50, INKD, bx(j) + BW / 2, y + 78, k, anchor="c")
             moving = 0 < snap < 1
             if f0 == 0:
-                tg, colr = ("OWN FY: TO DEC '25", CORAL) if snap == 0 else ("LTM TO MAR '26", GOLD)
+                tg, colr = (f"FY TO DEC '25: {EV / FY:.1f}x", CORAL) if snap == 0 else (f"LTM TO MAR '26: {EV / LTM:.1f}x", GOLD)
             else:
                 tg, colr = ("OWN FY: TO MAR '26", CORAL) if snap == 0 else ("LTM TO MAR '26", GOLD)
             text(img, tg, "headline", 52, colr, 860, y + 184, k * (0 if moving else 1), anchor="r", shadow="dark")
-        text(img, "Now the multiples compare.", "headline", 54, GOLD, X, 1262, k * ease_out(prog(t, T["same"] + .7, .25)), shadow="dark")
-        text(img, "Calendar quarters.", "headline", 46, GREY, X, 1330, k, shadow="dark")
+        text(img, "Now A and B compare.", "headline", 54, GOLD, X, 1262, k * ease_out(prog(t, T["same"] + .7, .25)), shadow="dark")
+        text(img, "A = our company, EV $1.1B.", "headline", 46, GREY, X, 1330, k, shadow="dark")
         text(img, "Hypothetical companies.", "headline", 46, GREY, X, 1384, k, shadow="dark")
 
     def cta(img, t):
@@ -400,7 +411,7 @@ def render(stills=None):
               (T["five"], "stamp", .45), (T["adds"], "slide", .4), (T["drops"], "slide", .4), (T["ltm"], "stamp", .5),
               (T["f_fy"], "type", .3), (T["f_ytd"], "type", .3), (T["f_prior"], "type", .3),
               (T["why"], "paper", .3), (T["m0"], "glow", .45), (T["m1"], "clink", .3), (T["m2"], "clink", .3),
-              (T["pay"], "paper", .3), (T["same"], "lock", .45), (T["cta"], "settle", .35)]
+              (T["cta"], "settle", .35)]
     n = int(round(total * FPS))
     vid = work / "video.mp4"
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),

@@ -6,7 +6,7 @@ Roll the window forward instead. The new $30M comes in, and the old first quarte
 
 The formula you can say in an interview: LTM = last fiscal year + year to date - the same period a year earlier.
 
-Why bankers care: put a hypothetical $1.1B of enterprise value on top. LTM gives 10.0x. The stale fiscal year gives 11.0x. Five quarters gives about 8.5x. Same company, three different multiples. And when two comps have different year ends, you calendarize both onto the same twelve months before you compare them.
+Why bankers care: put a hypothetical $1.1B of enterprise value on top. LTM gives 10.0x. The stale fiscal year gives 11.0x. Five quarters gives about 8.5x. Same company, three different multiples. And when two comps don't share a year end, you line both up on the same twelve months before you compare them.
 
 Hypothetical numbers for teaching. Not investment advice.
 
