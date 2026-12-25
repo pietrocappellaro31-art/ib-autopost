@@ -125,14 +125,14 @@ def render(stills=None):
     T["l4"] = L["L4"]["a"]
     T["peer"] = L["L5"]["a"]; T["p100"] = w("L5", "ten"); T["p105"] = w("L5", "nine")
     T["mix8"] = w("L6", "eight", 0); T["mix10"] = w("L6", "ten", 0); T["cheap"] = w("L6", "cheap")
-    T["match"] = w("L6", "match"); T["tr"] = w("L6", "trailing", 1); T["fw"] = w("L6", "forward", 1)
-    T["l7"] = L["L7"]["a"]; T["pricier"] = w("L7", "pricier"); T["cheaper"] = w("L7", "cheaper"); T["gap"] = w("L7", "gap"); T["like"] = w("L7", "like"); T["cta"] = L["L8"]["a"] - .15
+    T["match"] = w("L6", "same"); T["tr"] = w("L6", "twelve"); T["fw"] = w("L6", "eight", 1)
+    T["l7"] = L["L7"]["a"]; T["pricier"] = w("L7", "pricier"); T["cheaper"] = w("L7", "cheaper"); T["gap"] = w("L7", "because"); T["cta"] = L["L8"]["a"] - .15; T["like"] = T["cta"] + .1
     BG = background()
 
     # ---------------- scene 1 timings: tile i of each track lands at a time
     S1 = .6                                                             # px per $1M (EV $1.2B = 720 px)
-    o_ltm = [.15 + .52 * i for i in range(12)]                          # the hook lays the twelve through the question
-    o_ntm = [T["n150"] - .1] + [T["n150"] + .25 + .16 * i for i in range(1, 8)]
+    o_ltm = [T["ltm"] - .2 + (T["fit12"] + .3 - T["ltm"]) * i / 11 for i in range(12)]   # round 9: the twelve land on "over a hundred million: twelve fit"                          # the hook lays the twelve through the question
+    o_ntm = [T["fc"] - .1] + [T["fc"] + .25 + .16 * i for i in range(1, 8)]   # tiles land from "forecast"
 
     def landed(times, t, last_frac=1.0):
         out = []
@@ -165,7 +165,7 @@ def render(stills=None):
             for y0 in (Y1,):
                 rrect(c, X - 8, y0 - 10, X + 8 + 720 * sw, y0 + HT + 10, 16)
                 c.set_source_rgba(*rgba(IVORY, .9 * g * alpha)); c.set_line_width(5); c.stroke()
-        if T["fit12"] - .05 <= t < T["fit12"] + 1.4:                    # "twelve of them fit": a light counts the tiles
+        if False:                                                       # round 8: the count shimmer is cut                    # "twelve of them fit": a light counts the tiles
             u = prog(t, T["fit12"] - .05, 1.0)
             i = min(11, int(u * 12))
             g = 1 - prog(t, T["fit12"] + 1.0, .4)
@@ -179,12 +179,12 @@ def render(stills=None):
         text(img, "TRAILING (LTM) EBITDA", "headline", 50, TRAIL, X, Y1 - 70, alpha * kb, shadow="dark")
         n1 = ncount(o_ltm, t)
         if n1:
-            lab = f"{n1} x $100M" + (" = 12.0x" if n1 == 12 else "")
+            lab = f"{n1} of $100M" + (" fit: 12.0x" if n1 == 12 else "")
             text(img, lab, "display", 60, IVORY, X, Y1 + HT + 14, alpha, shadow="dark")
         text(img, "FORWARD (NTM): FORECAST", "headline", min(50, fit("FORWARD (NTM): FORECAST", "headline", 50, TW)), FWD, X, Y2 - 70, alpha * k2, shadow="dark")
         n2 = ncount(o_ntm, t)
         if n2:
-            lab = f"{n2} x $150M" + (" = 8.0x" if n2 == 8 else "")
+            lab = f"{n2} of $150M" + (" fit: 8.0x" if n2 == 8 else "")
             text(img, lab, "display", 60, GOLD, X, Y2 + HT + 14, alpha, shadow="dark")
 
     def header1(img, t):
@@ -193,8 +193,8 @@ def render(stills=None):
             a = 1 - prog(t, L["L2"]["a"] - .3, .2)
             text(img, "HYPOTHETICAL COMPS", "headline", 50, MINT, X, 244, a, shadow="dark")
             text(img, "12.0x trailing,", "display", 96, IVORY, X, 296, a, shadow="dark")
-            text(img, "EBITDA growing 50%.", "display", FF("EBITDA growing 50%.", 64), MINT, X, 404, a * ease_out(prog(t, .2, .25)), shadow="dark")
-            text(img, "Forward multiple?", "display", FF("Forward multiple?", 76), GOLD, X, 476, a * ease_out(prog(t, .4, .25)), shadow="dark")
+            text(img, "EBITDA growing 50%.", "display", FF("EBITDA growing 50%.", 64), MINT, X, 404, a, shadow="dark")
+            text(img, "Forward multiple?", "display", FF("Forward multiple?", 76), GOLD, X, 476, a, shadow="dark")
         elif t < L["L3"]["a"] - .1:
             a = ease_out(prog(t, L["L2"]["a"] - .1, .2)) * (1 - prog(t, L["L3"]["a"] - .3, .2))
             text(img, "EV / EBITDA =", "display", 96, IVORY, X, 250, a, shadow="dark")
@@ -214,12 +214,12 @@ def render(stills=None):
             a = (1 - prog(t, end, .2))
             res = t >= T["lower"]
             for i, lab in enumerate(("HIGHER", "LOWER")):
-                x0, y0 = 124 + i * 376, 576
+                x0, y0 = 124 + i * 366, 576
                 kk = T["higher"] if i == 0 else T["lower1"]
                 pul = .25 + .75 * math.sin(math.pi * min(1, prog(t, kk - .1, .8))) if t < L["L2"]["a"] else .25
                 pin = ease_out(prog(t, .05 + .12 * i, .3))
                 sub, cc = surface()
-                rrect(cc, x0, y0, x0 + 360, y0 + 120, 34)
+                rrect(cc, x0, y0, x0 + 350, y0 + 120, 34)
                 fill = mixc((60, 40, 84), (120, 86, 150), pul)
                 if res:
                     fill = GOLD if i == 1 else (50, 40, 60)
@@ -227,16 +227,16 @@ def render(stills=None):
                 cc.set_source_rgba(*rgba(IVORY if (not res or i == 1) else GREY, .8 * a * pin)); cc.set_line_width(3); cc.stroke()
                 if res and i == 0:
                     sx = ease_out(prog(t, T["lower"], .25))
-                    cc.move_to(x0 + 26, y0 + 60); cc.line_to(x0 + 26 + 308 * sx, y0 + 60); cc.set_source_rgba(*rgba(CORAL, a)); cc.set_line_width(7); cc.stroke()
+                    cc.move_to(x0 + 26, y0 + 60); cc.line_to(x0 + 26 + 298 * sx, y0 + 60); cc.set_source_rgba(*rgba(CORAL, a)); cc.set_line_width(7); cc.stroke()
                 img[:] = over(img, sub)
                 colr = INKD if (res and i == 1) else (GREY if res else IVORY)
-                text(img, lab, "display", 76, colr, x0 + 180, y0 + 16, a * pin, anchor="c")
+                text(img, lab, "display", 76, colr, x0 + 175, y0 + 16, a * pin, anchor="c")
 
     # ---------------- scene 2: the 2 x 2 board. Every tile here is ONE year of that row's EBITDA drawn at one width,
     # so a row's length is its multiple (12.0x is the longest, 8.0x the shortest); the EV sits in the row label.
     TU = 44                                                             # px per 1.0x: 12.0x = 600 px (x 124 .. 724)
-    ROWS = [("OURS, LTM: $1.2B / $100M", "o", "ltm", TRAIL, TRAIL_D, 560, "oltm"), ("PEER, LTM: $1.0B / $100M", "p", "ltm", PEER, PEER_D, 770, "pltm"),
-            ("OURS, NTM: $1.2B / $150M", "o", "ntm", FWD, FWD_D, 1000, "ontm"), ("PEER, NTM: $1.0B / $105M", "p", "ntm", PEER, PEER_D, 1210, "pntm")]
+    ROWS = [("OURS, LTM: $1.2B / $100M", "o", "ltm", TRAIL, TRAIL_D, 540, "oltm"), ("PEER, LTM: $1.0B / $100M", "p", "ltm", PEER, PEER_D, 745, "pltm"),
+            ("OURS, NTM: $1.2B / $150M", "o", "ntm", FWD, FWD_D, 960, "ontm"), ("PEER, NTM: $1.0B / $105M", "p", "ntm", PEER, PEER_D, 1165, "pntm")]
     p_ltm = [T["p100"] - .1 + .08 * i for i in range(10)]
     p_ntm = [T["p105"] - .1 + .08 * i for i in range(10)]
     pfrac = PEERS["ev"] / PEERS["ntm"] - 9                               # 0.524 of the last tile
@@ -259,45 +259,56 @@ def render(stills=None):
         times = {"oltm": [T["peer"] - 1] * 12, "ontm": [T["peer"] - 1] * 8, "pltm": p_ltm, "pntm": p_ntm}
         sw = eio(prog(t, T["match"] - .05, .7))
         def ry(key, y):
-            return {"pltm": lerp(1000, 770, sw), "ontm": lerp(770, 1000, sw)}.get(key, y)
+            return {"pltm": lerp(960, 745, sw), "ontm": lerp(745, 960, sw)}.get(key, y)
         for lab, who, b, colr, cold, y, key in ROWS:
             lf = pfrac if key == "pntm" else 1.0
-            row(c, ry(key, y) + 58, None, landed(times[key], t, lf), colr, cold, k)
+            row(c, ry(key, y) + 78, None, landed(times[key], t, lf), colr, cold, k)
         # a faint 1x scale under the board
         def box(y0, y1, colr, a_):
             rrect(c, X - 16, y0 - 12, 852, y1 + 12, 22); c.set_source_rgba(*rgba(colr, .95 * a_)); c.set_line_width(6); c.stroke()
         km = 1 - prog(t, T["match"] - .1, .25)
-        for y, t0 in ((770, T["mix8"]), (1000, T["mix10"])):
+        for y, t0 in ((745, T["mix8"]), (960, T["mix10"])):
             kk = ease_out(prog(t, t0 - .1, .25)) * km
             if kk > 0:
-                box(y, y + 150, CORAL, k * kk)
+                box(y, y + 170, CORAL, k * kk)
         kt = ease_out(prog(t, T["tr"] - .1, .25))
         kf = ease_out(prog(t, T["fw"] - .1, .25))
         for key, i0, i1, colr, t0 in (("oltm", 10, 12, CORAL, T["pricier"]), ("pntm", 8, 9.52, MINT, T["cheaper"])):
             kk = ease_out(prog(t, t0 - .1, .3)) * (1 - prog(t, T["cta"] - .2, .3))
             if kk > 0:
-                yy = ry(key, {"oltm": 560, "pntm": 1210}[key]) + 58
+                yy = ry(key, {"oltm": 540, "pntm": 1165}[key]) + 78
                 rrect(c, X + i0 * TU - 2, yy - 8, X + i1 * TU + 6, yy + 100, 12)
                 c.set_source_rgba(*rgba(colr, .25 * k * kk)); c.fill_preserve()
                 c.set_source_rgba(*rgba(colr, k * kk)); c.set_line_width(6); c.stroke()
+        img_chips = []
+        for key, i0, i1, colr, t0, lab in (("oltm", 10, 12, CORAL, T["pricier"], "+2.0x"), ("pntm", 8, 9.52, MINT, T["cheaper"], "-1.5x")):
+            kk = ease_out(prog(t, t0 + .1, .3)) * (1 - prog(t, T["cta"] - .2, .3))
+            if kk > 0:
+                img_chips.append((lab, colr, X + (i0 + i1) / 2 * TU, ry(key, {"oltm": 540, "pntm": 1165}[key]) + 78 - 4 - 20 * kk, kk))
         pu = 1 - .45 * (.5 - .5 * math.cos(2 * math.pi * max(0, t - T["cta"]) / 1.2)) if t >= T["cta"] else 1
         if kt > 0:
-            box(560, 770 + 150, GOLD, k * kt * pu)
+            box(540, 745 + 170, GOLD, k * kt * pu)
         if kf > 0:
-            box(1000, 1210 + 150, GOLD, k * kf * (1.45 - pu if t >= T["cta"] else 1))
+            box(960, 1165 + 170, GOLD, k * kf * (1.45 - pu if t >= T["cta"] else 1))
         img[:] = over(img, s)
+        mv = math.sin(math.pi * sw)                                     # labels of the two moving rows fade while they swap
         for lab, who, b, colr, cold, y, key in ROWS:
             y = ry(key, y)
+            if key in ("pltm", "ontm"):
+                k_save = k; k = k * (1 - mv)
+            else:
+                k_save = k
             text(img, lab, "headline", min(50, fit(lab, "headline", 50, TW)), colr, X, y, k, shadow="dark")
             if b == "ntm":
                 g = "+50%" if who == "o" else "+5%"
                 ga = 1 if who == "o" else ease_out(prog(t, T["p105"] + .8, .25))
                 gp = 1 + .15 * math.sin(math.pi * prog(t, T["gap"] - .1, .7))
                 gx = X + TU * (8 if who == "o" else 9.52) + 18
-                text(img, g, "headline", int(50 * gp), colr, gx, y + 74 - 6 * (gp - 1) * 10, k * ga, shadow="dark")
+                text(img, g, "headline", int(50 * gp), colr, gx, y + 94 - 6 * (gp - 1) * 10, k * ga, shadow="dark")
             tm = times[key]
             if t >= tm[-1] + .2:
-                text(img, f"{M[key]:.1f}x", "display", 64, IVORY, 840, y + 66, k * ease_out(prog(t, tm[-1] + .2, .2)), anchor="r", shadow="dark")
+                text(img, f"{M[key]:.1f}x", "display", 64, IVORY, 840, y + 86, k * ease_out(prog(t, tm[-1] + .2, .2)), anchor="r", shadow="dark")
+            k = k_save
         FF = lambda s_, sz: min(sz, fit(s_, "display", sz, TW))
         HF = lambda s_, sz: min(sz, fit(s_, "headline", sz, TW))
         if t < T["mix8"] - .15:
@@ -310,7 +321,7 @@ def render(stills=None):
             text(img, "8.0x vs 10.0x?", "display", FF("8.0x vs 10.0x?", 96), IVORY, X, 362, a * ease_out(prog(t, T["mix10"], .2)), shadow="dark")
         elif t >= T["cta"]:
             a = ease_out(prog(t, T["cta"], .25))
-            sz = FF("Send this to a friend", 84)
+            sz = FF("Send this to a friend", 76)
             text(img, "Send this to a friend", "display", sz, IVORY, X, 250, a, shadow="dark")
             text(img, "with a superday", "display", sz, GOLD, X, 250 + sz + 8, a, shadow="dark")
             text(img, "coming up.", "display", sz, GOLD, X, 250 + 2 * (sz + 8), a, shadow="dark")
@@ -318,7 +329,6 @@ def render(stills=None):
             a = ease_out(prog(t, T["l7"] - .15, .2)) * (1 - prog(t, T["cta"] - .2, .2))
             text(img, "Pricier on LTM,", "display", 90, IVORY, X, 250, a, shadow="dark")
             text(img, "cheaper on NTM:", "display", FF("cheaper on NTM:", 90), GOLD, X, 352, a, shadow="dark")
-            text(img, "you pay for growth.", "display", FF("you pay for growth.", 64), MINT, X, 458, a * ease_out(prog(t, T["gap"] - .1, .25)), shadow="dark")
         else:
             a = k * ease_out(prog(t, T["match"] - .15, .2)) * (1 - prog(t, T["l7"] - .35, .2))
             text(img, "Same basis:", "display", 96, GOLD, X, 250, a, shadow="dark")
@@ -328,12 +338,14 @@ def render(stills=None):
         verdict = ""
         if T["cheap"] - .1 <= t < T["tr"] - .1:
             verdict, vc, va = "Looks cheap. Not like for like.", CORAL, ease_out(prog(t, T["cheap"] - .1, .2)) * (1 - prog(t, T["tr"] - .3, .2))
+        elif T["gap"] - .1 <= t < T["like"] - .1:
+            verdict, vc, va = "Why: we grow 50%, the peer 5%.", MINT, ease_out(prog(t, T["gap"] - .1, .2)) * (1 - prog(t, T["like"] - .3, .2))
         elif T["pricier"] - .1 <= t < T["like"] - .1:
             verdict, vc, va = "Ours vs peer: +2.0x LTM, -1.5x NTM.", IVORY, ease_out(prog(t, T["pricier"] - .1, .2)) * (1 - prog(t, T["like"] - .3, .2))
         elif T["like"] - .1 <= t < T["cta"] - .1:
             verdict, vc, va = "Compare like with like.", GOLD, ease_out(prog(t, T["like"] - .1, .2)) * (1 - prog(t, T["cta"] - .3, .2))
         elif t >= T["cta"]:
-            verdict, vc, va = "LTM vs LTM. NTM vs NTM.", GOLD, ease_out(prog(t, T["cta"] + .3, .25))
+            verdict, vc, va = "Say it: name the basis, LTM or NTM.", GOLD, ease_out(prog(t, T["cta"] + .3, .25))
         if verdict:
             text(img, verdict, "headline", HF(verdict, 56), vc, X, 1384, k * va, shadow="dark")
         text(img, "Hypothetical. NTM = a forecast.", "headline", 50, GREY, X, 1384, k * (1 - prog(t, T["cheap"] - .3, .2)) * ease_out(prog(t, T["peer"], .3)), shadow="dark")
