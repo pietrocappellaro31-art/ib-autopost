@@ -117,6 +117,7 @@ number with no source is cut.
 | 2026-12-23 | Reel (Superday in 40s #24, Kinetic, real case) | MAC / MAE clause: LVMH signed for Tiffany at $135 a share (25 Nov 2019), claimed a Material Adverse Effect (10 Sep 2020), settled at $131.50 "to achieve certainty of closing" (29 Oct 2020), closed 7 Jan 2021; $3.50 a share (our maths); not an exit, a discount |
 | 2026-12-24 | Reel (studio, slot B) | The Gordon growth gap: TV = $12M / (10% - g); 4% $200M, 8% $600M (triples as the gap falls 6 to 2), 9% $1.2B, 10% no finite value; implied multiples on a hypothetical $25M final-year EBITDA 8x to 24x (studio-growth-gap) |
 | 2026-12-25 | Reel (studio, RESERVE, not yet posted) | The mid-year convention: $100M this year at 10%: year-end 100 / 1.1 = $90.9M, mid-year 100 / 1.1^0.5 = $95.3M (twelve monthly coins balance at mid-year); five years of $100M $379M to $398M (+4.9%); interview trap: Gordon growth TV at N - 0.5, exit multiple TV at N, usually (studio-mid-year) |
+| 2026-12-26 | Reel (studio, slot A) | Gross vs net in a PE fund: $100M paid in, fees 2% x 5 years = $10M, $90M invested doubles to $180M (2.0x gross); whole-fund waterfall: $100M back first (fees included), $80M profit 80/20 = $64M / $16M carry; $164M = 1.64x net; trap 1.8x = carry without management fees (studio-gross-net) |
 
 ## Rejected (Reels)
 
