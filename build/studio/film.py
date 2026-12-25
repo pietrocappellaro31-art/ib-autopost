@@ -22,6 +22,27 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "grossnet": dict(
+        # 26 Dec 2026 slot A (built 25 Dec 13:49 ET run; Gazette constitution v1.0): gross vs net in a PE fund, the
+        # distribution waterfall (build/studio/grossnet.py). Pillar B. CTA on screen.
+        slug="studio-gross-net", page=None, tail=.5,
+        music=dict(id="eliveta-corporate-491206", start=3.0),
+        lines=[
+            dict(key="L1", say="You put a hundred million in a private equity fund, and its deals make two times. Do you get one point eight, or one point six four?", pause=.05),
+            dict(key="L2", say="First, the fees: two percent a year, for five years. Ten million.", pause=.1),
+            dict(key="L3", say="So ninety million is invested, and the deals double it. A hundred and eighty.", pause=.1),
+            dict(key="L4", say="Now the whole-fund waterfall. Investors get their hundred million back first, fees included.", pause=.1),
+            dict(key="L5", say="Then the eighty million of profit splits eighty, twenty. Sixty four to investors, sixteen of carry to the manager.", pause=.15),
+            dict(key="L6", say="A hundred and sixty four: one point six four times, net. One point eight takes the carry, but forgets the management fees.", pause=.1),
+            dict(key="L7", say="Gross is what the deals make. Net is what investors keep.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("two times", "2x"), ("one point eight times", "1.8x"), ("one point six four", "1.64x"), ("a hundred million", "$100 million"),
+                 ("two percent", "2%"), ("five years", "5 years"), ("ten million", "$10 million"), ("ninety million", "$90 million"),
+                 ("a hundred and eighty", "$180 million"), ("eighty million", "$80 million"), ("eighty, twenty", "80/20"),
+                 ("sixty four", "$64 million"), ("sixteen", "$16 million"), ("a hundred and sixty four", "$164 million"),
+                 ("one point six four times", "1.64x"), ("one point eight", "1.8x"), ("hundred million", "$100 million")],
+    ),
     "midyear": dict(
         # RESERVE (built 25 Dec 05:49 ET run; Gazette constitution v1.0): the mid-year convention (build/studio/midyear.py).
         slug="studio-mid-year", page=None, tail=.8,
