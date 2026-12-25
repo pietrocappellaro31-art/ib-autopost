@@ -3360,6 +3360,26 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 30
+    },
+    {
+      "id": "reel-studio-forward-multiple",
+      "type": "reel",
+      "scheduled_utc": "2026-12-25T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/studio-forward-multiple",
+      "video": "studio-forward-multiple.mp4",
+      "cover": "studio-forward-multiple.jpg",
+      "master": "library",
+      "caption": "12x trailing EBITDA, and EBITDA is growing 50%. Is the forward multiple higher or lower?\n\nLower. Take a hypothetical company with $1.2B of enterprise value and $100M of trailing (LTM) EBITDA. That's 12.0x. The forecast for the next twelve months (NTM) is $150M, so the forward multiple is 8.0x. Same price, smaller multiple, because the denominator grew.\n\nNow a slower hypothetical peer: $1.0B of EV, $100M trailing, $105M forward. That's 10.0x trailing and about 9.5x forward.\n\nHere's the trap. Put our 8.0x forward next to the peer's 10.0x trailing and we look cheap. That isn't a fair comparison. On the same basis we're pricier on trailing (12.0x vs 10.0x) and cheaper on forward (8.0x vs 9.5x). The gap between those two answers is the growth you're paying for.\n\nIn an interview: put every comp on one basis, LTM next to LTM and NTM next to NTM, and say which one you used. NTM figures are forecasts, so they're only as good as the estimates behind them.\n\nHypothetical numbers for teaching. Not investment advice.\n\nSend this to a friend with a superday coming up. Follow @investmentbankinginterviews for tomorrow's question.\n\nMusic: Business Promotion by MickeysCat (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#EVEBITDA #TradingComps #Valuation #InvestmentBankingInterview",
+      "first_comment": "Interview check: EV $900M, LTM EBITDA $90M, NTM EBITDA $100M. What are the trailing and forward multiples?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "mickeyscat-business-promotion-background-music-n",
+        "credit": "Music: Business Promotion by MickeysCat (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 31
     }
   ],
   "reel_slots_et": {
