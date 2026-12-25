@@ -126,13 +126,13 @@ def render(stills=None):
     T["peer"] = L["L5"]["a"]; T["p100"] = w("L5", "ten"); T["p105"] = w("L5", "nine")
     T["mix8"] = w("L6", "eight", 0); T["mix10"] = w("L6", "ten", 0); T["cheap"] = w("L6", "cheap")
     T["match"] = w("L6", "match"); T["tr"] = w("L6", "trailing", 1); T["fw"] = w("L6", "forward", 1)
-    T["l7"] = L["L7"]["a"]; T["gap"] = w("L7", "gap"); T["like"] = w("L7", "like"); T["cta"] = L["L8"]["a"] - .15
+    T["l7"] = L["L7"]["a"]; T["pricier"] = w("L7", "pricier"); T["cheaper"] = w("L7", "cheaper"); T["gap"] = w("L7", "gap"); T["like"] = w("L7", "like"); T["cta"] = L["L8"]["a"] - .15
     BG = background()
 
     # ---------------- scene 1 timings: tile i of each track lands at a time
     S1 = .6                                                             # px per $1M (EV $1.2B = 720 px)
-    o_ltm = [.15 + .42 * i for i in range(12)]                          # the hook lays the twelve through the question
-    o_ntm = [T["n150"] - .1] + [T["only"] + .14 * i for i in range(1, 8)]
+    o_ltm = [.15 + .52 * i for i in range(12)]                          # the hook lays the twelve through the question
+    o_ntm = [T["n150"] - .1] + [T["n150"] + .25 + .16 * i for i in range(1, 8)]
 
     def landed(times, t, last_frac=1.0):
         out = []
@@ -273,6 +273,13 @@ def render(stills=None):
                 box(y, y + 150, CORAL, k * kk)
         kt = ease_out(prog(t, T["tr"] - .1, .25))
         kf = ease_out(prog(t, T["fw"] - .1, .25))
+        for key, i0, i1, colr, t0 in (("oltm", 10, 12, CORAL, T["pricier"]), ("pntm", 8, 9.52, MINT, T["cheaper"])):
+            kk = ease_out(prog(t, t0 - .1, .3)) * (1 - prog(t, T["cta"] - .2, .3))
+            if kk > 0:
+                yy = ry(key, {"oltm": 560, "pntm": 1210}[key]) + 58
+                rrect(c, X + i0 * TU - 2, yy - 8, X + i1 * TU + 6, yy + 100, 12)
+                c.set_source_rgba(*rgba(colr, .25 * k * kk)); c.fill_preserve()
+                c.set_source_rgba(*rgba(colr, k * kk)); c.set_line_width(6); c.stroke()
         pu = 1 - .45 * (.5 - .5 * math.cos(2 * math.pi * max(0, t - T["cta"]) / 1.2)) if t >= T["cta"] else 1
         if kt > 0:
             box(560, 770 + 150, GOLD, k * kt * pu)
@@ -321,6 +328,8 @@ def render(stills=None):
         verdict = ""
         if T["cheap"] - .1 <= t < T["tr"] - .1:
             verdict, vc, va = "Looks cheap. Not like for like.", CORAL, ease_out(prog(t, T["cheap"] - .1, .2)) * (1 - prog(t, T["tr"] - .3, .2))
+        elif T["pricier"] - .1 <= t < T["like"] - .1:
+            verdict, vc, va = "Ours vs peer: +2.0x LTM, -1.5x NTM.", IVORY, ease_out(prog(t, T["pricier"] - .1, .2)) * (1 - prog(t, T["like"] - .3, .2))
         elif T["like"] - .1 <= t < T["cta"] - .1:
             verdict, vc, va = "Compare like with like.", GOLD, ease_out(prog(t, T["like"] - .1, .2)) * (1 - prog(t, T["cta"] - .3, .2))
         elif t >= T["cta"]:

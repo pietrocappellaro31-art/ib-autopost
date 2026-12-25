@@ -157,3 +157,11 @@ Re-rendered after the 79/100 reject (Pietro, 19:24 Rome: no slot is skipped). 38
 ### 24 Dec slot B (rescue, 13:49 ET run): studio-growth-gap queued for 18:00 ET (#29)
 
 Slot B of 24 Dec was empty (LBO V6, meant for it, posted early on 23 Dec), so it was built this run. Pillar F (complement to A's terminal value). 43.1 s, Corporate Business Background by Alex Morgan (Pixabay), reel 81/100 (ninth fresh reviewer, no hard gate), cover 82, sha256 45ef3253ebba61bc68b8b5e66981207b82c3b7be2031afd515fafea3ddf04767.
+
+### 25 Dec slot A (rescue in the 24 Dec 21:49 ET run): studio-ltm-window queued for 12:30 ET (#30)
+
+v1 (24 Dec 13:49 ET run) peaked at 79 after 18 reviews and was not queued; rebuilt as v2 this run with the three logged fixes. Pillar A (trading comps). 46.9 s, Motivation by Paul Yudin (Pixabay), reel 85/100 (fresh reviewer, round 20, no gate), cover 83, reviewer: fresh general-purpose subagent, sha256 e998dcd63090d351e748f18ca5568f8990035a484cf9983d999f855f2ec042f4.
+
+### 25 Dec slot B (24 Dec 21:49 ET run): studio-forward-multiple queued for 18:00 ET (#31)
+
+Complement to A (forward vs trailing multiples). Pillar A (slot B's last pillar was F). 50.4 s, Business Promotion by MickeysCat (Pixabay), reel 83/100 (fresh reviewer, round 5, no gate; queued at 80 in round 4, branch file replaced by the 83 render), cover 81, reviewer: fresh general-purpose subagent, sha256 0d37a2e12a319fd0c6cfbed8e1cea86016788fa59f842f7235e20026fe406949.

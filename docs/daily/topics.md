@@ -122,6 +122,8 @@ number with no source is cut.
 | Date | Topic | Why |
 |---|---|---|
 | 2026-12-24 | Terminal value share of a DCF: $10M a year forever at 10%, no growth = $100M; years 1 to 5 $37.9M (38%), PV of the terminal value $62.1M (62%) (studio-tv-glass) | 79/100 after two revisions (static hook that gives the split away, thin middle, no sensitivity beat); not posted, so not "Used"; may return revised |
+| 2026-12-25 | Reel (studio, slot A) | LTM EBITDA as a rolling window: FY $100M (20, 25, 25, 30), new quarter $30M; LTM $110M = FY + YTD - prior YTD, not $130M (five quarters); EV $1.1B: 10.0x LTM, 11.0x stale FY, 8.5x five quarters; calendarize different year-ends (studio-ltm-window) |
+| 2026-12-25 | Reel (studio, slot B) | Forward vs trailing EV / EBITDA: EV $1.2B, LTM $100M 12.0x, NTM forecast $150M 8.0x; slower peer EV $1.0B, $100M / $105M, 10.0x / 9.5x; mixed bases (8.0x vs 10.0x) mislead; same basis: pricier LTM, cheaper NTM (studio-forward-multiple) |
 
 ## Ideas (YouTube long and Shorts)
 
