@@ -3353,13 +3353,15 @@
       "caption": "LTM EBITDA: $110M or $130M? Most people add the new quarter and stop there.\n\nHere's the setup. A hypothetical company earned $100M of EBITDA last fiscal year (quarters of $20M, $25M, $25M and $30M). The newest quarter came in at $30M. LTM means the last twelve months, so it's always four quarters. Adding the new quarter on top gives you five quarters, which is $130M and wrong.\n\nRoll the window forward instead. The new $30M comes in, and the old first quarter, $20M, drops out. LTM is $110M.\n\nThe formula you can say in an interview: LTM = last fiscal year + year to date - the same period a year earlier.\n\nWhy bankers care: put a hypothetical $1.1B of enterprise value on top. LTM gives 10.0x. The stale fiscal year gives 11.0x. Five quarters gives about 8.5x. Same company, three different multiples. And when two comps don't share a year end, you line both up on the same twelve months before you compare them.\n\nHypothetical numbers for teaching. Not investment advice.\n\nSend this to a friend who'd say $130M. Follow @investmentbankinginterviews for the next one.\n\nMusic: Motivation by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#LTM #EBITDA #TradingComps #InvestmentBankingInterview",
       "first_comment": "Interview check: FY EBITDA is $80M, YTD is $45M, prior YTD is $35M. What's LTM EBITDA?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18004321652824714",
       "music": {
         "track": "paulyudin-motivation-motivation-music-573993",
         "credit": "Music: Motivation by Paul Yudin (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 30
+      "series_no": 30,
+      "published_at_utc": "2026-12-25T17:35:50.477364+00:00",
+      "first_comment_id": "18100688591149686"
     },
     {
       "id": "reel-studio-forward-multiple",
