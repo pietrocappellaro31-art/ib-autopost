@@ -22,6 +22,25 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "fwdtiles": dict(
+        # 25 Dec 2026 slot B (built 24 Dec 21:49 ET run; Gazette constitution v1.0): forward vs trailing multiples
+        # (build/studio/fwdtiles.py). Complement to slot A's LTM window. CTA on screen.
+        slug="studio-forward-multiple", page=None, tail=.8,
+        music=dict(id="mickeyscat-business-promotion-background-music-n", start=7.0),
+        lines=[
+            dict(key="L1", say="This company trades at twelve times trailing EBITDA, and EBITDA is growing fifty percent. Is its forward multiple higher, or lower?", pause=.1),
+            dict(key="L2", say="One point two billion of enterprise value, over a hundred million: twelve times.", pause=.1),
+            dict(key="L3", say="Forward uses the next twelve months: a forecast of a hundred and fifty. Only eight fit. Lower.", pause=.15),
+            dict(key="L4", say="Same price. Growth pulls it down.", pause=.1),
+            dict(key="L5", say="Now a slower peer: ten times trailing, about nine and a half forward.", pause=.1),
+            dict(key="L6", say="Our eight forward against its ten trailing looks cheap. Match the basis: trailing, twelve against ten. Forward, eight against nine and a half.", pause=.15),
+            dict(key="L7", say="Pricier on this year's EBITDA, cheaper on next year's: that gap is the growth you pay for. So compare like with like, and say which.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("fifty percent", "50%"), ("twelve times", "12x"), ("one point two billion", "$1.2 billion"), ("a hundred million", "$100 million"),
+                 ("a hundred and fifty", "$150 million"), ("one billion", "$1 billion"), ("a hundred and five", "$105 million"),
+                 ("a hundred", "$100 million"), ("ten times", "10x"), ("nine and a half", "9.5x")],
+    ),
     "ltmwindow": dict(
         # 25 Dec 2026 slot A (built 24 Dec, rebuilt 24 Dec 21:49 ET run as v2; Gazette constitution v1.0): the LTM window
         # (build/studio/ltmwindow.py). Question first, then the premise; CTA on screen.
