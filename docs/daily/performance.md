@@ -1,6 +1,6 @@
 # Performance (written by publish.py; do not edit by hand)
 
-Updated 2026-12-24T18:39:44+00:00 UTC. Reels live at least 24 hours, best reach first. Watch time in milliseconds as Meta reports it.
+Updated 2026-12-25T17:36:07+00:00 UTC. Reels live at least 24 hours, best reach first. Watch time in milliseconds as Meta reports it.
 
 | Posted (ET) | Reach | Views | Shares | Saves | Likes | Comments | Follows | Avg watch | Opening line |
 |---|---|---|---|---|---|---|---|---|---|
@@ -12,13 +12,14 @@ Updated 2026-12-24T18:39:44+00:00 UTC. Reels live at least 24 hours, best reach 
 | 2026-11-29 Sun 18:05 | 1095 | 1220 | 1 | 4 | 10 | 1 |  | 13584 | Price up 10%. Customers down 10%. Did she lose money? |
 | 2026-12-07 Mon 21:58 | 1057 | 1193 | 1 | 7 | 4 | 1 |  | 9681 | $600M exit. 3x the money. What can you pay today? |
 | 2026-12-12 Sat 15:34 | 1048 | 1195 | 0 | 5 | 7 | 1 |  | 11728 | POV: your interviewer asks, "Sales are $365M. Customers now pay in 60 days, not 30. What h |
+| 2026-12-23 Wed 15:22 | 775 | 925 | 2 | 7 | 8 | 1 |  | 4318 | How can a private equity firm double its money without growing the business? |
 | 2026-12-01 Tue 12:35 | 120 | 132 | 0 | 0 | 0 | 1 |  | 4225 | Deal creates $20M. Buyer's shares fall. Why? |
 | 2026-12-05 Sat 22:00 | 114 | 123 | 0 | 0 | 1 | 1 |  | 12159 | Your interviewer will ask this: IPO at $20. Closes at $30. Did the company win? |
 | 2026-12-11 Fri 15:34 | 112 | 122 | 0 | 0 | 1 | 1 |  | 5789 | POV: your interviewer asks, "This company lost $20M last year, on $100M of sales. What's i |
 | 2026-12-10 Thu 21:04 | 109 | 123 | 0 | 1 | 0 | 1 |  | 11949 | A founder sells 20% of her startup for $20M and says it's a $100M company. Is it, or is it |
 | 2026-12-11 Fri 21:04 | 3 | 3 | 0 | 0 | 0 | 1 |  | 4068 | Your savings earn 4%. Inflation is 3%. Tax is 25%. Are you 1% richer, or 0%? |
 
-Followers by day (Eastern, read at each publish run): 2026-12-11 491, 2026-12-12 494 (+3), 2026-12-13 506 (+12), 2026-12-14 509 (+3), 2026-12-15 511 (+2), 2026-12-16 510 (-1), 2026-12-17 513 (+3), 2026-12-21 515 (+2), 2026-12-22 517 (+2), 2026-12-23 518 (+1), 2026-12-24 520 (+2)
+Followers by day (Eastern, read at each publish run): 2026-12-11 491, 2026-12-12 494 (+3), 2026-12-13 506 (+12), 2026-12-14 509 (+3), 2026-12-15 511 (+2), 2026-12-16 510 (-1), 2026-12-17 513 (+3), 2026-12-21 515 (+2), 2026-12-22 517 (+2), 2026-12-23 518 (+1), 2026-12-24 520 (+2), 2026-12-25 523 (+3)
 
 Not readable with the current token: reel follows
-- follows: Graph API 400 on 18150769828596253/insights: {"error":{"message":"(#100) The Media Insights API does not support the follows metric for this media product type.","code":100,"type":"OAuthException","fbtrace_id":"AYZ3Go9tffifCJTAIIr45uk"}}
+- follows: Graph API 400 on 18004321652824714/insights: {"error":{"message":"(#100) The Media Insights API does not support the follows metric for this media product type.","code":100,"type":"OAuthException","fbtrace_id":"A5ptC4mMVRHM0YM7TgUznK5"}}
