@@ -125,7 +125,7 @@ def render(stills=None):
     T["l4"] = L["L4"]["a"]; T["back"] = w("L4", "back"); T["l4e"] = L["L4"]["b"]
     T["l5"] = L["L5"]["a"]; T["split"] = w("L5", "profit"); T["sixty"] = w("L5", "sixty"); T["carried"] = w("L5", "carry", end=True)
     T["l6"] = L["L6"]["a"]; T["n164"] = w("L6", "sixty"); T["net"] = w("L6", "one"); T["forgets"] = w("L6", "eight"); T["nofees"] = w("L6", "fees")
-    T["l7"] = L["L7"]["a"]; T["gross"] = w("L7", "gross"); T["netw"] = w("L7", "net")
+    T["l7"] = L["L7"]["a"]; T["gross"] = w("L7", "gross"); T["netw"] = w("L7", "net"); T["ask"] = w("L7", "ask")
     T["cta"] = L["L8"]["a"] - .15
     BG = background()
 
@@ -310,6 +310,9 @@ def render(stills=None):
             text(img, "$100M x 2 = $200M", "display", 60, IVORY, 490, y0 + 62, kt * ease_out(prog(t, T["forgets"] + .3, .3)), anchor="c", shadow="dark")
             text(img, "- $20M carry = $180M", "display", 58, IVORY, 490, y0 + 130, kt * ease_out(prog(t, T["forgets"] + .9, .3)), anchor="c", shadow="dark")
             text(img, "= 1.8x", "display", 60, FEE, 490, y0 + 198, kt * ease_out(prog(t, T["forgets"] + 1.5, .3)), anchor="c", shadow="dark")
+        kb = ease_out(prog(t, T["paid"] + .2, .3)) * (1 - prog(t, T["l4"] - .2, .25)) * alpha
+        if kb > 0:
+            text(img, "1 block = $2M", "headline", 46, GREY, TX0 - 10, TYB + 34, kb, shadow="dark")
         kl = ease_out(prog(t, T["fees"] - .2, .3)) * alpha
         text(img, "INVESTORS (LPs)", "headline", 46, IVORY, LX0 - 10, BYB + 20, kl, shadow="dark")
         text(img, "MANAGER (GP)", "headline", 46, IVORY, 846, BYB + 20, kl, anchor="r", shadow="dark")
@@ -394,7 +397,7 @@ def render(stills=None):
         elif t < T["l4"] - .1:
             two("$90M invested,", IVORY, "the deals double it.", GOLD, seg(T["l3"], T["l4"]))
         elif t < T["l5"] - .1:
-            two("Whole-fund waterfall", IVORY, "step 1: $100M back.", GOLD, seg(T["l4"], T["l5"]))
+            two("Step 1: $100M back,", IVORY, "fees included.", GOLD, seg(T["l4"], T["l5"]))
         elif t < T["l6"] - .1:
             two("Step 2: $80M profit", IVORY, "splits 80 / 20.", MINT, seg(T["l5"], T["l6"]))
         elif t < T["l7"] - .1:
@@ -408,6 +411,8 @@ def render(stills=None):
             text(img, "$180M / $90M invested", "headline", 54, GREY, X, 356, kg, shadow="dark")
             text(img, "Net: 1.64x", "display", 92, GOLD, X, 430, kn, shadow="dark")
             text(img, "$164M / $100M paid in", "headline", 54, GREY, X, 536, kn, shadow="dark")
+            ka = a * ease_out(prog(t, T["ask"] - .1, .2))
+            text(img, "Interview: ask which one.", "display", min(64, fit("Interview: ask which one.", "display", 64, TW)), MINT, X, 606, ka, shadow="dark")
 
     def cta(img, t):
         ac = ease_out(prog(t, T["cta"] - .05, .3))

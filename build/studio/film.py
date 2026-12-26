@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "breakeven": dict(
+        # RESERVE (built 26 Dec 05:49 ET run; Gazette constitution v1.0): breakeven units in a consulting case
+        # (build/studio/breakeven.py). Pillar D (consulting). CTA on screen.
+        slug="studio-breakeven", page=None, tail=.8,
+        music=dict(id="joyinsound-finance-vision-386026", start=19.0),
+        lines=[
+            dict(key="L1", say="Fixed costs, six hundred thousand. Price fifty, variable cost thirty. Breakeven: twelve thousand units, or thirty thousand?", pause=.1),
+            dict(key="L2", say="Each unit sells for fifty dollars. Thirty goes straight to suppliers. Twenty is left: the contribution.", pause=.1),
+            dict(key="L3", say="Only that twenty pays the fixed costs. A thousand units fill one slot of twenty thousand dollars.", pause=.1),
+            dict(key="L4", say="At twelve thousand units, revenue is six hundred thousand. But only two hundred forty thousand of the fixed costs is covered.", pause=.15),
+            dict(key="L5", say="Keep selling. Thirty thousand units fill all thirty slots. Breakeven.", pause=.15),
+            dict(key="L6", say="Fixed costs, divided by contribution per unit. Not by price.", pause=.1),
+            dict(key="L7", say="Raise the price to sixty, and each unit contributes thirty. Breakeven falls to twenty thousand.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("six hundred thousand dollars", "$600,000"), ("six hundred thousand", "$600,000"), ("fifty dollars", "$50"),
+                 ("fifty", "$50"), ("thirty", "$30"), ("twelve thousand", "12,000"), ("thirty thousand", "30,000"),
+                 ("twenty", "$20"), ("a thousand", "1,000"), ("twenty thousand dollars", "$20,000"),
+                 ("two hundred forty thousand", "$240,000"), ("sixty", "$60"), ("twenty thousand", "20,000")],
+    ),
     "dilution": dict(
         # 26 Dec 2026 slot B (built 25 Dec 21:49 ET run; Gazette constitution v1.0): dilution across funding rounds
         # (build/studio/dilution.py). Pillar E (venture capital). Complement to slot A's gross vs net. CTA on screen.
@@ -32,15 +52,14 @@ FILMS = {
             dict(key="L2", say="Sixteen million shares, eight million yours. To sell twenty percent, round one issues four million new shares.", pause=.1),
             dict(key="L3", say="You still hold eight million. But the company is bigger: eight of twenty is forty percent.", pause=.1),
             dict(key="L4", say="Round two issues five million more. Eight of twenty five: thirty two percent.", pause=.15),
-            dict(key="L5", say="Why not thirty? Adding takes ten points, twice. But round two takes twenty percent of forty: eight points, not ten.", pause=.1),
-            dict(key="L6", say="So multiply, don't add. Fifty, times point eight, times point eight: thirty two.", pause=.1),
-            dict(key="L7", say="A third round of twenty percent? Thirty two, times point eight: twenty five point six.", pause=.1),
+            dict(key="L5", say="Why not thirty? Round one cost you ten points, so adding says round two costs ten too. But round two takes twenty percent of your forty: eight points, not ten.", pause=.1),
+            dict(key="L6", say="So multiply, don't add. Fifty, times point eight, times point eight: thirty two. Each round, you keep eighty percent of what you had.", pause=.15),
             dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
         ],
         display=[("fifty percent", "50%"), ("twenty percent", "20%"), ("thirty percent", "30%"), ("thirty two percent", "32%"),
                  ("thirty two", "32%"), ("sixteen million", "16 million"), ("eight million", "8 million"), ("four million", "4 million"),
                  ("five million", "5 million"), ("forty percent", "40%"), ("eight points", "8 points"), ("point eight", "0.8"),
-                 ("ten points", "10 points"), ("twenty five point six", "25.6%")],
+                 ("ten points", "10 points"), ("eighty percent", "80%")],
     ),
     "grossnet": dict(
         # 26 Dec 2026 slot A (built 25 Dec 13:49 ET run; Gazette constitution v1.0): gross vs net in a PE fund, the
@@ -48,13 +67,13 @@ FILMS = {
         slug="studio-gross-net", page=None, tail=.5,
         music=dict(id="eliveta-corporate-491206", start=3.0),
         lines=[
-            dict(key="L1", say="You put a hundred million in a private equity fund, and its deals make two times. Do you get one point eight, or one point six four?", pause=.05),
+            dict(key="L1", say="A hundred million into a PE fund. The deals make two times. Do you get one point eight, or one point six four?", pause=.05),
             dict(key="L2", say="First, the fees: two percent a year, for five years. Ten million.", pause=.1),
             dict(key="L3", say="So ninety million is invested, and the deals double it. A hundred and eighty.", pause=.1),
-            dict(key="L4", say="Now the whole-fund waterfall. Investors get their hundred million back first, fees included.", pause=.1),
-            dict(key="L5", say="Then the eighty million of profit splits eighty, twenty. Sixty four to investors, sixteen of carry to the manager.", pause=.15),
+            dict(key="L4", say="Step one of the waterfall: investors get their hundred million back first, fees included.", pause=.1),
+            dict(key="L5", say="Step two: the eighty million of profit splits eighty, twenty. Sixty four to investors, sixteen of carry to the manager.", pause=.15),
             dict(key="L6", say="A hundred and sixty four: one point six four times, net. One point eight takes the carry, but forgets the management fees.", pause=.1),
-            dict(key="L7", say="Gross is what the deals make. Net is what investors keep.", pause=.1),
+            dict(key="L7", say="Gross is what the deals make. Net is what investors keep. Always ask which one.", pause=.1),
             dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
         ],
         display=[("two times", "2x"), ("one point eight times", "1.8x"), ("one point six four", "1.64x"), ("a hundred million", "$100 million"),
@@ -867,10 +886,11 @@ def check(final, work, film, tl):
     heard = transcribe(str(work / "heard.wav"))
     said = " ".join(l["say"] for l in film["lines"])
     def plain(s):
-        s = s.lower().replace("super day", "superday").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
+        s = s.lower().replace("super day", "superday").replace("break even", "breakeven").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
         nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
                 "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
-                "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty"}
+                "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty",
+                "sixty", "seventy", "eighty", "ninety"}   # 26 Dec: tens above fifty were counted as word errors
         return " ".join(t for t in re.findall(r"[a-z']+", s) if t not in nums)     # numbers: digits vs words
     w = float(wer(plain(said), plain(heard)))
     units = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9)

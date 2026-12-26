@@ -119,6 +119,7 @@ number with no source is cut.
 | 2026-12-25 | Reel (studio, RESERVE, not yet posted) | The mid-year convention: $100M this year at 10%: year-end 100 / 1.1 = $90.9M, mid-year 100 / 1.1^0.5 = $95.3M (twelve monthly coins balance at mid-year); five years of $100M $379M to $398M (+4.9%); interview trap: Gordon growth TV at N - 0.5, exit multiple TV at N, usually (studio-mid-year) |
 | 2026-12-26 | Reel (studio, slot A) | Gross vs net in a PE fund: $100M paid in, fees 2% x 5 years = $10M, $90M invested doubles to $180M (2.0x gross); whole-fund waterfall: $100M back first (fees included), $80M profit 80/20 = $64M / $16M carry; $164M = 1.64x net; trap 1.8x = carry without management fees (studio-gross-net) |
 | 2026-12-26 | Reel (studio, slot B) | Dilution across rounds compounds: you own 50% (8M of 16M shares); round 1 sells 20% (4M new, 20M total): 40%; round 2 sells 20% (5M new, 25M): 32%, not 30%; round 1 investors 20% to 16%; multiply what you keep: 50% x 0.8 x 0.8 = 32%; third round 25.6% (hypothetical, no option pool) |
+| 2026-12-26 | Reel (studio, RESERVE, not yet posted) | Breakeven units (consulting case): fixed costs $600k, price $50, variable $30, contribution $20; breakeven $600k / $20 = 30,000 units, not $600k / $50 = 12,000 (at 12,000: revenue $600k, covered $240k); at $60, contribution $30, breakeven 20,000 (studio-breakeven) | pillar D reserve; reel 81, cover 82 |
 
 ## Rejected (Reels)
 

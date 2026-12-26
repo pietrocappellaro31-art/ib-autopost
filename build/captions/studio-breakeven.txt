@@ -1,0 +1,20 @@
+Fixed costs $600k, price $50, variable cost $30. Breakeven at 12,000 units or 30,000?
+
+It's 30,000. The 12,000 answer divides the fixed costs by the price, and that's the slip case interviewers wait for.
+
+Each unit brings in $50, but $30 of it goes straight back out as variable cost. Only the $20 left over, the contribution, pays down the fixed costs.
+
+So at 12,000 units you do have $600k of revenue. You've only covered 12,000 x $20 = $240k of the fixed costs, though, and you're still $360k short.
+
+Breakeven units = fixed costs / contribution per unit. Here that's $600k / $20 = 30,000.
+
+The follow-up they'll often ask: what if you raise the price to $60? With variable cost still at $30, contribution goes to $30 a unit and breakeven falls to 20,000. Then say the obvious thing out loud, which is that it only helps if you can still sell those units at the higher price.
+
+Hypothetical numbers for teaching. Not investment advice.
+
+Send this to a friend with a superday coming up. Follow @investmentbankinginterviews for the next one.
+
+Music: Finance Vision by JoyInSound (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#CaseInterview #Consulting #Breakeven #InterviewPrep
