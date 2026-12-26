@@ -22,6 +22,28 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "sotp": dict(
+        # 27 Dec 2026 slot A (built 26 Dec 13:49 ET run; Gazette constitution v1.0): sum of the parts, value each part
+        # at its own multiple (build/studio/sotp.py). Pillar A (investment banking). CTA on screen.
+        slug="studio-sotp", page=None, tail=.8,
+        music=dict(id="mondamusic-finance-money-trading-investment-4992", start=15.0),
+        lines=[
+            dict(key="L1", say="Steel: eighty million of EBITDA, at six times. Software: twenty million, at fifteen times. Worth seven hundred eighty million, or a billion fifty?", pause=.1),
+            dict(key="L2", say="Draw each business as a block. Width is EBITDA, height is the multiple, so area is value.", pause=.1),
+            dict(key="L3", say="The shortcut averages the multiples: ten and a half times, on all hundred million. A billion fifty.", pause=.1),
+            dict(key="L4", say="But steel trades at six. Its lid drops: three hundred sixty million vanishes.", pause=.1),
+            dict(key="L5", say="Software trades at fifteen. Its lid rises: ninety million more.", pause=.15),
+            dict(key="L6", say="Add the parts: seven hundred eighty million. The shortcut was two hundred seventy million too high.", pause=.15),
+            dict(key="L7", say="The real blended multiple is seven point eight times. Value each part, then add.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("eighty million", "$80 million"), ("six times", "6x"), ("twenty million", "$20 million"), ("fifteen times", "15x"),
+                 ("seven hundred eighty million", "$780 million"), ("a billion fifty", "$1.05 billion"),
+                 ("ten and a half times", "10.5x"), ("hundred million", "$100 million"),
+                 ("three hundred sixty million", "$360 million"), ("four hundred eighty", "$480 million"), ("fifteen", "15x"),
+                 ("ninety million", "$90 million"), ("three hundred", "$300 million"),
+                 ("two hundred seventy million", "$270 million"), ("seven point eight times", "7.8x")],
+    ),
     "breakeven": dict(
         # RESERVE (built 26 Dec 05:49 ET run; Gazette constitution v1.0): breakeven units in a consulting case
         # (build/studio/breakeven.py). Pillar D (consulting). CTA on screen.

@@ -3426,6 +3426,26 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 33
+    },
+    {
+      "id": "reel-studio-sotp",
+      "type": "reel",
+      "scheduled_utc": "2026-12-27T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/studio-sotp",
+      "video": "studio-sotp.mp4",
+      "cover": "studio-sotp.jpg",
+      "master": "library",
+      "caption": "Steel: $80M of EBITDA at 6x. Software: $20M at 15x. Is the company worth $780M or $1,050M?\n\nIt's $780M. If you said $1,050M, you averaged the two multiples, (6 + 15) / 2 = 10.5x, and put that on all $100M of EBITDA. We've all done it once.\n\nHere's the picture we use: each business is a block. Width is its EBITDA, height is its multiple, so the area is its value. A flat 10.5x lid hands software's multiple to steel's much bigger profit: steel gets $360M it isn't worth, software loses $90M, and the total ends up $270M too high.\n\nSum of the parts doesn't take shortcuts. You value each piece on its own: 80 x 6 = $480M, 20 x 15 = $300M, $780M together. The blended multiple is 780 / 100 = 7.8x, an average weighted by EBITDA, not a simple one.\n\nWhere you'll get asked this: a conglomerate or any company with segments that trade at very different multiples. Value each segment against its own peers, add them up, and then you can talk about anything that sits at group level (central costs, net debt, a conglomerate discount).\n\nHypothetical numbers for teaching. Not investment advice.\n\nSend this to a friend with a superday coming up.\n\nMusic: Finance Money Trading Investment by MondaMusic (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#SumOfTheParts #Valuation #InvestmentBanking #FinanceInterview",
+      "first_comment": "Interview check: $60M of EBITDA at 8x plus $40M at 14x. Sum of the parts?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "mondamusic-finance-money-trading-investment-4992",
+        "credit": "Music: Finance Money Trading Investment by MondaMusic (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 34
     }
   ],
   "reel_slots_et": {
