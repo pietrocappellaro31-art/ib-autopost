@@ -56,8 +56,8 @@ COL = dict(you=GOLD, oth=OTHER, a=MINT, b=SKY)
 X, TW = 124, 736
 FR_TOP, FR_BOT = 660, 1380                              # the 100% frame
 FH = FR_BOT - FR_TOP
-TX0, TX1 = 340, 650                                     # tower
-LBX = 668                                               # band labels (left-aligned, to x <= 860)
+TX0, TX1 = 310, 640                                     # tower (26 Dec polish: wider)
+LBX = 658                                               # band labels (left-aligned, to x <= 860)
 
 AUDIT = []
 
@@ -121,11 +121,12 @@ def render(stills=None, audit=False):
     T["l2"] = L["L2"]["a"]; T["eight2"] = w("L2", "eight"); T["issues"] = w("L2", "issues"); T["four"] = w("L2", "four"); T["l2e"] = L["L2"]["b"]
     T["l3"] = L["L3"]["a"]; T["bigger"] = w("L3", "bigger"); T["forty"] = w("L3", "forty")
     T["l4"] = L["L4"]["a"]; T["five"] = w("L4", "five"); T["eight4"] = w("L4", "eight"); T["thirty4"] = w("L4", "thirty")
-    T["l5"] = L["L5"]["a"]; T["adding"] = w("L5", "adding"); T["lose"] = w("L5", "takes", 1); T["pts"] = w("L5", "points", 1); T["ten"] = w("L5", "ten", 1)
+    T["l5"] = L["L5"]["a"]; T["adding"] = w("L5", "adding"); T["lose"] = w("L5", "takes"); T["pts"] = w("L5", "points", 1); T["ten"] = w("L5", "ten", 2)
     T["first"] = -10.0
-    T["l6"] = L["L6"]["a"]; T["mult"] = w("L6", "multiply"); T["x1"] = w("L6", "times"); T["x2"] = w("L6", "times", 1); T["eq"] = w("L6", "thirty")
-    T["l7"] = L["L7"]["a"]; T["comp"] = w("L7", "third"); T["x3"] = w("L7", "times"); T["keep"] = w("L7", "six")
+    T["l6"] = L["L6"]["a"]; T["mult"] = w("L6", "multiply"); T["x1"] = w("L6", "times"); T["x2"] = w("L6", "times", 1); T["eq"] = w("L6", "thirty"); T["rule"] = w("L6", "each")
     T["cta"] = L["L8"]["a"] - .15
+    # 26 Dec polish: the hypothetical third round is cut (a reviewer read it as a contradiction with the 32% tower)
+    T["l7"] = L["L8"]["a"]; T["comp"] = T["x3"] = T["keep"] = 1e9
     BG = background()
 
     # ---------------- the brick model
@@ -215,7 +216,8 @@ def render(stills=None, audit=False):
         ghost(.50, IVORY, k6 * ease_out(prog(t, T["mult"] - .1, .3)))
         ghost(.40, IVORY, k6 * ease_out(prog(t, T["x1"] - .1, .3)))
         k7 = ease_out(prog(t, T["x3"] - .1, .3)) * (1 - prog(t, T["cta"] - .3, .25))
-        ghost(.256, SKY, k7, dash=True)
+        f7 = lerp(.32, .256, eio(prog(t, T["x3"], T["keep"] - T["x3"] + .2)))      # hypothetical round 3: you slide from 32% to 25.6%
+
         # bricks
         for i, h in enumerate(HOLD):
             if t < land[i] - DROP:
@@ -234,7 +236,7 @@ def render(stills=None, audit=False):
             if h == "a":
                 glow = rip(T["first"] - .1, .1, .6)
             sweep = 0.0                                 # a slow light sweep up the tower in the hook and on the end card
-            for a0, a1, per in ((1.3, T["l2"] - .3, 1.8), (T["comp"] - .2, T["comp"] + 1.4, 1.6), (T["cta"] + .3, total, 1.7)):
+            for a0, a1, per in ((1.3, T["l2"] - .3, 1.8), (T["l6"] - .3, T["x1"] + .3, 1.6), (T["adding"] + .5, T["lose"] + .3, 1.7), (T["rule"] - .2, T["cta"] - .2, 1.7), (T["comp"] - .2, T["comp"] + 1.4, 1.6), (T["cta"] + .3, total, 1.7)):
                 if a0 <= t <= a1:
                     ph = ((t - a0) % per) / per
                     sweep = .28 * math.exp(-((i / N2 - ph * 1.3 + .15) / .08) ** 2)
@@ -248,6 +250,10 @@ def render(stills=None, audit=False):
                 k = 1 - (t - land[i]) / .25
                 rrect(c, TX0 - 4, y0 - 2, TX1 + 4, y1 + 2, 9)
                 c.set_source_rgba(*rgba(IVORY, .6 * k)); c.set_line_width(3); c.stroke()
+        if k7 > 0:                                      # drawn over the bricks: the slice round 3 would take from you
+            c.rectangle(TX0 - 6, FR_BOT - .32 * FH, TX1 - TX0 + 12, (.32 - f7) * FH)
+            c.set_source_rgba(*rgba(SKY, .55 * k7)); c.fill()
+        ghost(f7, SKY, k7, dash=True)
         img[:] = over(img, s)
         # labels: name, and ownership only in the 100% frame (else the share count)
         st = stable(t)
@@ -268,14 +274,24 @@ def render(stills=None, audit=False):
                 val, vcol = f"{n}M sh", GREY
             else:
                 val, vcol = f"{pct(h, st)}%", col
-            text(img, names[h], "headline", 44, col, LBX, yc - 56, kb, shadow="dark", t=t)
+            text(img, names[h], "headline", 46, col, LBX, yc - 58, kb, shadow="dark", t=t)
             text(img, val, "display", 62, vcol, LBX, yc - 12, kb, shadow="dark", t=t)
         # left column: 100% and the share counter
-        text(img, "100%", "display", 58, LAV, X, FR_TOP - 8, ease_out(prog(t, T["l2"] - .2, .3)) * (1 - prog(t, T["cta"] - .3, .25)), shadow="dark", t=t)
+        ntop_ = FR_BOT - landed(t) * scale(t)
+        ov = ntop_ < FR_TOP - 2                        # while new shares sit above the frame, the old line is not 100% any more
+        text(img, "100%", "display", 58, LAV, X, FR_TOP - 8, (0 if ov else 1) * ease_out(prog(t, T["l2"] - .2, .3)) * (1 - prog(t, T["cta"] - .3, .25)), shadow="dark", t=t)
         # what 100% stands for: the share total of the last completed state (the dashed line while the tower grows)
         ntot = N0 if t < sq1[1] else N1 if t < sq2[1] else N2
-        text(img, f"= {ntot}M", "display", 50, CORAL if over_ is not None else LAV, X, FR_TOP + 56,
-             ease_out(prog(t, T["l2"] - .2, .3)) * (1 - prog(t, T["l5"] - .2, .25)), shadow="dark", t=t)
+        k100 = ease_out(prog(t, T["l2"] - .2, .3)) * (1 - prog(t, T["l5"] - .2, .25))
+        if over_ is not None:                          # the old total, struck, sits on the old line until the squeeze
+            wt = text(img, f"{ntot}M", "display", 56, CORAL, X, FR_TOP - 8, k100, shadow="dark", t=t)
+        else:
+            wt = text(img, f"= {ntot}M", "display", 50, LAV, X, FR_TOP + 56, k100, shadow="dark", t=t)
+        if over_ is not None and k100 > 0:              # the old total struck while new shares pile on top; the new total under it
+            sub, cc = surface()
+            cc.move_to(X - 4, FR_TOP - 8 + 32); cc.line_to(X + wt + 4, FR_TOP - 8 + 32)
+            cc.set_source_rgba(*rgba(CORAL, k100)); cc.set_line_width(6); cc.stroke()
+            img[:] = over(img, sub)
         kc = ease_out(prog(t, T["l2"] - .1, .3)) * (1 - prog(t, T["l5"] - .2, .25))
         if kc > 0:
             text(img, "SHARES", "headline", 48, GREY, X, 1214, kc, shadow="dark", t=t)
@@ -284,15 +300,15 @@ def render(stills=None, audit=False):
         text(img, "1 brick = 1M shares", "headline", 52, GREY, 470, 1394, k1, anchor="c", shadow="dark", t=t)
         # the trap labels
         if kt > 0:
-            text(img, "was 40%", "headline", 46, GOLD, X, FR_BOT - .40 * FH - 54, kt, shadow="dark", t=t)
+            text(img, "was 40%", "headline", 52, GOLD, X, FR_BOT - .40 * FH - 54, kt, shadow="dark", t=t)
             text(img, "-8 pts", "display", 56, CORAL, X, FR_BOT - .40 * FH + 2, kt * ease_out(prog(t, T["pts"] - .2, .25)), shadow="dark", t=t)
         if k6 > 0:
             text(img, "50%", "display", 58, IVORY, X, FR_BOT - .50 * FH - 28, k6 * ease_out(prog(t, T["mult"] - .1, .3)), shadow="dark", t=t)
             text(img, "40%", "display", 58, IVORY, X, FR_BOT - .40 * FH - 28, k6 * ease_out(prog(t, T["x1"] - .1, .3)), shadow="dark", t=t)
-            text(img, "32%", "display", 58, GOLD, X, FR_BOT - .32 * FH - 28, k6 * ease_out(prog(t, T["x2"] - .1, .3)), shadow="dark", t=t)
+            text(img, "32%", "display", 58, GOLD, X, FR_BOT - .32 * FH + 8, k6 * ease_out(prog(t, T["x2"] - .1, .3)), shadow="dark", t=t)
         if k7 > 0:
             text(img, "32%", "display", 58, GOLD, X, FR_BOT - .32 * FH - 28, k7, shadow="dark", t=t)
-            text(img, "25.6%", "display", 50, SKY, X, FR_BOT - .256 * FH + 6, k7, shadow="dark", t=t)
+            text(img, "25.6%", "display", 56, SKY, X, FR_BOT - f7 * FH + 6, k7 * ease_out(prog(t, T["keep"] - .1, .25)), shadow="dark", t=t)
 
     def pills(img, t, yb, a, resolved, ph=104):
         for i, lab in enumerate(("30%", "32%")):
@@ -331,7 +347,7 @@ def render(stills=None, audit=False):
             s_ = "2 rounds each sell 20%"
             text(img, s_, "headline", min(60, fit(s_, "headline", 60, TW)), MINT, X, 402, a, shadow="dark", t=t)
             text(img, "You end with?", "display", 76, GOLD, X, 468, a, shadow="dark", t=t)
-            pills(img, t, 562, a, False)
+            pills(img, t, 552, a, False, 98)
         elif t < T["l3"] - .1:
             a = seg(T["l2"], T["l3"])
             if t < T["issues"] - .4:
@@ -368,6 +384,11 @@ def render(stills=None, audit=False):
             xx = X
             for p, tt in parts:
                 xx += text(img, p, "display", sz, GOLD, xx, 360, a * ease_out(prog(t, tt, .2)), shadow="dark", t=t)
+            r_ = "Each round: you keep 80%"                 # 26 Dec polish: the rule to repeat in an interview
+            rsz = min(64, fit(r_, "display", 64, TW))
+            text(img, r_, "display", rsz, MINT, X, 470, a * ease_out(prog(t, T["rule"] - .1, .3)), shadow="dark", t=t)
+            r_ = "of what you had."
+            text(img, r_, "display", rsz, MINT, X, 470 + rsz + 14, a * ease_out(prog(t, T["rule"] - .1, .3)), shadow="dark", t=t)
         elif t < T["cta"] - .1:
             a = seg(T["l7"], T["cta"])
             two("Third round of 20%?", IVORY, "32% x 0.8 = 25.6%", SKY, a, a * ease_out(prog(t, T["x3"] - .2, .25)))

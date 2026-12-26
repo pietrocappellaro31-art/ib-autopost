@@ -177,6 +177,13 @@ Complement to A (forward vs trailing multiples). Pillar A (slot B's last pillar 
 
 Gross vs net in a PE fund (whole-fund waterfall). Pillar B (slot A's last pillar was A). 47.7 s, Corporate by Eliveta (Pixabay), reel 81/100 (fresh reviewer, round 6, no gate), cover 82, reviewer: fresh general-purpose subagent, sha256 7f27ffd4618d5dbc6a9bea9520bac71f9cbb0b6d619b2a7ee8818333fcbc50a8, branch reel/studio-gross-net. Rescue check: today's (25 Dec) A published and B queued, so nothing to rescue.
 
+POLISH (26 Dec 05:49 ET run): re-queued in place on reel/studio-gross-net (same entry, same cover and caption). 48.8 s, reel 84/100 (fresh reviewer, round 7, no gate; was 81), sha256 3011503e262ef1bf73b8fbc16a38fd0b4585ea1c61bcbee6c9c9b0b6568702fb. Changes: step 1 header 'Step 1: $100M back, fees included.', '1 block = $2M' legend under the tank, spoken and on-screen 'Always ask which one', tighter hook.
+
 ### 26 Dec slot B (25 Dec 21:49 ET run): studio-dilution-rounds queued for 18:00 ET (#33)
 
 Dilution across funding rounds (multiply, don't add). Pillar E (slot B's last pillar was A; complement to slot A's gross vs net). 48.7 s, Epic Motivation by NastelBom (Pixabay), reel 81/100 (fresh reviewer, round 4, no gate), cover 82, reviewer: fresh general-purpose subagent, sha256 652ef5ab9a8955b33dc46bbe57ad4e5a9a502cd31b111c1d00a46a88d3491417, branch reel/studio-dilution-rounds. Rescue check: tomorrow's (26 Dec) A queued (studio-gross-net), today's (25 Dec) A and B published, so nothing to rescue.
+
+### 26 Dec 05:49 ET run
+- Polish A: studio-gross-net re-queued in place (reel 84, was 81; sha256 3011503e262ef1bf73b8fbc16a38fd0b4585ea1c61bcbee6c9c9b0b6568702fb; 48.8 s). Polish B: four rounds (75, 82 with a gate, 79, 80); none beat the queued 81, so studio-dilution-rounds is unchanged.
+- Reserve studio-breakeven (pillar D, 51.0 s, Finance Vision by JoyInSound): reel 81/100 (fresh reviewer, round 1, no gate), cover 82, reviewer: fresh general-purpose subagent, sha256 2750f47e793882642c3aa9051a446054685f2d7039d5c34accd316009dc0127e, branch reserve/studio-breakeven. Not queued.
+- Measure (step 3): the Instagram token lives only in the publish workflow's secrets; day 1/3/7 rows for 25, 23 and 19 Dec: not available from this session (performance.md, 25 Dec 17:36 UTC, is the latest).

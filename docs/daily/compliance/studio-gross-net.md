@@ -21,3 +21,5 @@ Evidence from the actual files only.
 
 Scores: reel rubric 81/100, every hard gate passed. Cover 82/100 (build/covers/gross_net_cover.py; cover_check mechanical gates OK; headline readable at 120 px).
 Repetition register row added: yes.
+
+16. Polish (26 Dec 05:49 ET run): round 7 scored 84 by a fresh subagent (sheets and transcript only), no hard gate; arithmetic re-checked by the reviewer. Safe-area audit of 1,646 text boxes at 4 fps clean; freezedetect clean; specs 1080x1920 30 fps H.264/AAC 48 kHz, -14.5 LUFS, -2.2 dBTP, narration WER 0.000. Re-queued SHA-256 3011503e262ef1bf73b8fbc16a38fd0b4585ea1c61bcbee6c9c9b0b6568702fb (differs from every earlier Reel). Checker fix: build/studio/film.py now treats sixty to ninety as number words (they had counted as recogniser errors). Same AI-disclosure recommendation (AI label on: synthetic narration).

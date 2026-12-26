@@ -37,6 +37,8 @@ PHONEMES = {
     "ifrs": "ˈI ˈɛf ˈɑɹ ˈɛs",
     "lvmh": "ˈɛl vˈi ˈɛm ˈAʧ",          # 23 Dec (#24): LVMH, letter by letter
     "ltm": "ˈɛl tˈi ˈɛm",                # 24 Dec: LTM, letter by letter
+    "pe": "pˈi ˈi",                       # 26 Dec: PE (private equity), letter by letter
+    "breakeven": "bɹˈAkˌivən",            # 26 Dec: breakeven (studio-breakeven)
     "mac": "mˈæk",                     # 23 Dec (#24): the MAC clause, said as a word           # 17 Dec (#21): IFRS 16, letter by letter
     "nyu": "ˈɛn wˈI jˈu",               # 4 Dec (#21): New York University, letter by letter
     "voc": "vˈi ˈO sˈi",                 # 3 Dec (#20): the Dutch East India Company, letter by letter
