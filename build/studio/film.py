@@ -28,8 +28,8 @@ FILMS = {
         slug="studio-sotp", page=None, tail=.8,
         music=dict(id="mondamusic-finance-money-trading-investment-4992", start=15.0),
         lines=[
-            dict(key="L1", say="Steel: eighty million of EBITDA, at six times. Software: twenty million, at fifteen times. Worth seven hundred eighty million, or a billion fifty?", pause=.1),
-            dict(key="L2", say="Draw each business as a block. Width is EBITDA, height is the multiple, so area is value.", pause=.1),
+            dict(key="L1", say="Steel: eighty million of EBITDA, at six times. Software: twenty million, at fifteen. Worth seven hundred eighty million, or a billion fifty?", pause=.1),
+            dict(key="L2", say="Read each business as a block. Width is EBITDA, height is the multiple, so area is value.", pause=.1),
             dict(key="L3", say="The shortcut averages the multiples: ten and a half times, on all hundred million. A billion fifty.", pause=.1),
             dict(key="L4", say="But steel trades at six. Its lid drops: three hundred sixty million vanishes.", pause=.1),
             dict(key="L5", say="Software trades at fifteen. Its lid rises: ninety million more.", pause=.15),
