@@ -176,3 +176,7 @@ Complement to A (forward vs trailing multiples). Pillar A (slot B's last pillar 
 ### 26 Dec slot A (25 Dec 13:49 ET run): studio-gross-net queued for 12:30 ET (#32)
 
 Gross vs net in a PE fund (whole-fund waterfall). Pillar B (slot A's last pillar was A). 47.7 s, Corporate by Eliveta (Pixabay), reel 81/100 (fresh reviewer, round 6, no gate), cover 82, reviewer: fresh general-purpose subagent, sha256 7f27ffd4618d5dbc6a9bea9520bac71f9cbb0b6d619b2a7ee8818333fcbc50a8, branch reel/studio-gross-net. Rescue check: today's (25 Dec) A published and B queued, so nothing to rescue.
+
+### 26 Dec slot B (25 Dec 21:49 ET run): studio-dilution-rounds queued for 18:00 ET (#33)
+
+Dilution across funding rounds (multiply, don't add). Pillar E (slot B's last pillar was A; complement to slot A's gross vs net). 48.7 s, Epic Motivation by NastelBom (Pixabay), reel 81/100 (fresh reviewer, round 4, no gate), cover 82, reviewer: fresh general-purpose subagent, sha256 652ef5ab9a8955b33dc46bbe57ad4e5a9a502cd31b111c1d00a46a88d3491417, branch reel/studio-dilution-rounds. Rescue check: tomorrow's (26 Dec) A queued (studio-gross-net), today's (25 Dec) A and B published, so nothing to rescue.

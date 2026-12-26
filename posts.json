@@ -3404,6 +3404,26 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 32
+    },
+    {
+      "id": "reel-studio-dilution-rounds",
+      "type": "reel",
+      "scheduled_utc": "2026-12-26T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/studio-dilution-rounds",
+      "video": "studio-dilution-rounds.mp4",
+      "cover": "studio-dilution-rounds.jpg",
+      "master": "library",
+      "caption": "You own 50% of a startup. Two rounds each sell 20% of the company. Are you left with 30% or 32%?\n\nIt's 32%. Take a hypothetical cap table with 16M shares, 8M of them yours, and a first round that has to sell 20%, so the company issues 4M new shares and now there are 20M in total. You still hold 8M. That's 40%.\n\nRound two issues 5M more, which is 20% of the new 25M total, and your 8M becomes 32%.\n\nSo where does 30% come from? Adding. It assumes each round knocks 10 points off you, but round two takes 20% of whatever is left, and by then you only have 40%, so you lose 8 points and not 10 (the first investors drop from 20% to 16% too).\n\nIn an interview, multiply what you keep instead of adding what you sell: 50% x 0.8 x 0.8 = 32%. Third round? 25.6%.\n\nSimplified on purpose: no option pool, no secondaries, each round sells 20% of the post-money company. Hypothetical numbers for teaching, not investment advice.\n\nSend this to a friend with a VC interview coming up. Follow @investmentbankinginterviews for tomorrow's question.\n\nMusic: Epic Motivation by NastelBom (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#VentureCapital #VCInterview #CapTable #StartupFunding",
+      "first_comment": "Interview check: you own 60%. Three rounds each sell 25%. What do you own after?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "nastelbom-epic-motivation-635957",
+        "credit": "Music: Epic Motivation by NastelBom (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 33
     }
   ],
   "reel_slots_et": {

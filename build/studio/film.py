@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "dilution": dict(
+        # 26 Dec 2026 slot B (built 25 Dec 21:49 ET run; Gazette constitution v1.0): dilution across funding rounds
+        # (build/studio/dilution.py). Pillar E (venture capital). Complement to slot A's gross vs net. CTA on screen.
+        slug="studio-dilution-rounds", page=None, tail=.8,
+        music=dict(id="nastelbom-epic-motivation-635957", start=9.0),
+        lines=[
+            dict(key="L1", say="You own fifty percent. Two rounds each sell twenty percent of the company. Thirty percent left, or thirty two?", pause=.1),
+            dict(key="L2", say="Sixteen million shares, eight million yours. To sell twenty percent, round one issues four million new shares.", pause=.1),
+            dict(key="L3", say="You still hold eight million. But the company is bigger: eight of twenty is forty percent.", pause=.1),
+            dict(key="L4", say="Round two issues five million more. Eight of twenty five: thirty two percent.", pause=.15),
+            dict(key="L5", say="Why not thirty? Adding takes ten points, twice. But round two takes twenty percent of forty: eight points, not ten.", pause=.1),
+            dict(key="L6", say="So multiply, don't add. Fifty, times point eight, times point eight: thirty two.", pause=.1),
+            dict(key="L7", say="A third round of twenty percent? Thirty two, times point eight: twenty five point six.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("fifty percent", "50%"), ("twenty percent", "20%"), ("thirty percent", "30%"), ("thirty two percent", "32%"),
+                 ("thirty two", "32%"), ("sixteen million", "16 million"), ("eight million", "8 million"), ("four million", "4 million"),
+                 ("five million", "5 million"), ("forty percent", "40%"), ("eight points", "8 points"), ("point eight", "0.8"),
+                 ("ten points", "10 points"), ("twenty five point six", "25.6%")],
+    ),
     "grossnet": dict(
         # 26 Dec 2026 slot A (built 25 Dec 13:49 ET run; Gazette constitution v1.0): gross vs net in a PE fund, the
         # distribution waterfall (build/studio/grossnet.py). Pillar B. CTA on screen.
