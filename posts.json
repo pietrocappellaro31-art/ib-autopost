@@ -3397,13 +3397,15 @@
       "caption": "Your fund's deals make 2.0x. Do you get back 1.8x or 1.64x? One of them is a trap.\n\nSay you and the other investors pay in $100M (hypothetical). Management fees are 2% a year for 5 years, so $10M goes to the manager and only $90M actually gets invested. The deals double it to $180M. That's the 2.0x gross.\n\nThen the whole-fund waterfall runs. You get all $100M of paid-in capital back first, fees included. The $80M of profit left over splits 80/20: $64M to investors, $16M of carried interest to the manager. You end with $164M on $100M. That's 1.64x net.\n\nSo where's 1.8x from? It takes the 20% carry but forgets the management fees: $100M doubled to $200M, minus $20M of carry, is $180M.\n\nIn an interview, I'd say it like this: gross is what the deals made, on the money invested. Net is what investors keep, on the money they paid in. If someone quotes you a fund's return, ask which one it is.\n\nSimplified on purpose: fees for 5 years only, no hurdle shown. Hypothetical numbers for teaching, not investment advice.\n\nSend this to a friend with a superday coming up. Follow @investmentbankinginterviews for tomorrow's question.\n\nMusic: Corporate by Eliveta (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#PrivateEquity #CarriedInterest #PrivateEquityInterview #FundReturns",
       "first_comment": "Interview check: $200M paid in, $20M of fees, deals make 2.0x, 20% carry, no hurdle. What's the net multiple?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18148085056611626",
       "music": {
         "track": "eliveta-corporate-491206",
         "credit": "Music: Corporate by Eliveta (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 32
+      "series_no": 32,
+      "published_at_utc": "2026-12-26T17:35:13.186387+00:00",
+      "first_comment_id": "17910561939349920"
     },
     {
       "id": "reel-studio-dilution-rounds",
