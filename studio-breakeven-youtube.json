@@ -1,0 +1,11 @@
+{
+ "file": "studio-breakeven-youtube.mp4",
+ "track": "joyinsound-finance-vision-386026",
+ "credit": "Music: Finance Vision by JoyInSound (Pixabay)",
+ "lufs": -14.5,
+ "true_peak": -2.1,
+ "clipped_samples": 0,
+ "wer_music_vs_script": 0,
+ "voice_over_music_db": 12.1,
+ "method": "studio film: music mixed in the file by build/studio/film.py; voice normalised to -16 LUFS, music bed at measured -12.1 LUFS -16 dB before sidechain ducking; WER 0.000 from film.check (numbers excluded)"
+}
