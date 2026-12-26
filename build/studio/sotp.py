@@ -137,12 +137,12 @@ def render(stills=None, audit=False):
 
     # ---------------- the state model: block heights (rise in the hook) and the two lid heights
     def blocks(t):
-        hs = M_S * eio(prog(t, .15, .9))
-        hw = M_W * eio(prog(t, T["soft"] - .1, 1.0))
+        hs = M_S * eio(prog(t, .1, T["six"] + .1))
+        hw = M_W * eio(prog(t, T["fifteen"] - .6, .9))
         return hs, hw
 
     LID_IN = (T["half"] - .2, .7)                         # the flat lid lowers from above onto 10.5x
-    DROP = (T["drops"] - .1, 1.0)                          # steel lid 10.5 -> 6
+    DROP = (T["l4"] + .3, 1.2)                          # steel lid 10.5 -> 6
     RISE = (T["rises"] - .1, .8)                           # software lid 10.5 -> 15
 
     def lids(t):
@@ -161,6 +161,10 @@ def render(stills=None, audit=False):
     rise_done = RISE[0] + RISE[1]
     assert lid_done < T["l4"] and drop_done < T["l5"] and rise_done < T["l6"], (lid_done, drop_done, rise_done, T)
 
+    SL0 = T["blend"] - .2                                  # L7: software's slab above 7.8x moves onto steel (equal areas)
+    SL1 = SL0 + 2.0
+    assert SL1 < T["cta"] - .5
+
     def value_now(t):
         k, ls, lw = lids(t)
         if ls is None:
@@ -177,7 +181,9 @@ def render(stills=None, audit=False):
         c.set_source_rgba(*rgba(GREY, .7 * ka)); c.set_line_width(3); c.stroke()
         # blocks
         hw_solid = hw if ls is None else min(hw, lw)     # under the shortcut, software counts only up to its lid
-        if ls is not None and hw > hw_solid + .01:
+        if t >= SL0:
+            hw_solid = BLEND
+        if ls is not None and hw > hw_solid + .01 and t < SL0:
             rrect(c, WX0, yof(hw), WX1, yof(hw_solid) + 8, 8)
             c.set_source_rgba(*rgba(MINT, .10)); c.fill_preserve()
             c.set_dash([10, 8], -t * 30); c.set_source_rgba(*rgba(MINT, .8)); c.set_line_width(3); c.stroke(); c.set_dash([])
@@ -217,6 +223,8 @@ def render(stills=None, audit=False):
                         c.move_to(x0 + q + off, y); c.line_to(x0 + q + off - 300, y + 300)
                     c.set_source_rgba(*rgba(CORAL, .45 * k_lid)); c.set_line_width(3); c.stroke(); c.restore()
                 # the lid bar
+                if t >= SL0:
+                    continue
                 c.rectangle(x0 - 6, y - 5, x1 - x0 + 12, 10)
                 c.set_source_rgba(*rgba(CORAL if t < RISE[0] + RISE[1] else GOLD, .95 * k_lid)); c.fill()
             # the falling phantom slab over steel (360) leaving after the drop: drawn from the old lid, sliding down-left
@@ -227,8 +235,21 @@ def render(stills=None, audit=False):
                 c.rectangle(0, 0, SX1 - SX0, hgt)
                 c.set_source_rgba(*rgba(CORAL, .45 * (1 - kf))); c.fill_preserve()
                 c.set_source_rgba(*rgba(CORAL, .9 * (1 - kf))); c.set_line_width(3); c.stroke(); c.restore()
+        # L7: the slab: 20 wide x 7.2 high lifts off software, slides over steel and reshapes (area held) to 80 x 1.8
+        if t >= SL0:
+            A = (WX1 - WX0) * (M_W - BLEND) * YS
+            k1 = eio(prog(t, SL0, .5)); k2 = eio(prog(t, SL0 + .5, 1.5))
+            wd = lerp(WX1 - WX0, SX1 - SX0, k2); hg = A / wd
+            cx = lerp((WX0 + WX1) / 2, (SX0 + SX1) / 2, k2)
+            top0 = yof(M_W) - 40 * k1
+            ybot = lerp(yof(BLEND) - 40 * k1, yof(M_S), k2)
+            y0 = ybot - hg
+            g = cairo.LinearGradient(0, y0, 0, ybot)
+            g.add_color_stop_rgba(0, *rgba(lerp_c(MINT, (255, 255, 255), .2), .95)); g.add_color_stop_rgba(1, *rgba(lerp_c(MINT, INKD, .3), .95))
+            rrect(c, cx - wd / 2, y0, cx + wd / 2, ybot, 6); c.set_source(g); c.fill_preserve()
+            c.set_source_rgba(*rgba(GOLD, .9 * (1 - k2) + .5)); c.set_line_width(3); c.stroke()
         # L7: the blended 7.8x lid over the whole width (same area as the two blocks)
-        kb = ease_out(prog(t, T["blend"] - .1, .5))
+        kb = ease_out(prog(t, SL1, .5))
         if kb > 0:
             y = yof(BLEND)
             c.set_dash([18, 12], -t * 40); c.move_to(SX0 - 6, y); c.line_to(lerp(SX0 - 6, WX1 + 6, kb), y)
@@ -239,16 +260,16 @@ def render(stills=None, audit=False):
         # chart labels
         kt = lambda a: ease_out(prog(t, a - .1, .3))
         # widths (EBITDA) under the baseline
-        text(img, "$80M", "headline", 50, STEEL, (SX0 + SX1) / 2, BASE + 14, kt(T["steel"]) * ka, anchor="c", t=t)
-        text(img, "$20M", "headline", 50, MINT, (WX0 + WX1) / 2, BASE + 14, kt(T["soft"]) * ka, anchor="c", t=t)
+        text(img, "$80M", "headline", 54, STEEL, (SX0 + SX1) / 2, BASE + 14, kt(T["steel"]) * ka, anchor="c", t=t)
+        text(img, "$20M", "headline", 54, MINT, (WX0 + WX1) / 2, BASE + 14, kt(T["soft"]) * ka, anchor="c", t=t)
         if kwd > 0:
             text(img, "EBITDA", "headline", 42, IVORY, (SX0 + SX1) / 2 - 150, BASE + 14, kwd, anchor="c", t=t)
         # multiples on the block tops (once the block is up)
         hs, hw = blocks(t)
         if hs > .05:
-            text(img, "STEEL 6x", "display", 56, INKD, SX0 + 22, yof(hs) + 20, kt(.9), shadow=None, t=t)
+            text(img, "STEEL 6x", "display", 56, INKD, SX0 + 22, yof(hs) + 20, kt(.9) * (1 - prog(t, SL1 - .3, .3)), shadow=None, t=t)
         hs_solid = min(hw, lids(t)[2]) if lids(t)[2] is not None else hw
-        if hs_solid > 7:
+        if hs_solid > 9.9 and hw > M_W - .05 and t < SL0:
             kws = kt(T["soft"] + 1.2)
             key = ("SOFTWARE", kws > 0)
             if "rot" not in ROT:
@@ -256,11 +277,11 @@ def render(stills=None, audit=False):
                 ROT["rot"] = np.ascontiguousarray(np.rot90(sp))
             sp = ROT["rot"]
             C.E.blend(img, sp, (WX0 + WX1) / 2 - sp.shape[1] / 2, BASE - 24 - sp.shape[0], kws)
-        if hw > .05:
+        if hw > .05 and t < SL0:
             kw_ = kt(T["soft"] + .9)
             text(img, "15x", "display", 52, INKD, (WX0 + WX1) / 2, yof(hw) + 18, kw_, anchor="c", shadow=None, t=t)
         if kt(T["height"]) > 0 and t < T["l3"] + .4:
-            text(img, "height = multiple", "headline", 46, MINT, WX0 - 22, yof(M_W) + 14, kt(T["height"]) * (1 - prog(t, T["l3"] + .1, .3)), anchor="r", t=t)
+            text(img, "height = multiple", "headline", 52, IVORY, WX0 - 22, yof(M_W) + 14, kt(T["height"]) * (1 - prog(t, T["l3"] + .1, .3)), anchor="r", t=t)
         if kt(T["area"]) > 0 and t < T["l3"] + .4:
             text(img, "area = value", "display", 62, IVORY, (SX0 + SX1) / 2, yof(M_S) + 96, kt(T["area"]) * (1 - prog(t, T["l3"] + .1, .3)), anchor="c", shadow=None, t=t)
         # the lid's tag and the phantom / extra labels
@@ -270,24 +291,34 @@ def render(stills=None, audit=False):
                 text(img, "10.5x lid", "display", 56, CORAL, SX0 + 22, yof(AVG) - 72, kt(lid_done) * (1 - prog(t, DROP[0], .2)), t=t)
             kv = (kt(drop_done) if t >= drop_done else 0) * (1 - prog(t, T["l5"] - .2, .3))
             if kv > 0:
-                text(img, "-$360M", "display", 64, CORAL, SX0 + 22, yof(AVG) - 72, kv, t=t)
+                pz = 1 + .08 * max(0, math.sin(2 * math.pi * (t - drop_done) / 1.0))
+                text(img, "-$360M", "display", int(64 * pz), CORAL, SX0 + 22, yof(AVG) - 72, kv, t=t)
             k9 = kt(T["ninety"]) * (1 - prog(t, T["l6"] - .3, .3))
             if k9 > 0:
                 text(img, "+$90M", "display", 60, GOLD, WX0 - 22, yof(M_W) + 10, k9, anchor="r", t=t)
             # completed values: only after each lid has settled
-            k48 = kt(drop_done + .1) if t >= drop_done else 0
+            k48 = (kt(drop_done + .1) if t >= drop_done else 0) * (1 - prog(t, SL1, .3))
             if k48 > 0:
                 text(img, "$480M", "display", 76, INKD, (SX0 + SX1) / 2, yof(M_S) + 92, k48, anchor="c", shadow=None, t=t)
             k30 = kt(T["l6"]) if t >= T["l6"] - .1 else 0
-            k30 *= 1 - ease_out(prog(t, T["high"] - .3, .3)) * (1 - prog(t, T["l7"] - .2, .3))
+            k30 *= 1 - ease_out(prog(t, T["high"] - .6, .3)) * (1 - prog(t, T["l7"] - .2, .3))
+            k30 *= 1 - prog(t, SL0, .25)
+            if k30 > 0:                                    # a leader ties the $300M to its bar
+                s2, c2 = surface()
+                c2.move_to(WX0 - 18, yof(M_W) + 128); c2.line_to(WX0 + 10, yof(M_W) + 128)
+                c2.set_source_rgba(*rgba(MINT, k30)); c2.set_line_width(4); c2.stroke()
+                c2.arc(WX0 + 12, yof(M_W) + 128, 6, 0, 2 * math.pi); c2.fill()
+                img[:] = over(img, s2)
             if k30 > 0:
                 text(img, "$300M", "display", 76, MINT, WX0 - 22, yof(M_W) + 90 if t > T["l6"] - .2 else yof(M_W) + 90, k30, anchor="r", t=t)
         if ls is not None:
             knc = kt(lid_done) * (1 - prog(t, RISE[0], .3)) if t >= lid_done - .1 else 0
             if knc > 0:
-                text(img, "not counted", "headline", 46, MINT, WX0 - 22, yof(M_W) + 14, knc, anchor="r", t=t)
+                text(img, "not counted", "headline", 52, IVORY, WX0 - 22, yof(M_W) + 14, knc, anchor="r", t=t)
         if kb > 0:
             text(img, "BLENDED 7.8x", "display", 56, GOLD, SX0 + 22, yof(BLEND) - 70, kb, t=t)
+            text(img, "$780M", "display", 96, INKD, (SX0 + WX1) / 2, yof(BLEND) + 130, kb, anchor="c", shadow=None, t=t)
+            text(img, "100 x 7.8 = $780M", "display", 64, GOLD, X, yof(BLEND) - 170, kb, t=t)
 
     def ghost(img, t):
         """L6: the shortcut's 10.5x outline returns over the true blocks; the gap is the $270M"""
@@ -335,12 +366,12 @@ def render(stills=None, audit=False):
         v = E_S * ls + E_W * lw
         v = round(v)
         if t < DROP[0]:
-            lab, col = "SHORTCUT VALUE", CORAL
-        elif t < rise_done:
-            lab, col = "VALUE", IVORY
+            lab, col = "SHORTCUT EV", CORAL
+        elif t < T["add"] - .1:
+            lab, col = "EV", IVORY
         else:
-            lab, col = "SUM OF THE PARTS", GOLD
-        text(img, lab, "headline", 44, col, X, 584, a, t=t)
+            lab, col = "SUM OF THE PARTS EV", GOLD
+        text(img, lab, "headline", 50, col, X, 580, a, t=t)
         text(img, f"${v:,}M", "display", 84, col, 856, 560, a, anchor="r", t=t)
 
 
@@ -377,11 +408,10 @@ def render(stills=None, audit=False):
             text(img, k_, "headline", min(46, fit(k_, "headline", 46, TW)), GOLD, X, 244, a, t=t)
             line("Steel: $80M at 6x", STEEL, 300, a, 80)
             line("Software: $20M at 15x", MINT, 392, a, 80)
-            text(img, "EBITDA x multiple. Worth?", "headline", 54, IVORY, X, 486, a, t=t)
-            pills(img, t, 562, a, False)
+            pills(img, t, 500, a, False)
         elif t < T["l3"] - .1:
             a = seg(T["l2"], T["l3"])
-            line("Width = EBITDA", IVORY, 250, a * ap(T["width"]))
+            line("Width = EBITDA", IVORY, 250, a * ap(min(T["width"], T["l2"] + .6)))
             line("Height = multiple", MINT, 346, a * ap(T["height"]))
             line("Area = value", GOLD, 442, a * ap(T["area"]))
         elif t < T["l4"] - .1:
@@ -406,10 +436,10 @@ def render(stills=None, audit=False):
             pills(img, t, 462, a * ap(T["sum780"] + .3), True)
         elif t < T["cta"] - .1:
             a = seg(T["l7"], T["cta"])
-            line("Blended: 7.8x", GOLD, 250, a)
-            line("= $780M / $100M", IVORY, 346, a * ap(T["blend"] + .5), 76)
-            line("Weighted by EBITDA,", MINT, 442, a * ap(T["blend"] + 1.0), 76)
-            line("not a simple average", MINT, 530, a * ap(T["blend"] + 1.4), 76)
+            line("Level the blocks:", IVORY, 250, a * (1 - ap(SL1 - .1)))
+            line("Blended: 7.8x", GOLD, 250, a * ap(SL1))
+            line("(80x6 + 20x15) / 100", IVORY, 346, a * ap(SL1 + .3), 76)
+            line("Weighted by EBITDA", MINT, 434, a * ap(SL1 + .8), 76)
 
     def cta(img, t):
         ac = ease_out(prog(t, T["cta"] - .05, .3))
@@ -431,7 +461,6 @@ def render(stills=None, audit=False):
         dx, dy = int(200 + 150 * math.sin(t / 3.1)), int(200 + 120 * math.cos(t / 3.7))
         img = np.clip(BG.astype(np.float32) + GL[dy:dy + H, dx:dx + W, None] * np.array([.45, .75, .7], np.float32), 0, 255).astype(np.uint8)
         chart(img, t)
-        needle(img, t)
         ghost(img, t)
         readout(img, t)
         header(img, t)

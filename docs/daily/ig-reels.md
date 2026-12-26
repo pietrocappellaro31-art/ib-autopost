@@ -187,3 +187,7 @@ Dilution across funding rounds (multiply, don't add). Pillar E (slot B's last pi
 - Polish A: studio-gross-net re-queued in place (reel 84, was 81; sha256 3011503e262ef1bf73b8fbc16a38fd0b4585ea1c61bcbee6c9c9b0b6568702fb; 48.8 s). Polish B: four rounds (75, 82 with a gate, 79, 80); none beat the queued 81, so studio-dilution-rounds is unchanged.
 - Reserve studio-breakeven (pillar D, 51.0 s, Finance Vision by JoyInSound): reel 81/100 (fresh reviewer, round 1, no gate), cover 82, reviewer: fresh general-purpose subagent, sha256 2750f47e793882642c3aa9051a446054685f2d7039d5c34accd316009dc0127e, branch reserve/studio-breakeven. Not queued.
 - Measure (step 3): the Instagram token lives only in the publish workflow's secrets; day 1/3/7 rows for 25, 23 and 19 Dec: not available from this session (performance.md, 25 Dec 17:36 UTC, is the latest).
+
+### 27 Dec slot A (26 Dec 13:49 ET run): studio-sotp queued for 12:30 ET (#34)
+
+Sum of the parts, value each part at its own multiple (never the average). Pillar A (slot A's last pillar was B). 49.5 s, Finance Money Trading Investment by MondaMusic (Pixabay), reel 83/100 (fresh reviewer, round 7, no gate; queued at round 3 with 80 and replaced on the branch), cover 82, reviewer: fresh general-purpose subagent, sha256 a04e6e3dc0b0aec99be25cdcfce24e2bbd3c99289fc5d04dd401fb83a9f79932, branch reel/studio-sotp. Rescue check: today's (26 Dec) A published and B queued for 18:00 ET, no api_block.
