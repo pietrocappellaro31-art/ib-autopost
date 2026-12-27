@@ -3470,6 +3470,26 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 35
+    },
+    {
+      "id": "reel-studio-dtl",
+      "type": "reel",
+      "scheduled_utc": "2026-12-28T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/studio-dtl",
+      "video": "studio-dtl.mp4",
+      "cover": "studio-dtl.jpg",
+      "master": "library",
+      "caption": "A $40M machine. Books depreciate $10M a year, the tax return $20M. 25% tax rate. Deferred tax liability after year 1: $2.5M or $5M?\n\nIt's $2.5M. $5M is 25% of the whole $20M tax deduction, and most of that deduction isn't a timing difference at all.\n\nAfter year 1 the books carry the machine at $30M. The tax return has it at $20M. That $10M gap is the only part that matters. It's $10M of deductions you took early, so this year's tax bill is $10M x 25% = $2.5M lower than the books show. That tax hasn't gone away. You owe it later, and the balance sheet records it as a deferred tax liability.\n\nYear 2 the gap is $20M, so the DTL is $5M. Then the tax deductions stop while the books keep depreciating, the gap closes, and you pay the tax back: $2.5M a year until the DTL is $0. Same total tax, just later.\n\nThe line for an interview: DTL = (book value minus tax value) x tax rate. It comes from timing differences, like faster depreciation for tax.\n\nHypothetical numbers for teaching, one machine and one flat 25% rate. Real tax rules (bonus depreciation, rate changes) vary. Not tax or investment advice.\n\nSend this to a friend with a superday coming up.\n\nMusic: Finance by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#DeferredTax #AccountingInterview #InvestmentBanking #FinanceInterview",
+      "first_comment": "Interview check: book depreciation $15M a year, tax $30M, 25% rate. DTL after year 1?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "paulyudin-finance-finance-music-632476",
+        "credit": "Music: Finance by Paul Yudin (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 36
     }
   ],
   "reel_slots_et": {
