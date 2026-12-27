@@ -3448,6 +3448,26 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 34
+    },
+    {
+      "id": "reel-studio-nci",
+      "type": "reel",
+      "scheduled_utc": "2026-12-27T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/studio-nci",
+      "video": "studio-nci.mp4",
+      "cover": "studio-nci.jpg",
+      "master": "library",
+      "caption": "Market cap $600M, net debt $200M, EBITDA $100M. You own 60% of one subsidiary. Is EV / EBITDA 8.0x or 8.8x?\n\nIt's 8.8x. Here's why 8.0x is a trap.\n\nYou control the subsidiary, so you consolidate it, and all of its EBITDA lands in your $100M. In this example that's $20M, including the 40% that belongs to the other shareholders.\n\nYour market cap is different. It only prices the 60% you own. The other owners' 40% (worth $80M here) isn't in it anywhere. So $800M / $100M puts 60% of the sub on top and 100% of it underneath, and the company looks cheaper than it is.\n\nThe fix is to add their stake, the minority interest (also called noncontrolling interest, or NCI): $600M + $200M + $80M = $880M. Divide by $100M and you get 8.8x.\n\nThe line to use in an interview: you add minority interest to EV because the EBITDA already includes 100% of that subsidiary, and the numerator has to match the denominator. It works the other way too. A stake you don't consolidate (an equity-method investment) isn't in EBITDA, so it comes out of EV.\n\nIn practice you'd use the market value of the minority stake when you can find one. Plenty of models just take the book value from the balance sheet.\n\nHypothetical numbers for teaching. Not investment advice.\n\nSend this to a friend with a superday coming up.\n\nMusic: Paper Wealth by ChestnutMusicStudios (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#MinorityInterest #EnterpriseValue #InvestmentBanking #IBInterview",
+      "first_comment": "Interview check: you own 70% of a sub worth $300M. How much minority interest goes into EV?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "chestnutmusicstudios-04-paper-wealth-602981",
+        "credit": "Music: Paper Wealth by ChestnutMusicStudios (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 35
     }
   ],
   "reel_slots_et": {

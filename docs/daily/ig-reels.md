@@ -191,3 +191,7 @@ Dilution across funding rounds (multiply, don't add). Pillar E (slot B's last pi
 ### 27 Dec slot A (26 Dec 13:49 ET run): studio-sotp queued for 12:30 ET (#34)
 
 Sum of the parts, value each part at its own multiple (never the average). Pillar A (slot A's last pillar was B). 49.5 s, Finance Money Trading Investment by MondaMusic (Pixabay), reel 83/100 (fresh reviewer, round 7, no gate; queued at round 3 with 80 and replaced on the branch), cover 82, reviewer: fresh general-purpose subagent, sha256 a04e6e3dc0b0aec99be25cdcfce24e2bbd3c99289fc5d04dd401fb83a9f79932, branch reel/studio-sotp. Rescue check: today's (26 Dec) A published and B queued for 18:00 ET, no api_block.
+
+### 27 Dec slot B (26 Dec 21:49 ET run): studio-nci queued for 18:00 ET (#35)
+
+Why minority interest is added to EV (EBITDA holds 100% of a controlled subsidiary, market cap only your share). Pillar C (slot B's last pillar was E), complement to slot A's sum of the parts. 53.0 s, Paper Wealth by ChestnutMusicStudios (Pixabay), reel 80/100 (fresh reviewer, round 7, no gate), cover 83, reviewer: fresh general-purpose subagent, sha256 77b6f12da87616dbf2b66d51f276b3aee10d17c4186f5befda8554ec4ff3c323, branch reel/studio-nci. Rescue check: today's (26 Dec) A and B published or queued, tomorrow's A (studio-sotp) queued; no api_block.

@@ -121,6 +121,7 @@ number with no source is cut.
 | 2026-12-26 | Reel (studio, slot B) | Dilution across rounds compounds: you own 50% (8M of 16M shares); round 1 sells 20% (4M new, 20M total): 40%; round 2 sells 20% (5M new, 25M): 32%, not 30%; round 1 investors 20% to 16%; multiply what you keep: 50% x 0.8 x 0.8 = 32%; third round 25.6% (hypothetical, no option pool) |
 | 2026-12-26 | Reel (studio, RESERVE, not yet posted) | Breakeven units (consulting case): fixed costs $600k, price $50, variable $30, contribution $20; breakeven $600k / $20 = 30,000 units, not $600k / $50 = 12,000 (at 12,000: revenue $600k, covered $240k); at $60, contribution $30, breakeven 20,000 (studio-breakeven) | pillar D reserve; reel 81, cover 82 |
 | 2026-12-27 | Reel (studio, slot A) | Sum of the parts: steel $80M EBITDA at 6x = $480M, software $20M at 15x = $300M, SOTP $780M; averaging the multiples (10.5x on $100M = $1,050M) is $270M too high (+$360M on steel, -$90M on software); blended multiple EBITDA-weighted 7.8x (studio-sotp) |
+| 2026-12-27 | Reel (studio, slot B) | Minority (noncontrolling) interest in EV: market cap $600M + net debt $200M = $800M; consolidated EBITDA $100M includes 100% of a 60%-owned sub (EBITDA $20M, worth $200M); 800 / 100 = 8.0x puts 60% of the sub on top and 100% below; add the others' 40% = $80M: 880 / 100 = 8.8x; if EBITDA includes it, EV must too (studio-nci) |
 
 ## Rejected (Reels)
 

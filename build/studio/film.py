@@ -44,6 +44,26 @@ FILMS = {
                  ("ninety million", "$90 million"), ("three hundred", "$300 million"),
                  ("two hundred seventy million", "$270 million"), ("seven point eight times", "7.8x")],
     ),
+    "nci": dict(
+        # 27 Dec 2026 slot B (built 26 Dec 21:49 ET run; Gazette constitution v1.0): why minority (noncontrolling)
+        # interest is added to EV (build/studio/nci.py). Pillar C (accounting and corporate finance). CTA on screen.
+        slug="studio-nci", page=None, tail=.8,
+        music=dict(id="chestnutmusicstudios-04-paper-wealth-602981", start=3.0),
+        lines=[
+            dict(key="L1", say="Enterprise value over EBITDA: eight times, or eight point eight? Market cap six hundred million, net debt two hundred, EBITDA a hundred, and you own sixty percent of one subsidiary.", pause=.1),
+            dict(key="L2", say="Consolidation counts all of that subsidiary's EBITDA, even the forty percent you don't own.", pause=.1),
+            dict(key="L3", say="But your market cap prices only your sixty percent. Say the subsidiary is worth two hundred million: the other forty percent, eighty million, is missing up top.", pause=.1),
+            dict(key="L4", say="So eight times puts sixty percent of its value over all of its EBITDA. Too cheap.", pause=.1),
+            dict(key="L5", say="Add their stake, the minority interest: eighty million.", pause=.15),
+            dict(key="L6", say="Eight hundred eighty over a hundred. Eight point eight times.", pause=.15),
+            dict(key="L7", say="That's why it goes into enterprise value. If the EBITDA includes it, the enterprise value must too.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("six hundred million", "$600 million"), ("two hundred", "$200 million"), ("a hundred", "$100 million"),
+                 ("sixty percent", "60%"), ("forty percent", "40%"), ("eight times", "8x"), ("eight point eight times", "8.8x"),
+                 ("eight point eight", "8.8x"), ("twenty million", "$20 million"), ("eighty million", "$80 million"),
+                 ("eight hundred eighty", "$880 million"), ("hundred", "$100 million")],
+    ),
     "breakeven": dict(
         # RESERVE (built 26 Dec 05:49 ET run; Gazette constitution v1.0): breakeven units in a consulting case
         # (build/studio/breakeven.py). Pillar D (consulting). CTA on screen.

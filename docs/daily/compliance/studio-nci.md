@@ -1,0 +1,23 @@
+# Creative Compliance Report: studio-nci (27 Dec 2026 slot B, built 26 Dec 21:49 ET run)
+
+Evidence from the actual files only.
+
+1. Angle chosen and why: why minority (noncontrolling) interest is added to EV (pillar C, accounting and corporate finance; slot B's last pillar was E). Complement to slot A's sum of the parts (A values each part; B handles a part you only partly own). Binary numeric opening ("EV / EBITDA: 8.0x or 8.8x?"). Five angles scored in the docstring of build/studio/nci.py (47/55 over the conglomerate discount, accretion / dilution (used 18 Nov), unlevering beta and equity-method investments). Never used (topics.md has no NCI line).
+2. Share motivation: "why do you add minority interest?" is the standard EV-bridge follow-up; the Reel gives the consistency reason (EBITDA holds 100% of the sub, market cap 60%) as a picture and one line.
+3. Alternatives: above.
+4. Visual world: our own cairo/OpenCV render only (graphite; a literal fraction, the EV bar over the EBITDA bar, drawn to scale; a 10-cell magnified subsidiary, six gold cells yours and four lavender the other owners'; traces from the cells into the EBITDA chip and the gold slice of the market cap; a coral dashed "$80M not in EV" card; the four lavender cells gathering into one $80M block that drops into the EV slot; a lavender bracket joining the others' EBITDA slice and their EV slot). No real images, brand fonts only.
+5. Opening: question, both answers and all three bars on screen from frame 0; chips light as each input is spoken.
+6. Attention timeline: 0 to 13 s question and inputs (pills pulse, chips glow on "market", "net", "EBITDA", the cells pop on "own" and the others' cells bounce); 13 s consolidation (ten $2M traces into the sub chip, 100% tag, the four lavender stripes lift on "even"); 19.3 s market cap prices your 60% (gold traces into the gold slice, "your 60%: $120M"); 22.6 s the cells flip together to $20M, "SUB VALUE: 10x EBITDA = $200M"; 26 s bracket under the others' four cells; 28.6 s "$80M not in EV" card and the dashed slot; 30.1 s "8.0x: 60% of the sub's value over 100% of its EBITDA", $800M / $100M = 8.0x, "Too cheap."; 35.6 s the four cells gather into one $80M block (40% x $200M) and drop into the slot: EV $880M, 8.8x on the landing frame; 41.4 s quiz closed (8.0x struck); 43 s bracket and "their 40%: $8M"; 49.3 s ask.
+7. Hero frames: build/out/studio-nci/sp_*.jpg and review sheets (not committed).
+8. Signature moment: the others' four cells gathering into one $80M block and dropping across the fraction line into the EV slot, EV and the multiple committing on the same frame.
+9. Duration: 53.0 s.
+10. Why: the trap has a visible cause (top 60%, bottom 100%) and the payoff is a rule the viewer can repeat ("if the EBITDA includes it, EV must too").
+11. Ending: one ask over the finished fraction, "Add minority interest to EV.", "Hypothetical example."
+12. Factual verification: hypothetical model, asserted in code: 600 + 200 = 800; 80 + 20 = 100; sub 10 x $2M EBITDA, 10 x $20M value = $200M; your 60% = $120M (inside the market cap), others' 40% = $80M; 800 / 100 = 8.0x; 880 / 100 = 8.8x; others' share of sub EBITDA 40% x 20 = $8M. Rule checked against standard practice (NCI added because consolidated EBITDA includes 100% of a controlled subsidiary; equity-method investments subtracted; market value preferred, book value common) in the caption. Every reviewer re-derived the numbers.
+13. Asset rights: music "Paper Wealth" by ChestnutMusicStudios (Pixabay Content License, LICENSED_FOR_ALL_REQUIRED_PLATFORMS, sha256 873aa17c... checked after joining the two artifact parts); voice Kokoro af_heart; sound effects synthesised in build/studio/film.py.
+14. Technical: 1080x1920, 30 fps, H.264 Rec.709, AAC 48 kHz stereo, -14.5 LUFS, true peak -2.1 dBTP, no clipped samples; recogniser WER 0.000 (numbers excluded); freezedetect (0.001, 2 s) clean on rounds 4 to 7; safe-area audit 0 text boxes outside x 120 to 860, y 240 to 1450 or under 36 px.
+15. Review: fresh general-purpose subagents, contact sheets (2 fps) and transcript only, a new one each round. Rounds: 72, 70, 79, 79, 78, 77, 80 (queued; no gate; borderline note: "their 40%: $8M" touches "EBITDA $100M" at 43.5 to 49 s, legible). SHA-256 77b6f12da87616dbf2b66d51f276b3aee10d17c4186f5befda8554ec4ff3c323 on branch reel/studio-nci with its cover.
+16. AI disclosure: recommended ON (AI narration); caption carries the narration line.
+
+Scores: reel rubric 80/100, every hard gate passed. Cover 83/100 (build/covers/nci_cover.py; cover_check mechanical gates OK).
+Repetition register row added: yes.
