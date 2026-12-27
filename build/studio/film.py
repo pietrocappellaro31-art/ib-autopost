@@ -59,7 +59,7 @@ FILMS = {
             dict(key="L7", say="That's why it goes into enterprise value. If the EBITDA includes it, the enterprise value must too.", pause=.1),
             dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
         ],
-        display=[("six hundred million", "$600 million"), ("two hundred", "$200 million"), ("a hundred", "$100 million"),
+        display=[("six hundred million", "$600 million"), ("two hundred million", "$200 million"), ("two hundred", "$200 million"), ("a hundred", "$100 million"),
                  ("sixty percent", "60%"), ("forty percent", "40%"), ("eight times", "8x"), ("eight point eight times", "8.8x"),
                  ("eight point eight", "8.8x"), ("twenty million", "$20 million"), ("eighty million", "$80 million"),
                  ("eight hundred eighty", "$880 million"), ("hundred", "$100 million")],

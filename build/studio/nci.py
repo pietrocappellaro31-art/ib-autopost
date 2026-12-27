@@ -147,7 +147,7 @@ def render(stills=None, audit=False):
     L = tl["lines"]
     T = {}
     T["o80"] = w("L1", "eight"); T["o88"] = w("L1", "eight", 1)
-    T["cap"], T["debt"], T["ebitda"] = .05, .3, .55            # the bars build at once (frame 0 shows the question)
+    T["cap"], T["debt"], T["ebitda"] = -1, -1, -1          # round 10: the whole setup stands on frame 0            # the bars build at once (frame 0 shows the question)
     T["s_cap"] = w("L1", "market"); T["s_debt"] = w("L1", "net"); T["s_ebitda"] = w("L1", "ebitda", 1); T["own"] = w("L1", "own")
     T["l2"] = L["L2"]["a"]; T["all"] = w("L2", "all"); T["even"] = w("L2", "even")
     T["l3"] = L["L3"]["a"]; T["prices"] = w("L3", "prices"); T["say"] = w("L3", "say"); T["other"] = w("L3", "other"); T["missing"] = w("L3", "missing")
@@ -218,21 +218,21 @@ def render(stills=None, audit=False):
                 c.set_source_rgba(*rgba(IVORY, .18 * kgl)); c.fill_preserve()
                 c.set_source_rgba(*rgba(IVORY, kgl)); c.set_line_width(7); c.stroke()
         img[:] = over(img, s)
-        kyo = ease_out(prog(t, T["prices"] - .1, .3)) * (1 - prog(t, T["missing"] - .4, .3))
+        kyo = ease_out(prog(t, T["say"] + .8, .3)) * (1 - prog(t, T["missing"] - .4, .3))   # round 10: the $120M only once the sub's $200M value is given
         if kyo > 0 and tags:
             s_ = "your 60%: $120M"
             text(img, s_, "display", min(46, fit(s_, "display", 46, 420)), GOLD, X1, 462, kyo, anchor="r", t=t)
         text(img, "Market cap", "headline", 40, INKD, X0 + 18, NY0 + 8, ka * ease_out(prog(t, T["cap"], .3)), shadow=None, t=t)
         text(img, "$600M", "display", 50, INKD, X0 + 18, NY0 + 52, ka * ease_out(prog(t, T["cap"], .3)), shadow=None, t=t)
-        text(img, "Net debt", "headline", 36, INKD, (CAPX1 + DEBTX1) / 2 + 2, NY0 + 10, kd, anchor="c", shadow=None, t=t)
+        text(img, "Net debt", "headline", 40, INKD, (CAPX1 + DEBTX1) / 2 + 2, NY0 + 10, kd, anchor="c", shadow=None, t=t)
         text(img, "$200M", "display", 46, INKD, (CAPX1 + DEBTX1) / 2 + 2, NY0 + 54, kd, anchor="c", shadow=None, t=t)
         k60 = kg * ease_out(prog(t, T["own"], .3))
-        text(img, "sub", "headline", 36, INKD, (GOLDX0 + CAPX1) / 2, NY0 + 12, k60, anchor="c", shadow=None, t=t)
+        text(img, "sub", "headline", 40, INKD, (GOLDX0 + CAPX1) / 2, NY0 + 12, k60, anchor="c", shadow=None, t=t)
         text(img, "60%", "display", 42, INKD, (GOLDX0 + CAPX1) / 2, NY0 + 54, k60, anchor="c", shadow=None, t=t)
         if not tags:
             return
         n_ok = committed(t)
-        if ks > 0 and not n_ok:
+        if ks > 0 and not n_ok and t > T["missing"] - .1:   # round 10: only after "your 60%" has gone (no overlap)
             text(img, "missing: $80M", "display", 50, CORAL, X1, 462, ks, anchor="r", t=t)
         if n_ok:
             text(img, "+ NCI $80M", "display", 50, LAV, X1, 462, ease_out(prog(t, LAND, .25)), anchor="r", t=t)
@@ -260,7 +260,7 @@ def render(stills=None, audit=False):
         text(img, "$80M", "display", 50, INKD, X0 + 18, DY0 + 52, ka, shadow=None, t=t)
         kth = ease_out(prog(t, T["l7"] + .1, .4)) * (1 - prog(t, T["cta"] - .3, .2))
         text(img, "Sub $20M", "headline", 44, IVORY, X1, DY1 + 16, ks * tags * (1 - kth), anchor="r", t=t)
-        text(img, "their 40%: $8M", "display", 50, LAV, X1, DY1 + 14, kth * tags, anchor="r", t=t)
+        text(img, "their 40%: $8M", "headline", 44, LAV, X1, DY1 + 16, kth * tags, anchor="r", t=t)   # round 8: clear of "EBITDA $100M"
         if glow > 0:
             s2, c2 = surface()
             rrect(c2, COREX1 + 2, DY0 + 30, X1 - 2, DY0 + 90, 10); c2.set_source_rgba(*rgba(INKD, .9 * glow)); c2.fill()
@@ -293,7 +293,7 @@ def render(stills=None, audit=False):
             text(img, f"${ev:,}M / $100M", "headline", 54, IVORY, X0, y + 20, a, t=t)
             text(img, f"{ev / EBITDA:.1f}x", "display", 116, col, X1, y - 6, a, anchor="r", t=t)
             kc = ease_out(prog(t, T["cheap"] - .1, .3)) * (1 - prog(t, LIFT0, .3))
-            text(img, "Too cheap.", "display", 64, CORAL, X0, y + 92, kc, t=t)
+            text(img, "Too cheap.", "display", 56, CORAL, X0, y + 86, kc, t=t)
             return
         a = ease_out(prog(t, T["r88"] - .1, .3))
         pills(img, t, y, a, True, ease_out(prog(t, T["r88"], .3)))
@@ -448,16 +448,33 @@ def render(stills=None, audit=False):
         s, c = surface()
         cw = (X1 - COREX1 - 4) / 10
         ya, yb = (DY0 + DY1) / 2, (NY0 + NY1) / 2
-        xr = X1 + 34
-        c.move_to(X1 + 10, ya); c.line_to(xr, ya); c.line_to(xr, yb); c.line_to(X1 + 10, yb)
-        c.set_source_rgba(*rgba(LAV, kl)); c.set_line_width(10); c.stroke()
-        for y in (ya, yb):
-            r = 10 + 4 * math.sin(2 * math.pi * t / .8)
-            c.arc(X1 + 10, y, r, 0, 2 * math.pi); c.set_source_rgba(*rgba(LAV, kl)); c.fill()
+        xr = (DEBTX1 + 4 + X1) / 2                         # round 8: the link runs inside the frame, through the fraction line
+        c.set_dash([14, 10], -t * 40)
+        c.move_to(xr, NY1 + 6); c.line_to(xr, DY0 - 6)
+        c.set_source_rgba(*rgba(LAV, kl)); c.set_line_width(8); c.stroke(); c.set_dash([])
+        for y in (NY1 + 6, DY0 - 6):
+            r = 9 + 3 * math.sin(2 * math.pi * t / .8)
+            c.arc(xr, y, r, 0, 2 * math.pi); c.set_source_rgba(*rgba(LAV, kl)); c.fill()
         for (x0, y0, x1, y1) in ((COREX1 + 4 + 6 * cw, DY0, X1, DY1), (DEBTX1 + 4, NY0, X1, NY1)):
             rrect(c, x0 - 6, y0 - 6, x1 + 6, y1 + 6, 10)
             c.set_source_rgba(*rgba(LAV, kl * (.6 + .4 * math.sin(2 * math.pi * t / .8)))); c.set_line_width(5); c.stroke()
         img[:] = over(img, s)
+
+    def sweep(img, t):
+        """round 8: in the hook, a light sweep crosses each bar as the narration names it (motion from 2 s to 9 s)"""
+        for t0, (x0, y0, x1, y1) in ((T["s_cap"], (X0, NY0, CAPX1, NY1)), (T["s_debt"], (CAPX1, NY0, DEBTX1, NY1)),
+                                     (T["s_ebitda"], (X0, DY0, X1, DY1)), (T["own"], (COREX1, DY0, X1, DY1)),
+                                     (T["say"] + .2, (HX0, HY0, HX0 + 5 * CW + 4 * CG, HY0 + 2 * CH + 14))):
+            k = prog(t, t0 - .1, 1.0 if t0 != T["say"] + .2 else 2.6)   # the value cells get a slow sweep (23 to 26 s)
+            if not 0 < k < 1:
+                continue
+            s, c = surface()
+            xs = lerp(x0 - 100, x1 + 100, k)
+            c.save(); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.clip()
+            g = cairo.LinearGradient(xs - 90, 0, xs + 90, 0)
+            g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(.5, 1, 1, 1, .4); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+            c.rectangle(x0, y0, x1 - x0, y1 - y0); c.set_source(g); c.fill(); c.restore()
+            img[:] = over(img, s)
 
     def header(img, t):
         FF = lambda s_, sz: min(sz, fit(s_, "display", sz, TW))
@@ -471,7 +488,7 @@ def render(stills=None, audit=False):
             text(img, k_, "headline", 44, GOLD, X, 244, a, t=t)
             if t < T["own"] - .3:
                 line("EV / EBITDA:", IVORY, 300, a)
-                line("8.0x or 8.8x?", GOLD, 390, a * ap(.3))
+                line("8.0x or 8.8x?", GOLD, 390, a)
             else:
                 line("You own 60%", IVORY, 300, a * ap(T["own"] - .2))
                 line("of one subsidiary.", IVORY, 390, a * ap(T["own"]))
@@ -512,8 +529,11 @@ def render(stills=None, audit=False):
         text(img, "with a superday", "display", 80, GOLD, X, 340, ac, t=t)
         text(img, "coming up.", "display", 80, GOLD, X, 430, ac, t=t)
         k2 = ac * ease_out(prog(t, T["cta"] + .5, .4))
-        text(img, "Add minority interest to EV.", "headline", min(52, fit("Add minority interest to EV.", "headline", 52, TW)), LAV, X, 1160, k2, t=t)
-        text(img, "Hypothetical example.", "headline", 46, GREY, X, 1240, ac * ease_out(prog(t, T["cta"] + .8, .3)), t=t)
+        r_ = "If EBITDA includes it, EV must too."
+        text(img, r_, "headline", min(56, fit(r_, "headline", 56, TW)), LAV, X, 1160, k2, t=t)
+        k3 = ac * ease_out(prog(t, T["cta"] + .8, .3))
+        text(img, "Hypothetical. NCI here at implied value;", "headline", min(46, fit("Hypothetical. NCI here at implied value;", "headline", 46, TW)), GREY, X, 1240, k3, t=t)
+        text(img, "models often use its book value.", "headline", min(46, fit("Hypothetical. NCI here at implied value;", "headline", 46, TW)), GREY, X, 1300, k3, t=t)
 
     GL = np.zeros((H + 400, W + 400), np.float32)
     cv2.circle(GL, (W // 2 + 200, H // 2 + 200), 420, 1.0, -1)
@@ -535,6 +555,7 @@ def render(stills=None, audit=False):
                     img[y0:y1] = cv2.addWeighted(img[y0:y1], f[key], base[y0:y1], 1 - f[key], 0)
             flows(img, t)
             link(img, t)
+            sweep(img, t)
             header(img, t)
         else:
             sub = base.copy()

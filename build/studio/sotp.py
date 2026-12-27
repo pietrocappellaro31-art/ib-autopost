@@ -137,11 +137,11 @@ def render(stills=None, audit=False):
 
     # ---------------- the state model: block heights (rise in the hook) and the two lid heights
     def blocks(t):
-        hs = M_S * eio(prog(t, .1, T["six"] + .1))
-        hw = M_W * eio(prog(t, T["fifteen"] - .6, .9))
+        hs = M_S * eio(prog(t, 0, .5))                    # both blocks stand within the first second (motion at once)
+        hw = M_W * eio(prog(t, .15, .55))
         return hs, hw
 
-    LID_IN = (T["half"] - .2, .7)                         # the flat lid lowers from above onto 10.5x
+    LID_IN = (T["avg"] - .1, T["half"] + .5 - T["avg"])    # round 8: the two block tops slide together and meet at 10.5x
     DROP = (T["l4"] + .3, 1.2)                          # steel lid 10.5 -> 6
     RISE = (T["rises"] - .1, .8)                           # software lid 10.5 -> 15
 
@@ -150,8 +150,8 @@ def render(stills=None, audit=False):
         if t < LID_IN[0]:
             return 0.0, None, None
         k = eio(prog(t, *LID_IN))
-        top = 15.8
-        ls = lerp(top, AVG, k); lw = lerp(top, AVG, k)
+        ls = lerp(M_S, AVG, k); lw = lerp(M_W, AVG, k)        # averaging, drawn: 6x rises and 15x falls to meet
+        k = ease_out(prog(t, LID_IN[0], .3))                  # (presence alpha)
         ls = lerp(ls, M_S, eio(prog(t, *DROP)))
         lw = lerp(lw, M_W, eio(prog(t, *RISE)))
         return k, ls, lw
@@ -169,9 +169,12 @@ def render(stills=None, audit=False):
         k, ls, lw = lids(t)
         if ls is None:
             return None
-        return E_S * min(ls, 10.5 if t < DROP[0] else ls) + E_W * lw if k >= 1 else None
+        return E_S * min(ls, 10.5 if t < DROP[0] else ls) + E_W * lw if t >= lid_done else None
+
+    SLAB = [None]
 
     def chart(img, t):
+        SLAB[0] = None
         s, c = surface()
         hs, hw = blocks(t)
         ka = ease_out(prog(t, 0, .35))
@@ -195,18 +198,43 @@ def render(stills=None, audit=False):
             g.add_color_stop_rgba(0, *rgba(lerp_c(col, (255, 255, 255), .15), .95)); g.add_color_stop_rgba(1, *rgba(lerp_c(col, INKD, .45), .95))
             rrect(c, x0, y, x1, BASE, 8); c.set_source(g); c.fill()
         # L2: the area shimmer (a light sweep across both blocks while "area")
-        ksh = prog(t, T["area"] - .1, 1.0)
-        if 0 < ksh < 1:
-            xs = lerp(SX0 - 120, WX1 + 120, ksh)
-            for x0, x1, h in ((SX0, SX1, hs), (WX0, WX1, hw)):
+        # round 8: the hook's spoken block gets a vertical light sweep (steel on "steel" and "six", software on
+        # "software" and "fifteen"), so the opening never holds still
+        for t0, which in ((T["steel"], "s"), (T["six"], "s"), (T["soft"], "w"), (T["fifteen"] - .3, "w"), (T["area"], "sw")):
+            ksh = prog(t, t0 - .1, 1.0 if which == "sw" else 1.3)
+            if not 0 < ksh < 1:
+                continue
+            xs = lerp(SX0 - 120, WX1 + 120, ksh) if which == "sw" else None
+            ys = lerp(BASE + 100, yof(M_W) - 100, ksh)
+            for x0, x1, h, tag in ((SX0, SX1, hs, "s"), (WX0, WX1, hw, "w")):
+                if tag not in which or h <= .05:
+                    continue
+                c.save(); rrect(c, x0, yof(h), x1, BASE, 8); c.clip()
+                if xs is not None:
+                    g = cairo.LinearGradient(xs - 90, 0, xs + 90, 0)
+                else:
+                    g = cairo.LinearGradient(0, ys + 90, 0, ys - 90)
+                g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(.5, 1, 1, 1, .35); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+                c.rectangle(x0, yof(h), x1 - x0, BASE - yof(h)); c.set_source(g); c.fill(); c.restore()
+        if False:
+            for x0, x1, h in ():
                 c.save(); rrect(c, x0, yof(h), x1, BASE, 8); c.clip()
                 g = cairo.LinearGradient(xs - 90, 0, xs + 90, 0)
                 g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(.5, 1, 1, 1, .35); g.add_color_stop_rgba(1, 1, 1, 1, 0)
                 c.rectangle(x0, yof(h), x1 - x0, BASE - yof(h)); c.set_source(g); c.fill(); c.restore()
+        # L2 height ruler: ticks climb software's left edge 0 -> 15x on "height"
+        kr = prog(t, T["height"] - .1, .9); kro = 1 - prog(t, T["l3"] + .2, .3)
+        if kr > 0 and kro > 0:
+            top = M_W * ease_out(kr)
+            c.move_to(WX0 - 10, BASE); c.line_to(WX0 - 10, yof(top))
+            c.set_source_rgba(*rgba(MINT, kro)); c.set_line_width(4); c.stroke()
+            for m in range(1, int(top) + 1):
+                ln_ = 22 if m % 5 == 0 else 11
+                c.move_to(WX0 - 10, yof(m)); c.line_to(WX0 - 10 - ln_, yof(m)); c.stroke()
         # L2 dimension markers: width bracket under the steel block, height bracket beside software
         kwd = ease_out(prog(t, T["width"] - .1, .3)) * (1 - prog(t, T["l3"] + .2, .3))
         if kwd > 0:
-            yb = BASE + 74
+            yb = BASE + 82
             c.move_to(SX0, yb - 12); c.line_to(SX0, yb); c.line_to(SX1, yb); c.line_to(SX1, yb - 12)
             c.set_source_rgba(*rgba(IVORY, kwd)); c.set_line_width(4); c.stroke()
         # the lid: coral hatched rectangle from the baseline to the lid height over each block
@@ -248,6 +276,7 @@ def render(stills=None, audit=False):
             g.add_color_stop_rgba(0, *rgba(lerp_c(MINT, (255, 255, 255), .2), .95)); g.add_color_stop_rgba(1, *rgba(lerp_c(MINT, INKD, .3), .95))
             rrect(c, cx - wd / 2, y0, cx + wd / 2, ybot, 6); c.set_source(g); c.fill_preserve()
             c.set_source_rgba(*rgba(GOLD, .9 * (1 - k2) + .5)); c.set_line_width(3); c.stroke()
+            SLAB[0] = (cx, y0, ybot, wd, k2)
         # L7: the blended 7.8x lid over the whole width (same area as the two blocks)
         kb = ease_out(prog(t, SL1, .5))
         if kb > 0:
@@ -260,17 +289,17 @@ def render(stills=None, audit=False):
         # chart labels
         kt = lambda a: ease_out(prog(t, a - .1, .3))
         # widths (EBITDA) under the baseline
-        text(img, "$80M", "headline", 54, STEEL, (SX0 + SX1) / 2, BASE + 14, kt(T["steel"]) * ka, anchor="c", t=t)
-        text(img, "$20M", "headline", 54, MINT, (WX0 + WX1) / 2, BASE + 14, kt(T["soft"]) * ka, anchor="c", t=t)
+        text(img, "$80M", "headline", 54, STEEL, (SX0 + SX1) / 2 + 60, BASE + 14, kt(.4) * ka, anchor="c", t=t)
+        text(img, "$20M", "headline", 54, MINT, (WX0 + WX1) / 2, BASE + 14, kt(.5) * ka, anchor="c", t=t)
         if kwd > 0:
-            text(img, "EBITDA", "headline", 42, IVORY, (SX0 + SX1) / 2 - 150, BASE + 14, kwd, anchor="c", t=t)
+            text(img, "EBITDA", "headline", 42, IVORY, SX0 + 8, BASE + 20, kwd, t=t)
         # multiples on the block tops (once the block is up)
         hs, hw = blocks(t)
         if hs > .05:
             text(img, "STEEL 6x", "display", 56, INKD, SX0 + 22, yof(hs) + 20, kt(.9) * (1 - prog(t, SL1 - .3, .3)), shadow=None, t=t)
         hs_solid = min(hw, lids(t)[2]) if lids(t)[2] is not None else hw
         if hs_solid > 9.9 and hw > M_W - .05 and t < SL0:
-            kws = kt(T["soft"] + 1.2)
+            kws = kt(.8)
             key = ("SOFTWARE", kws > 0)
             if "rot" not in ROT:
                 sp = C.E.text_sprite("SOFTWARE", "display", 50, INKD)
@@ -278,7 +307,7 @@ def render(stills=None, audit=False):
             sp = ROT["rot"]
             C.E.blend(img, sp, (WX0 + WX1) / 2 - sp.shape[1] / 2, BASE - 24 - sp.shape[0], kws)
         if hw > .05 and t < SL0:
-            kw_ = kt(T["soft"] + .9)
+            kw_ = kt(.7)
             text(img, "15x", "display", 52, INKD, (WX0 + WX1) / 2, yof(hw) + 18, kw_, anchor="c", shadow=None, t=t)
         if kt(T["height"]) > 0 and t < T["l3"] + .4:
             text(img, "height = multiple", "headline", 52, IVORY, WX0 - 22, yof(M_W) + 14, kt(T["height"]) * (1 - prog(t, T["l3"] + .1, .3)), anchor="r", t=t)
@@ -287,7 +316,7 @@ def render(stills=None, audit=False):
         # the lid's tag and the phantom / extra labels
         k_lid, ls, lw = lids(t)
         if ls is not None:
-            if k_lid >= 1 and t < DROP[0] + .2:
+            if t >= lid_done and t < DROP[0] + .2:
                 text(img, "10.5x lid", "display", 56, CORAL, SX0 + 22, yof(AVG) - 72, kt(lid_done) * (1 - prog(t, DROP[0], .2)), t=t)
             kv = (kt(drop_done) if t >= drop_done else 0) * (1 - prog(t, T["l5"] - .2, .3))
             if kv > 0:
@@ -315,6 +344,11 @@ def render(stills=None, audit=False):
             knc = kt(lid_done) * (1 - prog(t, RISE[0], .3)) if t >= lid_done - .1 else 0
             if knc > 0:
                 text(img, "not counted", "headline", 52, IVORY, WX0 - 22, yof(M_W) + 14, knc, anchor="r", t=t)
+        if SLAB[0] is not None and t < SL1 + .4:
+            cx, y0, yb_, wd, k2 = SLAB[0]
+            ks = prog(k2, .35, .2) * (1 - prog(t, SL1 + .1, .3))
+            if ks > 0:
+                text(img, "$144M", "display", 50, INKD, cx, (y0 + yb_) / 2 - 27, ks, anchor="c", shadow=None, t=t)
         if kb > 0:
             text(img, "BLENDED 7.8x", "display", 56, GOLD, SX0 + 22, yof(BLEND) - 70, kb, t=t)
             text(img, "$780M", "display", 96, INKD, (SX0 + WX1) / 2, yof(BLEND) + 130, kb, anchor="c", shadow=None, t=t)
