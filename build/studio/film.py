@@ -22,6 +22,24 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "dtl": dict(
+        # 28 Dec 2026 slot A (built 27 Dec 13:49 ET run; Gazette constitution v1.0): the deferred tax liability as the
+        # gap between book value and tax value, times the tax rate (build/studio/dtl.py). Pillar C. CTA on screen.
+        slug="studio-dtl", page=None, tail=.8,
+        music=dict(id="paulyudin-finance-finance-music-632476", start=5.0),
+        lines=[
+            dict(key="L1", say="Deferred tax liability after year one: two and a half million, or five? A forty million dollar machine. The books depreciate ten a year, over four years. The tax return, twenty a year, over two. Tax rate, twenty five percent.", pause=.1),
+            dict(key="L3", say="After year one: books, thirty. Tax, twenty. A ten million gap.", pause=.1),
+            dict(key="L4", say="A quarter of that gap is tax you skip today: two and a half million. Not saved, owed later, so it sits on the balance sheet as a liability. Two and a half, not five.", pause=.15),
+            dict(key="L5", say="Year two, the gap is twenty. Five million owed.", pause=.1),
+            dict(key="L6", say="Then the tax deductions stop. The books keep going, the gap closes, and the tax is paid back. Zero.", pause=.15),
+            dict(key="L7", say="So the liability is the gap between book value and tax basis, times the tax rate. Same tax in total, just later.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("two and a half million", "$2.5 million"), ("forty million dollar", "$40 million"), ("ten million", "$10 million"),
+                 ("twenty five percent", "25%"), ("ten", "$10 million"), ("two and a half", "$2.5 million"), ("five million", "$5 million"),
+                 ("thirty", "$30 million"), ("twenty", "$20 million"), ("five", "$5 million"), ("four", "4"), ("two", "2"), ("one", "1")],
+    ),
     "sotp": dict(
         # 27 Dec 2026 slot A (built 26 Dec 13:49 ET run; Gazette constitution v1.0): sum of the parts, value each part
         # at its own multiple (build/studio/sotp.py). Pillar A (investment banking). CTA on screen.
@@ -932,7 +950,7 @@ def check(final, work, film, tl):
         nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
                 "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
                 "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty",
-                "sixty", "seventy", "eighty", "ninety"}   # 26 Dec: tens above fifty were counted as word errors
+                "sixty", "seventy", "eighty", "ninety", "half"}   # 26 Dec: tens above fifty were counted as word errors; 27 Dec: "two and a half" heard as "2.5"
         return " ".join(t for t in re.findall(r"[a-z']+", s) if t not in nums)     # numbers: digits vs words
     w = float(wer(plain(said), plain(heard)))
     units = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9)
