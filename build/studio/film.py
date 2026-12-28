@@ -40,6 +40,23 @@ FILMS = {
                  ("twenty five percent", "25%"), ("ten", "$10 million"), ("two and a half", "$2.5 million"), ("five million", "$5 million"),
                  ("thirty", "$30 million"), ("twenty", "$20 million"), ("five", "$5 million"), ("four", "4"), ("two", "2"), ("one", "1")],
     ),
+    "premium": dict(
+        # 28 Dec 2026 slot B (built 27 Dec 21:49 ET run; Gazette constitution v1.0): the takeover premium is measured
+        # from the unaffected price, before the leak (build/studio/premium.py). Pillar A. CTA on screen.
+        slug="studio-unaffected-premium", page=None, tail=.7,
+        music=dict(id="the-mountain-finance-background-449885", start=35.0),
+        lines=[
+            dict(key="L1", say="The stock traded at twenty four. A leak pushed it to twenty seven. Then a bidder offered thirty dollars a share. What premium is that: eleven percent, or twenty five?", pause=.1),
+            dict(key="L2", say="Start at twenty seven: the offer is three dollars higher. Three fits into twenty seven nine times. About eleven percent.", pause=.15),
+            dict(key="L3", say="But twenty seven already has part of the bid in it. So the headline premium is measured from the unaffected price, before the leak.", pause=.1),
+            dict(key="L4", say="From twenty four, the offer is six dollars higher. Six fits into twenty four four times. A quarter: twenty five percent.", pause=.15),
+            dict(key="L5", say="So the premium is the offer over the unaffected price, minus one.", pause=.1),
+            dict(key="L6", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("thirty dollars", "$30"), ("twenty four", "$24"), ("twenty seven", "$27"), ("eleven percent", "11%"),
+                 ("twenty five percent", "25%"), ("twenty five", "25%"), ("three dollars", "$3"), ("six dollars", "$6"),
+                 ("three", "$3"), ("six", "$6"), ("nine", "9"), ("four", "4")],
+    ),
     "sotp": dict(
         # 27 Dec 2026 slot A (built 26 Dec 13:49 ET run; Gazette constitution v1.0): sum of the parts, value each part
         # at its own multiple (build/studio/sotp.py). Pillar A (investment banking). CTA on screen.

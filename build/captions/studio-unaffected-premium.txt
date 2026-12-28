@@ -1,0 +1,18 @@
+A stock trades at $24. A leak pushes it to $27. Then a bidder offers $30. Is the premium 11% or 25%?
+
+The headline answer is 25%. Here's the trap.
+
+From $27 the offer looks only $3 higher: $3 / $27 = 11.1%. But that $27 isn't a clean starting point. The stock jumped because the market was already pricing in a possible bid, so part of the premium is hiding inside it.
+
+So you measure from the unaffected price, the price before the leak: $6 / $24 = 25%. Or as a formula, premium = (offer / unaffected price) - 1, so $30 / $24 - 1 = 25%.
+
+In an interview, say which price you're measuring from. Measure from the leaked price and you count only $3 of the $6 the bidder is really paying over the undisturbed stock.
+
+Hypothetical prices for teaching. Not investment advice.
+
+Send this to a friend with a superday coming up.
+
+Music: Finance Background by The Mountain (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#MergersAndAcquisitions #TakeoverPremium #InvestmentBanking #IBInterview
