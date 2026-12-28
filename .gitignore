@@ -9,3 +9,6 @@ build/pictures/
 site/dist/
 build/studio/node_modules/
 build/picture_library/
+
+# paid guides live in the private repository, never here
+products/technical-interview-playbook/
