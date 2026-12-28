@@ -53,5 +53,30 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/tell-me-about-a-deal-you-have-followed.py",
   "seo_title": "Tell Me About a Deal You Followed: IB Interview Method",
-  "meta_description": "How to talk about a recent M&A deal in an IB interview: parties, price, payment, multiple, premium, rationale, risks and your own view."
+  "meta_description": "How to talk about a recent M&A deal in an IB interview: parties, price, payment, multiple, premium, rationale, risks and your own view.",
+  "figure": {
+    "type": "split",
+    "title": "How the buyer pays for each $50 share",
+    "rows": [
+      [
+        "Offer per share",
+        [
+          [
+            "Cash",
+            30,
+            "k"
+          ],
+          [
+            "Stock",
+            20,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Price, multiple, premium, payment. Four facts, then your opinion.",
+    "pre": "$",
+    "free": true
+  },
+  "everyday": "When you tell a friend about a match, you give the score first and then what you thought of the referee."
 }

@@ -48,10 +48,31 @@
     "walk-me-through-a-merger-model",
     "walk-me-through-purchase-price-allocation",
     "company-raises-100-of-debt",
-    "asset-purchase-vs-stock-purchase"
+    "asset-purchase-vs-stock-purchase",
+    "what-is-a-breakup-fee"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/how-are-transaction-fees-treated-in-a-merger-model.py",
   "seo_title": "Transaction Fees in a Merger Model: How They're Treated",
-  "meta_description": "How advisory, financing and equity issuance fees are treated in a merger model under US GAAP and IFRS, with a worked effect on EPS accretion."
+  "meta_description": "How advisory, financing and equity issuance fees are treated in a merger model under US GAAP and IFRS, with a worked effect on EPS accretion.",
+  "figure": {
+    "type": "two",
+    "title": "Two kinds of fees",
+    "left": [
+      "Advice",
+      [
+        "Bankers and lawyers",
+        "Expensed at once"
+      ]
+    ],
+    "right": [
+      "Funding",
+      [
+        "Fees to the lenders",
+        "Spread over the loan's life"
+      ]
+    ],
+    "note": "Ask what the fee was for, and you know where it goes."
+  },
+  "everyday": "The agent who found your flat is paid once, and it is gone. The fee for your mortgage is part of the price of a loan you use for years."
 }

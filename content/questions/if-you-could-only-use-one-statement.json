@@ -27,10 +27,31 @@
   "related": [
     "walk-me-through-the-three-financial-statements",
     "how-are-the-three-financial-statements-linked",
-    "cash-vs-accrual-accounting"
+    "cash-vs-accrual-accounting",
+    "can-a-profitable-company-run-out-of-cash"
   ],
   "guide": "statements",
   "checked_by": null,
   "seo_title": "Only One Financial Statement: Which Would You Pick?",
-  "meta_description": "Which single financial statement to pick in a banking interview, why most choose the cash flow statement, and the best answer if you can have two."
+  "meta_description": "Which single financial statement to pick in a banking interview, why most choose the cash flow statement, and the best answer if you can have two.",
+  "figure": {
+    "type": "flow",
+    "title": "Why most people pick cash flow",
+    "steps": [
+      [
+        "Operations",
+        "Does the business make cash?"
+      ],
+      [
+        "Investing",
+        "What does it need to spend?"
+      ],
+      [
+        "Financing",
+        "Who is paying for the gap?"
+      ]
+    ],
+    "note": "One page shows you profit, spending and funding."
+  },
+  "everyday": "If you could see only one thing about a friend's money, you would not ask about the salary. You would look at the bank account."
 }

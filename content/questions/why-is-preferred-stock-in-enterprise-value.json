@@ -1,0 +1,72 @@
+{
+  "slug": "why-is-preferred-stock-in-enterprise-value",
+  "category": "ev",
+  "question": "Why do you add preferred stock to enterprise value?",
+  "short_answer": "Preferred stock sits between debt and common stock. Its holders usually get a fixed dividend and are paid before common shareholders, so to a buyer it behaves like debt. Equity value covers only common shareholders, so you add preferred stock to reach the value of the whole business.",
+  "full_answer": [
+    "The test for anything in the bridge is simple: does someone other than the common shareholders have a claim on this business? Preferred holders do.",
+    "It also has to match the multiple. EBITDA is measured before preferred dividends, so enterprise value must include the preferred holders.",
+    "Convertible preferred needs a check. If it is worth more as common stock, count it as shares instead, and never in both places."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Common equity value: $700",
+      "Preferred stock: $50",
+      "Debt: $300",
+      "Cash: $50"
+    ],
+    "steps": [
+      "Claims on the business: $700 + $50 + $300 = $1,050",
+      "Enterprise value: $1,050 - $50 = $1,000"
+    ],
+    "result": "Enterprise value is $1,000, of which preferred holders have $50."
+  },
+  "follow_ups": [
+    {
+      "question": "Why does preferred stock exist?",
+      "answer": "It gives investors steadier income than common stock, and gives the company money without a loan that must be repaid on a date."
+    },
+    {
+      "question": "Is the preferred dividend tax-deductible?",
+      "answer": "Generally no, unlike interest. That makes it a more expensive form of funding."
+    },
+    {
+      "question": "What else goes in the bridge?",
+      "answer": "Debt and noncontrolling interest are added, cash is subtracted."
+    }
+  ],
+  "mistakes": [
+    "Counting convertible preferred as both preferred and common.",
+    "Treating preferred dividends like interest for tax."
+  ],
+  "related": [
+    "why-add-noncontrolling-interest-to-enterprise-value",
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "how-do-leases-affect-enterprise-value",
+    "what-is-net-debt"
+  ],
+  "guide": "dcf",
+  "seo_title": "Why Add Preferred Stock to Enterprise Value?",
+  "meta_description": "Preferred holders are paid before common shareholders, so a buyer treats them like lenders. The order of claims, drawn and worked.",
+  "figure": {
+    "type": "flow",
+    "title": "Who gets paid first",
+    "steps": [
+      [
+        "Lenders",
+        "Interest and principal come first."
+      ],
+      [
+        "Preferred holders",
+        "A fixed dividend, before common."
+      ],
+      [
+        "Common shareholders",
+        "Whatever is left. This is equity value."
+      ]
+    ],
+    "note": "Enterprise value adds up all three claims, less cash."
+  },
+  "everyday": "At a buffet, people with a reserved table are served before the queue. Preferred holders have the reservation, and common shareholders share what is left.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

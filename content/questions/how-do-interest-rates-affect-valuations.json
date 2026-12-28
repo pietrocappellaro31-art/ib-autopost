@@ -47,10 +47,32 @@
     "what-happens-to-a-dcf-if-the-discount-rate-goes-up",
     "how-do-you-calculate-cost-of-equity",
     "what-drives-returns-in-an-lbo",
-    "what-happens-to-bond-prices-when-interest-rates-rise"
+    "what-happens-to-bond-prices-when-interest-rates-rise",
+    "what-is-the-yield-curve",
+    "how-does-inflation-affect-valuations"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-interest-rates-affect-valuations.py",
   "seo_title": "How Do Interest Rates Affect Valuations? IB Answer",
-  "meta_description": "Why higher rates lower valuations, multiples and LBO returns, with a worked example: one point on the discount rate cuts value by a sixth."
+  "meta_description": "Why higher rates lower valuations, multiples and LBO returns, with a worked example: one point on the discount rate cuts value by a sixth.",
+  "figure": {
+    "type": "bars",
+    "title": "Value of $10 a year, growing 3%",
+    "rows": [
+      [
+        "Rate of 8%",
+        200,
+        "k"
+      ],
+      [
+        "Rate of 9%",
+        166.67,
+        "r"
+      ]
+    ],
+    "note": "One point on the rate takes off a sixth of the value.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "When your bank pays you nothing, an apartment to rent out looks great. When the bank pays you 5% for doing nothing, the same flat looks less exciting."
 }

@@ -1,0 +1,379 @@
+{
+ "note": "Counts, chapter intros and the sample prompts shown on the site. The questions are in the private Playbook repository.",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Accounting and the three statements",
+   "planned": 97,
+   "written": 97,
+   "parts": [
+    "The three statements",
+    "Walk-throughs: one change, three statements",
+    "Taxes",
+    "Metrics and analysis",
+    "Goodwill and capital returns",
+    "More walk-throughs",
+    "Investments, subsidiaries and consolidation",
+    "Pensions, convertibles and preferred stock",
+    "Revenue and inventory in depth",
+    "US GAAP and IFRS",
+    "Share count and EPS",
+    "Taxes, continued",
+    "Ratios and quality of earnings",
+    "Rebuilding the statements"
+   ],
+   "samples": [
+    [
+     "1.1",
+     "BASIC",
+     "What are the three financial statements, and what does each one tell you?"
+    ],
+    [
+     "1.13",
+     "BASIC",
+     "Walk through what happens when depreciation goes up by $10."
+    ],
+    [
+     "1.35",
+     "INTERMEDIATE",
+     "What is a deferred tax liability, and how does one arise?"
+    ]
+   ],
+   "intro": "Every technical interview starts here. Know the three statements cold, then practice the walk-throughs until you can do any of them in under a minute: income statement, cash flow statement, balance sheet, and a check that the balance sheet balances."
+  },
+  {
+   "n": 2,
+   "title": "Enterprise value and equity value",
+   "planned": 50,
+   "written": 50,
+   "parts": [
+    "The two values",
+    "The bridge, item by item",
+    "Diluted shares",
+    "Matching multiples",
+    "What moves which value",
+    "Putting it together"
+   ],
+   "samples": [
+    [
+     "2.1",
+     "BASIC",
+     "What is the difference between enterprise value and equity value?"
+    ],
+    [
+     "2.10",
+     "BASIC",
+     "Why do you add preferred stock to get enterprise value?"
+    ],
+    [
+     "2.16",
+     "BASIC",
+     "Why do you use diluted shares rather than basic shares to calculate equity value?"
+    ]
+   ],
+   "intro": "Most valuation questions are really questions about this chapter. Know what each measure includes, walk the bridge from one to the other item by item, count diluted shares without a calculator, and say at once which transactions move which value."
+  },
+  {
+   "n": 3,
+   "title": "Valuation: comps, precedents, DCF and WACC",
+   "planned": 88,
+   "written": 88,
+   "parts": [
+    "The valuation methods",
+    "Trading comparables",
+    "Precedent transactions",
+    "Unlevered free cash flow",
+    "The DCF, step by step",
+    "Terminal value",
+    "What moves a DCF",
+    "WACC and its inputs",
+    "Putting the valuation together"
+   ],
+   "samples": [
+    [
+     "3.1",
+     "BASIC",
+     "What are the main ways to value a company?"
+    ],
+    [
+     "3.10",
+     "BASIC",
+     "Walk me through a trading comparables analysis."
+    ],
+    [
+     "3.23",
+     "BASIC",
+     "Walk me through a precedent transactions analysis."
+    ]
+   ],
+   "intro": "Every valuation question comes back to three methods and one discount rate. Know what each method measures and why their answers differ, build unlevered free cash flow without notes, walk a DCF from the first cash flow to the share price, and test your terminal value before an interviewer does."
+  },
+  {
+   "n": 4,
+   "title": "Mergers and acquisitions",
+   "planned": 69,
+   "written": 69,
+   "parts": [
+    "Why companies buy and sell",
+    "The deal process",
+    "Accretion and dilution",
+    "Synergies",
+    "Purchase accounting",
+    "Paying for the deal",
+    "Tax structures",
+    "Building the merger model",
+    "Carve-outs, spin-offs and stakes",
+    "Private equity buyers and strategics"
+   ],
+   "samples": [
+    [
+     "4.1",
+     "BASIC",
+     "Why would a company buy another company?"
+    ],
+    [
+     "4.6",
+     "BASIC",
+     "Walk me through a sell-side M&A process."
+    ],
+    [
+     "4.13",
+     "INTERMEDIATE",
+     "Same deal again, now funded with $300 of new debt at 6%."
+    ]
+   ],
+   "intro": "M&A questions test whether you can follow a deal from both sides of the table. Know why buyers buy and sellers sell, run an accretion and dilution test in your head, say what synergies are really worth, build goodwill from a purchase price, and explain how the way a deal is paid for changes the answer."
+  },
+  {
+   "n": 5,
+   "title": "Leveraged buyouts",
+   "planned": 61,
+   "written": 61,
+   "parts": [
+    "LBO basics",
+    "Structuring the deal",
+    "Cash flow and the debt schedule",
+    "Returns and paper LBOs",
+    "A paper LBO, year by year",
+    "Building the LBO model",
+    "The balance sheet at closing",
+    "Exits",
+    "Fund economics",
+    "Take-privates, credit and distress"
+   ],
+   "samples": [
+    [
+     "5.1",
+     "BASIC",
+     "What is a leveraged buyout?"
+    ],
+    [
+     "5.8",
+     "INTERMEDIATE",
+     "What kinds of debt fund an LBO, and how do they differ?"
+    ],
+    [
+     "5.21",
+     "BASIC",
+     "What IRR shortcuts should you know for a paper LBO?"
+    ]
+   ],
+   "intro": "LBO questions test whether you think like an owner who borrows to buy. Know why debt raises returns and risk, size the debt the way a lender would, follow the cash from EBITDA to debt repayment, and do a paper LBO in your head: entry, exit, multiple of money and IRR."
+  },
+  {
+   "n": 6,
+   "title": "Brain teasers and mental math",
+   "planned": 50,
+   "written": 50,
+   "parts": [
+    "Quick arithmetic",
+    "Percentage traps",
+    "Growth, discounting and returns",
+    "Estimation and market sizing",
+    "Probability and expected value",
+    "Logic puzzles"
+   ],
+   "samples": [
+    [
+     "6.7",
+     "BASIC",
+     "A share falls 40%. How much must it rise to get back to where it was?"
+    ],
+    [
+     "6.17",
+     "INTERMEDIATE",
+     "Revenue grew from $80 to $125 in four years. What is the compound annual growth rate?"
+    ],
+    [
+     "6.35",
+     "INTERMEDIATE",
+     "A company has agreed to be bought for $50 a share in cash. The shares trade at $46, and you think they would fall to $30 if the deal collapsed. What probability of closing does the market imply?"
+    ]
+   ],
+   "intro": "These questions test how you think under pressure more than what you know. Say your method out loud, use round numbers, sanity-check the result and correct yourself calmly. A clear route to a slightly rough answer beats a long silence followed by an exact one."
+  },
+  {
+   "n": 7,
+   "title": "Restructuring basics",
+   "planned": 47,
+   "written": 47,
+   "parts": [
+    "Distress and its causes",
+    "Who gets paid, and in what order",
+    "Fixing it out of court",
+    "Chapter 11 and the US toolkit",
+    "UK and European routes",
+    "Valuation and recovery maths"
+   ],
+   "samples": [
+    [
+     "7.9",
+     "BASIC",
+     "A company is worth $500. It owes $50 on a revolver and $300 on a term loan, both first lien, plus $200 of unsecured notes and $50 to suppliers. Who gets what?"
+    ],
+    [
+     "7.10",
+     "INTERMEDIATE",
+     "What is the fulcrum security? Use the company in 7.9."
+    ],
+    [
+     "7.25",
+     "BASIC",
+     "Walk me through a Chapter 11 case."
+    ]
+   ],
+   "intro": "Restructuring questions come down to one idea: when a company is worth less than it owes, who gets what is left, and who decides? Learn to run a recovery waterfall, find the class where the value runs out, and explain the main routes in court and out of court in the US and the UK."
+  },
+  {
+   "n": 8,
+   "title": "Fit and behavioral questions",
+   "planned": 42,
+   "written": 42,
+   "parts": [
+    "Your story",
+    "Why banking, why here",
+    "Stories that show how you work",
+    "Knowing yourself",
+    "Knowing the job",
+    "Markets and the close"
+   ],
+   "samples": [
+    [
+     "8.1",
+     "BASIC",
+     "Walk me through your resume."
+    ],
+    [
+     "8.20",
+     "INTERMEDIATE",
+     "Tell me about a time you failed."
+    ],
+    [
+     "8.38",
+     "ADVANCED",
+     "How would you deal with a senior colleague who is difficult to work with?"
+    ]
+   ],
+   "intro": "Technicals show that you can do the work. Fit questions decide whether the team wants to do it with you. Prepare a two-minute story, honest reasons and five or six real examples you can bend to most questions. The sample answers here are invented: copy the structure, never the words."
+  },
+  {
+   "n": 9,
+   "title": "Capital markets",
+   "planned": 40,
+   "written": 40,
+   "parts": [
+    "How companies raise money",
+    "Going public",
+    "Raising equity again",
+    "Loans and bonds",
+    "Bond maths",
+    "Rates and the bigger picture"
+   ],
+   "samples": [
+    [
+     "9.10",
+     "ADVANCED",
+     "What is a greenshoe? Use the 25 million share IPO at $25 in 9.9."
+    ],
+    [
+     "9.17",
+     "ADVANCED",
+     "A share trades at $10. The company offers a rights issue of one new share for every four held, at $6. What should the price be afterwards?"
+    ],
+    [
+     "9.32",
+     "BASIC",
+     "Why do bond prices fall when yields rise? Price a five-year 5% bond when the market yield moves from 5% to 6%."
+    ]
+   ],
+   "intro": "Capital markets teams help companies raise money from investors: shares, bonds and loans. Understand who sells, who buys, who carries the risk and how the price is set. Then the jargon, from greenshoes to spreads, becomes easy to work out."
+  },
+  {
+   "n": 10,
+   "title": "Rapid-fire round",
+   "planned": 61,
+   "written": 61,
+   "parts": [
+    "Accounting",
+    "Enterprise value and valuation",
+    "Mergers and acquisitions",
+    "Leveraged buyouts",
+    "Restructuring and capital markets",
+    "Mental maths",
+    "You and the market"
+   ],
+   "samples": [
+    [
+     "10.8",
+     "INTERMEDIATE",
+     "Receivable days rise from 40 to 60. What do you ask?"
+    ],
+    [
+     "10.32",
+     "INTERMEDIATE",
+     "The premium is $300 million and synergies are worth $240 million today. Who wins?"
+    ],
+    [
+     "10.52",
+     "BASIC",
+     "An investment falls 50%. What gain gets you back to even?"
+    ]
+   ],
+   "intro": "Sixty-one quick questions from every chapter, for the last few days. Give yourself ten seconds each and answer in one or two sentences. If you know the answer but can't say why it is true, go back to the question it points to."
+  },
+  {
+   "n": 11,
+   "title": "How sectors are valued",
+   "planned": 45,
+   "written": 45,
+   "parts": [
+    "Picking the right yardstick",
+    "Banks and insurers",
+    "Real estate",
+    "Oil, gas, mining and power",
+    "Health care",
+    "Software and technology",
+    "Retail and consumer",
+    "Industrials and transport"
+   ],
+   "samples": [
+    [
+     "11.1",
+     "BASIC",
+     "Why don't all industries use EV / EBITDA?"
+    ],
+    [
+     "11.6",
+     "BASIC",
+     "Why don't you use enterprise value for a bank?"
+    ],
+    [
+     "11.33",
+     "INTERMEDIATE",
+     "What is the rule of 40?"
+    ]
+   ],
+   "intro": "A bank, an oil field and a software company all make money, but not in the same way. So they aren't valued in the same way. Learn what each business sells and what limits it, and the right multiple follows."
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "company-buys-100-of-equipment",
+  "category": "accounting",
+  "question": "A company buys $100 of equipment with cash. Walk me through the statements, now and after one year.",
+  "short_answer": "On day one nothing changes on the income statement: cash falls $100 and PP&E rises $100. After one year, with a five-year life and a 25% tax rate, depreciation is $20 and net income is down $15. Cash rises $5 in that year from the tax saved, and PP&E is down to $80.",
+  "full_answer": [
+    "Split it into two dates. Most people mix them, and that is where the balance sheet stops balancing.",
+    "Day one: cash flow from investing is down $100. Total assets do not change, because one asset replaced another.",
+    "End of year one: depreciation of $20 lowers pre-tax income by $20 and taxes by $5, so net income is down $15. You add the $20 back, so cash is up $5.",
+    "The balance sheet at that point: cash down $95 in total and PP&E up $80, so assets are down $15. Retained earnings are down $15 too."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Price: $100",
+      "Life: 5 years",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Yearly depreciation: $100 / 5 = $20",
+      "Net income: -$20 x (1 - 25%) = -$15",
+      "Cash in year one: -$15 + $20 = $5",
+      "Total assets since the start: -$95 + $80 = -$15"
+    ],
+    "result": "After a year: cash down $95, PP&E up $80, retained earnings down $15."
+  },
+  "follow_ups": [
+    {
+      "question": "What if the company borrowed the $100?",
+      "answer": "On day one PP&E and debt both rise $100. After a year you also have interest, which lowers net income and cash after tax."
+    },
+    {
+      "question": "What if the machine is sold for more than its book value?",
+      "answer": "The gain goes through the income statement, and the cash shows in investing."
+    },
+    {
+      "question": "Why is there no expense on day one?",
+      "answer": "The machine will help for years, so its cost is spread over them."
+    }
+  ],
+  "mistakes": [
+    "Expensing the full $100 at purchase.",
+    "Forgetting to add depreciation back in year one."
+  ],
+  "related": [
+    "depreciation-goes-up-by-10",
+    "company-raises-100-of-debt",
+    "can-a-profitable-company-run-out-of-cash",
+    "deferred-tax-asset-vs-liability"
+  ],
+  "guide": "statements",
+  "seo_title": "Company Buys $100 of Equipment: Walk-Through",
+  "meta_description": "Day one and year one on all three statements when a company buys $100 of equipment, with five-year depreciation and a 25% tax rate.",
+  "figure": {
+    "type": "split",
+    "title": "What the $100 looks like on the balance sheet",
+    "pre": "$",
+    "rows": [
+      [
+        "Before",
+        [
+          [
+            "Cash",
+            100,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Day one",
+        [
+          [
+            "Equipment",
+            100,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "After a year",
+        [
+          [
+            "Cash",
+            5,
+            "k"
+          ],
+          [
+            "Equipment",
+            80,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "The missing $15 is the drop in retained earnings."
+  },
+  "everyday": "You buy a $100 bike. On day one you are not poorer: you swapped cash for a bike. A year later the bike is worth less, and that wear is the cost.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

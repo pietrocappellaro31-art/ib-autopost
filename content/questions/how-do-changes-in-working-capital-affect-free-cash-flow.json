@@ -43,5 +43,24 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-changes-in-working-capital-affect-free-cash-flow.py",
   "seo_title": "Working Capital and Free Cash Flow: Interview Answer",
-  "meta_description": "How working capital changes move free cash flow, the sign of each item, and a worked example where growth costs $12 of cash."
+  "meta_description": "How working capital changes move free cash flow, the sign of each item, and a worked example where growth costs $12 of cash.",
+  "figure": {
+    "type": "bars",
+    "title": "Free cash flow, with and without growth in working capital",
+    "rows": [
+      [
+        "Working capital flat",
+        28,
+        "k"
+      ],
+      [
+        "Working capital up $12",
+        16,
+        "r"
+      ]
+    ],
+    "note": "The missing $12 is sitting in customers' unpaid bills and on the shelves.",
+    "pre": "$"
+  },
+  "everyday": "Your lemonade stand is a hit, so you buy more lemons and let regulars pay on Friday. Sales are up and your pocket is empty."
 }

@@ -47,10 +47,31 @@
     "what-is-a-sources-and-uses-table",
     "what-is-a-dividend-recap",
     "walk-me-through-an-lbo-model",
-    "what-happens-to-bond-prices-when-interest-rates-rise"
+    "what-happens-to-bond-prices-when-interest-rates-rise",
+    "how-much-debt-can-a-company-take-on"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-are-the-debt-tranches-in-an-lbo.py",
   "seo_title": "Types of Debt in an LBO: Tranches Explained",
-  "meta_description": "The LBO debt stack for interviews: revolver, term loans, high-yield bonds, mezzanine and PIK, with leverage, blended rate and coverage worked out."
+  "meta_description": "The LBO debt stack for interviews: revolver, term loans, high-yield bonds, mezzanine and PIK, with leverage, blended rate and coverage worked out.",
+  "figure": {
+    "type": "flow",
+    "title": "Who gets paid first",
+    "steps": [
+      [
+        "Senior loan, 7%",
+        "First in line, with the assets as security."
+      ],
+      [
+        "Other debt, 9.5%",
+        "Paid after the senior lenders."
+      ],
+      [
+        "Fund's equity",
+        "Last in line, with no promise and all the upside."
+      ]
+    ],
+    "note": "The longer you wait in line, the more you ask for."
+  },
+  "everyday": "After a dinner, the restaurant is paid first, then the friend who lent you cash. If something is left, it is yours."
 }

@@ -11,10 +11,12 @@
   var IO = "IntersectionObserver" in w;
 
   /* ---------- header: solid after 8px, hides on scroll down, returns on scroll up ---------- */
-  var hdr = $(".hdr"), sticky = $(".sticky"), lastY = w.scrollY, menuOpen = false, blockers = 0, ticking = false;
+  var hdr = $(".hdr"), sticky = $(".sticky"), lastY = w.scrollY, menuOpen = false, blockers = 0, ticking = false, fast = { t: 0, y: w.scrollY, on: false };
   function onScroll() {
     ticking = false;
-    var y = w.scrollY, dy = y - lastY;
+    var y = w.scrollY, dy = y - lastY, now = Date.now();
+    /* in a fast scroll the page already moves a lot: what comes into view then appears finished, with no motion of its own */
+    if (now - fast.t > 90) { fast.on = Math.abs(y - fast.y) / (now - fast.t) > 0.9; fast.t = now; fast.y = y; d.documentElement.classList.toggle("is-fast", fast.on); clearTimeout(fast.id); fast.id = setTimeout(function () { fast.on = false; d.documentElement.classList.remove("is-fast"); }, 260); }
     if (hdr) {
       hdr.classList.toggle("is-solid", y > 8);
       if (!menuOpen && !hdr.contains(d.activeElement)) {
@@ -135,6 +137,12 @@
     }
     w.requestAnimationFrame(step);
   }
+  /* a score that counts up once, for the quiz and practice mode. The heading always ends on the real text */
+  w.__tick = function (el, to, tail) {
+    if (RM || to < 2 || d.hidden) { el.textContent = to + tail; return; }
+    var i = 0; el.textContent = i + tail;
+    (function next() { if (i < to) { el.textContent = ++i + tail; setTimeout(next, 90); } })();
+  };
   var counts = $$("[data-count]");
   counts.forEach(function (el) { el.style.minWidth = fmt(parseFloat(el.getAttribute("data-count")), el).length * 0.56 + "em"; });
 
@@ -157,49 +165,19 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- desktop only: magnetic buttons, cursor dot, parallax ---------- */
-  if (FINE && !RM) {
-    $$(".btn, [data-magnetic]").forEach(function (b) {
-      if (b.closest("form.sub")) return; /* keep the submit button steady inside its pill */
-      b.addEventListener("pointermove", function (e) {
-        var r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-        b.style.transform = "translate3d(" + (x * 0.18).toFixed(1) + "px," + (y * 0.28).toFixed(1) + "px,0)";
+  /* ---------- "Stop animations": one switch for the whole site, kept in this browser only ---------- */
+  (function () {
+    var own = false, set = $$("[data-still]");
+    try { own = !!localStorage.getItem("ibi-still"); } catch (e) { return; }
+    if (RM && !own) return; /* the device already asks for less motion, and every page obeys it */
+    set.forEach(function (b) {
+      b.hidden = false; b.textContent = own ? "Turn animations on" : "Stop animations";
+      b.addEventListener("click", function () {
+        try { if (own) localStorage.removeItem("ibi-still"); else localStorage.setItem("ibi-still", "1"); } catch (e) { return; }
+        w.location.reload();
       });
-      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
     });
-
-    var cur = d.createElement("div"), cx = -100, cy = -100, tx = -100, ty = -100, running = false;
-    cur.className = "cursor"; cur.setAttribute("aria-hidden", "true"); d.body.appendChild(cur); html.classList.add("has-cursor");
-    function loop() {
-      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-      cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
-      if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) w.requestAnimationFrame(loop); else running = false;
-    }
-    d.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      tx = e.clientX; ty = e.clientY;
-      if (!cur.classList.contains("is-on")) { cx = tx; cy = ty; cur.classList.add("is-on"); }
-      cur.classList.toggle("is-link", !!(e.target.closest && e.target.closest("a, button, summary, input, label")));
-      if (!running) { running = true; w.requestAnimationFrame(loop); }
-    }, { passive: true });
-    d.addEventListener("pointerleave", function () { cur.classList.remove("is-on"); });
-
-    var px = $$("[data-parallax]");
-    if (px.length) {
-      var pt = false;
-      var para = function () {
-        pt = false;
-        var vh = w.innerHeight;
-        px.forEach(function (el) {
-          var r = el.getBoundingClientRect(), k = parseFloat(el.getAttribute("data-parallax")) || 0.1;
-          if (r.bottom < -200 || r.top > vh + 200) return;
-          el.style.transform = "translate3d(0," + ((r.top + r.height / 2 - vh / 2) * -k).toFixed(1) + "px,0)";
-        });
-      };
-      w.addEventListener("scroll", function () { if (!pt) { pt = true; w.requestAnimationFrame(para); } }, { passive: true });
-      para();
-    }
-  }
+  })();
 
   /* ---------- scroll progress fallback where CSS scroll timelines are missing ---------- */
   var prog = $(".progress");
@@ -273,31 +251,6 @@
     var so2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { so2.disconnect(); play(); } }, { threshold: 0.3 });
     so2.observe($(".deal__body", scene));
     rep.addEventListener("click", play);
-  })();
-
-  /* ---------- home: the 30-day plan teaser (hover, focus or first tap previews a day) ---------- */
-  var plan = $("[data-plan]"), pread = $(".pg__read");
-  if (plan && pread) (function () {
-    var tiles = $$(".pg__d", plan), cur = null, ptr = "mouse", tm;
-    function show(t) {
-      if (t === cur) return;
-      if (cur) cur.classList.remove("is-on");
-      cur = t; t.classList.add("is-on"); pread.classList.add("is-swap"); clearTimeout(tm);
-      tm = setTimeout(function () {
-        $('[data-pg="n"]', pread).textContent = "Day " + ("0" + t.getAttribute("data-day")).slice(-2);
-        $('[data-pg="t"]', pread).textContent = t.getAttribute("data-t");
-        $('[data-pg="l"]', pread).textContent = t.getAttribute("data-l");
-        $('[data-pg="k"]', pread).textContent = t.getAttribute("data-k");
-        pread.classList.remove("is-swap");
-      }, RM ? 0 : 200);
-    }
-    tiles.forEach(function (t) {
-      t.addEventListener("pointerdown", function (e) { ptr = e.pointerType; });
-      t.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(t); });
-      t.addEventListener("focus", function () { try { if (t.matches(":focus-visible")) show(t); } catch (x) { show(t); } });
-      t.addEventListener("click", function (e) { if (ptr !== "mouse" && t !== cur) { e.preventDefault(); show(t); } ptr = "mouse"; });
-    });
-    if (tiles[0]) { tiles[0].classList.add("is-on"); cur = tiles[0]; }
   })();
 
   /* ---------- build a DCF in six scrolls (W3): chapters drive the stage, the levers re-run the model.
@@ -479,16 +432,79 @@
         var t = li.__q || (li.__q = (li.textContent + " " + li.closest("[data-qg]").getAttribute("data-qg")).toLowerCase()), ok = words.every(function (w) { return t.indexOf(w) > -1; });
         li.classList.toggle("is-out", !ok); if (ok) n++;
       });
-      groups.forEach(function (g) { g.classList.toggle("is-out", !$("li:not(.is-out)", g)); });
+      groups.forEach(function (g) { g.classList.toggle("is-out", !$("li:not(.is-out)", g)); if (g.tagName === "DETAILS") g.open = words.length > 0 && !g.classList.contains("is-out"); });
       out.textContent = words.length ? n + (n === 1 ? " match" : " matches") : total + " questions";
       if (none) none.hidden = n > 0;
     }
     inp.addEventListener("input", run);
+    var toHash = function () { var g = location.hash.length > 1 && d.getElementById(location.hash.slice(1)); if (g && g.matches("details[data-qg]")) { g.open = true; g.scrollIntoView(); } };
+    w.addEventListener("hashchange", toHash); toHash();
   });
 
   /* ---------- forms: post to Kit in the background, then our own thank-you page.
      Anything short of Kit's clear "success" falls back to the normal post, so the page Kit shows still works. ---------- */
+  /* home: "My interview is on" opens the plan already fitted to that date */
+  var onf = $("[data-on]");
+  if (onf) onf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("input", onf).value, to = $("a[href*='superday-prep']", onf.parentNode).getAttribute("href");
+    if (v) location.href = to + "#on-" + v;
+  });
+
+  /* our own tagged links (?utm_source=instagram&utm_campaign=bio): remember the tag for this visit and send it with the sign-up */
+  var tags = {};
+  try {
+    tags = JSON.parse(w.sessionStorage.getItem("ib-src") || "{}") || {};
+    ["utm_source", "utm_campaign"].forEach(function (k) {
+      var v = new URLSearchParams(location.search).get(k);
+      if (v && /^[\w-]{1,40}$/.test(v)) tags[k] = v;
+    });
+    if (tags.utm_source) w.sessionStorage.setItem("ib-src", JSON.stringify(tags));
+  } catch (e) { tags = {}; }
+
+  /* ---------- counting (public site only; see functions/api/hit.js). Adds one to a daily total: no cookie, no ID, nothing about the person.
+     The tab remembers where the visit started until it is closed. Asking not to be tracked (GPC or Do Not Track) switches it off. ---------- */
+  var meter = $('meta[name="ib-count"]'), start = null;
+  var off = !meter || navigator.globalPrivacyControl || navigator.doNotTrack === "1";
+  function sess(k, v) { try { if (v !== undefined) w.sessionStorage.setItem(k, v); return w.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function came() {
+    if (tags.utm_source) return tags.utm_source;
+    var h = "";
+    try { h = d.referrer ? new URL(d.referrer).hostname.replace(/^(www|l|m|lm)\./, "") : ""; } catch (e) { }
+    if (!h || h === location.hostname) return "direct";
+    return h.replace(/\.(com|org|net|co|io|it|co\.uk)$/, "").replace(/[^\w-]+/g, "-").slice(0, 40);
+  }
+  function count(e, item) {
+    if (off) return;
+    if (!start) {
+      try { start = JSON.parse(sess("ib-start") || "null"); } catch (x) { start = null; }
+      if (!start) { start = { s: came(), l: location.pathname }; sess("ib-start", JSON.stringify(start)); post("visit"); }
+      if (tags.utm_source) start.s = tags.utm_source;
+    }
+    post(e, item);
+  }
+  function post(e, item) {
+    var b = JSON.stringify({ e: e, p: location.pathname, s: start.s, c: tags.utm_campaign || "", l: start.l, i: item || "" }), to = meter.getAttribute("content");
+    if (!(navigator.sendBeacon && navigator.sendBeacon(to, b)) && w.fetch) w.fetch(to, { method: "POST", body: b, keepalive: true })["catch"](function () { });
+  }
+  w.__count = count;
+  count("view");
+  if (/^\/thanks\/order\//.test(location.pathname) && !sess("ib-order")) { sess("ib-order", "1"); count("order"); }
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-reel], a[href*='payhip.com/b/']");
+    if (!a) return;
+    if (a.hasAttribute("data-reel")) { /* a Reel's row on the links page: from here on, this visit belongs to that Reel */
+      tags.utm_source = tags.utm_source || "instagram"; tags.utm_campaign = "reel-" + a.getAttribute("data-reel");
+      if (meter) sess("ib-src", JSON.stringify(tags));
+      count("reel");
+    } else count("buy", (/^\/products\/([\w-]+)/.exec(location.pathname) || [])[1] || "");
+  });
   $$("form.sub").forEach(function (f) {
+    Object.keys(tags).forEach(function (k) {
+      var i = d.createElement("input");
+      i.type = "hidden"; i.name = "fields[" + k + "]"; i.value = tags[k];
+      f.appendChild(i);
+    });
     f.addEventListener("submit", function (e) {
       var b = $("button", f);
       if (b) { b.setAttribute("disabled", ""); b.textContent = "Sending\u2026"; }
@@ -502,7 +518,7 @@
         .then(function (j) {
           w.clearTimeout(t);
           if (done) return;
-          if (j && j.status === "success") { done = true; w.location.href = "/thanks/" + (key ? key + "/" : ""); }
+          if (j && j.status === "success") { done = true; count("lead", key); w.location.href = "/thanks/" + (key ? key + "/" : ""); }
           else native();
         })["catch"](function () { w.clearTimeout(t); native(); });
     });

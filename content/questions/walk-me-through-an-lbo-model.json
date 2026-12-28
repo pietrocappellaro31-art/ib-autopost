@@ -2,7 +2,7 @@
   "slug": "walk-me-through-an-lbo-model",
   "category": "lbo",
   "question": "Walk me through an LBO model.",
-  "short_answer": "A private equity firm buys a company using a lot of debt and a smaller equity cheque, runs it for a few years while its cash flow pays the debt down, then sells it. The model sets the purchase price and the funding, forecasts cash flow to build a debt schedule, picks an exit value and works out the sponsor's IRR and multiple of money. The question it answers is whether the deal clears the fund's target return.",
+  "short_answer": "A private equity firm buys a company using a lot of debt and a smaller equity check, runs it for a few years while its cash flow pays the debt down, then sells it. The model sets the purchase price and the funding, forecasts cash flow to build a debt schedule, picks an exit value and works out the sponsor's IRR and multiple of money. The question it answers is whether the deal clears the fund's target return.",
   "full_answer": [
     "Start with the entry. You take an EBITDA figure, apply a purchase multiple to get enterprise value and lay out a sources and uses table: debt raised, sponsor equity, and what the money pays for, which is the equity bought from the sellers, any existing debt refinanced and the fees.",
     "Next comes the operating forecast, usually five years: revenue, EBITDA, D&A, capex and working capital. From that you get free cash flow after interest and tax, which is the cash available to repay debt.",
@@ -37,22 +37,63 @@
     },
     {
       "question": "Why does the sponsor not just pay cash?",
-      "answer": "Debt shrinks the equity cheque, so the same gain in value is a bigger return on the money the fund puts in."
+      "answer": "Debt shrinks the equity check, so the same gain in value is a bigger return on the money the fund puts in."
     }
   ],
   "mistakes": [
     "Forgetting that interest is paid before any debt can be repaid.",
     "Assuming a higher exit multiple than the entry multiple without saying why.",
-    "Leaving fees out of uses, which understates the sponsor's equity cheque."
+    "Leaving fees out of uses, which understates the sponsor's equity check."
   ],
   "related": [
     "walk-me-through-a-paper-lbo",
     "what-drives-returns-in-an-lbo",
     "what-is-a-sources-and-uses-table",
-    "walk-me-through-a-merger-model"
+    "walk-me-through-a-merger-model",
+    "what-is-a-leveraged-buyout"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/walk-me-through-an-lbo-model.py",
   "seo_title": "Walk Me Through an LBO Model: IB Interview Answer",
-  "meta_description": "How to walk through an LBO model in an investment banking interview: entry, debt schedule, exit and returns, with a five-year worked example."
+  "meta_description": "How to walk through an LBO model in an investment banking interview: entry, debt schedule, exit and returns, with a five-year worked example.",
+  "figure": {
+    "type": "split",
+    "title": "The fund's share after five years",
+    "rows": [
+      [
+        "Bought for $500",
+        [
+          [
+            "Debt",
+            250,
+            "k"
+          ],
+          [
+            "Fund",
+            250,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Sold for $700",
+        [
+          [
+            "Debt",
+            130,
+            "k"
+          ],
+          [
+            "Fund",
+            570,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "$250 became $570, which is 2.28x.",
+    "pre": "$",
+    "free": true
+  },
+  "everyday": "You buy an apartment, half with a loan, and the tenants pay the loan down. When you sell, most of the price is yours."
 }

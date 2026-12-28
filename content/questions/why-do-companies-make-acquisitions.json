@@ -29,10 +29,32 @@
     "what-are-synergies-in-m-and-a",
     "why-do-mergers-fail",
     "what-is-a-control-premium",
-    "is-an-accretive-deal-always-a-good-deal"
+    "is-an-accretive-deal-always-a-good-deal",
+    "friendly-vs-hostile-takeover",
+    "what-does-an-investment-bank-do"
   ],
   "guide": "dcf",
   "checked_by": null,
   "seo_title": "Why Do Companies Make Acquisitions? M&A Interview Answer",
-  "meta_description": "The main reasons companies buy other companies, the weak reasons interviewers want you to spot, and how strategic buyers differ from sponsors."
+  "meta_description": "The main reasons companies buy other companies, the weak reasons interviewers want you to spot, and how strategic buyers differ from sponsors.",
+  "figure": {
+    "type": "flow",
+    "title": "Is it worth more than it costs?",
+    "steps": [
+      [
+        "Buy faster",
+        "Products, customers or regions that take years to build."
+      ],
+      [
+        "Save together",
+        "One head office in place of two."
+      ],
+      [
+        "Check the price",
+        "The value created must beat the premium."
+      ]
+    ],
+    "note": "If you cannot name the source of the value, the deal is a bet."
+  },
+  "everyday": "You can grow a hedge for ten years or buy one at the garden center. Buying is quicker, and you pay for the ten years."
 }

@@ -46,10 +46,32 @@
     "how-do-you-estimate-irr-in-your-head",
     "what-is-a-dividend-recap",
     "walk-me-through-a-paper-lbo",
-    "what-drives-returns-in-an-lbo"
+    "what-drives-returns-in-an-lbo",
+    "how-do-you-value-a-startup",
+    "npv-vs-irr"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/irr-vs-moic.py",
   "seo_title": "IRR vs MOIC: Private Equity Interview Answer",
-  "meta_description": "IRR vs MOIC explained for PE and IB interviews: what each measures, why they disagree, and worked examples comparing quick and long holds."
+  "meta_description": "IRR vs MOIC explained for PE and IB interviews: what each measures, why they disagree, and worked examples comparing quick and long holds.",
+  "figure": {
+    "type": "bars",
+    "title": "The same 2.28x, over three or five years",
+    "rows": [
+      [
+        "In 3 years",
+        31.6,
+        "r"
+      ],
+      [
+        "In 5 years",
+        17.9,
+        "k"
+      ]
+    ],
+    "note": "The multiple tells you how much. The IRR tells you how fast.",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "Two friends both double their money. One waited a year and the other waited ten. Same multiple, very different story."
 }

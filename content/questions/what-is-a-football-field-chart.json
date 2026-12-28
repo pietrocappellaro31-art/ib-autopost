@@ -44,10 +44,46 @@
     "how-do-you-value-a-company",
     "which-valuation-method-gives-the-highest-value",
     "walk-me-through-comparable-companies-analysis",
-    "walk-me-through-precedent-transactions-analysis"
+    "walk-me-through-precedent-transactions-analysis",
+    "intrinsic-vs-relative-valuation",
+    "what-is-a-fairness-opinion"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-is-a-football-field-chart.py",
   "seo_title": "What Is a Football Field Chart? IB Interview Answer",
-  "meta_description": "What a football field valuation chart shows, how bankers build and read one, and a worked example finding where the methods overlap."
+  "meta_description": "What a football field valuation chart shows, how bankers build and read one, and a worked example finding where the methods overlap.",
+  "figure": {
+    "type": "range",
+    "title": "Four methods, one share price",
+    "pre": "$",
+    "dec": 2,
+    "lo": 14,
+    "hi": 28,
+    "at": 21.25,
+    "mark": "Middle of the overlap",
+    "rows": [
+      [
+        "52-week range",
+        16,
+        24
+      ],
+      [
+        "Trading comps",
+        17.5,
+        22.5
+      ],
+      [
+        "Past deals",
+        20,
+        25
+      ],
+      [
+        "DCF",
+        18,
+        26
+      ]
+    ],
+    "note": "All four bars cover $20.00 to $22.50. That is where you would start the talk."
+  },
+  "everyday": "Four friends guess the weight of a pumpkin and each gives a range. The part where all four ranges overlap is your best guess."
 }

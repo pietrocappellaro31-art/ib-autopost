@@ -53,5 +53,29 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/walk-me-through-a-paper-lbo.py",
   "seo_title": "Walk Me Through a Paper LBO: Step-by-Step Answer",
-  "meta_description": "How to do a paper LBO in an interview without a calculator: setup, yearly cash flow, debt paydown, exit equity and a quick IRR estimate."
+  "meta_description": "How to do a paper LBO in an interview without a calculator: setup, yearly cash flow, debt paydown, exit equity and a quick IRR estimate.",
+  "figure": {
+    "type": "flow",
+    "title": "Five steps on one sheet",
+    "steps": [
+      [
+        "Entry",
+        "$500 price, $250 debt, $250 equity."
+      ],
+      [
+        "Cash",
+        "$120 over five years pays down debt."
+      ],
+      [
+        "Exit",
+        "$700 less $130 of debt is $570."
+      ],
+      [
+        "Return",
+        "About 2.3x, close to 18% a year."
+      ]
+    ],
+    "note": "Round early and say your numbers out loud."
+  },
+  "everyday": "It is the sum you would do on a napkin before buying an apartment to rent out. If the napkin says no, you do not need a spreadsheet."
 }

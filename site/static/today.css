@@ -1,0 +1,19 @@
+/* Question of the day */
+.td [hidden]{display:none!important}
+.td{background:var(--card);border-radius:var(--r);padding:clamp(22px,2.8vw,36px)}
+.td__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:0 0 18px;font-size:15px}.td__top .kicker{margin:0;color:var(--red-ink);font-weight:600}.td__d{color:var(--mute)}
+.td__t{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.td .td__q{font:600 clamp(26px,1.25rem + 1vw,34px)/1.18 var(--sans);letter-spacing:-.024em;margin:0 0 22px;text-wrap:balance}
+.td__a{border:0;background:none;padding:0;margin:0}
+.td__a summary{list-style:none;padding:0;margin:0;cursor:pointer;display:inline-block;font:inherit;min-height:0}.td__a summary::-webkit-details-marker,.td__a summary::marker{display:none;content:""}.td__a summary::before,.td__a summary::after{content:none!important}
+.td__in{padding:22px 0 0}.td__in .label{margin:0 0 6px}.td__in>p:not(.label){font-size:18px;line-height:1.55}
+.td__e{padding:16px 18px;border-radius:var(--r-s);background:var(--paper);margin:0 0 14px}.td__e p:last-child{margin:0;color:var(--ink-2)}
+.td__in .td__l{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0;font-size:17px}
+.td__l button{background:none;border:0;padding:8px 0;cursor:pointer;text-align:left}.td__l button:disabled{color:var(--mute);cursor:default}
+.td__sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}.td__run{margin:0;color:var(--mute);font-size:15px}
+.td__pic{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:22px;padding-top:22px;border-top:1px solid var(--line-2)}
+.td__pic img{width:190px;height:auto;border-radius:16px;box-shadow:0 16px 40px -18px rgba(0,0,0,.5)}.td__pic>div{flex:1 1 230px}.td__pic .fine{margin:14px 0 0}
+.td__two{display:grid;grid-template-columns:1fr 1fr;max-width:320px;padding:4px;border-radius:999px;background:var(--paper-2);margin:0 0 16px}
+.td__two button{border:0;background:none;border-radius:999px;min-height:40px;font:500 15px/1 var(--sans);color:var(--ink);cursor:pointer}.td__two button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+section.td-s{padding:clamp(28px,5vw,72px) 0 clamp(48px,7vw,96px)}.td-s .wrap{max-width:900px}
+.td--big{padding:clamp(24px,4.4vw,56px);box-shadow:0 24px 60px -40px rgba(0,0,0,.4)}.td--big .td__q{font-size:clamp(32px,1.4rem + 2.4vw,54px);line-height:1.1;margin-bottom:28px}

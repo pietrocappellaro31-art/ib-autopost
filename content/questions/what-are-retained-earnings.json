@@ -1,0 +1,80 @@
+{
+  "slug": "what-are-retained-earnings",
+  "category": "accounting",
+  "question": "What are retained earnings?",
+  "short_answer": "Retained earnings are all the profits a company has made since it started, minus all the dividends it has paid. They sit in shareholders' equity and link the income statement to the balance sheet. They are not a pile of cash.",
+  "full_answer": [
+    "The roll-forward is short: opening retained earnings, plus net income, minus dividends, equals closing retained earnings.",
+    "The money has usually been spent on factories, inventory or paying down debt. That is why a company can have large retained earnings and almost no cash.",
+    "They can be negative. That is called an accumulated deficit, and it is common in young companies and in companies that paid out more than they earned."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Opening retained earnings: $200",
+      "Net income: $50",
+      "Dividends: $20"
+    ],
+    "steps": [
+      "Kept this year: $50 - $20 = $30",
+      "Closing balance: $200 + $30 = $230"
+    ],
+    "result": "Retained earnings end the year at $230."
+  },
+  "follow_ups": [
+    {
+      "question": "How do share buybacks fit in?",
+      "answer": "They lower equity too, usually through treasury stock, a separate line. Some companies charge them to retained earnings."
+    },
+    {
+      "question": "Can a company with negative retained earnings be healthy?",
+      "answer": "Yes. A growing company may have lost money for years while it built the business."
+    },
+    {
+      "question": "Where else does net income appear?",
+      "answer": "At the top of the cash flow statement. Those two links tie the statements together."
+    }
+  ],
+  "mistakes": [
+    "Calling retained earnings cash.",
+    "Forgetting dividends."
+  ],
+  "related": [
+    "how-are-the-three-financial-statements-linked",
+    "equity-value-vs-book-value-of-equity",
+    "company-buys-100-of-equipment",
+    "can-a-profitable-company-run-out-of-cash"
+  ],
+  "guide": "statements",
+  "seo_title": "What Are Retained Earnings? Interview Answer",
+  "meta_description": "All the profit a company kept since day one, less dividends. The roll-forward, a worked example, and why it is not the same as cash.",
+  "figure": {
+    "type": "bridge",
+    "title": "One year of retained earnings",
+    "pre": "$",
+    "rows": [
+      [
+        "Opening",
+        200,
+        "t"
+      ],
+      [
+        "Net income",
+        50,
+        "+"
+      ],
+      [
+        "Dividends",
+        -20,
+        "+"
+      ],
+      [
+        "Closing",
+        230,
+        "t"
+      ]
+    ],
+    "note": "Next year starts where this year ended."
+  },
+  "everyday": "Think of everything you have earned in your life after living costs. Most of it is not in your account. It turned into a laptop, a deposit, a degree.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

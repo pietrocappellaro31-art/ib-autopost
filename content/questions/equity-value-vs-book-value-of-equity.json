@@ -41,10 +41,32 @@
   "related": [
     "enterprise-value-vs-equity-value",
     "how-are-the-three-financial-statements-linked",
-    "can-enterprise-value-be-negative"
+    "can-enterprise-value-be-negative",
+    "what-are-retained-earnings",
+    "how-do-you-value-a-bank",
+    "what-is-price-to-book"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/equity-value-vs-book-value-of-equity.py",
   "seo_title": "Equity Value vs Book Value of Equity",
-  "meta_description": "Market equity value against book value of equity: what each measures, why they differ, negative book equity and when price to book matters."
+  "meta_description": "Market equity value against book value of equity: what each measures, why they differ, negative book equity and when price to book matters.",
+  "figure": {
+    "type": "bars",
+    "title": "What the accounts say and what buyers pay",
+    "rows": [
+      [
+        "Book value",
+        500,
+        "k"
+      ],
+      [
+        "Market value",
+        2000,
+        "r"
+      ]
+    ],
+    "note": "The market pays 4.0x because it looks at the future. The accounts look at the past.",
+    "pre": "$"
+  },
+  "everyday": "A painter spent $50 on canvas and paint. That is the book value. What someone pays at the gallery is the market value."
 }

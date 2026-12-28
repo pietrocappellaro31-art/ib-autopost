@@ -32,10 +32,31 @@
   "related": [
     "why-do-private-equity-firms-use-debt-in-an-lbo",
     "what-drives-returns-in-an-lbo",
-    "strategic-buyer-vs-financial-sponsor"
+    "strategic-buyer-vs-financial-sponsor",
+    "what-is-a-management-rollover"
   ],
   "guide": "dcf",
   "checked_by": null,
   "seo_title": "What Makes a Good LBO Candidate? Interview Answer",
-  "meta_description": "The traits private equity looks for in an LBO target: stable cash flow, low capex, a strong market position, room to improve and a clear exit."
+  "meta_description": "The traits private equity looks for in an LBO target: stable cash flow, low capex, a strong market position, room to improve and a clear exit.",
+  "figure": {
+    "type": "flow",
+    "title": "Can it carry the debt?",
+    "steps": [
+      [
+        "Steady cash",
+        "Customers who come back in bad years too."
+      ],
+      [
+        "Small needs",
+        "Little spending on machines."
+      ],
+      [
+        "A way out",
+        "Someone will want to buy it later."
+      ]
+    ],
+    "note": "A boring business with steady cash often beats an exciting one."
+  },
+  "everyday": "Would you lend to a friend with a steady job or to one who sometimes wins at poker? Lenders think the same way about companies."
 }

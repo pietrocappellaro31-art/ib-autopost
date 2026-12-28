@@ -48,5 +48,45 @@
   "guide": "statements",
   "checked_by": "content/questions/checks/stock-based-compensation-walk-through.py",
   "seo_title": "Stock-Based Compensation: Three-Statement Walk",
-  "meta_description": "What $10 of stock-based compensation does to the three statements, why equity goes up, and how bankers treat it in a valuation."
+  "meta_description": "What $10 of stock-based compensation does to the three statements, why equity goes up, and how bankers treat it in a valuation.",
+  "figure": {
+    "type": "split",
+    "title": "Equity goes down and up at the same time",
+    "rows": [
+      [
+        "New shares given to staff",
+        [
+          [
+            "Common stock up",
+            10,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Lower profit",
+        [
+          [
+            "Retained earnings down",
+            7.5,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "What is left",
+        [
+          [
+            "Equity up",
+            2.5,
+            "g"
+          ]
+        ]
+      ]
+    ],
+    "note": "Up $10, down $7.50. The difference is the $2.50 of cash from lower tax.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "A bakery pays its helper with a slice of the business instead of cash. The till is still full, but the owner now holds a smaller piece of the cake."
 }

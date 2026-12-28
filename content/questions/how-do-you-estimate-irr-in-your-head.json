@@ -49,5 +49,30 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-estimate-irr-in-your-head.py",
   "seo_title": "How to Estimate IRR in Your Head: LBO Interview Tips",
-  "meta_description": "Quick ways to estimate IRR without a calculator in a PE or IB interview: anchor multiples, the rule of 72 and interpolation, with a worked check."
+  "meta_description": "Quick ways to estimate IRR without a calculator in a PE or IB interview: anchor multiples, the rule of 72 and interpolation, with a worked check.",
+  "figure": {
+    "type": "bars",
+    "title": "Five years: learn two of these and guess between them",
+    "rows": [
+      [
+        "2.0x your money",
+        14.9,
+        "k"
+      ],
+      [
+        "2.28x your money",
+        17.9,
+        "r"
+      ],
+      [
+        "2.5x your money",
+        20.1,
+        "k"
+      ]
+    ],
+    "note": "2.28x sits about halfway, so say 18%.",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "You know it takes ten minutes to the station and twenty to the park. The bakery is halfway, so you say fifteen."
 }

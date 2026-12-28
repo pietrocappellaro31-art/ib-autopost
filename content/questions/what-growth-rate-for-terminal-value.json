@@ -1,0 +1,81 @@
+{
+  "slug": "what-growth-rate-for-terminal-value",
+  "category": "dcf",
+  "question": "What growth rate do you use for terminal value, and why not a high one?",
+  "short_answer": "Something close to long-run inflation or slightly above it, often two to three percent, and never more than the growth of the whole economy. A company that grew faster than the economy forever would end up being the economy. The rate also has to stay below the discount rate, or the formula breaks.",
+  "full_answer": [
+    "The perpetuity formula divides next year's cash flow by the discount rate minus growth. When the two get close, the value shoots up.",
+    "So two extra points of growth can add as much value as five years of careful forecasts. Always show a table with a few growth rates.",
+    "Check it with the implied multiple. If your growth rate implies 20 times EBITDA for a company whose peers trade at 10, it is too high."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Cash flow in the final year: $100",
+      "Discount rate: 10%"
+    ],
+    "steps": [
+      "At 2%: $100 x 1.02 / (10% - 2%) = $1,275",
+      "At 3%: $100 x 1.03 / (10% - 3%) = $1,471",
+      "At 5%: $100 x 1.05 / (10% - 5%) = $2,100",
+      "At 7%: $100 x 1.07 / (10% - 7%) = $3,567"
+    ],
+    "result": "Going from 3% to 5% growth adds $629 of terminal value."
+  },
+  "follow_ups": [
+    {
+      "question": "Can the rate be negative?",
+      "answer": "Yes, for a business in long decline, such as one selling a product that is being replaced."
+    },
+    {
+      "question": "What if the company still grows fast in year five?",
+      "answer": "Then the forecast is too short. Extend it until growth has settled."
+    },
+    {
+      "question": "What must also be true in the terminal year?",
+      "answer": "Capex should be at least about as large as depreciation, or the company grows forever on assets it never replaces."
+    }
+  ],
+  "mistakes": [
+    "Using the company's current growth rate forever.",
+    "Not checking the implied multiple."
+  ],
+  "related": [
+    "how-do-you-calculate-terminal-value",
+    "how-much-of-a-dcf-comes-from-terminal-value",
+    "when-would-you-not-use-a-dcf",
+    "what-happens-to-a-dcf-if-capex-goes-up"
+  ],
+  "guide": "dcf",
+  "seo_title": "Terminal Value Growth Rate: What to Use",
+  "meta_description": "Why two to three percent is common, why it can never beat the economy, and how one extra point changes the answer.",
+  "figure": {
+    "type": "bars",
+    "title": "Terminal value on $100 of cash flow, 10% discount rate",
+    "pre": "$",
+    "rows": [
+      [
+        "Growth of 2%",
+        1275,
+        "k"
+      ],
+      [
+        "Growth of 3%",
+        1471,
+        "k"
+      ],
+      [
+        "Growth of 5%",
+        2100,
+        "r"
+      ],
+      [
+        "Growth of 7%",
+        3567,
+        "r"
+      ]
+    ],
+    "note": "The same company. Only the forever growth rate changed."
+  },
+  "everyday": "A child who grows five centimeters a year is normal. If you assume it forever, you get a ten-meter adult. Growth settles, and so must your forecast.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

@@ -32,10 +32,31 @@
     "why-investment-banking",
     "do-you-have-any-questions-for-us",
     "tell-me-about-a-deal-you-have-followed",
-    "why-investment-banking-and-not-consulting"
+    "why-investment-banking-and-not-consulting",
+    "why-should-we-hire-you"
   ],
   "guide": "why",
   "checked_by": null,
   "seo_title": "Why Our Firm? Investment Banking Interview Answer",
-  "meta_description": "How to answer why our firm in a banking interview: specific reasons from research and conversations, matched to the type of bank you're talking to."
+  "meta_description": "How to answer why our firm in a banking interview: specific reasons from research and conversations, matched to the type of bank you're talking to.",
+  "figure": {
+    "type": "flow",
+    "title": "The swap test",
+    "steps": [
+      [
+        "Something they do",
+        "A sector or a deal that few others have."
+      ],
+      [
+        "Someone you met",
+        "What they told you, in their words."
+      ],
+      [
+        "Why it matters to you",
+        "Link it to how you want to learn."
+      ]
+    ],
+    "note": "Put another bank's name in your answer. If it still works, start again."
+  },
+  "everyday": "A love letter that would work for anybody is not a love letter."
 }

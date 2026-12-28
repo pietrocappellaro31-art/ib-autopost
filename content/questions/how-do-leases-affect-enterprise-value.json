@@ -1,0 +1,76 @@
+{
+  "slug": "how-do-leases-affect-enterprise-value",
+  "category": "ev",
+  "question": "How do leases affect enterprise value and EV/EBITDA?",
+  "short_answer": "A lease is a promise to keep paying, so many analysts treat the lease liability like debt and add it to enterprise value. If you do, the earnings must be before lease cost as well, or the multiple mixes two things. The safe answer is to say which convention you use and apply it to every company in the set.",
+  "full_answer": [
+    "Since the accounting rules changed, most leases sit on the balance sheet as an asset and a liability.",
+    "The rules differ on the income statement. Under IFRS most lease cost is split into depreciation and interest, so EBITDA is higher. Under US GAAP an operating lease stays as rent inside operating costs, so EBITDA is lower.",
+    "That means a European company and a US company with the same stores can show different EBITDA. Adjust one of them before you compare."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Enterprise value without leases: $1,000",
+      "Lease liability: $200",
+      "EBITDA after rent: $100",
+      "Yearly rent: $50"
+    ],
+    "steps": [
+      "Multiple without leases: $1,000 / $100 = 10.0x",
+      "Value with leases: $1,000 + $200 = $1,200",
+      "Earnings before rent: $100 + $50 = $150",
+      "Multiple with leases: $1,200 / $150 = 8.0x"
+    ],
+    "result": "10.0x without leases, 8.0x with them. Both match top and bottom."
+  },
+  "follow_ups": [
+    {
+      "question": "Which way is right?",
+      "answer": "Both work. What is wrong is a value with leases over earnings without them, or the other way round."
+    },
+    {
+      "question": "Which sectors does this matter for most?",
+      "answer": "Those that rent a lot, such as retailers, restaurants and airlines."
+    },
+    {
+      "question": "What is EBITDAR?",
+      "answer": "EBITDA before rent as well. It lets you compare companies that rent with companies that own."
+    }
+  ],
+  "mistakes": [
+    "Adding lease liabilities to value and leaving rent in EBITDA.",
+    "Assuming IFRS and US GAAP give the same EBITDA."
+  ],
+  "related": [
+    "which-multiples-use-enterprise-value",
+    "enterprise-value-vs-equity-value",
+    "what-is-net-debt",
+    "basic-vs-diluted-shares"
+  ],
+  "guide": "dcf",
+  "seo_title": "How Do Leases Affect Enterprise Value?",
+  "meta_description": "Lease liabilities act like debt. If you add them to enterprise value, use earnings before rent. The matching rule with a worked multiple.",
+  "figure": {
+    "type": "two",
+    "title": "Match the top and the bottom",
+    "left": [
+      "Without leases",
+      [
+        "Value: $1,000",
+        "Earnings after rent: $100",
+        "Multiple: 10.0x"
+      ]
+    ],
+    "right": [
+      "With leases",
+      [
+        "Value: $1,000 + $200 of leases",
+        "Earnings before rent: $150",
+        "Multiple: 8.0x"
+      ]
+    ],
+    "note": "Two honest answers for the same company. Never mix the columns."
+  },
+  "everyday": "One friend rents an apartment and another has a mortgage. If you count only the mortgage as a commitment, the renter looks free of duties, although both must pay every month.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

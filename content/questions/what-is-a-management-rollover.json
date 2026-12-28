@@ -1,0 +1,82 @@
+{
+  "slug": "what-is-a-management-rollover",
+  "category": "lbo",
+  "question": "What is a management rollover?",
+  "short_answer": "It means the managers who own part of the company keep some of their money in the deal instead of cashing out completely. The fund likes it because the people who run the business still have something to lose. It also lowers the cash the fund has to put in.",
+  "full_answer": [
+    "In a sources and uses table the rollover is a source of funds, next to debt and the fund's equity. No cash moves, but the new company has given shares for it.",
+    "A large rollover is a good signal. A manager who wants to sell everything may know something you do not.",
+    "It is separate from the option pool, which gives managers new shares if results are good."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Uses: $1,000",
+      "Debt: $600",
+      "Managers roll over: $50"
+    ],
+    "steps": [
+      "Total equity: $1,000 - $600 = $400",
+      "Cash from the fund: $400 - $50 = $350",
+      "Managers' share: $50 / $400 = 12.5%",
+      "Fund's share: $350 / $400 = 87.5%"
+    ],
+    "result": "The fund writes a check for $350 and owns 87.5%."
+  },
+  "follow_ups": [
+    {
+      "question": "Why would a manager agree?",
+      "answer": "They get cash for part of their stake now and a second payday when the fund sells."
+    },
+    {
+      "question": "How does it change the fund's return?",
+      "answer": "The fund puts in less and owns less, so its rate of return is about the same. Its amount of profit is lower."
+    },
+    {
+      "question": "Is the rollover taxed?",
+      "answer": "It is often arranged so that tax on the rolled part is delayed. That is a question for tax advisers in each country."
+    }
+  ],
+  "mistakes": [
+    "Leaving it out of the sources.",
+    "Mixing it up with stock options."
+  ],
+  "related": [
+    "what-is-a-sources-and-uses-table",
+    "what-makes-a-good-lbo-candidate",
+    "how-does-a-private-equity-firm-exit",
+    "what-is-a-leveraged-buyout"
+  ],
+  "guide": "why",
+  "seo_title": "What Is a Management Rollover in an LBO?",
+  "meta_description": "Managers keep part of their stake instead of cashing out. Why funds like it, and where it sits in sources and uses.",
+  "figure": {
+    "type": "split",
+    "title": "Where a $1,000 purchase gets its funding",
+    "pre": "$",
+    "rows": [
+      [
+        "Sources",
+        [
+          [
+            "Debt",
+            600,
+            "k"
+          ],
+          [
+            "Fund",
+            350,
+            "r"
+          ],
+          [
+            "Managers' rollover",
+            50,
+            "g"
+          ]
+        ]
+      ]
+    ],
+    "note": "Managers own $50 of the $400 of equity, or 12.5%."
+  },
+  "everyday": "You buy your friend's restaurant and ask them to keep a tenth of it. If the food gets worse, they lose money as well.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

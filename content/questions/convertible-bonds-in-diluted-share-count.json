@@ -44,10 +44,35 @@
   "related": [
     "treasury-stock-method",
     "how-do-you-get-from-equity-value-to-enterprise-value",
-    "enterprise-value-vs-equity-value"
+    "enterprise-value-vs-equity-value",
+    "basic-vs-diluted-shares"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/convertible-bonds-in-diluted-share-count.py",
   "seo_title": "Convertible Bonds in Diluted Shares and EV",
-  "meta_description": "How to treat a convertible bond in diluted shares and enterprise value: the in the money test, the if-converted method and net share settlement."
+  "meta_description": "How to treat a convertible bond in diluted shares and enterprise value: the in the money test, the if-converted method and net share settlement.",
+  "figure": {
+    "type": "bars",
+    "title": "A $100 bond that turns into 4 shares",
+    "rows": [
+      [
+        "Paid back as a bond",
+        100,
+        "k"
+      ],
+      [
+        "As shares, at $30",
+        120,
+        "r"
+      ],
+      [
+        "As shares, at $20",
+        80,
+        "g"
+      ]
+    ],
+    "note": "Above $25 a share the holder wants the shares. Below it, the holder wants the $100 back.",
+    "pre": "$"
+  },
+  "everyday": "You hold a voucher worth $100 in cash or four concert tickets. If tickets sell for $30 each you take the tickets. At $20 you take the cash."
 }

@@ -1,0 +1,88 @@
+{
+  "slug": "what-is-a-cash-sweep",
+  "category": "lbo",
+  "question": "What is a cash sweep in an LBO?",
+  "short_answer": "A cash sweep uses spare cash flow to repay debt early, before the scheduled date. In a model you take the opening cash, add free cash flow, keep a minimum balance and subtract the required repayments, and what is left goes to the loan that can be repaid first. It lowers interest and builds the fund's equity.",
+  "full_answer": [
+    "The order matters. The credit line usually comes first, then the term loan. Bonds often cannot be repaid early without a fee, so the sweep skips them.",
+    "It also creates a loop in the model. Repaying debt lowers interest, which raises cash flow, which repays more debt. Models solve it by using the opening balance for interest or by allowing the circular calculation.",
+    "Loan contracts may ask for only part of the spare cash, and the part can shrink as the company's debt falls."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Opening cash: $20",
+      "Free cash flow after interest: $60",
+      "Minimum cash: $15",
+      "Required repayment: $10",
+      "Term loan: $300"
+    ],
+    "steps": [
+      "Available for the sweep: $20 + $60 - $15 - $10 = $55",
+      "Total repaid: $55 + $10 = $65",
+      "Loan at year end: $300 - $65 = $235"
+    ],
+    "result": "The company sweeps $55 and the loan falls to $235."
+  },
+  "follow_ups": [
+    {
+      "question": "Why not keep the cash instead?",
+      "answer": "Cash in the bank earns less than the loan costs, so repaying usually helps the return."
+    },
+    {
+      "question": "When would a fund prefer not to sweep?",
+      "answer": "When it can use the cash for growth, an acquisition or a dividend with a better return."
+    },
+    {
+      "question": "Does repaying debt raise enterprise value?",
+      "answer": "No. It moves value from lenders to the owners. The size of the pie stays the same."
+    }
+  ],
+  "mistakes": [
+    "Sweeping cash below the minimum balance.",
+    "Repaying bonds first."
+  ],
+  "related": [
+    "what-is-a-leveraged-buyout",
+    "what-drives-returns-in-an-lbo",
+    "what-is-a-management-rollover",
+    "how-does-a-private-equity-firm-exit"
+  ],
+  "guide": "why",
+  "seo_title": "What Is a Cash Sweep in an LBO Model?",
+  "meta_description": "Spare cash repays debt early. The order of repayment, the circular interest problem, and one year of a sweep worked out.",
+  "figure": {
+    "type": "bridge",
+    "title": "One year of a sweep",
+    "pre": "$",
+    "rows": [
+      [
+        "Opening cash",
+        20,
+        "t"
+      ],
+      [
+        "Free cash flow",
+        60,
+        "+"
+      ],
+      [
+        "Must stay in bank",
+        -15,
+        "+"
+      ],
+      [
+        "Required payment",
+        -10,
+        "+"
+      ],
+      [
+        "Swept to the loan",
+        55,
+        "t"
+      ]
+    ],
+    "note": "On top of the $10 that was due anyway."
+  },
+  "everyday": "At the end of the month you leave a safety amount in your account, pay the installment that is due, and send everything else to the card with the highest rate.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "walk-me-through-an-ipo",
+  "category": "markets",
+  "question": "Walk me through an IPO.",
+  "short_answer": "A company picks its banks, prepares a detailed filing for the regulator, presents to investors on a roadshow, collects orders, sets a price and starts trading. The banks buy the shares and sell them on to investors, for a fee. The company raises cash, and early owners get a market where they can sell later.",
+  "full_answer": [
+    "Preparation takes months: audited accounts, a prospectus that describes the business and its risks, and answers to the regulator's questions.",
+    "On the roadshow, management meets large investors and the banks write down how many shares each wants and at what price. That is called building the book.",
+    "The price is set the night before trading. If it is too high, the shares fall and investors are angry. If it is too low, the company sold itself cheaply.",
+    "Early owners usually agree not to sell for a period, often about six months. This is the lock-up."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Shares before the IPO: 80",
+      "New shares sold: 20",
+      "Price: $10"
+    ],
+    "steps": [
+      "Cash raised: 20 x $10 = $200",
+      "Value before the new cash: 80 x $10 = $800",
+      "Value after it: $800 + $200 = $1,000",
+      "New investors own: 20 / 100 = 20%"
+    ],
+    "result": "The company raises $200 and new investors own 20%."
+  },
+  "follow_ups": [
+    {
+      "question": "What is the difference between primary and secondary shares?",
+      "answer": "Primary shares are new and the cash goes to the company. Secondary shares come from existing owners and the cash goes to them."
+    },
+    {
+      "question": "What is a greenshoe?",
+      "answer": "An option for the banks to sell more shares, usually up to 15% extra, which also helps them steady the price at the start."
+    },
+    {
+      "question": "Why do some companies choose not to go public?",
+      "answer": "Cost, public reporting every quarter and pressure from the share price."
+    }
+  ],
+  "mistakes": [
+    "Saying all the money goes to the company.",
+    "Forgetting the lock-up."
+  ],
+  "related": [
+    "how-does-a-private-equity-firm-exit",
+    "how-do-you-value-a-company",
+    "what-is-a-credit-spread",
+    "how-does-inflation-affect-valuations"
+  ],
+  "guide": "why",
+  "seo_title": "Walk Me Through an IPO: Interview Answer",
+  "meta_description": "Six steps from picking banks to the first trade, how the price is set, and who gets the money. With pre-money and post-money math.",
+  "figure": {
+    "type": "flow",
+    "title": "From private to public",
+    "steps": [
+      [
+        "Prepare",
+        "Banks, audited accounts and the prospectus."
+      ],
+      [
+        "Roadshow",
+        "Investors say how many shares, at what price."
+      ],
+      [
+        "Price",
+        "Set the night before trading starts."
+      ],
+      [
+        "Trade",
+        "Anyone can buy. Early owners wait for the lock-up."
+      ]
+    ],
+    "note": "Months of work for one opening bell."
+  },
+  "everyday": "You open a family bakery to outside partners. You write down everything that could go wrong, let them taste the bread, ask what they would pay, and then agree a price for all.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

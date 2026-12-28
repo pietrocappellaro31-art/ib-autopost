@@ -1,0 +1,78 @@
+{
+  "slug": "what-is-wacc",
+  "category": "dcf",
+  "question": "What is WACC, in plain words?",
+  "short_answer": "WACC is the average return a company must earn to keep all its investors happy, weighted by how much each group put in. Lenders ask for less, because they are paid first, and shareholders ask for more. In a DCF you use it to discount cash flows that belong to both.",
+  "full_answer": [
+    "Each part has a cost. For debt it is the interest rate after tax, because interest lowers the tax bill. For equity it is the return shareholders expect, usually from the capital asset pricing model.",
+    "The weights use market values, not book values, because investors ask for a return on what their stake is worth today.",
+    "It is also a hurdle. A project that earns less than WACC makes the company worth less, even when it shows a profit."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Equity: 70% of the funding, cost 11%",
+      "Debt: 30% of the funding, cost 8%",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Debt after tax: 8% x (1 - 25%) = 6%",
+      "Equity part: 70% x 11% = 7.7%",
+      "Debt part: 30% x 6% = 1.8%",
+      "WACC: 7.7% + 1.8% = 9.5%"
+    ],
+    "result": "WACC is 9.5%."
+  },
+  "follow_ups": [
+    {
+      "question": "What makes WACC go up?",
+      "answer": "A riskier business, higher interest rates, or so much debt that lenders and shareholders both start asking for more."
+    },
+    {
+      "question": "Why is debt cheaper than equity?",
+      "answer": "Lenders are paid first and the interest is tax-deductible."
+    },
+    {
+      "question": "Should a target be valued at the buyer's WACC?",
+      "answer": "No. Use the target's, because the risk sits in the target's cash flows."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the tax effect on debt.",
+    "Using book value of equity for the weights."
+  ],
+  "related": [
+    "how-do-you-calculate-wacc",
+    "does-adding-debt-lower-wacc",
+    "what-is-beta",
+    "what-is-net-present-value"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Is WACC? Explained in Plain Words",
+  "meta_description": "The average return lenders and shareholders ask for, weighted by their share. Why debt is cheaper, and a worked example.",
+  "figure": {
+    "type": "split",
+    "title": "Where a 9.5% WACC comes from",
+    "suf": "%",
+    "dec": 1,
+    "rows": [
+      [
+        "Each part's share of WACC",
+        [
+          [
+            "Equity",
+            7.7,
+            "r"
+          ],
+          [
+            "Debt after tax",
+            1.8,
+            "k"
+          ]
+        ]
+      ]
+    ],
+    "note": "Equity is 70% of the funding here and most of the cost."
+  },
+  "everyday": "You buy an apartment with money from a bank at 4% and from your uncle, who wants 10%. The apartment must earn at least the blend of the two, or somebody is disappointed.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

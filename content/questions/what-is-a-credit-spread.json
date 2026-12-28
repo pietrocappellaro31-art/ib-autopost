@@ -1,0 +1,103 @@
+{
+  "slug": "what-is-a-credit-spread",
+  "category": "markets",
+  "question": "What is a credit spread, and what does it tell you?",
+  "short_answer": "A credit spread is the extra yield a company's bond pays over a government bond of the same length. It pays investors for the risk that the company fails and for a bond that is harder to sell. When spreads widen, investors are more worried and borrowing gets more expensive for companies.",
+  "full_answer": [
+    "Spreads are quoted in basis points, and one hundred basis points are one percent.",
+    "They move with the mood of the market as well as with the company. In a crisis even healthy companies pay more.",
+    "For bankers this matters directly. Wide spreads mean fewer bond deals and more expensive buyouts, because the debt package costs more.",
+    "Check where high-yield spreads stand before your interview, and whether they rose or fell this year."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Government bond, 5 years: 4.0%",
+      "Strong company, 5 years: 5.0%",
+      "Risky company, 5 years: 8.5%"
+    ],
+    "steps": [
+      "Strong company: 5.0% - 4.0% = 1.0%, or 100 basis points",
+      "Risky company: 8.5% - 4.0% = 4.5%, or 450 basis points",
+      "Extra interest on $1,000 for the risky one: $1,000 x 3.5% = $35 a year"
+    ],
+    "result": "The spreads are 100 and 450 basis points."
+  },
+  "follow_ups": [
+    {
+      "question": "What is the difference between investment grade and high yield?",
+      "answer": "Investment grade is rated BBB- or higher. High yield is below that, so it pays a larger spread."
+    },
+    {
+      "question": "Can a bond's yield rise while its spread stays the same?",
+      "answer": "Yes, if government yields rise by the same amount."
+    },
+    {
+      "question": "How do spreads reach a DCF?",
+      "answer": "They raise the cost of debt, and in a scared market the return on equity that investors ask for tends to rise too."
+    }
+  ],
+  "mistakes": [
+    "Mixing up the yield and the spread.",
+    "Comparing bonds of different lengths."
+  ],
+  "related": [
+    "what-happens-to-bond-prices-when-interest-rates-rise",
+    "what-is-the-yield-curve",
+    "how-does-inflation-affect-valuations",
+    "what-does-an-investment-bank-do"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Is a Credit Spread? Interview Answer",
+  "meta_description": "The extra yield over a government bond of the same length. What widening spreads tell you and why bankers watch them.",
+  "figure": {
+    "type": "split",
+    "title": "What makes up the yield, for three borrowers",
+    "suf": "%",
+    "dec": 1,
+    "rows": [
+      [
+        "Government",
+        [
+          [
+            "Government yield",
+            4.0,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Strong company",
+        [
+          [
+            "Government yield",
+            4.0,
+            "k"
+          ],
+          [
+            "Spread",
+            1.0,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Risky company",
+        [
+          [
+            "Government yield",
+            4.0,
+            "k"
+          ],
+          [
+            "Spread",
+            4.5,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Example numbers. Only the red part is about the company."
+  },
+  "everyday": "You lend the same $100 to your careful sister and to a cousin who once forgot. You ask your cousin for a little more. That little more is the spread.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

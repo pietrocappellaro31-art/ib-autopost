@@ -3,6 +3,7 @@ title: "Investment Banking Interview Questions: The Full Map"
 description: "Every type of investment banking interview question, technical and fit, what each one tests, and a study plan you can check, with the numbers worked."
 category: "interview questions"
 guide: dcf
+photo: study-library
 updated: 2026-12-13
 slug: investment-banking-interview-questions
 checked_by: content/articles/checks/investment-banking-interview-questions.py
@@ -14,7 +15,7 @@ checked_by: content/articles/checks/investment-banking-interview-questions.py
 (behavioral stories about teamwork and setbacks), the firm and the market (why us, a deal you followed), and
 technicals (accounting, enterprise value, valuation, and the basics of LBOs and M&A). The question lists online run
 into the hundreds, but they collapse into a few dozen core questions plus their follow-ups. Study those out loud, from
-memory, spread over weeks, and you'll be ready for most of what gets asked.
+memory, spread over weeks, and you'll have covered the topics that come up most in the sources below.
 
 ## The four kinds of question
 
@@ -116,7 +117,7 @@ ask you to recognise an answer, it asks you to produce one, out loud, with someo
 
 Two study methods have good evidence behind them. The University of Rochester's learning center describes retrieval
 practice as "attempting to recall something you learned without looking," and suggests answering questions aloud with a
-partner as one way to do it. Its advice is to practise in the same format you'll be tested in, which for an interview
+partner as one way to do it. Its advice is to practice in the same format you'll be tested in, which for an interview
 means speaking. Carnegie Mellon's teaching center describes spaced practice, coming back to material with gaps between
 sessions rather than in one long block, and says spacing is better for long-term retention. It suggests setting the gap
 at roughly 10 to 20% of how long you need to remember the material.
@@ -174,7 +175,7 @@ you structure a problem, so talk through your steps and state your assumptions r
 ## Keep going
 
 The DCF is where the technical areas meet: accounting gives you the cash flows, the EV bridge turns the result into a
-share price, and the follow-ups test both. The free DCF guide lays out the answer interviewers expect, a full worked
+share price, and the follow-ups test both. The free DCF guide lays out a clear answer, a full worked
 example and the follow-ups. Get the free DCF guide by email at [/guides/dcf/](/guides/dcf/). For the story half, the
 free [why investment banking guide](/guides/why-ib/) has a worksheet, and the
 [three-statements guide](/guides/three-statements/) covers the accounting.

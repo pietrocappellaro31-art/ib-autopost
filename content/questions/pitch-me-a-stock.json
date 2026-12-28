@@ -36,5 +36,29 @@
   "guide": "why",
   "checked_by": null,
   "seo_title": "Pitch Me a Stock: How to Answer in a Finance Interview",
-  "meta_description": "How to pitch a stock in a banking or markets interview: thesis first, then valuation, a catalyst, the main risk and what would change your mind."
+  "meta_description": "How to pitch a stock in a banking or markets interview: thesis first, then valuation, a catalyst, the main risk and what would change your mind.",
+  "figure": {
+    "type": "flow",
+    "title": "One minute, four parts",
+    "steps": [
+      [
+        "Your view",
+        "Buy or sell, in one sentence."
+      ],
+      [
+        "Why the market is wrong",
+        "The thing others miss."
+      ],
+      [
+        "What will change it",
+        "An event and a rough date."
+      ],
+      [
+        "What could go wrong",
+        "And what would change your mind."
+      ]
+    ],
+    "note": "A pitch without a risk is an ad."
+  },
+  "everyday": "You tell a friend to try a restaurant. You say what to order, why it is still easy to get a table, and that the service is slow."
 }

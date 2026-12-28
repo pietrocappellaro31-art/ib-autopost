@@ -49,5 +49,34 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/company-issues-100-of-stock-effect-on-enterprise-value.py",
   "seo_title": "Issuing $100 of Stock: Effect on Enterprise Value",
-  "meta_description": "What a $100 equity raise does to enterprise value and equity value, then what changes when the cash buys an asset or repays debt."
+  "meta_description": "What a $100 equity raise does to enterprise value and equity value, then what changes when the cash buys an asset or repays debt.",
+  "figure": {
+    "type": "bars",
+    "title": "Enterprise value after raising $100 of stock",
+    "rows": [
+      [
+        "Before",
+        1200,
+        "k"
+      ],
+      [
+        "Keep the cash",
+        1200,
+        "k"
+      ],
+      [
+        "Repay debt",
+        1200,
+        "k"
+      ],
+      [
+        "Buy an asset",
+        1300,
+        "r"
+      ]
+    ],
+    "note": "New money sits next to the business. Only buying operating assets makes the business bigger.",
+    "pre": "$"
+  },
+  "everyday": "You put more money into your lemonade jar. The stand is worth the same. It changes only when you use the money for a second stand."
 }

@@ -1,0 +1,72 @@
+{
+  "slug": "prepaid-expenses-go-up-by-10",
+  "category": "accounting",
+  "question": "A company prepays $10 of rent. What happens on the three statements?",
+  "short_answer": "On the day it pays, nothing happens on the income statement. Cash falls by $10 and prepaid expenses, an asset, rise by $10, so total assets do not change. The cost reaches the income statement later, in the months the rent covers.",
+  "full_answer": [
+    "Paying early swaps one asset for another: cash for the right to use the building.",
+    "On the cash flow statement the $10 shows as an increase in working capital, so it lowers cash from operations.",
+    "When the period passes, the asset is used up. Rent expense rises $10, and at a 25% tax rate net income falls $7.50. The prepaid asset falls by $10, and cash rises $2.50 from the lower tax bill."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Rent paid early: $10",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Day one, total assets: -$10 + $10 = $0",
+      "Later, net income: -$10 x (1 - 25%) = -$7.50",
+      "Later, cash from operations: -$7.50 + $10 = $2.50",
+      "Later, total assets: $2.50 - $10 = -$7.50"
+    ],
+    "result": "No profit effect on day one, then net income down $7.50 when the rent is used."
+  },
+  "follow_ups": [
+    {
+      "question": "What is the mirror image of a prepaid expense?",
+      "answer": "Deferred revenue. One side paid early, the other side received the money early."
+    },
+    {
+      "question": "Is a prepaid expense part of working capital?",
+      "answer": "Yes, it is a current asset, as long as it is used within a year."
+    },
+    {
+      "question": "Why not book the full cost at once?",
+      "answer": "Accrual accounting puts a cost in the period that benefits from it."
+    }
+  ],
+  "mistakes": [
+    "Expensing the $10 on day one.",
+    "Treating the prepayment as investing cash flow."
+  ],
+  "related": [
+    "deferred-revenue-walk-through",
+    "cash-vs-accrual-accounting",
+    "what-are-retained-earnings",
+    "company-buys-100-of-equipment"
+  ],
+  "guide": "statements",
+  "seo_title": "Prepaid Expenses Up $10: Three Statements",
+  "meta_description": "Paying $10 of rent early: cash down, a new asset up, no change in profit until the rent is used. Both steps with numbers.",
+  "figure": {
+    "type": "flow",
+    "title": "One payment, two moments",
+    "steps": [
+      [
+        "Day you pay",
+        "Cash down $10, prepaid rent up $10. Profit: no change."
+      ],
+      [
+        "Month you use it",
+        "Prepaid rent down $10. Now it is an expense."
+      ],
+      [
+        "After tax",
+        "Net income down $7.50. Tax saved: $2.50."
+      ]
+    ],
+    "note": "Cash moves first and profit moves later."
+  },
+  "everyday": "A yearly gym membership is a prepaid expense. You pay in January, but you use up one month of it at a time.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

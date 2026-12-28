@@ -1,0 +1,78 @@
+{
+  "slug": "how-does-inflation-affect-valuations",
+  "category": "markets",
+  "question": "How does inflation affect company valuations?",
+  "short_answer": "Higher inflation usually lowers valuations, because interest rates rise and future cash is worth less today. It also changes the cash flows: companies that can raise prices keep up, and those that cannot see their margins shrink. So the full answer has two parts, the discount rate and the cash flows.",
+  "full_answer": [
+    "Companies whose profits lie far in the future suffer most from a higher discount rate, because every extra year is discounted again.",
+    "Pricing power decides the second part. A brand that people will not swap can pass on higher costs. A supplier with one large customer often cannot.",
+    "Capital-heavy companies have a hidden problem: depreciation is based on old prices, but new machines cost today's prices, so reported profit looks better than the cash.",
+    "If growth and the discount rate rise by the same amount, the two effects largely cancel. The damage comes when costs or rates rise faster than prices."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Next year's cash flow: $100",
+      "Before: discount rate 8%, growth 2%",
+      "After: discount rate 10%"
+    ],
+    "steps": [
+      "Before: $100 / (8% - 2%) = $1,667",
+      "After, with prices rising: $100 / (10% - 4%) = $1,667",
+      "After, with no pricing power: $100 / (10% - 2%) = $1,250",
+      "Loss of value: $1,250 / $1,667 - 1 = -25%"
+    ],
+    "result": "The company without pricing power loses 25% of its value."
+  },
+  "follow_ups": [
+    {
+      "question": "Who gains from inflation?",
+      "answer": "Borrowers with fixed-rate debt, because they repay with money that is worth less, and companies with strong brands or low capital needs."
+    },
+    {
+      "question": "What is the difference between nominal and real?",
+      "answer": "Nominal includes inflation, real takes it out. In a DCF use nominal cash flows with a nominal rate, or real with real."
+    },
+    {
+      "question": "What should you know before the interview?",
+      "answer": "The latest inflation figure and what the central bank did at its last meeting."
+    }
+  ],
+  "mistakes": [
+    "Talking only about interest rates.",
+    "Mixing real cash flows with a nominal discount rate."
+  ],
+  "related": [
+    "how-do-interest-rates-affect-valuations",
+    "what-is-going-on-in-the-markets",
+    "what-does-an-investment-bank-do",
+    "what-is-the-yield-curve"
+  ],
+  "guide": "dcf",
+  "seo_title": "How Does Inflation Affect Valuations?",
+  "meta_description": "Higher discount rates on one side, pricing power on the other. Who loses, who gains, and a value worked out before and after.",
+  "figure": {
+    "type": "bars",
+    "title": "Value of $100 a year forever",
+    "pre": "$",
+    "rows": [
+      [
+        "Rate 8%, growth 2%",
+        1667,
+        "k"
+      ],
+      [
+        "Inflation up, prices follow: 10%, 4%",
+        1667,
+        "k"
+      ],
+      [
+        "Inflation up, prices stuck: 10%, 2%",
+        1250,
+        "r"
+      ]
+    ],
+    "note": "The same jump in rates. Pricing power makes the difference."
+  },
+  "everyday": "Your rent goes up. If you can raise what you charge for lessons, you are fine. If you signed a fixed price for the year, you pay for it yourself.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

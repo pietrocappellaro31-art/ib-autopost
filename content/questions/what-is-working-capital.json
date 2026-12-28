@@ -43,10 +43,46 @@
     "inventory-goes-up-by-10",
     "deferred-revenue-walk-through",
     "cash-vs-accrual-accounting",
-    "how-do-changes-in-working-capital-affect-free-cash-flow"
+    "how-do-changes-in-working-capital-affect-free-cash-flow",
+    "ebitda-vs-operating-cash-flow",
+    "accrued-expenses-go-up-by-10"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/what-is-working-capital.py",
   "seo_title": "What Is Working Capital? IB Interview Answer",
-  "meta_description": "Working capital and operating working capital explained for banking interviews, with a worked example of why a $10 increase cuts cash flow by $10."
+  "meta_description": "Working capital and operating working capital explained for banking interviews, with a worked example of why a $10 increase cuts cash flow by $10.",
+  "figure": {
+    "type": "split",
+    "title": "What the business has tied up in year 2",
+    "rows": [
+      [
+        "Receivables and inventory",
+        [
+          [
+            "Current assets",
+            100,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Paid for by",
+        [
+          [
+            "Suppliers",
+            60,
+            "g"
+          ],
+          [
+            "The company itself",
+            40,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "The $40 is money the owners must leave in the business. It was $30 a year earlier.",
+    "pre": "$"
+  },
+  "everyday": "A flower stall buys roses in the morning and sells them by evening. The cash sitting in the bucket all day is its working capital."
 }

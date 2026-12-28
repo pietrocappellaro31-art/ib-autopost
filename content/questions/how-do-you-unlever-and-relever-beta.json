@@ -46,10 +46,31 @@
     "how-do-you-calculate-cost-of-equity",
     "how-do-you-calculate-wacc",
     "does-adding-debt-lower-wacc",
-    "how-do-you-choose-comparable-companies"
+    "how-do-you-choose-comparable-companies",
+    "what-is-beta"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-unlever-and-relever-beta.py",
   "seo_title": "How to Unlever and Relever Beta: Interview Answer",
-  "meta_description": "Why bankers unlever and relever beta, the formula, and a worked example taking three peers' betas to the target's capital structure."
+  "meta_description": "Why bankers unlever and relever beta, the formula, and a worked example taking three peers' betas to the target's capital structure.",
+  "figure": {
+    "type": "flow",
+    "title": "Take their debt out, put yours in",
+    "steps": [
+      [
+        "Peers as you find them",
+        "Betas of 1.17, 1.15 and 1.76."
+      ],
+      [
+        "Without their debt",
+        "0.90, 1.00 and 1.10. Now they look alike."
+      ],
+      [
+        "With our debt",
+        "1.00 becomes 1.30."
+      ]
+    ],
+    "note": "You compare the businesses first and the borrowing second."
+  },
+  "everyday": "To compare three runners fairly, take off their backpacks first. Then put your own backpack on the average runner."
 }

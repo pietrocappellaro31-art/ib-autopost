@@ -40,10 +40,32 @@
     "deferred-revenue-walk-through",
     "what-is-working-capital",
     "walk-me-through-the-three-financial-statements",
-    "if-you-could-only-use-one-statement"
+    "if-you-could-only-use-one-statement",
+    "accounts-receivable-goes-up-by-10",
+    "prepaid-expenses-go-up-by-10"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/cash-vs-accrual-accounting.py",
   "seo_title": "Cash vs Accrual Accounting: Interview Answer",
-  "meta_description": "The difference between cash and accrual accounting in two sentences, plus a worked example you can use in an investment banking interview."
+  "meta_description": "The difference between cash and accrual accounting in two sentences, plus a worked example you can use in an investment banking interview.",
+  "figure": {
+    "type": "two",
+    "title": "One job, two diaries",
+    "left": [
+      "Accrual",
+      [
+        "December: profit of $40",
+        "January: nothing"
+      ]
+    ],
+    "right": [
+      "Cash",
+      [
+        "December: $60 goes out",
+        "January: $100 comes in"
+      ]
+    ],
+    "note": "Both add up to $40. Only the date is different."
+  },
+  "everyday": "You paint a friend's flat in December and get paid in January. When did you earn the money? Accrual says December. Your bank says January."
 }

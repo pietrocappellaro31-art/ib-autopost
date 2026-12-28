@@ -44,5 +44,25 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-much-synergy-is-needed-to-break-even.py",
   "seo_title": "Breakeven Synergies in a Merger Model, Worked Example",
-  "meta_description": "How to calculate the synergies an acquisition needs to break even on EPS, with a worked dilutive stock deal that needs $16 of pre-tax synergies."
+  "meta_description": "How to calculate the synergies an acquisition needs to break even on EPS, with a worked dilutive stock deal that needs $16 of pre-tax synergies.",
+  "figure": {
+    "type": "flow",
+    "title": "Work backwards from the old EPS",
+    "steps": [
+      [
+        "Net income needed",
+        "$2.50 x 120.8 shares = $302."
+      ],
+      [
+        "Net income we have",
+        "$290."
+      ],
+      [
+        "The gap",
+        "$12 after tax, or $16 before."
+      ]
+    ],
+    "note": "$12 after tax is $16 before tax, because a quarter goes to the tax office."
+  },
+  "everyday": "You share a taxi and the ride costs $2 more than you have. You need to find $2, and if a quarter of what you find is taken, you need a bit more."
 }

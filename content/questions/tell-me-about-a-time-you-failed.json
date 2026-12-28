@@ -1,0 +1,89 @@
+{
+  "slug": "tell-me-about-a-time-you-failed",
+  "category": "fit",
+  "question": "Tell me about a time you failed.",
+  "short_answer": "Pick a real failure that was your fault, say in one sentence what went wrong, then spend most of the answer on what you changed and how it worked the next time. Keep it under ninety seconds. Interviewers are checking whether you own your mistakes, because analysts make them and must report them fast.",
+  "full_answer": [
+    "Choose something that mattered but does not make you unsafe to hire. A missed deadline with a fix is good. Cheating is not, and neither is a fake failure such as working too hard.",
+    "Use this order: the situation, your mistake, the cost, the change, the proof. The proof is the part most people leave out.",
+    "Say I, not we. The moment you explain how someone else caused it, the answer fails."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Second-year economics student, treasurer of a student club",
+      "Sent sponsors a budget with an old number in it",
+      "Has kept the club's accounts for a year since then"
+    ],
+    "steps": [
+      "Situation: I was treasurer and we needed three sponsors for our conference.",
+      "Mistake: I sent the budget at midnight without checking it, and one total came from an old version.",
+      "Cost: A sponsor noticed, and I had to call each of them the next morning and correct it.",
+      "Change: Since then I keep one live version, and somebody else reads every number before it leaves.",
+      "Proof: We ran the next event that way and nothing had to be corrected."
+    ],
+    "result": "It is a small, believable mistake. The candidate owns it, fixed it the same morning, and the habit they built is one that analysts need."
+  },
+  "follow_ups": [
+    {
+      "question": "What would the other person say about it?",
+      "answer": "Answer in their words, fairly. It shows you listened."
+    },
+    {
+      "question": "Have you made the same mistake again?",
+      "answer": "Be honest. If you came close, say what stopped you."
+    },
+    {
+      "question": "What is a recent mistake?",
+      "answer": "Have a second, smaller example ready, because this is a common follow-up."
+    }
+  ],
+  "mistakes": [
+    "Choosing a strength dressed up as a failure.",
+    "Spending most of the time on the story and one line on the lesson.",
+    "Blaming the team."
+  ],
+  "related": [
+    "tell-me-about-a-time-you-worked-in-a-team",
+    "what-are-your-strengths-and-weaknesses",
+    "why-should-we-hire-you",
+    "what-does-an-investment-banking-analyst-do"
+  ],
+  "guide": "why",
+  "seo_title": "Tell Me About a Time You Failed: How to Answer",
+  "meta_description": "A real mistake, what it cost, what you changed and the proof it worked. The structure bankers want, with an example answer.",
+  "figure": {
+    "type": "split",
+    "title": "Where to spend your ninety seconds",
+    "suf": " sec",
+    "rows": [
+      [
+        "Your answer",
+        [
+          [
+            "What happened",
+            20,
+            "g"
+          ],
+          [
+            "Your mistake",
+            15,
+            "k"
+          ],
+          [
+            "What you changed",
+            30,
+            "r"
+          ],
+          [
+            "Proof",
+            25,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "More than half of the time goes on what you did afterwards."
+  },
+  "everyday": "Nobody trusts a cook who says they never burned anything. You trust the one who tells you why the timer is now always on.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

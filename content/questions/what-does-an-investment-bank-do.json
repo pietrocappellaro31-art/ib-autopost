@@ -1,0 +1,70 @@
+{
+  "slug": "what-does-an-investment-bank-do",
+  "category": "markets",
+  "question": "What does an investment bank do?",
+  "short_answer": "An investment bank helps companies and governments raise money and buy, sell or merge businesses, and it is paid a fee for advice and for placing securities with investors. Most large ones also trade for clients, publish research and manage money. When people say investment banking in an interview, they usually mean the first part: advice and raising capital.",
+  "full_answer": [
+    "Advice covers buying, selling, defending against a bid and restructuring debts. The fee is often a small share of the deal's value and mostly paid when it closes.",
+    "Raising capital means selling shares or bonds. The bank finds investors, sets a price with the company and often takes the risk of not selling everything.",
+    "Teams are split by industry, such as healthcare, and by product, such as M&A or debt. A deal usually needs one of each.",
+    "Boutiques focus on advice. The largest banks do everything, which helps them offer the loan together with the advice."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Company sells for: $500 million",
+      "Advisory fee: 1%"
+    ],
+    "steps": [
+      "Fee: $500 million x 1% = $5 million"
+    ],
+    "result": "In this example, the bank earns $5 million if the deal closes."
+  },
+  "follow_ups": [
+    {
+      "question": "What is the difference from a commercial bank?",
+      "answer": "A commercial bank takes deposits and makes loans. Many large groups own both kinds of business."
+    },
+    {
+      "question": "What is the difference between the sell side and the buy side?",
+      "answer": "The sell side, such as banks, sells advice and securities. The buy side, such as funds, invests money."
+    },
+    {
+      "question": "How do banks make money in a year with few deals?",
+      "answer": "From trading, lending, wealth management and restructuring advice, depending on the bank."
+    }
+  ],
+  "mistakes": [
+    "Describing only trading.",
+    "Saying investment banks invest clients' savings, which is asset management."
+  ],
+  "related": [
+    "what-does-an-investment-banking-analyst-do",
+    "why-do-companies-make-acquisitions",
+    "what-is-the-yield-curve",
+    "walk-me-through-an-ipo"
+  ],
+  "guide": "why",
+  "seo_title": "What Does an Investment Bank Do? Simple Answer",
+  "meta_description": "Advice on deals and raising money, for a fee. The main teams, how they are paid, and how a bank differs from a fund.",
+  "figure": {
+    "type": "flow",
+    "title": "The bank stands in the middle",
+    "steps": [
+      [
+        "Company",
+        "Needs money, a buyer or a target."
+      ],
+      [
+        "Investment bank",
+        "Advises, prices and finds the other side."
+      ],
+      [
+        "Investors or buyers",
+        "Bring the money."
+      ]
+    ],
+    "note": "It earns a fee for bringing the two ends together."
+  },
+  "everyday": "An estate agent does not own the house and does not live in it. They know what it is worth, who is looking, and how to get two nervous people to sign.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

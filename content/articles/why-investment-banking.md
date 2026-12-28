@@ -112,7 +112,7 @@ Give each line of the table 0, 1 or 2 points. The maximum is 8.
 The first draft above scores 1 of 8: a point under Judgment for being short, and nothing else, since it
 flatters the firm and shows no work. The rewrite scores 7. It loses one point
 under Commitment because it never mentions the hours, which is fine for a first answer as long as the candidate has a
-reply ready when they come up (see below). Aim for 6 or more before you start practising aloud.
+reply ready when they come up (see below). Aim for 6 or more before you start practicing aloud.
 
 ## The follow-ups that come next
 
@@ -195,7 +195,7 @@ a society role all count. The biology student above had no finance internship.
 The core story, yes. It's yours and it shouldn't change. The close can shift a little toward the group, and "why this
 firm?" is a separate answer that should be different every time.
 
-**How many times should I practise it aloud?**
+**How many times should I practice it aloud?**
 Until the three parts come out in order without notes. If two runs come out word for word the same, you've memorised
 it, so change the wording on purpose.
 

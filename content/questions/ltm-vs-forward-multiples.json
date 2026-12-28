@@ -43,10 +43,31 @@
   "related": [
     "walk-me-through-comparable-companies-analysis",
     "walk-me-through-precedent-transactions-analysis",
-    "how-do-you-value-a-company-with-negative-ebitda"
+    "how-do-you-value-a-company-with-negative-ebitda",
+    "what-is-calendarization"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/ltm-vs-forward-multiples.py",
   "seo_title": "LTM vs Forward Multiples: Interview Answer",
-  "meta_description": "The difference between LTM and forward multiples, how to calculate LTM and calendarise a fiscal year, with a worked example."
+  "meta_description": "The difference between LTM and forward multiples, how to calculate LTM and calendarise a fiscal year, with a worked example.",
+  "figure": {
+    "type": "bars",
+    "title": "One company, one price, two multiples",
+    "rows": [
+      [
+        "Last twelve months",
+        11,
+        "k"
+      ],
+      [
+        "Next year",
+        10,
+        "r"
+      ]
+    ],
+    "note": "Say which one you are using before you say the number.",
+    "suf": "x",
+    "dec": 1
+  },
+  "everyday": "You pay $1,200 for a lemon tree. Measured against last year's lemons it looks dear. Against the lemons it should give next year, less so."
 }

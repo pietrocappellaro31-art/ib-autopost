@@ -1,0 +1,86 @@
+{
+  "slug": "what-is-the-time-value-of-money",
+  "category": "dcf",
+  "question": "What is the time value of money?",
+  "short_answer": "A dollar today is worth more than a dollar later, because you can invest it in the meantime and because later payments may not come. Discounting puts a number on that: divide a future amount by one plus the return you could earn, once for each year you wait. Every DCF is built on this one idea.",
+  "full_answer": [
+    "There are three reasons: you could earn a return, prices may rise, and the promise may be broken.",
+    "The effect grows with time. At 10%, a dollar in one year is worth 91 cents today, and in ten years only 39 cents.",
+    "That is why a DCF is so sensitive to the discount rate. Small changes in the rate are repeated once for every year you look ahead."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Amount: $100",
+      "Return you could earn: 10% a year"
+    ],
+    "steps": [
+      "In 1 year: $100 / 1.10 = $91",
+      "In 5 years: $100 / 1.10^5 = $62",
+      "In 10 years: $100 / 1.10^10 = $39",
+      "In 20 years: $100 / 1.10^20 = $15"
+    ],
+    "result": "$100 in ten years is worth $39 today."
+  },
+  "follow_ups": [
+    {
+      "question": "What is compounding?",
+      "answer": "The same step in the other direction: you multiply by one plus the return for every year."
+    },
+    {
+      "question": "Would you take $100 today or $110 in a year?",
+      "answer": "It depends on what you can earn at the same risk. At 10% they are equal, below 10% you wait."
+    },
+    {
+      "question": "Does it apply without inflation?",
+      "answer": "Yes. You could still have earned a return, and the payment could still fail."
+    }
+  ],
+  "mistakes": [
+    "Giving inflation as the only reason.",
+    "Dividing by the rate instead of one plus the rate."
+  ],
+  "related": [
+    "what-is-net-present-value",
+    "what-happens-to-a-dcf-if-the-discount-rate-goes-up",
+    "what-growth-rate-for-terminal-value",
+    "when-would-you-not-use-a-dcf"
+  ],
+  "guide": "dcf",
+  "seo_title": "Time Value of Money: Simple Interview Answer",
+  "meta_description": "Why a dollar today beats a dollar later, how to discount it, and what waiting costs over one, five and ten years at 10%.",
+  "figure": {
+    "type": "bars",
+    "title": "What $100 paid later is worth today, at 10%",
+    "pre": "$",
+    "rows": [
+      [
+        "Paid today",
+        100,
+        "r"
+      ],
+      [
+        "In 1 year",
+        91,
+        "k"
+      ],
+      [
+        "In 5 years",
+        62,
+        "k"
+      ],
+      [
+        "In 10 years",
+        39,
+        "k"
+      ],
+      [
+        "In 20 years",
+        15,
+        "k"
+      ]
+    ],
+    "note": "Wait twenty years and 85% of the value is gone."
+  },
+  "everyday": "Someone offers you $100 now or $100 in ten years. Nobody picks the second. The time value of money only asks how much more it would take to change your mind.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

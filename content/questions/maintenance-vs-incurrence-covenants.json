@@ -1,0 +1,74 @@
+{
+  "slug": "maintenance-vs-incurrence-covenants",
+  "category": "lbo",
+  "question": "What is the difference between maintenance and incurrence covenants?",
+  "short_answer": "A maintenance covenant must be met all the time, usually tested every quarter, such as keeping debt below 6x EBITDA. An incurrence covenant is only tested when the company does something, such as borrowing more or paying a dividend. The first can be broken by a bad quarter, and the second only by a choice.",
+  "full_answer": [
+    "Maintenance covenants are typical of bank loans. High-yield bonds normally have incurrence covenants only.",
+    "Loans with no real maintenance test for the main lenders are called covenant-lite. They became common in large buyouts, because borrowers had the stronger hand.",
+    "For a lender, a maintenance covenant is an early alarm. It brings the company to the table while there is still something to save."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Debt: $480",
+      "EBITDA: $100",
+      "Limit: 6.0x debt to EBITDA"
+    ],
+    "steps": [
+      "Today: $480 / $100 = 4.8x",
+      "Lowest EBITDA allowed: $480 / 6.0 = $80",
+      "Headroom: ($100 - $80) / $100 = 20%"
+    ],
+    "result": "EBITDA can fall 20% before the maintenance covenant is broken."
+  },
+  "follow_ups": [
+    {
+      "question": "What happens after a breach?",
+      "answer": "Lenders can demand repayment, but they usually agree to waive it for a fee, a higher rate or fresh equity."
+    },
+    {
+      "question": "What is an equity cure?",
+      "answer": "The owner puts in cash so that the test is met."
+    },
+    {
+      "question": "What is headroom?",
+      "answer": "The distance between today's ratio and the limit, often given as how far EBITDA can fall before a breach."
+    }
+  ],
+  "mistakes": [
+    "Swapping the two.",
+    "Saying a breach means bankruptcy."
+  ],
+  "related": [
+    "how-much-debt-can-a-company-take-on",
+    "what-is-a-dividend-recap",
+    "what-is-a-cash-sweep",
+    "what-is-a-management-rollover"
+  ],
+  "guide": "why",
+  "seo_title": "Maintenance vs Incurrence Covenants Explained",
+  "meta_description": "One is tested every quarter, the other only when the company acts. Where each one appears and how to work out the headroom.",
+  "figure": {
+    "type": "two",
+    "title": "When is the test taken?",
+    "left": [
+      "Maintenance",
+      [
+        "Every quarter",
+        "A bad quarter can break it",
+        "Typical of bank loans"
+      ]
+    ],
+    "right": [
+      "Incurrence",
+      [
+        "Only when you act",
+        "New debt or a dividend",
+        "Typical of high-yield bonds"
+      ]
+    ],
+    "note": "One is a yearly check-up. The other is a check before you travel."
+  },
+  "everyday": "A landlord who visits every month to see that the apartment is clean has a maintenance covenant. One who only checks when you ask to get a dog has an incurrence covenant.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

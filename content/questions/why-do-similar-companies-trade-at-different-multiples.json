@@ -44,10 +44,31 @@
     "pe-vs-ev-ebitda",
     "walk-me-through-comparable-companies-analysis",
     "walk-me-through-a-dcf",
-    "sum-of-the-parts-valuation"
+    "sum-of-the-parts-valuation",
+    "what-does-an-ev-ebitda-multiple-mean"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/why-do-similar-companies-trade-at-different-multiples.py",
   "seo_title": "Why Do Similar Companies Trade at Different Multiples?",
-  "meta_description": "Why two similar companies can trade at different multiples: growth, returns on capital and risk, with a worked example of growth lifting EV/FCF."
+  "meta_description": "Why two similar companies can trade at different multiples: growth, returns on capital and risk, with a worked example of growth lifting EV/FCF.",
+  "figure": {
+    "type": "bars",
+    "title": "Same cash flow next year, different growth",
+    "rows": [
+      [
+        "Grows 3% a year",
+        16.7,
+        "k"
+      ],
+      [
+        "Grows 5% a year",
+        25,
+        "r"
+      ]
+    ],
+    "note": "Two extra points of growth, half as much value again.",
+    "suf": "x",
+    "dec": 1
+  },
+  "everyday": "Two students earn the same today. One is training to be a surgeon. If you could buy a share of their future pay, you would not offer the same price."
 }

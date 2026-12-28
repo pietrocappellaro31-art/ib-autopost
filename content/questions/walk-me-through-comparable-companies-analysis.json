@@ -46,10 +46,35 @@
     "walk-me-through-precedent-transactions-analysis",
     "ltm-vs-forward-multiples",
     "which-multiples-use-enterprise-value",
-    "how-do-you-get-from-equity-value-to-enterprise-value"
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "what-is-calendarization"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/walk-me-through-comparable-companies-analysis.py",
   "seo_title": "Comparable Companies Analysis: Interview Walk-Through",
-  "meta_description": "How to walk through a trading comps analysis in an IB interview, with a worked example from peer multiples to an implied share price."
+  "meta_description": "How to walk through a trading comps analysis in an IB interview, with a worked example from peer multiples to an implied share price.",
+  "figure": {
+    "type": "flow",
+    "title": "From other companies to your price",
+    "steps": [
+      [
+        "Peers' multiples",
+        "9.0x to 11.0x EBITDA."
+      ],
+      [
+        "Times our EBITDA of $50",
+        "$450 to $550 for the business."
+      ],
+      [
+        "Less net debt of $100",
+        "$350 to $450 for shareholders."
+      ],
+      [
+        "Per share",
+        "$17.50 to $22.50."
+      ]
+    ],
+    "note": "Every step is simple. The skill is in choosing the peers."
+  },
+  "everyday": "Three flats on your street sold for about $5,000 a square meter. Yours has 60 square meters. You already have a first price."
 }

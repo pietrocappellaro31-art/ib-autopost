@@ -1,0 +1,74 @@
+{
+  "slug": "how-do-you-value-a-startup",
+  "category": "valuation",
+  "question": "How would you value a startup with no profit?",
+  "short_answer": "You look at what similar young companies raised or sold for, usually as a multiple of revenue or users, and you check it against what the business could be worth once it is mature. A common check works backwards: estimate the value at exit, then discount it at the high return an investor needs. A normal DCF on near-term cash flows says very little here.",
+  "full_answer": [
+    "The backwards check is called the venture capital method. It has three inputs: the exit value, the years until exit and the return required.",
+    "The return asked is high because most startups fail, and the winners must pay for the rest.",
+    "Give a range, and name the one or two things that must go right. The interviewer wants to see whether you know the number is fragile."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Revenue in year 5: $50",
+      "Exit multiple: 4x revenue",
+      "Return required: 10x the money",
+      "New investment: $5"
+    ],
+    "steps": [
+      "Exit value: $50 x 4 = $200",
+      "Post-money value today: $200 / 10 = $20",
+      "Pre-money value: $20 - $5 = $15",
+      "Investor's share: $5 / $20 = 25%"
+    ],
+    "result": "About $20 after the money goes in, so $5 buys 25%."
+  },
+  "follow_ups": [
+    {
+      "question": "What is the difference between pre-money and post-money?",
+      "answer": "Post-money is the value including the new cash. Pre-money is the value before it."
+    },
+    {
+      "question": "Why not use the last funding round?",
+      "answer": "It is a starting point, but new investors often get rights that make their shares worth more than ordinary ones."
+    },
+    {
+      "question": "What would you ask the founder first?",
+      "answer": "How much it costs to win a customer and how long the customer stays."
+    }
+  ],
+  "mistakes": [
+    "Presenting one exact number.",
+    "Using the discount rate of a large listed company."
+  ],
+  "related": [
+    "how-do-you-value-a-company-with-negative-ebitda",
+    "irr-vs-moic",
+    "what-is-price-to-book",
+    "what-does-an-ev-ebitda-multiple-mean"
+  ],
+  "guide": "dcf",
+  "seo_title": "How Do You Value a Startup With No Profit?",
+  "meta_description": "Revenue multiples, then the backwards check from exit value at a high required return. The venture capital method with real numbers.",
+  "figure": {
+    "type": "flow",
+    "title": "Work backwards from the exit",
+    "steps": [
+      [
+        "Exit in 5 years",
+        "$50 of revenue at 4x is $200."
+      ],
+      [
+        "Return needed",
+        "10x the money, because most fail."
+      ],
+      [
+        "Worth today",
+        "$200 divided by 10 is $20."
+      ]
+    ],
+    "note": "Change any box and the answer moves a lot. Say so."
+  },
+  "everyday": "You price a lemon tree that has no lemons yet. You guess the harvest in five years, then pay far less today, because many young trees never give fruit.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

@@ -168,12 +168,12 @@ def chapters(m, gd):
     ]
     out = ""
     for i, (h, p, note) in enumerate(ch, 1):
-        out += (f'<article class="bd__ch" id="ch-{i}" data-step="{i}"><div class="bd__card"><p class="bd__ix"><span>[{i:02d}]</span> Chapter {i} of 6</p>'
+        out += (f'<article class="bd__ch" id="ch-{i}" data-step="{i}"><div class="bd__card"><p class="bd__ix">Chapter {i} of 6</p>'
                 f'<h2>{h}</h2><p>{E(p)}</p><p class="bd__note">{note}</p></div></article>')
     levers = (lever("w", "WACC", WACCS, WACC, "The return investors demand. Higher means a lower price.") +
               lever("g", "Growth, g", GS, G, "Long-run growth forever. Small moves matter."))
     lo, hi = gd[(0.11, 0.025)], gd[(0.09, 0.025)]
-    out += (f'<article class="bd__ch bd__ch--6" id="ch-6" data-step="6"><div class="bd__card"><p class="bd__ix"><span>[06]</span> Chapter 6 of 6</p>'
+    out += (f'<article class="bd__ch bd__ch--6" id="ch-6" data-step="6"><div class="bd__card"><p class="bd__ix">Chapter 6 of 6</p>'
             f'<h2>Now move the <em>levers</em>.</h2><p>WACC and growth are judgment calls, and the price is very sensitive to both. '
             f'One point of WACC either way takes ${m["px"]:.2f} to ${hi} at 9% or ${lo} at 11%.</p>'
             f'<div class="levers" data-levers>{levers}<button class="lever__reset" type="button" data-reset>Reset to {pc(WACC)} and {pc(G)}</button></div>'
@@ -219,15 +219,15 @@ FOLLOWUPS = [
 def body(G_):
     """G_ is the gen module (s_head, kit_form)."""
     m, gd = check()
-    import home
+    import products
     g0 = next(g for g in GUIDES if g["form"] == "dcf")
-    pages = dict(g0["meta"])["LENGTH"]
+    pages = dict(g0["meta"])["Length"]
     names = ["Project the cash flows", "Add a terminal value", "Discount to today", "Sum to enterprise value",
              "Bridge to a share price", "Move the levers"]
-    idx = "".join(f'<li><a href="#ch-{i}"><span class="idx">[{i:02d}]</span><span class="t">{E(n)}</span></a></li>' for i, n in enumerate(names, 1))
+    idx = "".join(f'<li><a href="#ch-{i}"><span class="idx">{i}</span><span class="t">{E(n)}</span></a></li>' for i, n in enumerate(names, 1))
     data = json.dumps(dict(fcf=FCF, nd=NET_DEBT, sh=SHARES, w=WACC, g=G, scale=SCALE))
 
-    hero = f"""<section class="hero bd-hero" data-noreveal><div class="wrap"><p class="label">[00] Interactive · Valuation</p>
+    hero = f"""<section class="hero bd-hero" data-noreveal><div class="wrap"><p class="label">Interactive · Valuation</p>
 <div class="bd-hero__grid"><h1 data-split>Build a DCF in <em>six</em> scrolls<span class="dot">.</span></h1>
 <div><p class="lead">Scroll, and a valuation assembles in front of you: cash flows, a terminal value, discounting, enterprise value, then a share price. At the end, the levers are yours.</p>
 <ul class="assure"><li>Illustrative company</li><li>Every number checked</li><li>About three minutes</li></ul></div></div>
@@ -240,13 +240,13 @@ def body(G_):
 {table(gd)}</div></section>"""
 
     tiles = "".join(f"<details><summary>{E(q)}</summary>{''.join(f'<p>{E(a)}</p>' for a in ans)}</details>" for q, ans in FOLLOWUPS)
-    fu = f"""<section><div class="wrap"><div class="two"><div>{G_.s_head(8, "The follow-ups come <em>next</em>.", "", "Expect these")}</div><div>{tiles}</div></div></div></section>"""
+    fu = f"""<section><div class="wrap"><div class="two"><div>{G_.s_head(8, "The <span style=\"white-space:nowrap\">follow-ups</span> come <em>next</em>.", "", "Expect these")}</div><div>{tiles}</div></div></div></section>"""
 
     toc = "".join(f'<li><span>{E(a)}</span><span>{E(b)}</span></li>' for a, b in g0["inside"][:4])
-    close = f"""<section class="s--paper2 bd-close" id="guide"><div class="wrap">{G_.s_head(9, "Now say it in <em>ninety</em> seconds.", "You have built it. The free guide turns it into the answer interviewers expect, with a worked example and the follow-ups that come next.", "The free guide")}
-<div class="two offer__grid"><div class="offer__obj">{home.guide_cover(g0)}</div><div><p class="kicker">Free PDF · {E(pages)}</p><ul class="toc">{toc}</ul>
+    close = f"""<section class="s--paper2 bd-close" id="guide"><div class="wrap">{G_.s_head(9, "Now say it in <em>ninety</em> seconds.", "You have built it. The free guide turns it into a clear spoken answer, with a worked example and the follow-ups that come next.", "The free guide")}
+<div class="two offer__grid"><div class="offer__obj">{products.small_cover(g0)}</div><div><p class="kicker">Free PDF · {E(pages)}</p><ul class="toc">{toc}</ul>
 {G_.kit_form('dcf')}<ul class="assure" style="margin-top:18px"><li>Free {E(pages.replace(' pages', '-page'))} PDF</li><li>No card</li><li>Unsubscribe any time</li></ul>
-<p style="margin-top:36px"><a class="link" href="/#qotd">Practice with today's question</a></p></div></div></div></section>"""
+<p style="margin-top:36px"><a class="link" href="/today/">Practice with today's question</a></p></div></div></div></section>"""
 
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(a)}} for q, a in FOLLOWUPS]}

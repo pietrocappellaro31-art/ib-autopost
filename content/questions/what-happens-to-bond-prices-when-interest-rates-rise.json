@@ -44,10 +44,32 @@
   "related": [
     "how-do-interest-rates-affect-valuations",
     "what-is-going-on-in-the-markets",
-    "what-are-the-debt-tranches-in-an-lbo"
+    "what-are-the-debt-tranches-in-an-lbo",
+    "what-is-the-yield-curve",
+    "what-is-a-credit-spread"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-happens-to-bond-prices-when-interest-rates-rise.py",
   "seo_title": "What Happens to Bond Prices When Interest Rates Rise?",
-  "meta_description": "Why bond prices fall when rates rise, why long and low-coupon bonds fall most, and how duration measures it, with a worked 10-year bond example."
+  "meta_description": "Why bond prices fall when rates rise, why long and low-coupon bonds fall most, and how duration measures it, with a worked 10-year bond example.",
+  "figure": {
+    "type": "bars",
+    "title": "Fall in price when yields go up by one point",
+    "rows": [
+      [
+        "10-year bond with coupons",
+        7.4,
+        "k"
+      ],
+      [
+        "10-year bond, all paid at the end",
+        9,
+        "r"
+      ]
+    ],
+    "note": "The longer you wait for your money, the more it hurts.",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "You hold a voucher that pays you $50 a year. New vouchers pay $60. Nobody will pay you full price for yours any more."
 }

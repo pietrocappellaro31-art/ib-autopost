@@ -45,10 +45,35 @@
   "related": [
     "how-do-you-get-from-equity-value-to-enterprise-value",
     "which-multiples-use-enterprise-value",
-    "what-is-goodwill"
+    "what-is-goodwill",
+    "why-is-preferred-stock-in-enterprise-value"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/why-add-noncontrolling-interest-to-enterprise-value.py",
   "seo_title": "Why Add Noncontrolling Interest to Enterprise Value?",
-  "meta_description": "Why minority interest is added in the enterprise value bridge, shown with an 80% owned subsidiary, and why equity investments go the other way."
+  "meta_description": "Why minority interest is added in the enterprise value bridge, shown with an 80% owned subsidiary, and why equity investments go the other way.",
+  "figure": {
+    "type": "split",
+    "title": "All the EBITDA, all the owners",
+    "rows": [
+      [
+        "Value of the group",
+        [
+          [
+            "Parent's shareholders",
+            1400,
+            "k"
+          ],
+          [
+            "Outside owners",
+            100,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "EBITDA counts 100% of the subsidiary, so the value has to count the other 20% as well.",
+    "pre": "$"
+  },
+  "everyday": "You own 80% of a food truck and your cousin owns 20%. If you count all of its sales, count your cousin's share in its value too."
 }

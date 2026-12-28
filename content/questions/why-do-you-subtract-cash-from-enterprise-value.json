@@ -43,10 +43,45 @@
   "related": [
     "enterprise-value-vs-equity-value",
     "how-do-you-get-from-equity-value-to-enterprise-value",
-    "can-enterprise-value-be-negative"
+    "can-enterprise-value-be-negative",
+    "what-is-net-debt"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/why-do-you-subtract-cash-from-enterprise-value.py",
   "seo_title": "Why Subtract Cash From Enterprise Value?",
-  "meta_description": "Why cash comes off enterprise value, explained with two identical companies, plus the excess cash nuance and the follow-ups you should expect."
+  "meta_description": "Why cash comes off enterprise value, explained with two identical companies, plus the excess cash nuance and the follow-ups you should expect.",
+  "figure": {
+    "type": "split",
+    "title": "The same business, with and without a safe",
+    "rows": [
+      [
+        "Company A",
+        [
+          [
+            "The business",
+            1000,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Company B",
+        [
+          [
+            "The business",
+            1000,
+            "k"
+          ],
+          [
+            "Cash inside",
+            200,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Company B costs $200 more and hands you $200 back.",
+    "pre": "$"
+  },
+  "everyday": "You pay $20 for a jacket and find $5 in the pocket. The jacket cost you $15."
 }

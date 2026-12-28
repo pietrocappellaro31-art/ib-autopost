@@ -51,5 +51,34 @@
   "guide": "statements",
   "checked_by": "content/questions/checks/what-is-goodwill.py",
   "seo_title": "What Is Goodwill? How It's Created, With Example",
-  "meta_description": "What goodwill is, how an acquisition creates it, a worked $500 purchase example and how US, IFRS and UK rules treat it after the deal."
+  "meta_description": "What goodwill is, how an acquisition creates it, a worked $500 purchase example and how US, IFRS and UK rules treat it after the deal.",
+  "figure": {
+    "type": "split",
+    "title": "What the buyer gets for $500",
+    "rows": [
+      [
+        "Purchase price",
+        [
+          [
+            "Book value of net assets",
+            300,
+            "k"
+          ],
+          [
+            "Write-up",
+            50,
+            "g"
+          ],
+          [
+            "Goodwill",
+            150,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Goodwill is what is left once you have named everything you can touch or value alone.",
+    "pre": "$"
+  },
+  "everyday": "You buy a pizzeria for more than its ovens, tables and flour are worth. The extra is for the regulars, the name and the recipe in the chef's head."
 }

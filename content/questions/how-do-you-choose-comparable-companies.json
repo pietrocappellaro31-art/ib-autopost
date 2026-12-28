@@ -4,7 +4,7 @@
   "question": "How do you choose comparable companies?",
   "short_answer": "Start with companies in the same business, with similar customers, products and risks, then narrow by size, geography, growth and margins. You want peers whose multiples you'd expect the target to share, so business similarity comes first and the financial filters come second.",
   "full_answer": [
-    "Begin with the business model. A software company selling subscriptions and one selling one-off licences can share an industry code and still trade very differently. Look at what each company sells, who buys it, how it makes money and what drives its costs.",
+    "Begin with the business model. A software company selling subscriptions and one selling one-off licenses can share an industry code and still trade very differently. Look at what each company sells, who buys it, how it makes money and what drives its costs.",
     "Then filter on the financials. Size matters because larger companies tend to be more diversified and their shares more liquid. Growth and margins matter because they drive the multiple directly. Geography matters because markets, tax and accounting rules differ.",
     "Where to find candidates: the target's own filings often name its competitors, equity research reports list peer groups, and screening tools filter by sector and size. Check each name by reading what it actually does, not just its label.",
     "If the list ends up thin, relax one filter at a time and say which one you relaxed. A short list of close peers usually beats a long list of loose ones, and you can split the set into tiers with the closest peers first."
@@ -35,5 +35,25 @@
   "guide": "dcf",
   "checked_by": null,
   "seo_title": "How Do You Choose Comparable Companies?",
-  "meta_description": "How to pick a peer group for trading comps in an investment banking interview: business model first, then size, growth, margins and geography."
+  "meta_description": "How to pick a peer group for trading comps in an investment banking interview: business model first, then size, growth, margins and geography.",
+  "figure": {
+    "type": "flow",
+    "title": "Start wide, then cut",
+    "steps": [
+      [
+        "Same business",
+        "Same products, customers and risks."
+      ],
+      [
+        "Same shape",
+        "Similar size, region, growth and margins."
+      ],
+      [
+        "Clean numbers",
+        "Remove companies in a takeover or in trouble."
+      ]
+    ],
+    "note": "Five good peers beat fifteen weak ones."
+  },
+  "everyday": "To see if your rent is fair, you do not ask everyone in the country. You ask people with a similar flat in the same area."
 }

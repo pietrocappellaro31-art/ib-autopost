@@ -1,0 +1,73 @@
+{
+  "slug": "walk-me-through-a-sell-side-process",
+  "category": "ma",
+  "question": "Walk me through a sell-side M&A process.",
+  "short_answer": "The bank prepares the company's story and numbers, contacts possible buyers, collects first offers, opens the books to the best few, takes final bids and helps sign the deal. The point of the process is competition, because several serious buyers push up the price and the certainty of closing. A full auction often takes six to nine months.",
+  "full_answer": [
+    "Preparation: the bank builds the model, writes a one-page teaser with no company name and a longer information memorandum, and agrees a buyer list with the seller.",
+    "First round: buyers sign a confidentiality agreement, read the memorandum and send a non-binding offer with a price range.",
+    "Second round: a few buyers get the data room, meet management and send a binding offer with a marked-up contract.",
+    "Then come signing, approvals and closing. A lower price with no conditions can beat a higher one that may fall apart."
+  ],
+  "follow_ups": [
+    {
+      "question": "What does an analyst do in it?",
+      "answer": "Builds the model and the materials, keeps the buyer list and the data room in order, and tracks every question buyers ask."
+    },
+    {
+      "question": "When would a seller talk to only one buyer?",
+      "answer": "When secrecy or speed matters more than the last bit of price, or when one buyer is clearly the best fit."
+    },
+    {
+      "question": "What is the difference on the buy side?",
+      "answer": "You help one buyer find a target, value it and win it, and many of those projects end without a deal."
+    }
+  ],
+  "mistakes": [
+    "Listing documents without saying that competition is the point.",
+    "Forgetting approvals between signing and closing."
+  ],
+  "related": [
+    "strategic-buyer-vs-financial-sponsor",
+    "what-is-a-fairness-opinion",
+    "what-is-an-earnout",
+    "friendly-vs-hostile-takeover"
+  ],
+  "guide": "why",
+  "seo_title": "Walk Me Through a Sell-Side M&A Process",
+  "meta_description": "From the teaser to closing in five steps, why competition is the point, and what the analyst does at each stage.",
+  "figure": {
+    "type": "bars",
+    "title": "An example auction: how the field narrows",
+    "rows": [
+      [
+        "Buyers contacted",
+        60,
+        "k"
+      ],
+      [
+        "Signed confidentiality",
+        30,
+        "k"
+      ],
+      [
+        "First offers",
+        10,
+        "k"
+      ],
+      [
+        "In the data room",
+        4,
+        "k"
+      ],
+      [
+        "Final bids",
+        2,
+        "r"
+      ]
+    ],
+    "note": "Example numbers. Two real bids at the end are what the seller pays the bank for."
+  },
+  "everyday": "Selling a flat well works the same way: tidy it, take photos, invite many viewers, let the serious ones back for a second look, then ask for best offers by Friday.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

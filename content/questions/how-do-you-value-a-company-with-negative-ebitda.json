@@ -44,10 +44,36 @@
     "how-do-you-value-a-company",
     "can-enterprise-value-be-negative",
     "ltm-vs-forward-multiples",
-    "walk-me-through-a-dcf"
+    "walk-me-through-a-dcf",
+    "when-do-you-use-ev-revenue",
+    "how-do-you-value-a-startup"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-value-a-company-with-negative-ebitda.py",
   "seo_title": "How to Value a Company With Negative EBITDA",
-  "meta_description": "How to value an unprofitable company in an IB interview: revenue multiples, discounted forward EBITDA, a longer DCF or a liquidation floor."
+  "meta_description": "How to value an unprofitable company in an IB interview: revenue multiples, discounted forward EBITDA, a longer DCF or a liquidation floor.",
+  "figure": {
+    "type": "bars",
+    "title": "Three answers for one loss-making company",
+    "rows": [
+      [
+        "4.0x revenue",
+        800,
+        "k"
+      ],
+      [
+        "3.0x revenue",
+        600,
+        "k"
+      ],
+      [
+        "Future EBITDA, discounted",
+        278,
+        "r"
+      ]
+    ],
+    "note": "The gap is the point. Ask whether it will ever earn what its peers earn.",
+    "pre": "$"
+  },
+  "everyday": "A new restaurant loses money in its first months. You would not say it is worth nothing. You would ask how full it is and what happens once it is full every night."
 }

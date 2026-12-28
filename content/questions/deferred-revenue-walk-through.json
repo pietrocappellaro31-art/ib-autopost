@@ -46,10 +46,56 @@
   "related": [
     "cash-vs-accrual-accounting",
     "what-is-working-capital",
-    "how-are-the-three-financial-statements-linked"
+    "how-are-the-three-financial-statements-linked",
+    "accrued-expenses-go-up-by-10",
+    "prepaid-expenses-go-up-by-10"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/deferred-revenue-walk-through.py",
   "seo_title": "Deferred Revenue Walk-Through: $120 Prepaid",
-  "meta_description": "A $120 prepaid 12-month subscription on the three statements: the day the cash arrives, the first month and the full year, worked step by step."
+  "meta_description": "A $120 prepaid 12-month subscription on the three statements: the day the cash arrives, the first month and the full year, worked step by step.",
+  "figure": {
+    "type": "split",
+    "title": "A $120 subscription, paid on day one",
+    "rows": [
+      [
+        "Day one",
+        [
+          [
+            "Still owed to the customer",
+            120,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "After 1 month",
+        [
+          [
+            "Earned",
+            10,
+            "k"
+          ],
+          [
+            "Still owed",
+            110,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "After 12 months",
+        [
+          [
+            "Earned",
+            120,
+            "k"
+          ]
+        ]
+      ]
+    ],
+    "note": "The money arrived at once. The profit comes a month at a time.",
+    "pre": "$"
+  },
+  "everyday": "Your gym takes the whole year in January. In January it has your money, and it still owes you eleven months of gym."
 }

@@ -45,10 +45,37 @@
     "how-do-you-unlever-and-relever-beta",
     "does-adding-debt-lower-wacc",
     "walk-me-through-a-dcf",
-    "equity-value-vs-book-value-of-equity"
+    "equity-value-vs-book-value-of-equity",
+    "what-is-wacc"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-calculate-wacc.py",
   "seo_title": "How to Calculate WACC: Investment Banking Interview",
-  "meta_description": "How to calculate WACC in an IB interview: the formula, where each input comes from, and a worked example that lands on 9.0%."
+  "meta_description": "How to calculate WACC in an IB interview: the formula, where each input comes from, and a worked example that lands on 9.0%.",
+  "figure": {
+    "type": "split",
+    "title": "How 9.0% comes together",
+    "rows": [
+      [
+        "WACC",
+        [
+          [
+            "Equity: 60% x 12%",
+            7.2,
+            "r"
+          ],
+          [
+            "Debt: 40% x 4.5%",
+            1.8,
+            "k"
+          ]
+        ]
+      ]
+    ],
+    "note": "Equity is 60% of the money and 80% of the cost.",
+    "pre": "",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "You mix juice: 60% orange at $12 and 40% apple at $4.50. The mix costs $9.00. WACC is the price of the mix."
 }

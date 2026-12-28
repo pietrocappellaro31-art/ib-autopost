@@ -32,10 +32,31 @@
     "how-do-interest-rates-affect-valuations",
     "tell-me-about-a-deal-you-have-followed",
     "pitch-me-a-stock",
-    "what-happens-to-bond-prices-when-interest-rates-rise"
+    "what-happens-to-bond-prices-when-interest-rates-rise",
+    "how-does-inflation-affect-valuations"
   ],
   "guide": "why",
   "checked_by": null,
   "seo_title": "What Is Going On in the Markets? IB Interview Answer",
-  "meta_description": "How to answer market questions in a banking interview: the macro picture, how markets moved, what it means for deals, then one sector in depth."
+  "meta_description": "How to answer market questions in a banking interview: the macro picture, how markets moved, what it means for deals, then one sector in depth.",
+  "figure": {
+    "type": "flow",
+    "title": "Zoom in, one step at a time",
+    "steps": [
+      [
+        "The big picture",
+        "Rates, inflation and growth."
+      ],
+      [
+        "The markets",
+        "What stocks and bonds did about it."
+      ],
+      [
+        "The deals",
+        "What it means for the people interviewing you."
+      ]
+    ],
+    "note": "Check the numbers that same morning."
+  },
+  "everyday": "The weather report starts with the country, then your region, then whether you need an umbrella today."
 }

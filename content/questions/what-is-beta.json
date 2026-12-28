@@ -1,0 +1,76 @@
+{
+  "slug": "what-is-beta",
+  "category": "dcf",
+  "question": "What is beta?",
+  "short_answer": "Beta measures how much a stock tends to move when the whole market moves. A beta of 1.0 moves with the market, 1.5 moves about half as much again, and 0.5 about half as much. It captures only the risk you cannot remove by holding many stocks, and in a DCF it sets the cost of equity.",
+  "full_answer": [
+    "You estimate it by comparing a stock's past returns with the market's. The result depends on the period and the index, so two sources can show different betas.",
+    "Debt raises beta. When a company borrows, shareholders are paid after lenders, so their returns swing more. That is why you unlever and relever betas when you use peers.",
+    "Beta says nothing about whether a company is good. A gold miner can be very risky on its own and still have a low beta, because its bad days are not the market's bad days."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Risk-free rate: 4%",
+      "Extra return for the market: 5%",
+      "Beta of company A: 1.5",
+      "Beta of company B: 0.5"
+    ],
+    "steps": [
+      "Cost of equity A: 4% + 1.5 x 5% = 11.5%",
+      "Cost of equity B: 4% + 0.5 x 5% = 6.5%"
+    ],
+    "result": "Three times the beta, but not three times the cost of equity."
+  },
+  "follow_ups": [
+    {
+      "question": "Can beta be negative?",
+      "answer": "Yes, for something that tends to rise when the market falls. It is rare for a normal company."
+    },
+    {
+      "question": "Which companies have low betas?",
+      "answer": "Those whose sales hold up in a recession, such as utilities and food makers."
+    },
+    {
+      "question": "Why not use the company's own beta?",
+      "answer": "You can, but one stock's history is noisy. An average of peers is steadier."
+    }
+  ],
+  "mistakes": [
+    "Saying beta measures all the risk of a stock.",
+    "Forgetting to adjust peers for their debt."
+  ],
+  "related": [
+    "how-do-you-calculate-cost-of-equity",
+    "how-do-you-unlever-and-relever-beta",
+    "what-is-net-present-value",
+    "npv-vs-irr"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Is Beta? Simple Interview Answer",
+  "meta_description": "How much a stock moves with the market, what raises it, and how it sets the cost of equity in a DCF. With a drawing and numbers.",
+  "figure": {
+    "type": "bars",
+    "title": "The market rises 10%. What do you expect?",
+    "suf": "%",
+    "rows": [
+      [
+        "Beta 1.5, a chip maker",
+        15,
+        "r"
+      ],
+      [
+        "Beta 1.0, the market",
+        10,
+        "k"
+      ],
+      [
+        "Beta 0.5, a water utility",
+        5,
+        "g"
+      ]
+    ],
+    "note": "Typical pattern for illustration. On any one day a stock can do anything."
+  },
+  "everyday": "On a boat, the person at the tip of the mast swings far more than the person sitting in the middle. Same sea, different beta.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

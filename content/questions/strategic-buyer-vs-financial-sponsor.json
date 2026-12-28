@@ -46,10 +46,46 @@
     "how-do-you-use-an-lbo-to-value-a-company",
     "what-are-synergies-in-m-and-a",
     "what-is-a-control-premium",
-    "what-makes-a-good-lbo-candidate"
+    "what-makes-a-good-lbo-candidate",
+    "walk-me-through-a-sell-side-process",
+    "how-does-a-private-equity-firm-exit"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/strategic-buyer-vs-financial-sponsor.py",
   "seo_title": "Strategic Buyer vs Financial Sponsor: Interview Answer",
-  "meta_description": "Why strategic buyers can usually outbid private equity, when sponsors win anyway, and a worked comparison of each buyer's maximum price."
+  "meta_description": "Why strategic buyers can usually outbid private equity, when sponsors win anyway, and a worked comparison of each buyer's maximum price.",
+  "figure": {
+    "type": "split",
+    "title": "The most each buyer could pay",
+    "rows": [
+      [
+        "Company in the same industry",
+        [
+          [
+            "The business",
+            500,
+            "k"
+          ],
+          [
+            "Savings",
+            80,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Private equity fund",
+        [
+          [
+            "At a 20% return",
+            479,
+            "g"
+          ]
+        ]
+      ]
+    ],
+    "note": "A company can save costs that a fund cannot, so it can go higher.",
+    "pre": "$"
+  },
+  "everyday": "Your neighbor will pay more for the garden next to theirs than a stranger will. They can take the fence down."
 }

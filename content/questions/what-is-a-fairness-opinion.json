@@ -1,0 +1,80 @@
+{
+  "slug": "what-is-a-fairness-opinion",
+  "category": "ma",
+  "question": "What is a fairness opinion?",
+  "short_answer": "It is a letter from a bank to a company's board saying that the price in a deal is fair, from a financial point of view, to its shareholders. It is backed by the usual valuation work: comps, past deals and a DCF. It does not say the price is the best possible one, and it does not tell shareholders how to vote.",
+  "full_answer": [
+    "Boards ask for one because they can be sued over a sale. An outside valuation shows they did their homework.",
+    "Fair means the price falls inside a reasonable range. That range can be wide, so two honest banks can both call different prices fair.",
+    "Critics point to a conflict of interest. The bank advising on the deal often earns most of its fee only if the deal closes, so some boards hire a second bank for a fixed fee."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Offer: $50 a share",
+      "Trading comps: $40 to $52",
+      "Past deals: $46 to $60",
+      "DCF: $42 to $62"
+    ],
+    "steps": [
+      "Middle of trading comps: ($40 + $52) / 2 = $46",
+      "Middle of past deals: ($46 + $60) / 2 = $53",
+      "Middle of the DCF: ($42 + $62) / 2 = $52"
+    ],
+    "result": "$50 is inside every range, above one middle point and below two."
+  },
+  "follow_ups": [
+    {
+      "question": "Who usually asks for it?",
+      "answer": "The seller's board most often. A buyer's board may want one too, for a very large deal."
+    },
+    {
+      "question": "Is it required by law?",
+      "answer": "In general no, but it is common practice in sales of public companies."
+    },
+    {
+      "question": "What is in the analysis?",
+      "answer": "Often a football field chart, with the offer price drawn across the range from each method."
+    }
+  ],
+  "mistakes": [
+    "Saying it proves the price is right.",
+    "Saying it is a recommendation to vote for the deal."
+  ],
+  "related": [
+    "what-is-a-football-field-chart",
+    "how-do-you-value-a-company",
+    "what-is-a-breakup-fee",
+    "merger-vs-acquisition"
+  ],
+  "guide": "why",
+  "seo_title": "What Is a Fairness Opinion? Interview Answer",
+  "meta_description": "A bank's letter that a deal price is fair from a financial point of view. What it covers, what it does not, and the usual criticism.",
+  "figure": {
+    "type": "range",
+    "title": "An offer of $50 a share against three methods",
+    "pre": "$",
+    "at": 50,
+    "lo": 30,
+    "hi": 70,
+    "rows": [
+      [
+        "Trading comps",
+        40,
+        52
+      ],
+      [
+        "Past deals",
+        46,
+        60
+      ],
+      [
+        "DCF",
+        42,
+        62
+      ]
+    ],
+    "note": "The line falls inside all three ranges, so the bank can call it fair."
+  },
+  "everyday": "Before you sell your grandmother's car, you ask a mechanic whether the offer is reasonable. They say yes, it is in the normal range. They do not promise that nobody would pay more.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

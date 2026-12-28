@@ -44,10 +44,37 @@
     "walk-me-through-precedent-transactions-analysis",
     "what-is-goodwill",
     "which-valuation-method-gives-the-highest-value",
-    "enterprise-value-vs-equity-value"
+    "enterprise-value-vs-equity-value",
+    "friendly-vs-hostile-takeover",
+    "what-is-a-breakup-fee"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-is-a-control-premium.py",
   "seo_title": "What Is a Control Premium? IB Interview Answer",
-  "meta_description": "What a control premium is, why buyers pay above the share price for a whole company, and a worked example of its effect on EV/EBITDA."
+  "meta_description": "What a control premium is, why buyers pay above the share price for a whole company, and a worked example of its effect on EV/EBITDA.",
+  "figure": {
+    "type": "split",
+    "title": "What a buyer pays for each $20 share",
+    "rows": [
+      [
+        "Offer of $26",
+        [
+          [
+            "Market price",
+            20,
+            "k"
+          ],
+          [
+            "Premium",
+            6,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "30% on top, for the right to make the decisions.",
+    "pre": "$",
+    "free": true
+  },
+  "everyday": "One seat on a boat is cheap. The whole boat costs more than all of its seats added up, because now you choose where it goes."
 }

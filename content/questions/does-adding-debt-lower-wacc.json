@@ -39,10 +39,36 @@
     "how-do-you-calculate-wacc",
     "how-do-you-unlever-and-relever-beta",
     "how-do-you-calculate-cost-of-equity",
-    "company-raises-100-of-debt-effect-on-enterprise-value"
+    "company-raises-100-of-debt-effect-on-enterprise-value",
+    "what-is-wacc"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/does-adding-debt-lower-wacc.py",
   "seo_title": "Does Adding Debt Lower WACC? Interview Answer",
-  "meta_description": "Why adding debt lowers WACC at first and raises it later, with a worked example at three debt levels using relevered beta."
+  "meta_description": "Why adding debt lowers WACC at first and raises it later, with a worked example at three debt levels using relevered beta.",
+  "figure": {
+    "type": "bars",
+    "title": "WACC with no, some and a lot of debt",
+    "rows": [
+      [
+        "No debt",
+        9,
+        "k"
+      ],
+      [
+        "Some debt",
+        8.75,
+        "r"
+      ],
+      [
+        "A lot of debt",
+        9.9,
+        "g"
+      ]
+    ],
+    "note": "Debt is cheap until there is so much of it that everybody gets nervous.",
+    "suf": "%",
+    "dec": 2
+  },
+  "everyday": "A little salt makes the soup better. A lot of salt and nobody wants it."
 }

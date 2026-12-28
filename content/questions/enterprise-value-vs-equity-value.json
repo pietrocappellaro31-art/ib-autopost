@@ -44,10 +44,45 @@
     "how-do-you-get-from-equity-value-to-enterprise-value",
     "why-do-you-subtract-cash-from-enterprise-value",
     "which-multiples-use-enterprise-value",
-    "convertible-bonds-in-diluted-share-count"
+    "convertible-bonds-in-diluted-share-count",
+    "how-do-leases-affect-enterprise-value"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/enterprise-value-vs-equity-value.py",
   "seo_title": "Enterprise Value vs Equity Value: The Interview Answer",
-  "meta_description": "The difference between enterprise value and equity value in plain words, a house analogy, a worked example and the follow-ups interviewers ask next."
+  "meta_description": "The difference between enterprise value and equity value in plain words, a house analogy, a worked example and the follow-ups interviewers ask next.",
+  "figure": {
+    "type": "split",
+    "title": "Who has a claim on this business",
+    "rows": [
+      [
+        "Claims",
+        [
+          [
+            "Shareholders",
+            800,
+            "k"
+          ],
+          [
+            "Lenders",
+            300,
+            "g"
+          ]
+        ]
+      ],
+      [
+        "Less cash the buyer gets",
+        [
+          [
+            "Cash",
+            100,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Add the first bar, take off the cash, and you have an enterprise value of $1,000.",
+    "pre": "$"
+  },
+  "everyday": "A flat costs $300,000 and the seller still owes $200,000 to the bank. The seller walks away with $100,000. That is the equity value. The apartment is still worth $300,000."
 }

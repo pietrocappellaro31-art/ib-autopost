@@ -1,0 +1,75 @@
+{
+  "slug": "npv-vs-irr",
+  "category": "dcf",
+  "question": "What is the difference between NPV and IRR?",
+  "short_answer": "NPV gives you an amount of money: how much a project adds at the return you ask for. IRR gives you a rate: the return at which NPV would be zero. When they disagree on which project to choose, follow NPV, because a high rate on a small amount can add less than a fair rate on a large one.",
+  "full_answer": [
+    "For a single yes or no they normally agree. If IRR is above your required return, NPV is positive.",
+    "They split when projects differ in size or timing. IRR ignores size completely.",
+    "IRR also assumes you can reinvest cash at the same high rate, and it can give two answers when cash flows change sign more than once."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Small project: pay $10, receive $15",
+      "Large project: pay $100, receive $130",
+      "Required return: 10%"
+    ],
+    "steps": [
+      "Small, IRR: $15 / $10 - 1 = 50%",
+      "Small, NPV: $15 / 1.10 - $10 = $3.6",
+      "Large, IRR: $130 / $100 - 1 = 30%",
+      "Large, NPV: $130 / 1.10 - $100 = $18.2"
+    ],
+    "result": "Take the large project: NPV of $18.2 against $3.6."
+  },
+  "follow_ups": [
+    {
+      "question": "Why do private equity funds quote IRR?",
+      "answer": "Investors compare funds on yearly returns. They also look at the multiple of money, because IRR alone rewards quick exits."
+    },
+    {
+      "question": "What does an IRR of 20% mean?",
+      "answer": "The investment grows as if it earned 20% a year until the cash comes back."
+    },
+    {
+      "question": "Can you find IRR by hand?",
+      "answer": "For simple cases, yes. Doubling in five years is about 15%, tripling is about 25%."
+    }
+  ],
+  "mistakes": [
+    "Choosing the higher IRR without looking at size.",
+    "Saying IRR is the discount rate you use in a DCF."
+  ],
+  "related": [
+    "what-is-net-present-value",
+    "irr-vs-moic",
+    "what-is-the-time-value-of-money",
+    "what-growth-rate-for-terminal-value"
+  ],
+  "guide": "dcf",
+  "seo_title": "NPV vs IRR: Which One Wins and Why",
+  "meta_description": "One is an amount, the other is a rate. Why they can disagree, which to follow, and a two-project example you can redo on paper.",
+  "figure": {
+    "type": "two",
+    "title": "Two projects, one year each, 10% required",
+    "left": [
+      "Small project",
+      [
+        "Pay $10, get $15",
+        "IRR: 50%",
+        "NPV: $3.6"
+      ]
+    ],
+    "right": [
+      "Large project",
+      [
+        "Pay $100, get $130",
+        "IRR: 30%",
+        "NPV: $18.2"
+      ]
+    ],
+    "note": "The lower rate leaves you with about five times more money."
+  },
+  "everyday": "Would you rather earn 50% on $10 or 30% on $100? The first sounds better. The second buys dinner.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

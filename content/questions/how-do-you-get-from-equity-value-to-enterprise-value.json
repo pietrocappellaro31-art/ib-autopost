@@ -45,10 +45,55 @@
     "enterprise-value-vs-equity-value",
     "why-add-noncontrolling-interest-to-enterprise-value",
     "treasury-stock-method",
-    "convertible-bonds-in-diluted-share-count"
+    "convertible-bonds-in-diluted-share-count",
+    "why-is-preferred-stock-in-enterprise-value"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-get-from-equity-value-to-enterprise-value.py",
   "seo_title": "Equity Value to Enterprise Value Bridge, Step by Step",
-  "meta_description": "How to bridge from equity value to enterprise value: what you add, what you subtract and why, with leases and pensions and a worked example."
+  "meta_description": "How to bridge from equity value to enterprise value: what you add, what you subtract and why, with leases and pensions and a worked example.",
+  "figure": {
+    "type": "bridge",
+    "title": "From $2,140 to $2,590",
+    "rows": [
+      [
+        "Equity value",
+        2140,
+        "t"
+      ],
+      [
+        "Debt",
+        600,
+        "+"
+      ],
+      [
+        "Preferred stock",
+        100,
+        "+"
+      ],
+      [
+        "Minority interest",
+        50,
+        "+"
+      ],
+      [
+        "Cash",
+        -250,
+        "+"
+      ],
+      [
+        "Stake in another firm",
+        -50,
+        "+"
+      ],
+      [
+        "Enterprise value",
+        2590,
+        "t"
+      ]
+    ],
+    "note": "Add everyone else who has a claim. Take off what is not the business.",
+    "pre": "$"
+  },
+  "everyday": "You take over a friend's restaurant. You pay the friend, and you also take on the loan. Then you find cash in the till and a parked van you can sell. Add the first, subtract the second."
 }

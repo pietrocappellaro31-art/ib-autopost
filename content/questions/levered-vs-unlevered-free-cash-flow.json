@@ -44,10 +44,40 @@
     "how-do-you-calculate-unlevered-free-cash-flow",
     "how-do-you-calculate-cost-of-equity",
     "how-do-you-calculate-wacc",
-    "walk-me-through-a-dcf"
+    "walk-me-through-a-dcf",
+    "ebitda-vs-operating-cash-flow"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/levered-vs-unlevered-free-cash-flow.py",
   "seo_title": "Levered vs Unlevered Free Cash Flow: Interview Answer",
-  "meta_description": "Levered vs unlevered free cash flow: how each is built, which discount rate goes with which, and a worked example that bridges the two."
+  "meta_description": "Levered vs unlevered free cash flow: how each is built, which discount rate goes with which, and a worked example that bridges the two.",
+  "figure": {
+    "type": "split",
+    "title": "Who gets the $26",
+    "rows": [
+      [
+        "Unlevered free cash flow",
+        [
+          [
+            "Lenders: interest after tax",
+            6,
+            "k"
+          ],
+          [
+            "Lenders: repayment",
+            5,
+            "g"
+          ],
+          [
+            "Shareholders",
+            15,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Unlevered is the whole bar. Levered is what is left for shareholders.",
+    "pre": "$"
+  },
+  "everyday": "Your flat brings in $1,000 a month after costs. That is unlevered. After the mortgage payment you keep $400. That is levered."
 }

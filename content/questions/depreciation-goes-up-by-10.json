@@ -45,10 +45,43 @@
   "related": [
     "how-are-the-three-financial-statements-linked",
     "asset-write-down-of-10",
-    "stock-based-compensation-walk-through"
+    "stock-based-compensation-walk-through",
+    "capex-vs-operating-expenses",
+    "company-buys-100-of-equipment",
+    "deferred-tax-asset-vs-liability"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/depreciation-goes-up-by-10.py",
   "seo_title": "Depreciation Up $10: Three-Statement Walk-Through",
-  "meta_description": "Depreciation rises by $10: the effect on the income statement, cash flow statement and balance sheet, with the numbers worked at a 25% tax rate."
+  "meta_description": "Depreciation rises by $10: the effect on the income statement, cash flow statement and balance sheet, with the numbers worked at a 25% tax rate.",
+  "figure": {
+    "type": "bridge",
+    "title": "Why cash goes up by $2.50",
+    "rows": [
+      [
+        "Profit before tax",
+        -10,
+        "+"
+      ],
+      [
+        "Tax saved",
+        2.5,
+        "+"
+      ],
+      [
+        "Add back, no cash left",
+        10,
+        "+"
+      ],
+      [
+        "Change in cash",
+        2.5,
+        "t"
+      ]
+    ],
+    "note": "The $2.50 is the tax you did not pay.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "A taxi loses value every year. The driver pays nothing for that, but may count it as a cost and pays less tax. More cash in the pocket, less profit on paper."
 }

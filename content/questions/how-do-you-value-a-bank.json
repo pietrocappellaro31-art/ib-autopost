@@ -1,0 +1,78 @@
+{
+  "slug": "how-do-you-value-a-bank",
+  "category": "valuation",
+  "question": "How would you value a bank?",
+  "short_answer": "You value a bank from the equity side, not with enterprise value. Deposits and borrowing are its raw material, so there is no clean line between debt that funds the business and debt that is the business. The usual tools are price to book, price to earnings and a dividend discount model.",
+  "full_answer": [
+    "EBITDA makes no sense here. Interest is a bank's main income and main cost, so earnings before interest leave out the business itself.",
+    "Price to book works because most of a bank's assets are loans and securities carried near their value. The key driver is return on equity against the cost of equity.",
+    "A bank that earns more on its equity than investors ask for should trade above book value. One that earns less should trade below it."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Book value of equity: $1,000",
+      "Return on equity: 15%",
+      "Cost of equity: 10%",
+      "No growth"
+    ],
+    "steps": [
+      "Yearly earnings: $1,000 x 15% = $150",
+      "Equity value: $150 / 10% = $1,500",
+      "Price to book: $1,500 / $1,000 = 1.5x"
+    ],
+    "result": "The bank is worth 1.5x its book value."
+  },
+  "follow_ups": [
+    {
+      "question": "Why dividends instead of free cash flow?",
+      "answer": "A bank must hold capital against its loans, so the cash it can pay out is what is left after meeting those rules."
+    },
+    {
+      "question": "What is tangible book value?",
+      "answer": "Book value less goodwill and other intangibles. It is closer to what would absorb losses."
+    },
+    {
+      "question": "Which other companies are valued like this?",
+      "answer": "Insurers and other financial firms where borrowing is part of the product."
+    }
+  ],
+  "mistakes": [
+    "Building an unlevered DCF for a bank.",
+    "Quoting EV/EBITDA for a bank."
+  ],
+  "related": [
+    "how-do-you-value-a-company",
+    "equity-value-vs-book-value-of-equity",
+    "how-do-you-value-a-startup",
+    "what-is-price-to-book"
+  ],
+  "guide": "dcf",
+  "seo_title": "How Do You Value a Bank? Interview Answer",
+  "meta_description": "Why EV/EBITDA fails for banks, what to use instead, and how return on equity sets price to book. With a worked example.",
+  "figure": {
+    "type": "bars",
+    "title": "Return on equity decides the price to book",
+    "suf": "x",
+    "dec": 1,
+    "rows": [
+      [
+        "Earns 15%, investors ask 10%",
+        1.5,
+        "r"
+      ],
+      [
+        "Earns 10%, investors ask 10%",
+        1.0,
+        "k"
+      ],
+      [
+        "Earns 5%, investors ask 10%",
+        0.5,
+        "g"
+      ]
+    ],
+    "note": "Simple version with no growth: return divided by the return investors ask for."
+  },
+  "everyday": "A shoe shop borrows to open and sells shoes. A bank borrows money and sells money. Taking the borrowing out of a bank is like valuing the shop without the shoes.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

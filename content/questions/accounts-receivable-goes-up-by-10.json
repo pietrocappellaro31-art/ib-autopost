@@ -1,0 +1,82 @@
+{
+  "slug": "accounts-receivable-goes-up-by-10",
+  "category": "accounting",
+  "question": "Accounts receivable goes up by $10. What happens on the three statements?",
+  "short_answer": "If the $10 is a sale the customer has not paid for, revenue is up $10 and, at a 25% tax rate, net income is up $7.50. On the cash flow statement you subtract the $10 increase in receivables, so cash is down $2.50. On the balance sheet assets are up $7.50, matched by retained earnings.",
+  "full_answer": [
+    "Say your assumption first: a credit sale with no cost of goods, taxed now. The interviewer may want only the working capital line, and naming the assumption covers you.",
+    "Income statement: revenue and pre-tax income up $10, taxes up $2.50, net income up $7.50.",
+    "Cash flow statement: net income up $7.50, less $10 of receivables, so cash is down $2.50. You paid tax on money you have not collected.",
+    "Balance sheet: cash down $2.50 and receivables up $10 makes assets up $7.50. Retained earnings are up $7.50."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Credit sale: $10",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Net income: $10 x (1 - 25%) = $7.50",
+      "Cash: $7.50 - $10 = -$2.50",
+      "Assets: -$2.50 + $10 = $7.50"
+    ],
+    "result": "Cash down $2.50, assets and retained earnings both up $7.50."
+  },
+  "follow_ups": [
+    {
+      "question": "What happens when the customer pays?",
+      "answer": "Receivables fall $10 and cash rises $10. Nothing moves on the income statement."
+    },
+    {
+      "question": "What if the customer never pays?",
+      "answer": "The company writes the receivable off, which lowers pre-tax income and assets."
+    },
+    {
+      "question": "Is a rise in receivables good or bad?",
+      "answer": "It can mean growth. If it rises faster than sales, customers are taking longer to pay."
+    }
+  ],
+  "mistakes": [
+    "Saying cash goes up because sales went up.",
+    "Forgetting the tax on the sale."
+  ],
+  "related": [
+    "inventory-goes-up-by-10",
+    "cash-vs-accrual-accounting",
+    "accrued-expenses-go-up-by-10",
+    "prepaid-expenses-go-up-by-10"
+  ],
+  "guide": "statements",
+  "seo_title": "Accounts Receivable Up $10: Three Statements",
+  "meta_description": "A $10 credit sale at a 25% tax rate: net income up $7.50, cash down $2.50, and a balance sheet that still balances. Step by step.",
+  "figure": {
+    "type": "bridge",
+    "title": "A sale that costs you cash today",
+    "pre": "$",
+    "dec": 2,
+    "rows": [
+      [
+        "Sale booked",
+        10,
+        "+"
+      ],
+      [
+        "Tax paid",
+        -2.5,
+        "+"
+      ],
+      [
+        "Not collected yet",
+        -10,
+        "+"
+      ],
+      [
+        "Change in cash",
+        -2.5,
+        "t"
+      ]
+    ],
+    "note": "The $10 arrives later, when the customer pays."
+  },
+  "everyday": "You sell your old bike to a neighbor who will pay next month. You are $10 richer on paper, but your wallet has not changed, and if someone taxed you on it today you would be short.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

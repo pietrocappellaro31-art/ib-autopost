@@ -6,7 +6,7 @@
   "full_answer": [
     "Uses come first, because they set how much money is needed. In a buyout that's the price paid to the sellers for their equity, the target's existing debt that must be repaid, advisory and financing fees, and sometimes a minimum cash balance for the business.",
     "Sources list each financing piece: revolver draw, term loans, bonds, any seller note or rollover equity from management, and the sponsor's cash. Debt is sized first from what lenders will provide, then equity fills the gap.",
-    "Fees matter because they raise the equity cheque without adding value. Under US GAAP, financing fees are netted against the debt and amortized over its life, while deal advisory fees are expensed. Either way the sponsor pays them on day one.",
+    "Fees matter because they raise the equity check without adding value. Under US GAAP, financing fees are netted against the debt and amortized over its life, while deal advisory fees are expensed. Either way the sponsor pays them on day one.",
     "The same table appears in merger models and recapitalizations. Build it first and you'll catch any dollar of the deal that isn't accounted for."
   ],
   "worked_example": {
@@ -46,10 +46,60 @@
     "walk-me-through-an-lbo-model",
     "what-are-the-debt-tranches-in-an-lbo",
     "how-are-transaction-fees-treated-in-a-merger-model",
-    "how-do-you-get-from-equity-value-to-enterprise-value"
+    "how-do-you-get-from-equity-value-to-enterprise-value",
+    "what-is-a-management-rollover"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-is-a-sources-and-uses-table.py",
   "seo_title": "What Is a Sources and Uses Table? LBO Interview Answer",
-  "meta_description": "Sources and uses in an LBO: what goes on each side, why equity is the plug and how fees change the sponsor's return, with a worked example."
+  "meta_description": "Sources and uses in an LBO: what goes on each side, why equity is the plug and how fees change the sponsor's return, with a worked example.",
+  "figure": {
+    "type": "split",
+    "title": "Both bars must be $510",
+    "rows": [
+      [
+        "Uses",
+        [
+          [
+            "Buy the equity",
+            400,
+            "k"
+          ],
+          [
+            "Repay old debt",
+            100,
+            "g"
+          ],
+          [
+            "Fees",
+            10,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Sources",
+        [
+          [
+            "Bank loan",
+            150,
+            "k"
+          ],
+          [
+            "Other debt",
+            100,
+            "g"
+          ],
+          [
+            "Fund",
+            260,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "The fund's money is the plug: whatever the lenders do not cover.",
+    "pre": "$"
+  },
+  "everyday": "Planning a trip: flights, hotel and food on one side. Savings, a gift from your aunt and your card on the other. The two sides have to match."
 }

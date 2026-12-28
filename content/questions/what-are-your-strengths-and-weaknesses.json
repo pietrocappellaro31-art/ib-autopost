@@ -43,10 +43,31 @@
   "related": [
     "tell-me-about-a-time-you-worked-in-a-team",
     "walk-me-through-your-resume",
-    "why-investment-banking"
+    "why-investment-banking",
+    "tell-me-about-a-time-you-failed"
   ],
   "guide": "why",
   "checked_by": null,
   "seo_title": "Strengths and Weaknesses: IB Interview Answer Guide",
-  "meta_description": "How to answer strengths and weaknesses in an investment banking interview: job-relevant strengths with proof and a real weakness you're fixing."
+  "meta_description": "How to answer strengths and weaknesses in an investment banking interview: job-relevant strengths with proof and a real weakness you're fixing.",
+  "figure": {
+    "type": "flow",
+    "title": "How to say a weakness",
+    "steps": [
+      [
+        "Name it",
+        "One plain sentence."
+      ],
+      [
+        "Show it",
+        "One time it cost you something."
+      ],
+      [
+        "Fix it",
+        "What you do now, and how it is going."
+      ]
+    ],
+    "note": "The fix is the part they remember."
+  },
+  "everyday": "I am always late is a confession. I am always late, so I set my watch ten minutes ahead is an answer."
 }

@@ -44,5 +44,25 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/perpetuity-growth-vs-exit-multiple-method.py",
   "seo_title": "Perpetuity Growth vs Exit Multiple: Interview Answer",
-  "meta_description": "Perpetuity growth vs exit multiple terminal value: the trade-offs, the implied multiple and implied growth checks, and a worked example."
+  "meta_description": "Perpetuity growth vs exit multiple terminal value: the trade-offs, the implied multiple and implied growth checks, and a worked example.",
+  "figure": {
+    "type": "two",
+    "title": "Each method checks the other",
+    "left": [
+      "Growth of 3%",
+      [
+        "Implies a multiple of 8.5x",
+        "Do peers trade near that?"
+      ]
+    ],
+    "right": [
+      "Multiple of 8.0x",
+      [
+        "Implies growth of 2.6%",
+        "Is that below the economy?"
+      ]
+    ],
+    "note": "If one of these looks silly, change it before you show the model."
+  },
+  "everyday": "You measure a table with a tape and with your hand. If one says two meters and the other says five, you measure again."
 }

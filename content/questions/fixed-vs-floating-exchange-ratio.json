@@ -43,5 +43,25 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/fixed-vs-floating-exchange-ratio.py",
   "seo_title": "Fixed vs Floating Exchange Ratio in a Stock Deal",
-  "meta_description": "Fixed vs floating exchange ratios in stock-for-stock M&A, who carries the share price risk, how collars work, and a worked 10% price drop example."
+  "meta_description": "Fixed vs floating exchange ratios in stock-for-stock M&A, who carries the share price risk, how collars work, and a worked 10% price drop example.",
+  "figure": {
+    "type": "two",
+    "title": "The buyer's stock falls from $50 to $45",
+    "left": [
+      "Fixed: 0.52 shares",
+      [
+        "Now worth $23.40",
+        "Target's holders lose"
+      ]
+    ],
+    "right": [
+      "Floating: $26 of value",
+      [
+        "Now takes 0.578 shares",
+        "Buyer's holders lose"
+      ]
+    ],
+    "note": "Someone carries the risk. The contract says who."
+  },
+  "everyday": "A friend abroad promises you ten of their coins, or whatever is worth ten dollars. If their currency drops, you want the second promise."
 }

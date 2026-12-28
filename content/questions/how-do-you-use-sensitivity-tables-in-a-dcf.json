@@ -6,7 +6,7 @@
   "full_answer": [
     "Pick the inputs that move value most and that people can reasonably disagree on. WACC and the terminal assumption are the standard pair. Operating tables, like revenue growth against EBITDA margin, are common too.",
     "Keep the steps sensible. WACC moves of half a point to a point and growth moves of half a point are typical. A table where one corner is three times the other tells you the model leans too hard on one assumption.",
-    "Show the output that matters for the deal: value per share for a listed company, enterprise value for a private one. Put the base case in the centre so it's easy to find.",
+    "Show the output that matters for the deal: value per share for a listed company, enterprise value for a private one. Put the base case in the center so it's easy to find.",
     "The table feeds the football field. The DCF bar is often the range from the middle of the table rather than its extreme corners."
   ],
   "worked_example": {
@@ -47,5 +47,30 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-use-sensitivity-tables-in-a-dcf.py",
   "seo_title": "DCF Sensitivity Tables: Investment Banking Interview",
-  "meta_description": "How bankers use DCF sensitivity tables, which inputs to flex, and a worked WACC against growth table in value per share."
+  "meta_description": "How bankers use DCF sensitivity tables, which inputs to flex, and a worked WACC against growth table in value per share.",
+  "figure": {
+    "type": "bars",
+    "title": "Value per share when you move two inputs",
+    "rows": [
+      [
+        "Best corner: 9% WACC, 4% growth",
+        26.81,
+        "k"
+      ],
+      [
+        "Base case: 10%, 3%",
+        18.32,
+        "r"
+      ],
+      [
+        "Worst corner: 11%, 2%",
+        13.58,
+        "k"
+      ]
+    ],
+    "note": "The base case is one point on this list. Show the list.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "Before a road trip you ask how long it takes with no traffic, normal traffic and bad traffic. One number would be a promise you cannot keep."
 }

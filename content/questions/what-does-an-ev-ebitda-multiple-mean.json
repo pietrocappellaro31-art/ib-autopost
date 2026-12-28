@@ -1,0 +1,78 @@
+{
+  "slug": "what-does-an-ev-ebitda-multiple-mean",
+  "category": "valuation",
+  "question": "What does an EV/EBITDA multiple of 10x mean?",
+  "short_answer": "It means investors value the whole business at ten times one year of its EBITDA. A higher multiple usually says they expect faster growth or lower risk. It is not a payback period, because EBITDA is not cash a buyer can keep.",
+  "full_answer": [
+    "The top and the bottom match. Enterprise value belongs to lenders and shareholders, and EBITDA is earned before either of them is paid.",
+    "On its own, 10x says little. It means something next to similar companies: if they trade at 8x, ask what justifies the other two.",
+    "Growth is the usual reason. If EBITDA is about to double, 10x this year's number is only 5x the number that is coming."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Enterprise value: $1,000",
+      "EBITDA this year: $100",
+      "EBITDA next year: $125",
+      "EBITDA in year 3: $200"
+    ],
+    "steps": [
+      "Multiple on this year: $1,000 / $100 = 10.0x",
+      "Multiple on next year: $1,000 / $125 = 8.0x",
+      "Multiple on year 3: $1,000 / $200 = 5.0x"
+    ],
+    "result": "10x today is 5x on year 3 earnings."
+  },
+  "follow_ups": [
+    {
+      "question": "What makes one company's multiple higher?",
+      "answer": "Faster growth, better margins, steadier sales or less capital needed to grow."
+    },
+    {
+      "question": "Is a low multiple a bargain?",
+      "answer": "It can be, or the market expects earnings to fall. Look for the reason first."
+    },
+    {
+      "question": "Why not use P/E?",
+      "answer": "P/E moves with the amount of debt. EV/EBITDA lets you compare companies that are funded differently."
+    }
+  ],
+  "mistakes": [
+    "Calling it a ten-year payback.",
+    "Dividing equity value by EBITDA."
+  ],
+  "related": [
+    "pe-vs-ev-ebitda",
+    "why-do-similar-companies-trade-at-different-multiples",
+    "when-do-you-use-ev-revenue",
+    "ev-ebit-vs-ev-ebitda"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Does an EV/EBITDA Multiple of 10x Mean?",
+  "meta_description": "Ten times one year of EBITDA for the whole business. What drives it up, why it is not a payback period, and a worked example.",
+  "figure": {
+    "type": "bars",
+    "title": "Same price, falling multiple as EBITDA grows",
+    "suf": "x",
+    "dec": 1,
+    "rows": [
+      [
+        "On this year's $100",
+        10,
+        "r"
+      ],
+      [
+        "On next year's $125",
+        8,
+        "k"
+      ],
+      [
+        "On year 3's $200",
+        5,
+        "k"
+      ]
+    ],
+    "note": "A high multiple today can be a normal one on tomorrow's earnings."
+  },
+  "everyday": "A rented flat sells for ten times its yearly rent. In a street where rents are about to jump, buyers happily pay more than ten.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

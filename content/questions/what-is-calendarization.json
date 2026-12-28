@@ -1,0 +1,76 @@
+{
+  "slug": "what-is-calendarization",
+  "category": "valuation",
+  "question": "What is calendarization, and why do you need it in comps?",
+  "short_answer": "Calendarization puts companies with different year-ends on the same twelve months. You take a share of one fiscal year and a share of the next so that every company covers, say, January to December. Without it you compare one company's older numbers with another's newer ones.",
+  "full_answer": [
+    "The weight is the number of months. If a company's year ends in June, half of the calendar year sits in one fiscal year and half in the next.",
+    "It matters most when companies grow fast, because six months of growth can move the multiple a lot.",
+    "It is different from LTM. LTM takes the last twelve months reported. Calendarization lines everyone up on one chosen year, often a future one."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Year-end: June",
+      "Fiscal 2027 EBITDA: $100",
+      "Fiscal 2028 EBITDA: $140"
+    ],
+    "steps": [
+      "January to June: $100 x 6 / 12 = $50",
+      "July to December: $140 x 6 / 12 = $70",
+      "Calendar 2027 EBITDA: $50 + $70 = $120"
+    ],
+    "result": "Calendar 2027 EBITDA is $120."
+  },
+  "follow_ups": [
+    {
+      "question": "What if the year ends in September?",
+      "answer": "Then nine of the twelve calendar months fall in that fiscal year, and three come from the next one."
+    },
+    {
+      "question": "Is it needed for LTM multiples?",
+      "answer": "LTM already uses recent months for everyone, so usually not, although reporting dates can still differ by a quarter."
+    },
+    {
+      "question": "Why not use quarterly data?",
+      "answer": "You can for past periods. For forecasts, analysts mostly publish yearly numbers, so you blend."
+    }
+  ],
+  "mistakes": [
+    "Swapping the two weights.",
+    "Blending revenue but not EBITDA."
+  ],
+  "related": [
+    "ltm-vs-forward-multiples",
+    "walk-me-through-comparable-companies-analysis",
+    "how-do-you-value-a-bank",
+    "how-do-you-value-a-startup"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Is Calendarization in Comps?",
+  "meta_description": "How to line up companies with different year-ends: weight each fiscal year by its months. A June year-end worked through.",
+  "figure": {
+    "type": "split",
+    "title": "Calendar year for a June year-end",
+    "rows": [
+      [
+        "Calendar 2027",
+        [
+          [
+            "Jan to Jun: fiscal 2027",
+            6,
+            "k"
+          ],
+          [
+            "Jul to Dec: fiscal 2028",
+            6,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "suf": " months",
+    "note": "Half the months, half the weight."
+  },
+  "everyday": "You compare two runners' yearly distance, but one counts from January and the other from July. Before you say who ran more, count the same twelve months for both.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

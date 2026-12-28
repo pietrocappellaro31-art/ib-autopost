@@ -32,10 +32,33 @@
     "is-an-accretive-deal-always-a-good-deal",
     "what-are-synergies-in-m-and-a",
     "what-is-a-control-premium",
-    "why-do-companies-make-acquisitions"
+    "why-do-companies-make-acquisitions",
+    "what-is-an-earnout"
   ],
   "guide": "dcf",
   "checked_by": null,
   "seo_title": "Why Do Mergers Fail? M&A Interview Answer",
-  "meta_description": "Why mergers fail, split into deals that never close and deals that close but destroy value: regulators, overpaying, synergies and integration."
+  "meta_description": "Why mergers fail, split into deals that never close and deals that close but destroy value: regulators, overpaying, synergies and integration.",
+  "figure": {
+    "type": "two",
+    "title": "Two different failures",
+    "left": [
+      "It never closes",
+      [
+        "Regulators say no",
+        "Shareholders vote no",
+        "The money falls through"
+      ]
+    ],
+    "right": [
+      "It closes and disappoints",
+      [
+        "Price was too high",
+        "Savings did not come",
+        "Good people left"
+      ]
+    ],
+    "note": "Ask which one the interviewer means."
+  },
+  "everyday": "Some weddings are called off. Others happen, and then the couple cannot agree on where to live."
 }

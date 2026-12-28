@@ -8,7 +8,7 @@
     "Tax for the buyer (US): in an asset purchase the price is allocated to the assets for tax, and goodwill and most acquired intangibles are amortized over 15 years under Section 197. That deduction is worth real cash. In a stock purchase there's no step-up, so the book write-ups create a deferred tax liability instead.",
     "Tax for the seller (US): if a C corporation sells assets, the company pays tax on the gain, and shareholders pay again when the proceeds are paid out. Selling shares avoids the company-level tax.",
     "Middle ground: a Section 338(h)(10) election or a Section 336(e) election lets some stock deals, such as buying an S corporation or a subsidiary from a group, be treated as asset purchases for tax. Buyers sometimes pay a bit more to get it.",
-    "Practical side: asset deals can need each contract and licence transferred, which takes time. In the UK and much of Europe share deals are the norm; UK share purchases pay 0.5% stamp duty."
+    "Practical side: asset deals can need each contract and license transferred, which takes time. In the UK and much of Europe share deals are the norm; UK share purchases pay 0.5% stamp duty."
   ],
   "worked_example": {
     "inputs": [
@@ -44,5 +44,27 @@
   "guide": "statements",
   "checked_by": "content/questions/checks/asset-purchase-vs-stock-purchase.py",
   "seo_title": "Asset Purchase vs Stock Purchase: M&A Interview Answer",
-  "meta_description": "Asset vs stock purchases: liabilities, the buyer's tax step-up, the seller's double tax, Section 338(h)(10), and a worked tax saving example."
+  "meta_description": "Asset vs stock purchases: liabilities, the buyer's tax step-up, the seller's double tax, Section 338(h)(10), and a worked tax saving example.",
+  "figure": {
+    "type": "two",
+    "title": "Buying the things or buying the company",
+    "left": [
+      "Assets",
+      [
+        "Choose what you take",
+        "Leave old problems behind",
+        "New tax basis"
+      ]
+    ],
+    "right": [
+      "Stock",
+      [
+        "Take everything",
+        "Old problems included",
+        "Old tax basis stays"
+      ]
+    ],
+    "note": "Buyers usually like the left side and sellers the right."
+  },
+  "everyday": "You can buy the ovens and the recipe from a pizzeria, or buy the pizzeria. With the second you also get the unpaid parking tickets."
 }

@@ -44,10 +44,31 @@
     "how-much-of-a-dcf-comes-from-terminal-value",
     "walk-me-through-a-dcf",
     "which-multiples-use-enterprise-value",
-    "what-is-the-mid-year-convention"
+    "what-is-the-mid-year-convention",
+    "what-growth-rate-for-terminal-value"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-calculate-terminal-value.py",
   "seo_title": "How to Calculate Terminal Value: DCF Interview Answer",
-  "meta_description": "How to calculate terminal value with the perpetuity growth and exit multiple methods, with worked numbers for both."
+  "meta_description": "How to calculate terminal value with the perpetuity growth and exit multiple methods, with worked numbers for both.",
+  "figure": {
+    "type": "bars",
+    "title": "Terminal value today, two methods",
+    "rows": [
+      [
+        "Grows 3% forever",
+        347.2,
+        "k"
+      ],
+      [
+        "Sold at 8.0x EBITDA",
+        327.8,
+        "r"
+      ]
+    ],
+    "note": "Close answers are a good sign. A big gap means one assumption is off.",
+    "pre": "$",
+    "dec": 1
+  },
+  "everyday": "How much is an apartment worth to you after five years? Either you keep collecting rent forever or you sell it. Work out both."
 }

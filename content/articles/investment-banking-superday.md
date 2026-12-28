@@ -3,6 +3,7 @@ title: "How to Prepare for an Investment Banking Superday"
 description: "Superday prep: what the day looks like, the technicals to know cold, how long your stories should run, a checklist and FAQs, with the numbers worked."
 category: "interview process"
 guide: statements
+photo: room
 updated: 2026-12-12
 slug: investment-banking-superday
 checked_by: content/articles/checks/investment-banking-superday.py
@@ -181,7 +182,7 @@ through a problem than the exact answer. Don't make one up. A confident wrong an
 honest "I'm not sure, but I'd start here."
 
 **How do I prepare for a group exercise at an assessment centre?**
-Cambridge's guide says group tasks watch behaviour and attitude more than specific knowledge. Listen, build on other
+Cambridge's guide says group tasks watch behavior and attitude more than specific knowledge. Listen, build on other
 people's points, keep an eye on the time and help the group reach an answer. Talking the most isn't the goal.
 
 **Should I send a thank-you note after a superday?**

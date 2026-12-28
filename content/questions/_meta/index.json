@@ -7,8 +7,8 @@
     "h1": "Investment banking interview questions, answered and checked.",
     "h1_emphasis": "checked",
     "intro": [
-      "These are the questions you're likely to hear in a first round or a Superday for an analyst or summer analyst role. Each page opens with a short answer you can actually say in the room. Then it explains why that answer works, walks through an example and lists the follow-ups an interviewer tends to ask next.",
-      "Every number on these pages is worked out in a script and checked before it goes up. The examples use small round figures on purpose, so you can redo them on paper with someone watching."
+      "Each answer is short enough to say in the room. It comes with a picture, an everyday example, the reason behind it and the follow-ups they ask next.",
+      "Every number is worked out in a script and checked before it goes up. The figures are small and round on purpose, so you can redo them on paper."
     ],
     "how_to_use": {
       "heading": "How to use the bank",
@@ -61,7 +61,17 @@
         "what-is-working-capital",
         "cash-vs-accrual-accounting",
         "what-is-goodwill",
-        "if-you-could-only-use-one-statement"
+        "if-you-could-only-use-one-statement",
+        "what-is-ebitda",
+        "ebitda-vs-operating-cash-flow",
+        "capex-vs-operating-expenses",
+        "accounts-receivable-goes-up-by-10",
+        "accrued-expenses-go-up-by-10",
+        "prepaid-expenses-go-up-by-10",
+        "what-are-retained-earnings",
+        "company-buys-100-of-equipment",
+        "can-a-profitable-company-run-out-of-cash",
+        "deferred-tax-asset-vs-liability"
       ]
     },
     {
@@ -89,7 +99,11 @@
         "can-enterprise-value-be-negative",
         "company-issues-100-of-stock-effect-on-enterprise-value",
         "company-raises-100-of-debt-effect-on-enterprise-value",
-        "share-buyback-and-dividend-effect-on-enterprise-value"
+        "share-buyback-and-dividend-effect-on-enterprise-value",
+        "what-is-net-debt",
+        "basic-vs-diluted-shares",
+        "why-is-preferred-stock-in-enterprise-value",
+        "how-do-leases-affect-enterprise-value"
       ]
     },
     {
@@ -117,7 +131,15 @@
         "ltm-vs-forward-multiples",
         "why-do-similar-companies-trade-at-different-multiples",
         "how-do-you-value-a-company-with-negative-ebitda",
-        "sum-of-the-parts-valuation"
+        "sum-of-the-parts-valuation",
+        "what-does-an-ev-ebitda-multiple-mean",
+        "when-do-you-use-ev-revenue",
+        "ev-ebit-vs-ev-ebitda",
+        "intrinsic-vs-relative-valuation",
+        "what-is-calendarization",
+        "how-do-you-value-a-bank",
+        "how-do-you-value-a-startup",
+        "what-is-price-to-book"
       ]
     },
     {
@@ -147,7 +169,15 @@
         "how-much-of-a-dcf-comes-from-terminal-value",
         "what-is-the-mid-year-convention",
         "how-do-you-use-sensitivity-tables-in-a-dcf",
-        "what-happens-to-a-dcf-if-the-discount-rate-goes-up"
+        "what-happens-to-a-dcf-if-the-discount-rate-goes-up",
+        "what-is-wacc",
+        "what-is-beta",
+        "what-is-net-present-value",
+        "npv-vs-irr",
+        "what-is-the-time-value-of-money",
+        "what-growth-rate-for-terminal-value",
+        "when-would-you-not-use-a-dcf",
+        "what-happens-to-a-dcf-if-capex-goes-up"
       ]
     },
     {
@@ -175,7 +205,13 @@
         "asset-purchase-vs-stock-purchase",
         "fixed-vs-floating-exchange-ratio",
         "why-do-companies-make-acquisitions",
-        "why-do-mergers-fail"
+        "why-do-mergers-fail",
+        "walk-me-through-a-sell-side-process",
+        "what-is-an-earnout",
+        "friendly-vs-hostile-takeover",
+        "what-is-a-fairness-opinion",
+        "what-is-a-breakup-fee",
+        "merger-vs-acquisition"
       ]
     },
     {
@@ -203,7 +239,13 @@
         "what-is-a-dividend-recap",
         "what-makes-a-good-lbo-candidate",
         "how-do-you-use-an-lbo-to-value-a-company",
-        "strategic-buyer-vs-financial-sponsor"
+        "strategic-buyer-vs-financial-sponsor",
+        "what-is-a-leveraged-buyout",
+        "how-much-debt-can-a-company-take-on",
+        "maintenance-vs-incurrence-covenants",
+        "what-is-a-cash-sweep",
+        "what-is-a-management-rollover",
+        "how-does-a-private-equity-firm-exit"
       ]
     },
     {
@@ -226,7 +268,10 @@
         "why-our-firm",
         "what-are-your-strengths-and-weaknesses",
         "tell-me-about-a-time-you-worked-in-a-team",
-        "do-you-have-any-questions-for-us"
+        "do-you-have-any-questions-for-us",
+        "tell-me-about-a-time-you-failed",
+        "why-should-we-hire-you",
+        "what-does-an-investment-banking-analyst-do"
       ]
     },
     {
@@ -247,7 +292,12 @@
         "what-is-going-on-in-the-markets",
         "pitch-me-a-stock",
         "how-do-interest-rates-affect-valuations",
-        "what-happens-to-bond-prices-when-interest-rates-rise"
+        "what-happens-to-bond-prices-when-interest-rates-rise",
+        "what-is-the-yield-curve",
+        "walk-me-through-an-ipo",
+        "what-is-a-credit-spread",
+        "how-does-inflation-affect-valuations",
+        "what-does-an-investment-bank-do"
       ]
     }
   ],

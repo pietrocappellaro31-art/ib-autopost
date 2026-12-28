@@ -6,7 +6,7 @@
   "full_answer": [
     "A normal LBO asks what return a given price produces. For valuation you flip it: given the return the fund needs, what price works?",
     "The debt side is set by lenders, mostly as a multiple of EBITDA, so it doesn't rise with the price. Any extra price has to come from more equity, which is why the return falls quickly as the price goes up.",
-    "Discount the exit equity at the target IRR over the holding period to get the maximum equity cheque, add the debt, and that's the maximum enterprise value. In Excel you'd usually use Goal Seek or a data table across a range of prices and returns.",
+    "Discount the exit equity at the target IRR over the holding period to get the maximum equity check, add the debt, and that's the maximum enterprise value. In Excel you'd usually use Goal Seek or a data table across a range of prices and returns.",
     "On a football field you'll usually see the LBO bar sit low, because sponsors need high returns and can't count on synergies. It's most useful in a sale process, where it shows the seller what financial buyers can afford."
   ],
   "worked_example": {
@@ -49,5 +49,29 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-use-an-lbo-to-value-a-company.py",
   "seo_title": "How to Use an LBO to Value a Company: Interview Answer",
-  "meta_description": "Using an LBO as a valuation method: solve backwards from a target IRR for the maximum price, with worked examples at 15%, 20% and 25% returns."
+  "meta_description": "Using an LBO as a valuation method: solve backwards from a target IRR for the maximum price, with worked examples at 15%, 20% and 25% returns.",
+  "figure": {
+    "type": "bars",
+    "title": "The most a fund can pay",
+    "rows": [
+      [
+        "Wants 15% a year",
+        533,
+        "k"
+      ],
+      [
+        "Wants 20% a year",
+        479,
+        "r"
+      ],
+      [
+        "Wants 25% a year",
+        437,
+        "k"
+      ]
+    ],
+    "note": "The more it wants to earn, the less it can offer.",
+    "pre": "$"
+  },
+  "everyday": "You know you can sell a restored bike for $200. If you want to make $80 on it, you know the most you can pay today."
 }

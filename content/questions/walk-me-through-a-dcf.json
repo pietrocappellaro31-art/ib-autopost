@@ -59,5 +59,30 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/walk-me-through-a-dcf.py",
   "seo_title": "Walk Me Through a DCF: Interview Answer",
-  "meta_description": "How to walk through a DCF in an investment banking interview, with a five-year worked example from free cash flow to value per share."
+  "meta_description": "How to walk through a DCF in an investment banking interview, with a five-year worked example from free cash flow to value per share.",
+  "figure": {
+    "type": "split",
+    "title": "Where the value comes from",
+    "rows": [
+      [
+        "Enterprise value of $466.3",
+        [
+          [
+            "Years 1 to 5",
+            119.1,
+            "k"
+          ],
+          [
+            "After year 5",
+            347.2,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Most of it is after year 5, so spend your time on the terminal value.",
+    "pre": "$",
+    "dec": 1
+  },
+  "everyday": "What would you pay for a coffee machine that gives you some cash every year? Add up the years, count far ones for less, and you have a DCF."
 }

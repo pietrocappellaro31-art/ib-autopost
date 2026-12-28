@@ -49,5 +49,25 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/walk-me-through-precedent-transactions-analysis.py",
   "seo_title": "Precedent Transactions Analysis: Interview Answer",
-  "meta_description": "How to walk through precedent transactions in an IB interview, why they usually beat trading comps, and a worked example to a share price."
+  "meta_description": "How to walk through precedent transactions in an IB interview, why they usually beat trading comps, and a worked example to a share price.",
+  "figure": {
+    "type": "bars",
+    "title": "Middle value of the same target, two methods",
+    "rows": [
+      [
+        "Trading comps",
+        500,
+        "k"
+      ],
+      [
+        "Past deals",
+        550,
+        "r"
+      ]
+    ],
+    "note": "Past deals include the extra a buyer pays for control.",
+    "pre": "$",
+    "free": true
+  },
+  "everyday": "Ticket prices on a website show what people pay for one seat. Renting the whole theater for a night costs more per seat, because you decide what is on stage."
 }

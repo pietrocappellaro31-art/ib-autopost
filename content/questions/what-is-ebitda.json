@@ -1,0 +1,88 @@
+{
+  "slug": "what-is-ebitda",
+  "category": "accounting",
+  "question": "What is EBITDA, and why do bankers use it?",
+  "short_answer": "EBITDA is earnings before interest, taxes, depreciation and amortization. It shows what the operations earn before financing, tax and accounting choices, so you can compare companies that differ on all three. It is not cash flow, because it ignores capital spending, working capital and tax.",
+  "full_answer": [
+    "Start from operating income and add back depreciation and amortization. You can also start from net income and add back taxes, interest and D&A. Both roads end at the same number.",
+    "Bankers like it because two companies with the same operations should get the same EBITDA, even if one has debt and an old factory and the other has no debt and a new one.",
+    "The weak point is capital spending. A company that must replace its machines every few years can show strong EBITDA and keep very little of it. That is why you also look at EBITDA less capex."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Net income: $45",
+      "Taxes: $15",
+      "Interest: $20",
+      "Depreciation and amortization: $40"
+    ],
+    "steps": [
+      "Pre-tax income: $45 + $15 = $60",
+      "Operating income (EBIT): $60 + $20 = $80",
+      "EBITDA: $80 + $40 = $120"
+    ],
+    "result": "EBITDA is $120."
+  },
+  "follow_ups": [
+    {
+      "question": "Is EBITDA the same as cash flow?",
+      "answer": "No. It leaves out capex, changes in working capital, interest and taxes, and all of those are paid in cash."
+    },
+    {
+      "question": "When is EBITDA misleading?",
+      "answer": "When the business needs heavy spending on assets, or when a lot of its costs are removed as one-offs every year."
+    },
+    {
+      "question": "What is adjusted EBITDA?",
+      "answer": "EBITDA after removing costs that management says will not repeat. Always read what was removed before you use it."
+    }
+  ],
+  "mistakes": [
+    "Calling EBITDA cash flow.",
+    "Adding back all operating expenses instead of only D&A.",
+    "Comparing a capital-heavy company with an asset-light one on EBITDA alone."
+  ],
+  "related": [
+    "pe-vs-ev-ebitda",
+    "walk-me-through-the-three-financial-statements",
+    "ebitda-vs-operating-cash-flow",
+    "capex-vs-operating-expenses"
+  ],
+  "guide": "statements",
+  "seo_title": "What Is EBITDA? Interview Answer With an Example",
+  "meta_description": "What EBITDA means, how to get there from net income, why bankers use it and why it is not cash flow. With a worked example and a drawing.",
+  "figure": {
+    "type": "bridge",
+    "title": "From net income up to EBITDA",
+    "pre": "$",
+    "rows": [
+      [
+        "Net income",
+        45,
+        "t"
+      ],
+      [
+        "Taxes",
+        15,
+        "+"
+      ],
+      [
+        "Interest",
+        20,
+        "+"
+      ],
+      [
+        "D&A",
+        40,
+        "+"
+      ],
+      [
+        "EBITDA",
+        120,
+        "t"
+      ]
+    ],
+    "note": "Each step puts back a cost that is not about the operations."
+  },
+  "everyday": "Two friends run identical food trucks. One has a loan on the truck and the other paid cash. Before loan payments, taxes and wear on the truck, they earn the same. That shared number is EBITDA.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

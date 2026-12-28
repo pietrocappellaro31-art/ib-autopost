@@ -48,5 +48,35 @@
   "guide": "statements",
   "checked_by": "content/questions/checks/asset-write-down-of-10.py",
   "seo_title": "Asset Write-Down of $10: Three-Statement Walk",
-  "meta_description": "How a $10 asset write-down flows through the income statement, cash flow statement and balance sheet, plus the tax caveat interviewers like."
+  "meta_description": "How a $10 asset write-down flows through the income statement, cash flow statement and balance sheet, plus the tax caveat interviewers like.",
+  "figure": {
+    "type": "bridge",
+    "title": "A loss on paper, more cash in the bank",
+    "rows": [
+      [
+        "Write-down",
+        -10,
+        "+"
+      ],
+      [
+        "Tax saved",
+        2.5,
+        "+"
+      ],
+      [
+        "Add back, no cash left",
+        10,
+        "+"
+      ],
+      [
+        "Change in cash",
+        2.5,
+        "t"
+      ]
+    ],
+    "note": "If the write-down is not deductible for tax, the $2.50 disappears and cash does not move.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "Your phone falls and the screen cracks. It is worth less today, but no money left your account. A write-down is the crack."
 }

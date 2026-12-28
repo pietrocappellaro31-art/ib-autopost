@@ -37,5 +37,27 @@
   "guide": "why",
   "checked_by": null,
   "seo_title": "Why IB and Not Consulting or Sales and Trading?",
-  "meta_description": "How to explain why you want investment banking over consulting or sales and trading: what each job does and the honest reasons banking fits you."
+  "meta_description": "How to explain why you want investment banking over consulting or sales and trading: what each job does and the honest reasons banking fits you.",
+  "figure": {
+    "type": "two",
+    "title": "What fills the day",
+    "left": [
+      "Banking",
+      [
+        "A deal with a price and a date",
+        "Valuing and raising money",
+        "Ends when it closes"
+      ]
+    ],
+    "right": [
+      "Consulting",
+      [
+        "A problem with many answers",
+        "Improving how a company runs",
+        "Ends with a plan"
+      ]
+    ],
+    "note": "Neither is better. Say which one you would rather do."
+  },
+  "everyday": "One friend sells houses and another redesigns kitchens. Both know a lot about homes. They have very different Mondays."
 }

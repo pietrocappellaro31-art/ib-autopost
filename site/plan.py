@@ -115,17 +115,21 @@ def body(G):
     ds = days()
     sd = sd_day()
 
-    hero = f"""<section class="hero sp-hero" data-noreveal><div class="wrap"><div class="hero__top"><p class="label">[00] The free 30-day plan</p>
+    hero = f"""<section class="hero sp-hero" data-noreveal><div class="wrap"><div class="hero__top"><p class="label">The free 30-day plan</p>
 <p class="label hero__ind">Free · In your browser · No sign-up</p></div>
 <div class="sp-hero__grid"><div class="sp-hero__txt"><h1 data-split>Thirty days to your <em>Superday</em><span class="dot">.</span></h1>
-<p class="lead">One short lesson and one task a day. Technicals first, then deals, then performance. Start thirty days before your first interview.</p>
+<p class="lead">One short lesson and one task a day. Technicals first, then deals, then performance. Less than thirty days? Enter your date and it keeps what matters most.</p>
 <div class="actions"><a class="btn" href="#day-1" data-resume>Start with Day 01</a><button class="link sp-js" type="button" data-print>Print the plan</button></div>
 <ul class="assure"><li>30 lessons, 30 tasks</li><li class="sp-js">Progress saved on this device</li><li>Free, no sign-up</li></ul>
-<form class="sp-date sp-js" data-date-form onsubmit="return false"><label for="sp-date"><span class="label">Your Superday date</span>
-<span class="fine">Set it and every day of the plan gets its date. Day {sd:02d} is the Superday.</span></label>
+<form class="sp-date sp-js" data-date-form onsubmit="return false"><label for="sp-date"><span class="label">My interview is on</span>
+<span class="fine">Even if it is next week. The plan fits itself to the days you have left.</span></label>
 <div class="sp-date__row"><input id="sp-date" type="date" data-date><button class="link" type="button" data-date-clear hidden>Clear</button></div></form>
 <p class="sp-print-date" data-print-date></p></div>
 <div class="sp-hero__dial">{dial("dl--hero")}<p class="sp-status" data-status aria-live="polite">Next: Day 01, {E(ds[0]["t"])}.</p></div></div></div></section>"""
+
+    planner = """<section class="pl" data-planner data-noreveal hidden><div class="wrap"><div class="pl__c"><p class="label">Your plan</p><h2 data-pl-h></h2><p class="pl__p" data-pl-p></p>
+<ol class="pl__r" data-pl-rows></ol><button class="link" type="button" data-pl-more hidden>Show every day</button></div></div></section>"""
+    hero += planner
 
     # [01] the route: five phases drawn to scale, and how to use it
     phases = ""
@@ -136,7 +140,7 @@ def body(G):
         phases += (f'<li class="rt__p rt__p--w{wi + 1}" style="--n:{len(dd)}"><a class="rt__h" href="#week-{wi + 1}"><span class="idx">{"W" + str(wi + 1) if wi < 4 else "FD"}</span>'
                    f'<span class="rt__t">{E(NAMES[wi])}</span><span class="rt__d">Days {a:02d} to {b:02d}</span></a><div class="rt__cells">{cells}</div>'
                    f'<p class="rt__k sp-js"><span data-wk-n="{wi + 1}">0</span> / {len(dd)} done</p></li>')
-    rules = [("Start thirty days out.", "Day 01 is a month before your first interview. Set your Superday date above and each day shows its date."),
+    rules = [("Start thirty days out.", "Day 01 is a month before your first interview. Enter your interview date above. With less time, the plan keeps the lessons that matter most and doubles up."),
              ("Say it out loud.", "Every task ends in something you say or write. Reading an answer is not the same as giving it."),
              ("Mark it done.", "Tick each day when the task is finished. Your progress stays on this device, and the plan opens where you left off.")]
     rl = "".join(f'<li><span class="idx">{i:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>' for i, (a, b) in enumerate(rules, 1))
@@ -151,7 +155,7 @@ def body(G):
             n = d["n"]
             pr = practice(n)
             prl = "".join(f'<li><a href="{h}"{KCLS[k]}>{E(t)}</a></li>' for h, t, k in pr)  # the kind label is CSS (::before)
-            prh = f'<div class="sp-day__pr"><p class="label">Practise it</p><ul>{prl}</ul></div>' if pr else ""
+            prh = f'<div class="sp-day__pr"><p class="label">Practice it</p><ul>{prl}</ul></div>' if pr else ""
             sdc = " sp-day--sd" if n == sd else ""
             # the done toggle, the date and status line and the "Done, next day" button are added by plan.js
             cards += (f'<article class="sp-day{sdc}" id="day-{n}" data-w="{wi + 1}"><h3><button class="sp-day__btn" type="button" aria-expanded="true" aria-controls="b{n}">'
@@ -166,12 +170,12 @@ def body(G):
             key, line = OFFERS[wi]
             g = next(x for x in GUIDES if x["form"] == key)
             cv, no = questions.cover(G, key)
-            pages = dict(g["meta"])["LENGTH"]
-            offer = (f'<aside class="sp-offer" aria-label="Free guide for this week"><div class="sp-offer__cv" aria-hidden="true">{cv}</div><div class="sp-offer__tx">'
+            pages = dict(g["meta"])["Length"]
+            offer = (f'<aside class="sp-offer" aria-label="{E(g["title"].rstrip("."))}: free guide"><div class="sp-offer__cv" aria-hidden="true">{cv}</div><div class="sp-offer__tx">'
                      f'<p class="label"><span class="tag free">Free guide</span> <span>Goes with {E(NAMES[wi].lower() if wi < 4 else "the final days")}</span></p>'
                      f'<h3>{E(g["title"])}</h3><p>{E(line)} {E(g["blurb"])}</p>'
-                     f'{G.kit_form(key, G.CTA_LABEL, f"Free {pages.replace(' pages', '-page')} PDF. Your email also joins our weekly interview-prep email. Unsubscribe any time.")}</div></aside>')
-        weeks += (f'<div class="sp-week" id="week-{wi + 1}" data-week="{wi + 1}"><div class="sp-week__h"><p class="label"><span>[{"W" + str(wi + 1) if wi < 4 else "FD"}]</span> '
+                     f'{G.kit_form(key, G.CTA_LABEL, f"Free {pages.replace(' pages', '-page')} PDF. You also get our weekly prep email. Some emails mention our paid guides. Unsubscribe any time.")}</div></aside>')
+        weeks += (f'<div class="sp-week" id="week-{wi + 1}" data-week="{wi + 1}"><div class="sp-week__h"><p class="label">'
                   f'Days {a:02d} to {b:02d}<span class="sp-js"> · <span data-wk-n="{wi + 1}">0</span> / {len(dd)} done</span></p><h2>{HEADS[wi]}</h2></div>'
                   f'<div class="sp-days">{cards}</div>{offer}</div>')
         aside_w += (f'<li><a href="#week-{wi + 1}" data-wk-link="{wi + 1}"><span class="idx">{"W" + str(wi + 1) if wi < 4 else "FD"}</span><span>{E(NAMES[wi])}</span>'
@@ -186,4 +190,5 @@ def body(G):
 <div class="sp-grid">{aside}<div class="sp-weeks">{weeks}</div></div></div>
 <div class="sp-print-foot"><p>Investment Banking Interviews · ib-interviews.pages.dev/superday-prep/ · Independent, not affiliated with any bank.</p></div></section>"""
 
-    return hero + s1 + s2 + G.cta_band("dcf", 3)
+    import products
+    return hero + s1 + s2 + products.offer_section("tech-400", label="More practice for each day")

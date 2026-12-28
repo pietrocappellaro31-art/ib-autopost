@@ -1,0 +1,92 @@
+{
+  "slug": "accrued-expenses-go-up-by-10",
+  "category": "accounting",
+  "question": "Accrued expenses go up by $10. Walk me through the three statements.",
+  "short_answer": "The company has used something, such as staff time, and not paid for it yet. At a 25% tax rate net income falls $7.50, you add back the $10 because it is unpaid, and cash rises $2.50. On the balance sheet cash is up $2.50, liabilities are up $10 and retained earnings are down $7.50.",
+  "full_answer": [
+    "The expense counts when it is used, not when it is paid. That is the matching idea behind accrual accounting.",
+    "Income statement: operating expenses up $10, taxes down $2.50, net income down $7.50.",
+    "Cash flow statement: net income down $7.50, plus $10 for the higher liability, so cash up $2.50. This treats the expense as deductible now.",
+    "Balance sheet: assets up $2.50. Liabilities up $10 and equity down $7.50 also makes $2.50."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Unpaid expense: $10",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Net income: -$10 x (1 - 25%) = -$7.50",
+      "Cash: -$7.50 + $10 = $2.50",
+      "Liabilities and equity: $10 - $7.50 = $2.50"
+    ],
+    "result": "Cash up $2.50, and both sides of the balance sheet up $2.50."
+  },
+  "follow_ups": [
+    {
+      "question": "What happens when it is paid?",
+      "answer": "Cash falls $10 and accrued expenses fall $10. The income statement does not move."
+    },
+    {
+      "question": "How is this different from accounts payable?",
+      "answer": "Payables are usually invoices from suppliers. Accrued expenses are costs you know you owe before a bill arrives, such as wages."
+    },
+    {
+      "question": "Why does cash go up when a cost goes up?",
+      "answer": "Only the tax effect has happened in cash so far. The payment itself comes later."
+    }
+  ],
+  "mistakes": [
+    "Lowering cash by $10 straight away.",
+    "Leaving the liability out, so the balance sheet does not balance."
+  ],
+  "related": [
+    "deferred-revenue-walk-through",
+    "what-is-working-capital",
+    "prepaid-expenses-go-up-by-10",
+    "what-are-retained-earnings"
+  ],
+  "guide": "statements",
+  "seo_title": "Accrued Expenses Up $10: Three Statements",
+  "meta_description": "A $10 cost you have not paid yet: net income down $7.50, cash up $2.50, liabilities up $10. The full walk-through at a 25% tax rate.",
+  "figure": {
+    "type": "split",
+    "title": "Both sides of the balance sheet move by $2.50",
+    "pre": "$",
+    "dec": 2,
+    "rows": [
+      [
+        "Assets",
+        [
+          [
+            "Cash up",
+            2.5,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Owed to staff, up",
+        [
+          [
+            "Liabilities up",
+            10,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Owners' share, down",
+        [
+          [
+            "Retained earnings down",
+            7.5,
+            "g"
+          ]
+        ]
+      ]
+    ],
+    "note": "$10 more owed, less $7.50 of equity, equals the $2.50 of extra cash."
+  },
+  "everyday": "You eat at a restaurant on Friday and split the bill on Monday. The dinner is already a cost on Friday, although your account has not moved.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

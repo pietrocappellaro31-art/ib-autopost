@@ -111,6 +111,48 @@ def main():
                     pg.screenshot(path=str(shots / f"{name}-{vw}.png"), full_page=True)
                 ctx.close()
             report[path] = weight
+        # the calculators print exactly what site/calc.py computes, for every position of every slider
+        if "/calculators/" in todo:
+            import calc
+            ctx = br.new_context(viewport={"width": 390, "height": 844})
+            pg = ctx.new_page()
+            pg.goto(base + "/calculators/", wait_until="load")
+            for kind, table in calc.expected().items():
+                bad = pg.evaluate("""([kind, table]) => { const f = window.__calcSpec[kind], K = {dcf: "fawg", lbo: "ideoy"}[kind], bad = [];
+                  for (const k in table) { const p = k.split(","), v = {}; if (K) p.forEach((x, i) => v[K[i]] = +x);
+                    const got = (K ? f(v) : f(p[0], +p[1], +p[2])).join("|"); if (got !== table[k]) bad.push(k + ": " + got + " != " + table[k]); } return bad; }""", [kind, table])
+                print(f"calculators {kind}: {len(table)} positions compared")
+                if bad:
+                    fails.append(f"/calculators/ {kind}: {len(bad)} positions differ, first {bad[0]}")
+            # what the page shows after a real move of a slider and a tap on a guess
+            pg.evaluate("(() => { const i = document.querySelector('#c-d-w'); i.value = 11; i.dispatchEvent(new Event('input', {bubbles: true})); })()")
+            want = calc.show_dcf(100, 10, 11, 2.5)[0]
+            if pg.inner_text("[data-calc=dcf] [data-o='0']") != want or want not in pg.inner_text("[data-calc=dcf] [data-w]"):
+                fails.append("/calculators/: the DCF slider does not move the page")
+            pg.click("[data-calc=lbo] [data-set='d=6']")
+            if pg.inner_text("[data-calc=lbo] [data-o='0']") != calc.show_lbo(8, 6, 10, 8, 5)[0]:
+                fails.append("/calculators/: the LBO guess does not move the page")
+            ctx.close()
+        # the question of the day: the same question in the page's script and in site/today.py, for a full cycle; the picture is drawn
+        if "/today/" in todo:
+            import datetime, today
+            its = today.items()
+            for tz in ("Asia/Tokyo", "America/New_York"):
+                ctx = br.new_context(viewport={"width": 390, "height": 844}, timezone_id=tz)
+                pg = ctx.new_page()
+                pg.goto(base + "/today/", wait_until="load")
+                pg.wait_for_function("document.querySelector('.td__sh') && !document.querySelector('.td__sh').hidden")
+                n = pg.evaluate("window.__today.day")
+                here = pg.evaluate("(() => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()] })()")
+                if n != today.day_no(datetime.date(*here)) or pg.inner_text("[data-q]") != its[n % len(its)]["q"]:
+                    fails.append(f"/today/ {tz}: wrong question for day {n}")
+                got = pg.evaluate("Promise.all(Array.from({length: 140}, (_, i) => window.__today.load(window.__today.day + i).then(x => x.s)))")
+                if got != [its[(n + i) % len(its)]["s"] for i in range(140)]:
+                    fails.append(f"/today/ {tz}: the order of the questions differs")
+                size = pg.evaluate("(() => { document.querySelector('.td__sh [data-pic]').click(); const i = document.querySelector('.td__pic img'); return i.decode().then(() => [i.naturalWidth, i.naturalHeight, document.querySelector('.td__pic').hidden]) })()")
+                if size != [1080, 1920, False]:
+                    fails.append(f"/today/ {tz}: story picture {size}")
+                ctx.close()
         # W3: the JS model on /build-a-dcf/ must print exactly what site/dcf.py computes, for every step and lever position
         if "/build-a-dcf/" in todo:
             for vw, vh in VIEWPORTS:
@@ -199,10 +241,11 @@ def main():
                 continue
             txt = (DIST / path.lstrip("/") / "index.html").read_text()
             want = str(FORMS[it["form"]])
-            if f'id="notify"' not in txt or not re.search(r'<aside class="pd__panel" id="notify".*?data-kit="' + want + '"', txt, re.S):
+            if it.get("buy"):   # on sale: the panel sells, with no sign-up form in the way
+                if f'<a class="btn" href="{it["buy"]}"' not in txt:
+                    fails.append(f"{path}: no Buy button")
+            elif f'id="notify"' not in txt or not re.search(r'<aside class="pd__panel" id="notify".*?data-kit="' + want + '"', txt, re.S):
                 fails.append(f"{path}: panel form is not Kit {want}")
-            if it.get("key") == "tech-400" and f"{pb['written']} of {pb['planned']} questions written" not in txt:
-                fails.append(f"{path}: production counter does not match the question files ({pb['written']})")
             for vw, vh in VIEWPORTS:
                 ctx = br.new_context(viewport={"width": vw, "height": vh})
                 pg = ctx.new_page()
@@ -210,7 +253,7 @@ def main():
                 pg.goto(base + path, wait_until="load")
                 pg.wait_for_timeout(300)
                 if vw > 960:
-                    pg.evaluate("document.querySelector('.pd__rest .pd__b:last-child').scrollIntoView({block:'center'})")
+                    pg.evaluate("document.querySelector('.pd__rest .pd__b:nth-last-child(2)').scrollIntoView({block:'center'})")
                     pg.wait_for_timeout(500)
                     top = pg.evaluate("document.querySelector('.pd__card').getBoundingClientRect().top")
                     if not (0 <= top < vh * 0.4):
@@ -342,6 +385,16 @@ def main():
                 exp = [_f(_d(2027, 3, 5) + _td(days=n - plan.sd_day())) for n in (plan.sd_day(), 1, 30)]
                 if r != exp:
                     fails.append(f"/superday-prep/ @{vw}: dates {r}")
+                bad = pg.evaluate('''(() => { const D = 864e5, s = window.__plan.schedule, t0 = Date.UTC(2027, 0, 10), bad = [];
+                  for (let L = 0; L <= 40; L++) { const p = s(t0, t0 + L * D), ns = Object.keys(p.at).map(Number).filter(n => n < 29), by = {};
+                    ns.forEach((n, i) => { by[p.at[n]] = (by[p.at[n]] || 0) + 1; if (i && p.at[n] < p.at[ns[i - 1]]) bad.push(L + ' order'); if (L && (p.at[n] < t0 || p.at[n] >= t0 + L * D)) bad.push(L + ' range ' + n); });
+                    const most = Math.max(...Object.values(by));
+                    if (most > (L <= 3 ? 3 : 2) || (L >= 28 && most > 1)) bad.push(L + ' too many ' + most);
+                    if (L >= 14 && p.skip.length) bad.push(L + ' skips');
+                    if (ns.length + p.skip.length !== 28 || !ns.includes(28)) bad.push(L + ' count'); }
+                  return bad; })()''')
+                if bad:
+                    fails.append(f"/superday-prep/ @{vw}: planner {bad[:6]}")
                 pg.click("a.btn[data-resume]")
                 pg.wait_for_timeout(900)
                 pg.evaluate("document.querySelector('[data-date-clear]').click()")
@@ -373,6 +426,37 @@ def main():
         for k in FORMS:
             if not (DIST / "thanks" / k / "index.html").is_file():
                 fails.append(f"missing /thanks/{k}/")
+        # W8, W12a: the mock interview deals new questions that all have pages, every article's contents links land, thank-you pages carry the offer,
+        # and a draft build is marked and closed to crawlers on every page
+        if "/mock-interviews/" in todo:
+            ctx = br.new_context(viewport={"width": 390, "height": 844})
+            pg = ctx.new_page()
+            pg.goto(base + "/mock-interviews/", wait_until="load")
+            get = "[...document.querySelectorAll('.mk__q')].map(a => [a.textContent, a.getAttribute('href')])"
+            before = pg.evaluate(get)
+            for _ in range(5):
+                pg.evaluate("document.querySelector('[data-mk-new]').click()")
+                now = pg.evaluate(get)
+                if len(now) != 7 or now[2] == before[2] or not all(resolves(h) for _, h in now):
+                    fails.append(f"/mock-interviews/: deal {now}")
+                before = now
+            ctx.close()
+        draft = "Disallow: /" in (DIST / "robots.txt").read_text()
+        for path in todo:
+            txt = (DIST / ("404.html" if path == "/404.html" else path.lstrip("/") + "index.html")).read_text()
+            ids = set(re.findall(r'id="([^"]+)"', txt))
+            for x in set(re.findall(r'href="#([^"]+)"', txt)):
+                if x not in ids:
+                    fails.append(f"{path}: #{x} goes nowhere")
+            if draft != ('class="draft"' in txt) or (draft and 'content="noindex"' not in txt):
+                fails.append(f"{path}: draft mark or noindex is wrong")
+            m = re.search(r'og:image" content="' + re.escape(SITE) + r'([^"]+)"', txt)
+            if not m or not (DIST / m.group(1).lstrip("/")).is_file():
+                fails.append(f"{path}: share image missing")
+            for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S):
+                json.loads(blob)
+            if path.startswith("/thanks/") and path != "/thanks/order/" and "ty__offer" not in txt:
+                fails.append(f"{path}: no offer")
         # reduced motion: nothing hidden on load, marquee still, words not split
         ctx = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         pg = ctx.new_page()
@@ -385,6 +469,77 @@ def main():
             if r["hidden"] or any(m != "none" for m in r["marquee"]) or r["split"] or r["cursor"]:
                 fails.append(f"{path} reduced motion: {r}")
         ctx.close()
+        # the Stop animations button: every moving page finished and still, remembered from page to page, and it turns back on
+        if "/accessibility/" in todo:
+            ctx = br.new_context(viewport={"width": 390, "height": 844})
+            pg = ctx.new_page()
+            pg.goto(base + "/accessibility/", wait_until="load")
+            pg.locator("footer [data-still]").click()
+            pg.wait_for_timeout(500)
+            for path in ("/", "/build-a-dcf/", "/calculators/", "/practice/", "/questions/depreciation-goes-up-by-10/"):
+                pg.goto(base + path, wait_until="load")
+                pg.wait_for_timeout(300)
+                r = pg.evaluate("""[document.getAnimations().filter(a=>a.playState==='running').length,
+                  [...document.querySelectorAll('[data-reveal],[data-split]')].filter(e=>getComputedStyle(e).opacity<.99||getComputedStyle(e).visibility==='hidden').length,
+                  document.querySelectorAll('.mv-again').length]""")
+                if r != [0, 0, 0]:
+                    fails.append(f"{path}: animations stopped, but running, hidden, replay buttons = {r}")
+            pg.locator("footer [data-still]").click()
+            pg.wait_for_timeout(500)
+            if pg.evaluate("document.documentElement.classList.contains('still')"):
+                fails.append("animations do not turn back on")
+            # the withdrawal form: a gap is named, two steps, and the draft says that nothing was sent
+            pg.goto(base + "/cancel/", wait_until="load")
+            pg.click("[data-withdraw] [type=submit]")
+            if "name" not in pg.inner_text("[data-withdraw] form [data-e]") or pg.is_visible('[data-step="2"]'):
+                fails.append("/cancel/: an empty form goes on")
+            pg.fill("#wd-n", "Test Person")
+            pg.fill("#wd-e", "test@example.com")
+            pg.select_option("#wd-p", index=1)
+            pg.click("[data-withdraw] [type=submit]")
+            if pg.inner_text("[data-ok]") != "Confirm withdrawal" or "test@example.com" not in pg.inner_text('[data-step="2"] dl'):
+                fails.append("/cancel/: the check step is wrong")
+            if pg.locator("[data-draft]").count():
+                pg.click("[data-ok]")
+                if "Nothing was sent" not in pg.inner_text('[data-step="3"]'):
+                    fails.append("/cancel/: the draft must say that nothing was sent")
+            ctx.close()
+        # moving drawings: whatever plays must end as the plain page, step by step must work by hand, and with reduced motion nothing starts hidden
+        import walks
+        shown = """(sel)=>[...document.querySelectorAll(sel)].filter(e=>{const s=getComputedStyle(e);return s.opacity<.99||s.visibility==='hidden'||(s.transform!=='none'&&s.transform!=='matrix(1, 0, 0, 1, 0, 0)')}).length"""
+        parts = "figure.fg li,figure.fg .fg-n,figure.fg .fg-t i,figure.fg .fg-s,figure.fg b,.tw [data-s],.tw__bars i"
+        for path in [x for x in todo if x == "/" or x.startswith("/questions/") and (x.strip("/").split("/")[-1] in walks.W or x.endswith(("dcf-projection-period/", "ev-of-negative-equity-company/")))]:
+            for rm in ("no-preference", "reduce"):
+                ctx = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion=rm)
+                pg = ctx.new_page()
+                pg.goto(base + path, wait_until="load")
+                if rm == "reduce":
+                    pg.wait_for_timeout(200)
+                    if pg.evaluate(shown, parts) or pg.locator(".mv-again").count():
+                        fails.append(f"{path}: reduced motion still plays")
+                for box in pg.locator("figure.fg,[data-seq]").all() if rm != "reduce" else []:
+                    box.scroll_into_view_if_needed()
+                    pg.wait_for_timeout(700)
+                    box.locator(".mv-again").click()  # replay in the middle of the first run must not leave anything behind
+                    pg.wait_for_timeout(200)
+                if rm != "reduce":
+                    pg.wait_for_timeout(6600)
+                    if n := pg.evaluate(shown, parts):
+                        fails.append(f"{path}: {n} parts of a drawing never arrive")
+                for wk in pg.locator("[data-walk]").all():
+                    w = walks.W[path.strip("/").split("/")[-1]]
+                    while wk.locator("[data-back]").is_enabled():
+                        wk.locator("[data-back]").click()
+                    for k, (show, _, cap) in enumerate(w["steps"], 1):
+                        got = wk.evaluate("e=>[e.querySelector('.wk__c .is-on').textContent,[...e.querySelectorAll('.is-now')].map(x=>x.dataset.i).sort().join(' '),e.querySelector('[data-n]').textContent]")
+                        if got != [cap, " ".join(sorted(show.split())), f"{k} of {len(w['steps'])}"]:
+                            fails.append(f"{path} step {k}: {got}")
+                        if k < len(w["steps"]):
+                            wk.locator("[data-next]").click()
+                    pg.wait_for_timeout(1300)
+                    if wk.locator(".wk__s li:not(.is-in)").count() or wk.locator(".wk__f").count() or wk.locator("[data-next]").is_enabled():
+                        fails.append(f"{path}: the last step is not the finished picture")
+                ctx.close()
         br.close()
     srv.shutdown()
     print(json.dumps({"pages": len(todo), "max_weight": max(report.values()) if report else 0, "fails": fails}, indent=1))

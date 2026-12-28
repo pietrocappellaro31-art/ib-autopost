@@ -43,10 +43,33 @@
   "related": [
     "enterprise-value-vs-equity-value",
     "how-do-you-get-from-equity-value-to-enterprise-value",
-    "why-add-noncontrolling-interest-to-enterprise-value"
+    "why-add-noncontrolling-interest-to-enterprise-value",
+    "how-do-leases-affect-enterprise-value",
+    "when-do-you-use-ev-revenue",
+    "ev-ebit-vs-ev-ebitda"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/which-multiples-use-enterprise-value.py",
   "seo_title": "Which Multiples Use EV vs Equity Value?",
-  "meta_description": "Which valuation multiples pair with enterprise value and which with equity value, and why P/E moves with debt while EV/EBITDA does not."
+  "meta_description": "Which valuation multiples pair with enterprise value and which with equity value, and why P/E moves with debt while EV/EBITDA does not.",
+  "figure": {
+    "type": "two",
+    "title": "Who gets paid from this number?",
+    "left": [
+      "Everybody",
+      [
+        "Revenue, EBITDA, EBIT",
+        "Use enterprise value"
+      ]
+    ],
+    "right": [
+      "Shareholders only",
+      [
+        "Net income, book equity",
+        "Use equity value"
+      ]
+    ],
+    "note": "Same owner on the top and on the bottom of the fraction."
+  },
+  "everyday": "To split a dinner bill fairly you count the people who ate. Do not divide the whole table's bill by only two of the guests."
 }

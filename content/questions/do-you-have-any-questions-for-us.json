@@ -36,5 +36,25 @@
   "guide": "why",
   "checked_by": null,
   "seo_title": "Do You Have Any Questions for Us? IB Interview Tips",
-  "meta_description": "What to ask at the end of an investment banking interview: questions about the interviewer's own experience, matched to their seniority."
+  "meta_description": "What to ask at the end of an investment banking interview: questions about the interviewer's own experience, matched to their seniority.",
+  "figure": {
+    "type": "two",
+    "title": "Which question would you enjoy answering?",
+    "left": [
+      "Good",
+      [
+        "What did you learn on your last deal?",
+        "What do strong new analysts do?"
+      ]
+    ],
+    "right": [
+      "Not here",
+      [
+        "What does the firm do?",
+        "How much is the bonus?"
+      ]
+    ],
+    "note": "Ask what only this person can tell you."
+  },
+  "everyday": "At the end of a good first date nobody says they have no questions."
 }

@@ -1,0 +1,78 @@
+{
+  "slug": "how-much-debt-can-a-company-take-on",
+  "category": "lbo",
+  "question": "How do you decide how much debt a company can take on?",
+  "short_answer": "Start with cash flow: can the company pay interest and repay some principal in a bad year? Lenders measure that with debt to EBITDA and with interest coverage, and they compare it with recent deals in the same sector. Steady cash flow, low capex and assets to pledge all allow more debt.",
+  "full_answer": [
+    "Leverage tells you the size of the loan and coverage tells you whether the company can live with it. When interest rates rise, the same leverage gives weaker coverage.",
+    "Always run a downside case. If EBITDA falls by a fifth and coverage drops near 1x, the structure is too tight.",
+    "The market has the last word. Even a safe company can borrow only what lenders are willing to give this month."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBITDA: $100",
+      "Debt: $500",
+      "Interest rate: 9%"
+    ],
+    "steps": [
+      "Leverage: $500 / $100 = 5.0x",
+      "Interest: $500 x 9% = $45",
+      "Coverage: $100 / $45 = 2.2x",
+      "Coverage if EBITDA is $80: $80 / $45 = 1.8x",
+      "Coverage if EBITDA is $50: $50 / $45 = 1.1x"
+    ],
+    "result": "5.0x leverage gives 2.2x coverage in a normal year and 1.1x in a very bad one."
+  },
+  "follow_ups": [
+    {
+      "question": "What is a fixed charge coverage ratio?",
+      "answer": "A stricter test that also counts items such as rent, capex or scheduled repayments, depending on the contract."
+    },
+    {
+      "question": "Why can software companies borrow so much with few assets?",
+      "answer": "Subscriptions give steady cash flow, and lenders look at that instead of buildings."
+    },
+    {
+      "question": "What do lenders ask for in return?",
+      "answer": "Security over assets, covenants and a higher rate for the riskier layers."
+    }
+  ],
+  "mistakes": [
+    "Quoting one leverage number for every sector.",
+    "Ignoring the interest rate."
+  ],
+  "related": [
+    "what-are-the-debt-tranches-in-an-lbo",
+    "maintenance-vs-incurrence-covenants",
+    "what-is-a-cash-sweep"
+  ],
+  "guide": "why",
+  "seo_title": "How Much Debt Can a Company Take On?",
+  "meta_description": "Debt to EBITDA, interest coverage and a downside case. How lenders think, with one company tested in a normal and a bad year.",
+  "figure": {
+    "type": "bars",
+    "title": "Interest coverage on $500 of debt at 9%",
+    "suf": "x",
+    "dec": 1,
+    "rows": [
+      [
+        "Normal year, EBITDA $100",
+        2.2,
+        "k"
+      ],
+      [
+        "EBITDA down 20%",
+        1.8,
+        "g"
+      ],
+      [
+        "EBITDA down 50%",
+        1.1,
+        "r"
+      ]
+    ],
+    "note": "At 1.1x almost everything goes to interest, before any tax or capex."
+  },
+  "everyday": "A bank does not ask only what you earn before it gives you a mortgage. It asks whether you could still pay if you lost some of your hours.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

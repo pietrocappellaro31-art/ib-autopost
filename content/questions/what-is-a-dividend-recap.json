@@ -47,10 +47,35 @@
     "irr-vs-moic",
     "what-drives-returns-in-an-lbo",
     "what-are-the-debt-tranches-in-an-lbo",
-    "company-raises-100-of-debt"
+    "company-raises-100-of-debt",
+    "maintenance-vs-incurrence-covenants"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-is-a-dividend-recap.py",
   "seo_title": "What Is a Dividend Recap? LBO Interview Answer",
-  "meta_description": "How a dividend recap works, its effect on the three statements, and a worked example showing why IRR rises while the multiple of money dips."
+  "meta_description": "How a dividend recap works, its effect on the three statements, and a worked example showing why IRR rises while the multiple of money dips.",
+  "figure": {
+    "type": "split",
+    "title": "New loan of $290 in year 2",
+    "rows": [
+      [
+        "Where the new loan goes",
+        [
+          [
+            "Repays the old loan",
+            211,
+            "k"
+          ],
+          [
+            "Paid to the fund",
+            79,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "The fund gets money back early and still owns the company, now with more debt.",
+    "pre": "$"
+  },
+  "everyday": "Your flat went up in value, so the bank lends you more. You take the extra in cash, keep the apartment and have a bigger mortgage."
 }

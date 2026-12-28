@@ -1,0 +1,77 @@
+{
+  "slug": "deferred-tax-asset-vs-liability",
+  "category": "accounting",
+  "question": "What is the difference between a deferred tax asset and a deferred tax liability?",
+  "short_answer": "They come from timing gaps between the tax in the company's accounts and the tax it really pays. A deferred tax liability means it paid less now and will pay more later. A deferred tax asset means it has already paid more, or has losses to use, and will pay less later.",
+  "full_answer": [
+    "The usual source of a liability is depreciation. Tax rules often let a company depreciate faster than its accounts do, so its tax bill is low at first and higher later.",
+    "The usual source of an asset is past losses. They can reduce taxable income in future years, so they are worth something today.",
+    "In a deal, writing up the target's assets often creates a deferred tax liability, because the new depreciation counts in the accounts but may not count for tax."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Profit before depreciation: $100",
+      "Depreciation in the accounts: $20",
+      "Depreciation for tax: $40",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Tax in the accounts: ($100 - $20) x 25% = $20",
+      "Tax paid in cash: ($100 - $40) x 25% = $15",
+      "Deferred tax liability: $20 - $15 = $5"
+    ],
+    "result": "The company books a $5 deferred tax liability in year one."
+  },
+  "follow_ups": [
+    {
+      "question": "Does a deferred tax liability mean the company did something wrong?",
+      "answer": "No. It is a normal result of using two sets of rules, one for accounts and one for tax."
+    },
+    {
+      "question": "When might a deferred tax asset be worth less than it says?",
+      "answer": "When the company may never earn enough to use it. Then it books a valuation allowance."
+    },
+    {
+      "question": "Does it change total tax paid over the life of the asset?",
+      "answer": "No, only when the tax is paid."
+    }
+  ],
+  "mistakes": [
+    "Swapping the two.",
+    "Saying the liability is unpaid tax that is already due."
+  ],
+  "related": [
+    "walk-me-through-purchase-price-allocation",
+    "depreciation-goes-up-by-10",
+    "what-is-ebitda",
+    "ebitda-vs-operating-cash-flow"
+  ],
+  "guide": "statements",
+  "seo_title": "Deferred Tax Asset vs Liability Explained",
+  "meta_description": "Timing gaps between accounting tax and cash tax, in plain words. Where each one comes from and a worked depreciation example.",
+  "figure": {
+    "type": "bars",
+    "title": "Tax in year 1: what the accounts say and what is paid",
+    "pre": "$",
+    "rows": [
+      [
+        "In the accounts",
+        20,
+        "k"
+      ],
+      [
+        "Paid in cash",
+        15,
+        "r"
+      ],
+      [
+        "Deferred tax liability",
+        5,
+        "g"
+      ]
+    ],
+    "note": "The $5 is not saved. It is paid in a later year."
+  },
+  "everyday": "A shop lets you skip this month's installment and add it to a later one. You keep more cash today, and you owe it later. That is a deferred tax liability.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "what-does-an-investment-banking-analyst-do",
+  "category": "fit",
+  "question": "What does an investment banking analyst do every day?",
+  "short_answer": "An analyst builds and checks the material a deal team works from: financial models, company comparisons, pitch books and buyer lists. Much of the day is updating numbers, fixing pages and answering requests from associates. The work comes in waves, so a quiet morning can turn into a very late night.",
+  "full_answer": [
+    "There are two kinds of work. Pitching means preparing ideas to win a client. Execution means doing the work once the client has signed.",
+    "The skill that sets good analysts apart is care. A wrong number in front of a client costs trust that a clever model cannot buy back.",
+    "Interviewers ask this to see if you know what you are applying for. Mention the routine parts as well as the exciting ones, and say why you still want the job."
+  ],
+  "follow_ups": [
+    {
+      "question": "What does an associate do differently?",
+      "answer": "They plan the work, check the analyst's output and speak with the client more often."
+    },
+    {
+      "question": "What is a pitch book?",
+      "answer": "A presentation for a possible client with market views, valuation and ideas for a deal."
+    },
+    {
+      "question": "Which part do you think you will like least?",
+      "answer": "Name a real one, such as reformatting pages at night, and say how you deal with that kind of work today."
+    }
+  ],
+  "mistakes": [
+    "Describing only deals and client meetings.",
+    "Saying you like long hours."
+  ],
+  "related": [
+    "why-investment-banking",
+    "walk-me-through-a-sell-side-process",
+    "tell-me-about-a-time-you-failed",
+    "why-should-we-hire-you"
+  ],
+  "guide": "why",
+  "seo_title": "What Does an Investment Banking Analyst Do?",
+  "meta_description": "Models, comps, pitch books and a lot of checking. What fills the day, pitching against execution, and how to answer in an interview.",
+  "figure": {
+    "type": "two",
+    "title": "Two kinds of work",
+    "left": [
+      "Pitching",
+      [
+        "Company profiles",
+        "Valuation pages",
+        "Ideas to win a client"
+      ]
+    ],
+    "right": [
+      "Execution",
+      [
+        "The model",
+        "The data room",
+        "Questions from buyers"
+      ]
+    ],
+    "note": "Most weeks are a mix, and execution comes first."
+  },
+  "everyday": "Think of a restaurant kitchen. The chef talks to the guests, and the junior cook chops, tastes and checks every plate. The dinner depends on both.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

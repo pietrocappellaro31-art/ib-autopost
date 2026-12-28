@@ -48,10 +48,42 @@
     "what-is-goodwill",
     "asset-purchase-vs-stock-purchase",
     "walk-me-through-a-merger-model",
-    "asset-write-down-of-10"
+    "asset-write-down-of-10",
+    "deferred-tax-asset-vs-liability",
+    "what-is-an-earnout"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/walk-me-through-purchase-price-allocation.py",
   "seo_title": "Purchase Price Allocation Explained: IB Interview Answer",
-  "meta_description": "How purchase price allocation works: fair value write-ups, new intangibles, the deferred tax liability and goodwill, with a worked $520 deal."
+  "meta_description": "How purchase price allocation works: fair value write-ups, new intangibles, the deferred tax liability and goodwill, with a worked $520 deal.",
+  "figure": {
+    "type": "split",
+    "title": "Where the $520 price goes",
+    "rows": [
+      [
+        "Purchase price",
+        [
+          [
+            "Book value",
+            300,
+            "k"
+          ],
+          [
+            "Write-ups less tax",
+            75,
+            "g"
+          ],
+          [
+            "Goodwill",
+            145,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "The write-ups add $100, and $25 of that is future tax.",
+    "pre": "$",
+    "free": true
+  },
+  "everyday": "You buy a house full of furniture for one price. First you list what each thing is really worth. What you cannot explain is what you paid for the location."
 }

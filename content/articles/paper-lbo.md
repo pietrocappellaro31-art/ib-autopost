@@ -110,7 +110,7 @@ note warns that projections which "rely solely on 'multiple arbitrage' to build 
 careful paper LBO assumes the exit multiple equals the entry multiple, or lower.
 
 Less debt cuts the return even though it leaves you more cash each year. With 4.0x debt, interest falls to $40m, net
-income is $7.5m higher every year and debt at exit is only $137.5m. But the equity cheque grows from $300m to $400m, and
+income is $7.5m higher every year and debt at exit is only $137.5m. But the equity check grows from $300m to $400m, and
 the IRR drops from 25.3% to 21.6%. That's leverage doing its job. The cost sits on the other side: Damodaran's slides
 on private equity note that "Default risk increase as debt increases as % of value and cash flows."
 
@@ -175,7 +175,7 @@ return investors get before the managers earn carried interest. That's a floor, 
 [how to estimate IRR in your head](/questions/how-do-you-estimate-irr-in-your-head/).
 
 **Why do sponsors use so much debt?**
-Because debt shrinks the equity cheque, so the same gain is a bigger multiple of it, and interest is tax-deductible.
+Because debt shrinks the equity check, so the same gain is a bigger multiple of it, and interest is tax-deductible.
 The same primer notes that near-zero rates "have reduced the cost of debt" and pushed buyout prices up, to an average
 of 11.4x EBITDA in 2020. See [why private equity firms use debt in an LBO](/questions/why-do-private-equity-firms-use-debt-in-an-lbo/).
 

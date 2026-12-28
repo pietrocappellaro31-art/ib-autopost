@@ -1,0 +1,59 @@
+{
+  "slug": "when-would-you-not-use-a-dcf",
+  "category": "dcf",
+  "question": "When would you not use a DCF?",
+  "short_answer": "When you cannot forecast the cash flows with any confidence, or when cash flow is not how the business creates value. Early startups, companies in trouble and banks are the usual examples. You can still run one, but another method should carry the weight.",
+  "full_answer": [
+    "For a startup almost all the value sits in the terminal value, so the DCF is only a guess with decimals.",
+    "For a bank, debt is part of the product, so unlevered cash flow has no clear meaning. A dividend discount model or price to book works better.",
+    "For a company close to bankruptcy, what matters is who gets paid from the assets. For a holding company, add up the value of each part."
+  ],
+  "follow_ups": [
+    {
+      "question": "Which companies suit a DCF best?",
+      "answer": "Mature ones with steady, predictable cash flows, such as consumer goods makers or utilities."
+    },
+    {
+      "question": "What would you do for a commodity company?",
+      "answer": "Use price scenarios, or a net asset value based on its reserves, because the commodity price drives everything."
+    },
+    {
+      "question": "Does a DCF still help when it is unreliable?",
+      "answer": "Yes. Run backwards, it shows what you would have to believe for today's price to make sense."
+    }
+  ],
+  "mistakes": [
+    "Saying a DCF always works if you are careful.",
+    "Naming a company type without saying what you would use instead."
+  ],
+  "related": [
+    "how-do-you-value-a-bank",
+    "how-do-you-value-a-startup",
+    "what-happens-to-a-dcf-if-capex-goes-up",
+    "what-is-wacc"
+  ],
+  "guide": "dcf",
+  "seo_title": "When Would You Not Use a DCF?",
+  "meta_description": "Startups, banks and companies in trouble: why the DCF is weak for each one, and the method that should carry the weight instead.",
+  "figure": {
+    "type": "flow",
+    "title": "If not a DCF, then what",
+    "steps": [
+      [
+        "Bank",
+        "Price to book, or discounted dividends."
+      ],
+      [
+        "Startup",
+        "Revenue multiples and a check from the exit."
+      ],
+      [
+        "Company in trouble",
+        "What the assets fetch, and who is paid first."
+      ]
+    ],
+    "note": "Always finish with the alternative."
+  },
+  "everyday": "A weather forecast is useful for tomorrow and useless for a day ten years away. A DCF is the same: it is as good as your view of the road ahead.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

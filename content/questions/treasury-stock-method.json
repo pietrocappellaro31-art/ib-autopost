@@ -46,10 +46,36 @@
   "related": [
     "convertible-bonds-in-diluted-share-count",
     "how-do-you-get-from-equity-value-to-enterprise-value",
-    "stock-based-compensation-walk-through"
+    "stock-based-compensation-walk-through",
+    "basic-vs-diluted-shares"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/treasury-stock-method.py",
   "seo_title": "Treasury Stock Method Explained With an Example",
-  "meta_description": "How the treasury stock method turns options and RSUs into diluted shares, with a two-tranche worked example and the M&A twist interviewers ask about."
+  "meta_description": "How the treasury stock method turns options and RSUs into diluted shares, with a two-tranche worked example and the M&A twist interviewers ask about.",
+  "figure": {
+    "type": "split",
+    "title": "What happens to 10 options at a $10 strike",
+    "rows": [
+      [
+        "Options used",
+        [
+          [
+            "Bought back",
+            5,
+            "g"
+          ],
+          [
+            "Really new",
+            5,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "At $20 a share, the $100 the holders pay buys back 5 of the 10 new shares.",
+    "pre": "",
+    "free": true
+  },
+  "everyday": "Ten people hold coupons to buy a $20 ticket for $10. With the $100 they pay, you buy five tickets back. Only five extra people are in the room."
 }

@@ -1,0 +1,94 @@
+{
+  "slug": "ev-ebit-vs-ev-ebitda",
+  "category": "valuation",
+  "question": "When is EV/EBIT better than EV/EBITDA?",
+  "short_answer": "EV/EBIT is better when the companies you compare need very different amounts of capital spending. EBIT is after depreciation, so it charges each company for the assets it wears out. EV/EBITDA leaves that cost out and flatters the heavier business.",
+  "full_answer": [
+    "Take a trucking company and a consulting firm with the same EBITDA. The trucks wear out and must be replaced, so the trucking company keeps less.",
+    "Depreciation is only a stand-in for that spending. If a company bought its assets long ago or grew by acquisitions, its D&A may say little about what it must spend next.",
+    "Some analysts use EBITDA less capex for this reason. Say which cost you want the multiple to see."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Enterprise value of each: $800",
+      "EBITDA of each: $100",
+      "Trucking D&A: $60",
+      "Consulting D&A: $10"
+    ],
+    "steps": [
+      "EV/EBITDA for both: $800 / $100 = 8.0x",
+      "Trucking EBIT: $100 - $60 = $40",
+      "Trucking EV/EBIT: $800 / $40 = 20.0x",
+      "Consulting EBIT: $100 - $10 = $90",
+      "Consulting EV/EBIT: $800 / $90 = 8.9x"
+    ],
+    "result": "Both are 8.0x EBITDA, but 20.0x and 8.9x EBIT."
+  },
+  "follow_ups": [
+    {
+      "question": "What is EBITA?",
+      "answer": "EBIT with only amortization added back. It is useful when past deals left large amortization that is not a real yearly cost."
+    },
+    {
+      "question": "Both use enterprise value. Why?",
+      "answer": "EBIT and EBITDA are both before interest, so both belong to all investors."
+    },
+    {
+      "question": "Which multiple is higher?",
+      "answer": "EV/EBIT is higher or equal, because EBIT is never larger than EBITDA unless D&A is zero."
+    }
+  ],
+  "mistakes": [
+    "Saying EV/EBITDA is always the better one.",
+    "Matching EBIT with equity value."
+  ],
+  "related": [
+    "pe-vs-ev-ebitda",
+    "which-multiples-use-enterprise-value",
+    "intrinsic-vs-relative-valuation",
+    "what-is-calendarization"
+  ],
+  "guide": "dcf",
+  "seo_title": "EV/EBIT vs EV/EBITDA: When to Use Each",
+  "meta_description": "EV/EBIT counts the cost of assets wearing out and EV/EBITDA does not. See two companies with equal EBITDA and very different EBIT.",
+  "figure": {
+    "type": "split",
+    "title": "Equal EBITDA of $100, different businesses",
+    "pre": "$",
+    "rows": [
+      [
+        "Trucking company",
+        [
+          [
+            "Depreciation",
+            60,
+            "g"
+          ],
+          [
+            "EBIT",
+            40,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Consulting firm",
+        [
+          [
+            "Depreciation",
+            10,
+            "g"
+          ],
+          [
+            "EBIT",
+            90,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "On EBITDA they look the same. On EBIT they do not."
+  },
+  "everyday": "Two drivers each take home $100 a day before costs. One wears out a van to earn it and the other rides a bus. You know who is really better off.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

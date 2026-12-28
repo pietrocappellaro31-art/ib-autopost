@@ -1,0 +1,87 @@
+{
+  "slug": "what-is-net-debt",
+  "category": "ev",
+  "question": "What is net debt, and can it be negative?",
+  "short_answer": "Net debt is total debt minus cash and cash-like investments. It shows what would be left to repay if the company used all its cash on its debt today. It is negative when a company has more cash than debt, and then its enterprise value is lower than its equity value.",
+  "full_answer": [
+    "Debt means anything that charges interest: loans, bonds, drawn credit lines. Cash includes short-term investments that can be sold quickly.",
+    "It is the bridge between the two values. Equity value plus net debt gives enterprise value, before preferred stock and minority interests.",
+    "Lenders use it as well. Net debt divided by EBITDA says how many years of earnings it would take to clear the debt."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Debt: $300",
+      "Cash: $100",
+      "Equity value: $800",
+      "EBITDA: $100"
+    ],
+    "steps": [
+      "Net debt: $300 - $100 = $200",
+      "Enterprise value: $800 + $200 = $1,000",
+      "Net debt to EBITDA: $200 / $100 = 2.0x"
+    ],
+    "result": "Net debt is $200, or 2.0x EBITDA."
+  },
+  "follow_ups": [
+    {
+      "question": "Is all cash free to use?",
+      "answer": "Not always. Some is needed to run the business or is stuck in another country, so careful analysts leave part of it out."
+    },
+    {
+      "question": "Are leases part of net debt?",
+      "answer": "It depends on the convention. Be consistent: if you include lease liabilities, use earnings before rent."
+    },
+    {
+      "question": "What does net debt to EBITDA of 3.0x mean?",
+      "answer": "Net debt equals three years of today's EBITDA."
+    }
+  ],
+  "mistakes": [
+    "Counting accounts payable as debt.",
+    "Mixing net debt from one date with a share price from another."
+  ],
+  "related": [
+    "why-do-you-subtract-cash-from-enterprise-value",
+    "can-enterprise-value-be-negative",
+    "basic-vs-diluted-shares",
+    "why-is-preferred-stock-in-enterprise-value"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Is Net Debt? Formula and Interview Answer",
+  "meta_description": "Debt minus cash, what counts as each, why it can be negative and how it links equity value to enterprise value. With numbers.",
+  "figure": {
+    "type": "split",
+    "title": "Debt of $300, cash of $100",
+    "pre": "$",
+    "rows": [
+      [
+        "Total debt",
+        [
+          [
+            "Debt",
+            300,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "If cash repays part",
+        [
+          [
+            "Covered by cash",
+            100,
+            "g"
+          ],
+          [
+            "Net debt",
+            200,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Only the red part still has to be covered by the business."
+  },
+  "everyday": "You owe $3,000 on a card and have $1,000 in the bank. You could clear a third of it tonight, so what really weighs on you is $2,000.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

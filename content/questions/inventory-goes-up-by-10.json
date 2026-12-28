@@ -45,10 +45,31 @@
     "what-is-working-capital",
     "asset-write-down-of-10",
     "cash-vs-accrual-accounting",
-    "how-do-changes-in-working-capital-affect-free-cash-flow"
+    "how-do-changes-in-working-capital-affect-free-cash-flow",
+    "accounts-receivable-goes-up-by-10"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/inventory-goes-up-by-10.py",
   "seo_title": "Inventory Up $10: Three-Statement Walk-Through",
-  "meta_description": "What a $10 inventory purchase does to each financial statement, paid in cash or on credit, and what happens when the goods are sold."
+  "meta_description": "What a $10 inventory purchase does to each financial statement, paid in cash or on credit, and what happens when the goods are sold.",
+  "figure": {
+    "type": "flow",
+    "title": "Cash turns into goods, then into more cash",
+    "steps": [
+      [
+        "Buy the goods",
+        "Cash down $10, inventory up $10. No profit."
+      ],
+      [
+        "Sell them for $15",
+        "Pre-tax profit $5, net income $3.75."
+      ],
+      [
+        "After the sale",
+        "Cash up $13.75, inventory down $10."
+      ]
+    ],
+    "note": "Nothing reaches the income statement until the sale."
+  },
+  "everyday": "You buy ten bottles of water to sell at a match. Until the match, you are not poorer. You swapped money for bottles."
 }

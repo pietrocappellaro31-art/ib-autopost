@@ -1,14 +1,15 @@
 ---
-title: "Investment Banking Networking Emails That Get Replies"
+title: "Investment Banking Networking Emails, With Examples"
 description: "How to write a cold networking email for banking: the five parts, a weak email and a rewrite, subject lines, the follow-up and the thank-you."
 category: "networking"
 guide: why
+photo: study-desk
 updated: 2026-12-14
 slug: investment-banking-networking-emails
 checked_by: content/articles/checks/investment-banking-networking-emails.py
 ---
 
-# Networking for investment banking: emails that get replies
+# Networking for investment banking: clear, short emails
 
 **Short answer:** keep the email under 120 words. Say who you are and how you found the person, give one reason you
 picked them in particular, and ask for 20 minutes on the phone with two time windows they can say yes to. Ask for

@@ -1,0 +1,89 @@
+{
+  "slug": "what-is-the-yield-curve",
+  "category": "markets",
+  "question": "What is the yield curve, and what does an inverted one mean?",
+  "short_answer": "The yield curve shows the interest rate on government bonds from short to long maturities. It normally slopes up, because investors want more for lending longer. When it is inverted, short rates are above long ones, which usually means investors expect rate cuts, often because they think the economy will slow.",
+  "full_answer": [
+    "The short end follows the central bank's rate. The long end follows what investors expect for growth and inflation over many years.",
+    "An inverted curve came before most US recessions in recent decades. It is a warning and not a clock: the gap in time has varied a lot, and it can give a false signal.",
+    "Banks tend to earn less when the curve is flat, because they borrow short and lend long.",
+    "Before an interview, look up today's two-year and ten-year yields and know which is higher."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Normal curve: 2-year 2.6%, 10-year 3.8%",
+      "Inverted curve: 2-year 4.8%, 10-year 4.0%"
+    ],
+    "steps": [
+      "Normal, 10-year less 2-year: 3.8% - 2.6% = 1.2%",
+      "Inverted, 10-year less 2-year: 4.0% - 4.8% = -0.8%"
+    ],
+    "result": "The spread is positive on a normal curve and negative on an inverted one."
+  },
+  "follow_ups": [
+    {
+      "question": "What is a steepening curve?",
+      "answer": "The gap between long and short rates grows, because short rates fall, long rates rise, or both."
+    },
+    {
+      "question": "Which rate goes into a DCF?",
+      "answer": "Usually the ten-year or twenty-year government yield, because company cash flows run for many years."
+    },
+    {
+      "question": "Who controls long-term rates?",
+      "answer": "Mostly the market. A central bank can influence them by buying or selling bonds."
+    }
+  ],
+  "mistakes": [
+    "Saying an inverted curve causes a recession.",
+    "Quoting yields from memory without checking them that morning."
+  ],
+  "related": [
+    "how-do-interest-rates-affect-valuations",
+    "what-happens-to-bond-prices-when-interest-rates-rise",
+    "walk-me-through-an-ipo",
+    "what-is-a-credit-spread"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Is the Yield Curve? Inverted Curve Explained",
+  "meta_description": "Short rates against long rates in one picture. Why the curve normally slopes up, what inversion signals and what it does not.",
+  "figure": {
+    "type": "curve",
+    "title": "A normal and an inverted curve",
+    "suf": "%",
+    "xs": [
+      "3 months",
+      "2 years",
+      "5 years",
+      "10 years",
+      "30 years"
+    ],
+    "lines": [
+      [
+        "Normal",
+        [
+          2.0,
+          2.6,
+          3.2,
+          3.8,
+          4.3
+        ],
+        "k"
+      ],
+      [
+        "Inverted",
+        [
+          5.3,
+          4.8,
+          4.3,
+          4.0,
+          4.1
+        ],
+        "r"
+      ]
+    ],
+    "note": "Example numbers, not today's rates."
+  },
+  "everyday": "You would ask a friend for more if you lent money for ten years than for a week. When people accept less for ten years, they must expect rates to fall.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

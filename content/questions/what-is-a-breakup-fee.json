@@ -1,0 +1,71 @@
+{
+  "slug": "what-is-a-breakup-fee",
+  "category": "ma",
+  "question": "What is a breakup fee, and who pays it?",
+  "short_answer": "A breakup fee, or termination fee, is money one side pays the other if a signed deal does not close for certain reasons. Usually the target pays it when it leaves for a higher bid, which covers the first buyer's costs and lost time. In a reverse breakup fee the buyer pays, for example when its financing or a regulator's approval fails.",
+  "full_answer": [
+    "It protects the first buyer, who spent money on diligence and put its price in public for others to beat.",
+    "It also raises the cost for a second bidder, because whoever buys the target ends up carrying the fee. If it is too large, courts may see it as blocking better offers.",
+    "Target fees in US public deals are often a low single-digit share of the price. Reverse fees can be a good deal larger when regulatory risk is high."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Signed price: $1,000",
+      "Breakup fee: 3% of the price",
+      "Second bid: $1,010"
+    ],
+    "steps": [
+      "Fee: $1,000 x 3% = $30",
+      "Full cost to the second bidder: $1,010 + $30 = $1,040"
+    ],
+    "result": "The second bidder pays $1,040 in all to offer holders $10 more."
+  },
+  "follow_ups": [
+    {
+      "question": "Does the fee get paid if shareholders vote no?",
+      "answer": "Often not, or only the buyer's expenses. It depends on the contract."
+    },
+    {
+      "question": "What is a go-shop?",
+      "answer": "A period after signing when the target may look for better offers, often with a lower fee."
+    },
+    {
+      "question": "Why would a buyer agree to a reverse fee?",
+      "answer": "To show the seller that it is serious and carries the risk of approval."
+    }
+  ],
+  "mistakes": [
+    "Saying only the target can owe one.",
+    "Ignoring its effect on other bidders."
+  ],
+  "related": [
+    "what-is-a-control-premium",
+    "how-are-transaction-fees-treated-in-a-merger-model",
+    "merger-vs-acquisition",
+    "walk-me-through-a-sell-side-process"
+  ],
+  "guide": "why",
+  "seo_title": "What Is a Breakup Fee in M&A? Who Pays It?",
+  "meta_description": "Money owed when a signed deal falls apart. Target fee, reverse fee, and how the fee changes what a second bidder must pay.",
+  "figure": {
+    "type": "flow",
+    "title": "What a second bidder must beat",
+    "steps": [
+      [
+        "First deal",
+        "$1,000 signed, with a fee of $30."
+      ],
+      [
+        "New bid arrives",
+        "The target can leave, but it owes $30."
+      ],
+      [
+        "Real cost",
+        "A bid of $1,010 now costs $1,040."
+      ]
+    ],
+    "note": "The new owner carries the fee."
+  },
+  "everyday": "You agree to sell a sofa and take a small deposit. If you give it to someone who offers more, you hand back the deposit and something for the first buyer's wasted trip.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

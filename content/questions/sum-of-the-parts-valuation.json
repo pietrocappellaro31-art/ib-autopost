@@ -50,5 +50,34 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/sum-of-the-parts-valuation.py",
   "seo_title": "Sum of the Parts Valuation: Interview Answer",
-  "meta_description": "What a sum of the parts valuation is, when bankers use it, and a worked example showing how it can beat a single multiple by 20%."
+  "meta_description": "What a sum of the parts valuation is, when bankers use it, and a worked example showing how it can beat a single multiple by 20%.",
+  "figure": {
+    "type": "bridge",
+    "title": "Two businesses and one head office",
+    "rows": [
+      [
+        "Business A",
+        480,
+        "+"
+      ],
+      [
+        "Business B",
+        600,
+        "+"
+      ],
+      [
+        "Head office costs",
+        -108,
+        "+"
+      ],
+      [
+        "Enterprise value",
+        972,
+        "t"
+      ]
+    ],
+    "note": "One average multiple would give only $810.",
+    "pre": "$"
+  },
+  "everyday": "A garage sale: a guitar, a table and a box of books. You would not sell it all at one price per kilo. You price each thing and add up."
 }

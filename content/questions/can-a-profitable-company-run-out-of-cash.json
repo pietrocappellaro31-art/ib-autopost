@@ -1,0 +1,99 @@
+{
+  "slug": "can-a-profitable-company-run-out-of-cash",
+  "category": "accounting",
+  "question": "Can a company be profitable and still run out of cash?",
+  "short_answer": "Yes. Profit is booked when a sale is made, but cash arrives when the customer pays. A company that grows fast, holds more inventory, spends on equipment or has debt coming due can show a profit every year and still be unable to pay its bills.",
+  "full_answer": [
+    "There are three usual causes. Working capital grows with sales, capex is not in net income, and debt repayments never touch the income statement.",
+    "Growth makes it worse. You pay suppliers and staff before the customer pays you, so the faster you sell, the more cash is tied up.",
+    "This is a favorite question because it tests whether you know why the cash flow statement exists. Name the cause, then name where it shows up."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Net income: $30",
+      "Depreciation: $10",
+      "Increase in receivables: $25",
+      "Increase in inventory: $15",
+      "Capex: $20",
+      "Debt repayment: $10"
+    ],
+    "steps": [
+      "Cash from operations: $30 + $10 - $25 - $15 = $0",
+      "After capex: $0 - $20 = -$20",
+      "After debt repayment: -$20 - $10 = -$30"
+    ],
+    "result": "The company earned $30 and its cash fell by $30."
+  },
+  "follow_ups": [
+    {
+      "question": "How would you spot it early?",
+      "answer": "Compare net income with cash from operations over several years, and watch receivables and inventory grow against sales."
+    },
+    {
+      "question": "How can the company fix it?",
+      "answer": "Collect faster, hold less inventory, pay suppliers later, slow down spending or raise funding."
+    },
+    {
+      "question": "Can it happen the other way round?",
+      "answer": "Yes. A company with losses can have positive cash flow, for example with large depreciation or customers who pay in advance."
+    }
+  ],
+  "mistakes": [
+    "Answering only with depreciation, which works in the other direction.",
+    "Forgetting debt repayments."
+  ],
+  "related": [
+    "what-is-working-capital",
+    "if-you-could-only-use-one-statement",
+    "deferred-tax-asset-vs-liability",
+    "what-is-ebitda"
+  ],
+  "guide": "statements",
+  "seo_title": "Can a Profitable Company Run Out of Cash?",
+  "meta_description": "Profit is booked at the sale, cash arrives later. How growth, capex and debt repayments can drain a profitable company, with numbers.",
+  "figure": {
+    "type": "bridge",
+    "title": "A profit of $30 and a cash shortfall",
+    "pre": "$",
+    "rows": [
+      [
+        "Net income",
+        30,
+        "t"
+      ],
+      [
+        "Depreciation",
+        10,
+        "+"
+      ],
+      [
+        "Receivables",
+        -25,
+        "+"
+      ],
+      [
+        "Inventory",
+        -15,
+        "+"
+      ],
+      [
+        "Capex",
+        -20,
+        "+"
+      ],
+      [
+        "Debt repaid",
+        -10,
+        "+"
+      ],
+      [
+        "Change in cash",
+        -30,
+        "t"
+      ]
+    ],
+    "note": "Every red step is real spending that profit does not show."
+  },
+  "everyday": "A baker wins a big wedding order. She buys flour and hires help today and is paid in six weeks. The order is profitable, and she may still miss Friday's rent.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

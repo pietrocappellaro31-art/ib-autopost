@@ -1,0 +1,91 @@
+{
+  "slug": "merger-vs-acquisition",
+  "category": "ma",
+  "question": "What is the difference between a merger and an acquisition?",
+  "short_answer": "In an acquisition one company buys another and is clearly in charge. In a merger two companies combine into one, usually by swapping shares, and are often closer in size. In practice almost every deal has a buyer for accounting purposes, even when both sides call it a merger of equals.",
+  "full_answer": [
+    "Look at who ends up in control: which shareholders own more than half, who picks the chief executive and who holds most board seats.",
+    "Companies like the word merger because it sounds kinder to staff and customers. It often comes with a smaller premium, because neither side is supposed to be selling.",
+    "In legal terms the word is also used for the method. Many plain acquisitions are completed through a legal merger with a small company the buyer sets up."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Company A equity value: $550",
+      "Company B equity value: $450",
+      "All-stock deal, no premium"
+    ],
+    "steps": [
+      "Combined value: $550 + $450 = $1,000",
+      "Company A holders: $550 / $1,000 = 55%",
+      "Company B holders: $450 / $1,000 = 45%"
+    ],
+    "result": "A's holders own 55%, so A is likely to be the accounting buyer."
+  },
+  "follow_ups": [
+    {
+      "question": "What is a merger of equals?",
+      "answer": "A deal between companies of similar size, with little premium and shared management."
+    },
+    {
+      "question": "How do you find the accounting buyer?",
+      "answer": "Look at who has the larger share of votes, the board and management, and usually who issues the shares."
+    },
+    {
+      "question": "Why does the difference matter to shareholders?",
+      "answer": "In an acquisition the target's holders usually get a premium. In a merger of equals they take most of their gain through the combined company."
+    }
+  ],
+  "mistakes": [
+    "Saying the only difference is size.",
+    "Saying mergers have no buyer in the accounts."
+  ],
+  "related": [
+    "cash-vs-stock-in-an-acquisition",
+    "friendly-vs-hostile-takeover",
+    "walk-me-through-a-sell-side-process",
+    "what-is-an-earnout"
+  ],
+  "guide": "why",
+  "seo_title": "Merger vs Acquisition: What Is the Difference?",
+  "meta_description": "Who ends up in control is the test. How ownership is split, why companies prefer the word merger, and a share-swap example.",
+  "figure": {
+    "type": "split",
+    "title": "Who owns the new company?",
+    "suf": "%",
+    "rows": [
+      [
+        "Merger of near equals",
+        [
+          [
+            "Company A",
+            55,
+            "k"
+          ],
+          [
+            "Company B",
+            45,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Acquisition in stock",
+        [
+          [
+            "Company A",
+            85,
+            "k"
+          ],
+          [
+            "Company B",
+            15,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Even at 55 to 45, someone is over half."
+  },
+  "everyday": "Two bands can form a new one together, or a famous band can hire a new drummer. Both are called joining forces. Only one keeps its name on the poster.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

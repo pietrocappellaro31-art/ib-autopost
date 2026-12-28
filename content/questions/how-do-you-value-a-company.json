@@ -38,5 +38,25 @@
   "guide": "dcf",
   "checked_by": null,
   "seo_title": "How Do You Value a Company? Interview Answer",
-  "meta_description": "The main ways to value a company in an IB interview: comps, precedent transactions and a DCF, plus when an LBO or sum of the parts fits."
+  "meta_description": "The main ways to value a company in an IB interview: comps, precedent transactions and a DCF, plus when an LBO or sum of the parts fits.",
+  "figure": {
+    "type": "two",
+    "title": "Two ways to find a price",
+    "left": [
+      "Look around",
+      [
+        "Similar listed companies",
+        "Prices paid in past deals"
+      ]
+    ],
+    "right": [
+      "Look inside",
+      [
+        "The cash it will make: DCF",
+        "What a fund could pay: LBO"
+      ]
+    ],
+    "note": "Good analysts do both and explain the gap."
+  },
+  "everyday": "To price your bike you can check what similar bikes sell for, or work out what it saves you in bus tickets."
 }

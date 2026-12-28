@@ -1,0 +1,93 @@
+{
+  "slug": "basic-vs-diluted-shares",
+  "category": "ev",
+  "question": "What is the difference between basic and diluted shares?",
+  "short_answer": "Basic shares are the shares that exist today. Diluted shares add the ones that could appear from options, restricted stock and convertible bonds. You use diluted shares for equity value, because a buyer of the whole company would have to pay those holders too.",
+  "full_answer": [
+    "Options only count when they are in the money, meaning the strike price is below the share price. Nobody uses an option to pay more than the market price.",
+    "For options you apply the treasury stock method: the cash from exercise is assumed to buy back shares, so only the difference is new.",
+    "Restricted stock units have no strike price, so they add shares one for one. Convertibles are checked separately against their conversion price."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Basic shares: 100",
+      "Options: 10 with a $10 strike",
+      "Restricted stock units: 2",
+      "Share price: $20"
+    ],
+    "steps": [
+      "Cash from options: 10 x $10 = $100",
+      "Shares bought back: $100 / $20 = 5",
+      "Net new shares from options: 10 - 5 = 5",
+      "Diluted shares: 100 + 5 + 2 = 107",
+      "Equity value: 107 x $20 = $2,140"
+    ],
+    "result": "Diluted shares are 107 and equity value is $2,140."
+  },
+  "follow_ups": [
+    {
+      "question": "What if the share price rises?",
+      "answer": "More options come into the money and each one adds more net shares, so the diluted count goes up."
+    },
+    {
+      "question": "Where do you find the numbers?",
+      "answer": "The basic count is on the cover of the latest filing, and options and stock units are in the notes."
+    },
+    {
+      "question": "Why is the diluted count higher for young companies?",
+      "answer": "They often pay staff in options and stock instead of cash."
+    }
+  ],
+  "mistakes": [
+    "Adding all options without checking the strike price.",
+    "Using basic shares for an acquisition price."
+  ],
+  "related": [
+    "treasury-stock-method",
+    "convertible-bonds-in-diluted-share-count",
+    "why-is-preferred-stock-in-enterprise-value",
+    "how-do-leases-affect-enterprise-value"
+  ],
+  "guide": "dcf",
+  "seo_title": "Basic vs Diluted Shares: Interview Answer",
+  "meta_description": "Why equity value uses diluted shares, how options and restricted stock add to the count, and a worked example at a $20 share price.",
+  "figure": {
+    "type": "split",
+    "title": "From 100 basic to 107 diluted shares",
+    "rows": [
+      [
+        "Basic",
+        [
+          [
+            "Shares today",
+            100,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Diluted",
+        [
+          [
+            "Shares today",
+            100,
+            "k"
+          ],
+          [
+            "From options",
+            5,
+            "r"
+          ],
+          [
+            "Stock units",
+            2,
+            "g"
+          ]
+        ]
+      ]
+    ],
+    "note": "At $20 a share, those 7 extra shares are worth $140."
+  },
+  "everyday": "You plan to split a pizza among eight people, and two more might turn up. If you promise everyone an eighth, someone goes hungry. Counting the two who may come is dilution.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

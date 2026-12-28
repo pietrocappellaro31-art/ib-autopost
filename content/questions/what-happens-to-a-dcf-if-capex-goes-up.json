@@ -1,0 +1,88 @@
+{
+  "slug": "what-happens-to-a-dcf-if-capex-goes-up",
+  "category": "dcf",
+  "question": "What happens to a DCF if capex goes up by $10 a year?",
+  "short_answer": "Free cash flow falls, so the value falls. It does not fall by the full $10 a year, because the extra capex creates depreciation and that saves tax. Over time, if spending is steady, the net cost gets close to $10 less the tax saved on it.",
+  "full_answer": [
+    "In the first year you spend $10 and get only one slice of depreciation. With a five-year life and a 25% tax rate, that slice saves 50 cents.",
+    "By year five there are five slices running, so depreciation has caught up with capex and the tax saving is $2.50.",
+    "Ask what the capex buys. If it brings growth, sales and margins should rise too. If it only keeps the machines running, value simply falls."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Extra capex: $10 a year",
+      "Life of the assets: 5 years",
+      "Tax rate: 25%"
+    ],
+    "steps": [
+      "Depreciation from one year's spending: $10 / 5 = $2",
+      "Tax saved on it: $2 x 25% = $0.50",
+      "Free cash flow in year 1: -$10 + $0.50 = -$9.50",
+      "Free cash flow from year 5: -$10 + 5 x $0.50 = -$7.50"
+    ],
+    "result": "The yearly hit goes from $9.50 in year one to $7.50 from year five."
+  },
+  "follow_ups": [
+    {
+      "question": "Does the discount rate change?",
+      "answer": "Not because of capex alone. WACC reflects risk and funding, and neither has to change."
+    },
+    {
+      "question": "What happens in the terminal value?",
+      "answer": "It falls as well, because the lower cash flow is carried forward forever. That is most of the damage."
+    },
+    {
+      "question": "Does EBITDA change?",
+      "answer": "No. That is why a DCF catches a rise in capex that an EV/EBITDA multiple misses."
+    }
+  ],
+  "mistakes": [
+    "Lowering free cash flow by the full $10 with no tax effect.",
+    "Raising depreciation by $10 in the first year."
+  ],
+  "related": [
+    "how-do-you-calculate-unlevered-free-cash-flow",
+    "capex-vs-operating-expenses",
+    "what-is-wacc",
+    "what-is-beta"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Happens to a DCF if Capex Goes Up?",
+  "meta_description": "Cash flow falls by less than the extra capex, because depreciation saves tax. The year-by-year effect of $10 more spending.",
+  "figure": {
+    "type": "bars",
+    "title": "Yearly hit to free cash flow from $10 more capex",
+    "pre": "$",
+    "dec": 2,
+    "rows": [
+      [
+        "Year 1",
+        9.5,
+        "r"
+      ],
+      [
+        "Year 2",
+        9.0,
+        "r"
+      ],
+      [
+        "Year 3",
+        8.5,
+        "r"
+      ],
+      [
+        "Year 4",
+        8.0,
+        "r"
+      ],
+      [
+        "Year 5 onward",
+        7.5,
+        "k"
+      ]
+    ],
+    "note": "Each year adds one more slice of depreciation, and 50 cents of tax saved."
+  },
+  "everyday": "You decide to repaint one room every year. It costs money each time, but part of it comes back as a tax break in the years that follow.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

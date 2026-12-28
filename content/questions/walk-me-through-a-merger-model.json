@@ -56,5 +56,25 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/walk-me-through-a-merger-model.py",
   "seo_title": "Walk Me Through a Merger Model: IB Interview Answer",
-  "meta_description": "How to walk through a merger model in an investment banking interview, with a worked accretion example funded half in stock and half in debt."
+  "meta_description": "How to walk through a merger model in an investment banking interview, with a worked accretion example funded half in stock and half in debt.",
+  "figure": {
+    "type": "flow",
+    "title": "Two companies become one",
+    "steps": [
+      [
+        "Add the profits",
+        "$250 + $40, less $11.70 of interest."
+      ],
+      [
+        "Add the new shares",
+        "100 + 5.2."
+      ],
+      [
+        "Divide",
+        "$278.30 / 105.2 = $2.65 a share."
+      ]
+    ],
+    "note": "If the last number is higher than the buyer's old EPS of $2.50, the deal is accretive."
+  },
+  "everyday": "Two flatmates move in together. Add both salaries, take off the new loan for the sofa, then ask what each person has left."
 }

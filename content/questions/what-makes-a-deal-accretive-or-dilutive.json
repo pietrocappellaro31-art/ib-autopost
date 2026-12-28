@@ -52,5 +52,35 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-makes-a-deal-accretive-or-dilutive.py",
   "seo_title": "Accretive vs Dilutive Acquisitions: The Quick Test",
-  "meta_description": "How to tell if an acquisition is accretive or dilutive by comparing the target's earnings yield with the cost of cash, debt and stock, with numbers."
+  "meta_description": "How to tell if an acquisition is accretive or dilutive by comparing the target's earnings yield with the cost of cash, debt and stock, with numbers.",
+  "figure": {
+    "type": "bars",
+    "title": "What the target earns and what the money costs",
+    "rows": [
+      [
+        "Target's yield",
+        7.7,
+        "r"
+      ],
+      [
+        "Paying in stock",
+        5,
+        "k"
+      ],
+      [
+        "Paying with debt",
+        4.5,
+        "k"
+      ],
+      [
+        "Paying in cash",
+        3,
+        "k"
+      ]
+    ],
+    "note": "The target yields more than any of the three costs, so every mix adds to EPS.",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "You borrow at 4.5% to buy a parking spot that earns 7.7%. You come out ahead. Turn the numbers around and you do not."
 }

@@ -1,0 +1,77 @@
+{
+  "slug": "what-is-price-to-book",
+  "category": "valuation",
+  "question": "What is the price-to-book ratio, and what does a ratio below 1x mean?",
+  "short_answer": "Price to book is equity value divided by the book value of equity on the balance sheet. Below 1x means the market values the company at less than its accounting net assets. Usually investors expect it to earn less on those assets than they ask for, or they doubt the assets are worth what the books say.",
+  "full_answer": [
+    "Book value is what the assets cost, less depreciation and debts. It says nothing about brand, people or growth, so strong companies often trade far above it.",
+    "The ratio is most useful where assets sit close to market value, as in banks and insurers.",
+    "It can break down. After years of buybacks or losses, book equity can be tiny or negative, and then the ratio means nothing."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Total assets: $1,200",
+      "Total liabilities: $700",
+      "Shares: 100",
+      "Share price: $4"
+    ],
+    "steps": [
+      "Book equity: $1,200 - $700 = $500",
+      "Equity value: 100 x $4 = $400",
+      "Price to book: $400 / $500 = 0.8x"
+    ],
+    "result": "The company trades at 0.8x book value."
+  },
+  "follow_ups": [
+    {
+      "question": "Is a company below book value cheap?",
+      "answer": "Only if the assets are really worth that much and can earn a fair return."
+    },
+    {
+      "question": "Why do software companies have high ratios?",
+      "answer": "Most of their value was built by spending that went straight to the income statement, so it is not on the balance sheet."
+    },
+    {
+      "question": "Is it an equity or an enterprise multiple?",
+      "answer": "Equity. Both the price and the book value belong to shareholders."
+    }
+  ],
+  "mistakes": [
+    "Dividing enterprise value by book equity.",
+    "Calling every company below 1x a bargain."
+  ],
+  "related": [
+    "equity-value-vs-book-value-of-equity",
+    "pe-vs-ev-ebitda",
+    "what-does-an-ev-ebitda-multiple-mean",
+    "when-do-you-use-ev-revenue"
+  ],
+  "guide": "dcf",
+  "seo_title": "Price-to-Book Ratio: What Below 1x Means",
+  "meta_description": "Market value against accounting value. What a ratio below 1x says, where the measure works and where it breaks down.",
+  "figure": {
+    "type": "bars",
+    "title": "Same $500 of book equity, three market prices",
+    "pre": "$",
+    "rows": [
+      [
+        "Market expects high returns",
+        1500,
+        "r"
+      ],
+      [
+        "Book value",
+        500,
+        "k"
+      ],
+      [
+        "Market expects low returns",
+        400,
+        "g"
+      ]
+    ],
+    "note": "3.0x at the top, 0.8x at the bottom."
+  },
+  "everyday": "A car can be on your list of belongings at $20,000. If it breaks down every week, nobody will pay that. The market price is the opinion, and the list is only the history.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

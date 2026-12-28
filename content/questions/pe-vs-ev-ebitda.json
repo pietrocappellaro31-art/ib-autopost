@@ -45,10 +45,31 @@
     "walk-me-through-comparable-companies-analysis",
     "why-do-similar-companies-trade-at-different-multiples",
     "depreciation-goes-up-by-10",
-    "how-do-you-value-a-company-with-negative-ebitda"
+    "how-do-you-value-a-company-with-negative-ebitda",
+    "what-is-ebitda"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/pe-vs-ev-ebitda.py",
   "seo_title": "P/E vs EV/EBITDA: Which Is Better? Interview Answer",
-  "meta_description": "When to use P/E and when to use EV/EBITDA in an IB interview, with a worked example of how D&A makes the two multiples disagree."
+  "meta_description": "When to use P/E and when to use EV/EBITDA in an IB interview, with a worked example of how D&A makes the two multiples disagree.",
+  "figure": {
+    "type": "bars",
+    "title": "Two companies at 10.0x EBITDA: look at the P/E",
+    "rows": [
+      [
+        "Company A",
+        14.8,
+        "k"
+      ],
+      [
+        "Company B",
+        22.2,
+        "r"
+      ]
+    ],
+    "note": "Company B's machines wear out faster. EBITDA does not see it and P/E does.",
+    "suf": "x",
+    "dec": 1
+  },
+  "everyday": "Two flats have the same rent. One needs a new roof every few years. Judge by rent alone and they look equal. Judge by what you keep and they are not."
 }

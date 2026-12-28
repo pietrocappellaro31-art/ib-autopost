@@ -44,10 +44,37 @@
     "how-do-you-unlever-and-relever-beta",
     "how-do-you-calculate-wacc",
     "levered-vs-unlevered-free-cash-flow",
-    "walk-me-through-a-dcf"
+    "walk-me-through-a-dcf",
+    "what-is-beta"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-calculate-cost-of-equity.py",
   "seo_title": "How to Calculate Cost of Equity (CAPM): Interview Answer",
-  "meta_description": "How to calculate the cost of equity with CAPM: the risk-free rate, beta and the equity risk premium, with a worked example."
+  "meta_description": "How to calculate the cost of equity with CAPM: the risk-free rate, beta and the equity risk premium, with a worked example.",
+  "figure": {
+    "type": "split",
+    "title": "What makes up 10.0%",
+    "rows": [
+      [
+        "Cost of equity",
+        [
+          [
+            "Risk-free rate",
+            4,
+            "k"
+          ],
+          [
+            "Beta of 1.2 x 5.0%",
+            6,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "The first part is for waiting. The second part is for worrying.",
+    "pre": "",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "You lend to the government for 4%. To put the same money into a friend's bar you want more. How much more is the whole question."
 }

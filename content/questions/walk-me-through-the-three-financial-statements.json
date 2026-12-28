@@ -33,10 +33,31 @@
   "related": [
     "how-are-the-three-financial-statements-linked",
     "if-you-could-only-use-one-statement",
-    "cash-vs-accrual-accounting"
+    "cash-vs-accrual-accounting",
+    "what-is-ebitda"
   ],
   "guide": "statements",
   "checked_by": null,
   "seo_title": "Walk Me Through the Three Financial Statements",
-  "meta_description": "How to answer 'walk me through the three financial statements' in an investment banking interview, with a sample answer and the mistakes to avoid."
+  "meta_description": "How to answer 'walk me through the three financial statements' in an investment banking interview, with a sample answer and the mistakes to avoid.",
+  "figure": {
+    "type": "flow",
+    "title": "One company, three questions",
+    "steps": [
+      [
+        "Income statement",
+        "Did we make a profit this year?"
+      ],
+      [
+        "Cash flow statement",
+        "Where did the cash come from and go?"
+      ],
+      [
+        "Balance sheet",
+        "What do we own and owe today?"
+      ]
+    ],
+    "note": "Learn the question each one answers, and the contents follow."
+  },
+  "everyday": "Your payslip and bills for the year are the income statement. Your bank statement is the cash flow. A list of what you own and owe tonight is the balance sheet."
 }

@@ -41,10 +41,36 @@
     "how-do-you-calculate-terminal-value",
     "perpetuity-growth-vs-exit-multiple-method",
     "walk-me-through-a-dcf",
-    "what-happens-to-a-dcf-if-the-discount-rate-goes-up"
+    "what-happens-to-a-dcf-if-the-discount-rate-goes-up",
+    "what-growth-rate-for-terminal-value"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-much-of-a-dcf-comes-from-terminal-value.py",
   "seo_title": "Why Terminal Value Dominates a DCF: Interview Answer",
-  "meta_description": "Why terminal value is often most of a DCF, what pushes the share higher, and a worked example where it is about 74% of the value."
+  "meta_description": "Why terminal value is often most of a DCF, what pushes the share higher, and a worked example where it is about 74% of the value.",
+  "figure": {
+    "type": "split",
+    "title": "Enterprise value of $466.3",
+    "rows": [
+      [
+        "In today's money",
+        [
+          [
+            "Years 1 to 5",
+            119.1,
+            "k"
+          ],
+          [
+            "Everything after",
+            347.2,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "About three quarters of the answer sits beyond the forecast.",
+    "pre": "$",
+    "dec": 1
+  },
+  "everyday": "If you buy an apple tree, the first five harvests are a small part of what you pay for. You pay for all the ones after them."
 }

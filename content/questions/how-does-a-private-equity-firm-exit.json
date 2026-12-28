@@ -1,0 +1,75 @@
+{
+  "slug": "how-does-a-private-equity-firm-exit",
+  "category": "lbo",
+  "question": "How does a private equity firm exit an investment?",
+  "short_answer": "There are three main ways: sell to another company, sell to another fund, or list the company through an IPO. A sale to a company in the same industry can bring the highest price because of synergies. An IPO can value a company well, but the fund usually sells its shares in steps, over months or years.",
+  "full_answer": [
+    "A sale gives cash and a clean break. That is why most exits are sales.",
+    "A dividend recapitalization returns some cash but is not a full exit, because the fund still owns the company.",
+    "Funds can also move a company into a new fund they manage, called a continuation vehicle, when they want more time and their investors want cash.",
+    "In a model, the base case is to assume you sell at the multiple you paid. If the deal only works with a higher exit multiple, it is a bet on the market."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Money back: 2.0x in every case"
+    ],
+    "steps": [
+      "Year 3: 2.0^(1/3) - 1 = 26%",
+      "Year 5: 2.0^(1/5) - 1 = 15%",
+      "Year 7: 2.0^(1/7) - 1 = 10%"
+    ],
+    "result": "The same 2.0x is a 26% IRR in three years and 10% in seven."
+  },
+  "follow_ups": [
+    {
+      "question": "What decides the timing?",
+      "answer": "Results against the plan, the state of the market and the age of the fund, which has to return money to its investors."
+    },
+    {
+      "question": "Why might another fund pay a good price?",
+      "answer": "It may see a next stage, such as new countries or acquisitions, and it can put new debt on the company."
+    },
+    {
+      "question": "How does a later exit affect IRR?",
+      "answer": "If the multiple of money is the same, more years means a lower IRR."
+    }
+  ],
+  "mistakes": [
+    "Calling a dividend recap a full exit.",
+    "Saying an IPO gives the fund all its cash on day one."
+  ],
+  "related": [
+    "strategic-buyer-vs-financial-sponsor",
+    "walk-me-through-an-ipo",
+    "what-is-a-leveraged-buyout",
+    "how-much-debt-can-a-company-take-on"
+  ],
+  "guide": "why",
+  "seo_title": "How Does a Private Equity Firm Exit?",
+  "meta_description": "Sale to a company, sale to another fund, or IPO. What each one gives the fund, and how waiting longer changes the return.",
+  "figure": {
+    "type": "bars",
+    "title": "Doubling the money: the IRR depends on the year",
+    "suf": "%",
+    "rows": [
+      [
+        "Exit in year 3",
+        26,
+        "r"
+      ],
+      [
+        "Exit in year 5",
+        15,
+        "k"
+      ],
+      [
+        "Exit in year 7",
+        10,
+        "k"
+      ]
+    ],
+    "note": "Same 2.0x each time. Time is what changed."
+  },
+  "everyday": "You fixed up an old house. You can sell it to a neighbor who wants the two gardens joined, to another renovator, or in small shares to the whole street.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

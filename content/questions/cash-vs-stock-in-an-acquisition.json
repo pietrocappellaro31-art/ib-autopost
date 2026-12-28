@@ -47,10 +47,36 @@
     "what-makes-a-deal-accretive-or-dilutive",
     "fixed-vs-floating-exchange-ratio",
     "walk-me-through-a-merger-model",
-    "company-raises-100-of-debt"
+    "company-raises-100-of-debt",
+    "merger-vs-acquisition"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/cash-vs-stock-in-an-acquisition.py",
   "seo_title": "Cash vs Stock in an Acquisition: IB Interview Answer",
-  "meta_description": "Why buyers pay with cash, debt or stock, what each does to EPS, debt capacity and risk, and a worked example of all three on the same deal."
+  "meta_description": "Why buyers pay with cash, debt or stock, what each does to EPS, debt capacity and risk, and a worked example of all three on the same deal.",
+  "figure": {
+    "type": "bars",
+    "title": "Rise in EPS from the same deal",
+    "rows": [
+      [
+        "All cash",
+        9.8,
+        "r"
+      ],
+      [
+        "All new debt",
+        6.6,
+        "k"
+      ],
+      [
+        "All stock",
+        5.1,
+        "k"
+      ]
+    ],
+    "note": "Cash is the cheapest money this buyer has. Its stock is the most expensive.",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "You can buy your friend's half of the bar with savings, with a loan, or by giving them part of your own shop. Only the last one leaves you with a partner."
 }

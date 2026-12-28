@@ -1,0 +1,82 @@
+{
+  "slug": "what-is-net-present-value",
+  "category": "dcf",
+  "question": "What is net present value, and when do you say yes to a project?",
+  "short_answer": "Net present value is what future cash flows are worth today, minus what you pay today. If it is positive, the project earns more than the return you ask for, so you say yes. If it is negative, your money does better elsewhere at the same risk.",
+  "full_answer": [
+    "You discount each cash flow by the return you could get on something equally risky. Money that comes later counts for less.",
+    "A project can return more cash than it cost and still have a negative NPV, because it paid you back too slowly.",
+    "A DCF is the same idea applied to a whole company: the present value of its cash flows is what it is worth, and you compare that with the price."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Cost today: $100",
+      "Cash in year 1: $60",
+      "Cash in year 2: $60",
+      "Discount rate: 10%"
+    ],
+    "steps": [
+      "Year 1 today: $60 / 1.10 = $54.5",
+      "Year 2 today: $60 / 1.10^2 = $49.6",
+      "NPV: $54.5 + $49.6 - $100 = $4.1"
+    ],
+    "result": "NPV is $4.1, so you say yes at 10%."
+  },
+  "follow_ups": [
+    {
+      "question": "What does an NPV of zero mean?",
+      "answer": "You earn exactly the return you asked for. It is a fair deal and no more."
+    },
+    {
+      "question": "What happens to NPV when the discount rate rises?",
+      "answer": "It falls, and it falls most for projects whose cash arrives late."
+    },
+    {
+      "question": "How do you choose between two projects?",
+      "answer": "If you can only do one, take the one with the higher NPV."
+    }
+  ],
+  "mistakes": [
+    "Adding up cash flows without discounting them.",
+    "Forgetting to subtract the cost today."
+  ],
+  "related": [
+    "npv-vs-irr",
+    "walk-me-through-a-dcf",
+    "what-is-the-time-value-of-money"
+  ],
+  "guide": "dcf",
+  "seo_title": "What Is Net Present Value? Interview Answer",
+  "meta_description": "What future cash is worth today, less what you pay. When to say yes, and why more cash back can still be a bad deal.",
+  "figure": {
+    "type": "bridge",
+    "title": "Pay $100 today for $60 a year, two years",
+    "pre": "$",
+    "dec": 1,
+    "rows": [
+      [
+        "Pay today",
+        -100,
+        "+"
+      ],
+      [
+        "Year 1, worth",
+        54.5,
+        "+"
+      ],
+      [
+        "Year 2, worth",
+        49.6,
+        "+"
+      ],
+      [
+        "NPV",
+        4.1,
+        "t"
+      ]
+    ],
+    "note": "At 10%, $60 in two years is worth $49.6 now."
+  },
+  "everyday": "A friend offers you $60 next year and $60 the year after if you lend $100 today. You get $120 back. Whether that is a good deal depends on what else you could do with the $100.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

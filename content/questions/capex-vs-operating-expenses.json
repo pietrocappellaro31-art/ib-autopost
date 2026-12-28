@@ -1,0 +1,90 @@
+{
+  "slug": "capex-vs-operating-expenses",
+  "category": "accounting",
+  "question": "What is the difference between capital expenditure and operating expenses?",
+  "short_answer": "Operating expenses are used up now, so the full cost hits the income statement this year. Capital expenditure buys something that lasts, so it goes on the balance sheet and reaches the income statement slowly as depreciation. In both cases the cash leaves on day one.",
+  "full_answer": [
+    "Rent, salaries and electricity are operating expenses. A factory, a delivery van or a server you will use for years is capital expenditure.",
+    "The choice changes profit but not cash before tax. If a company treats a running cost as capex, this year's EBITDA looks better, because the cost moves to depreciation, below the EBITDA line.",
+    "In a valuation this matters because EBITDA ignores capex entirely. Unlevered free cash flow does not: you subtract capex in full."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Amount spent: $100",
+      "Life of the asset if it is capex: 5 years"
+    ],
+    "steps": [
+      "Operating expense, cost in year 1: $100 x 100% = $100",
+      "Capex, yearly depreciation: $100 / 5 = $20",
+      "Difference in year 1 pre-tax profit: $100 - $20 = $80"
+    ],
+    "result": "Year 1 pre-tax profit is $80 higher if the $100 is capex."
+  },
+  "follow_ups": [
+    {
+      "question": "Does capex reduce net income?",
+      "answer": "Only through depreciation, spread over the life of the asset."
+    },
+    {
+      "question": "What is maintenance capex?",
+      "answer": "What you must spend to keep the business as it is. Growth capex is what you spend to make it bigger."
+    },
+    {
+      "question": "Why might a company prefer to capitalize a cost?",
+      "answer": "It lifts profit today, which is why auditors have rules on what counts as an asset."
+    }
+  ],
+  "mistakes": [
+    "Saying capex never touches the income statement.",
+    "Saying operating expenses are cash and capex is not."
+  ],
+  "related": [
+    "depreciation-goes-up-by-10",
+    "how-do-you-calculate-unlevered-free-cash-flow",
+    "accounts-receivable-goes-up-by-10",
+    "accrued-expenses-go-up-by-10"
+  ],
+  "guide": "statements",
+  "seo_title": "Capex vs Operating Expenses: Interview Answer",
+  "meta_description": "Capex buys something that lasts and is depreciated. Operating expenses are used up now. See how the same $100 hits profit in each case.",
+  "figure": {
+    "type": "bars",
+    "title": "$100 spent today: cost shown in each year's profit",
+    "pre": "$",
+    "rows": [
+      [
+        "Operating expense, year 1",
+        100,
+        "r"
+      ],
+      [
+        "Capex, year 1",
+        20,
+        "k"
+      ],
+      [
+        "Capex, year 2",
+        20,
+        "k"
+      ],
+      [
+        "Capex, year 3",
+        20,
+        "k"
+      ],
+      [
+        "Capex, year 4",
+        20,
+        "k"
+      ],
+      [
+        "Capex, year 5",
+        20,
+        "k"
+      ]
+    ],
+    "note": "Same cash out. The profit effect is spread over five years."
+  },
+  "everyday": "Buying a coffee is an operating expense: gone by lunch. Buying the coffee machine is capex: you paid once, and each morning uses up a little of it.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

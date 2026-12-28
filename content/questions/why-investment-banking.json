@@ -43,10 +43,31 @@
   "related": [
     "why-investment-banking-and-not-consulting",
     "why-our-firm",
-    "walk-me-through-your-resume"
+    "walk-me-through-your-resume",
+    "what-does-an-investment-banking-analyst-do"
   ],
   "guide": "why",
   "checked_by": null,
   "seo_title": "Why Investment Banking? How to Answer in an Interview",
-  "meta_description": "How to answer why investment banking: reasons about the work, the learning and the team, each backed by something you did, in about a minute."
+  "meta_description": "How to answer why investment banking: reasons about the work, the learning and the team, each backed by something you did, in about a minute.",
+  "figure": {
+    "type": "flow",
+    "title": "Three reasons, three proofs",
+    "steps": [
+      [
+        "The work",
+        "Something you did that felt like the job."
+      ],
+      [
+        "The learning",
+        "A skill you saw bankers use and want."
+      ],
+      [
+        "The people",
+        "A team you enjoyed under pressure."
+      ]
+    ],
+    "note": "If you cannot prove a reason, leave it out."
+  },
+  "everyday": "Saying you love cooking is easy. Saying what you cooked last night is convincing."
 }

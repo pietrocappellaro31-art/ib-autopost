@@ -1,0 +1,88 @@
+{
+  "slug": "ebitda-vs-operating-cash-flow",
+  "category": "accounting",
+  "question": "What is the difference between EBITDA and operating cash flow?",
+  "short_answer": "EBITDA is an earnings figure before interest, taxes and D&A. Operating cash flow is the cash the business really brought in after paying interest and taxes and after changes in working capital. A company can grow EBITDA while its operating cash flow falls.",
+  "full_answer": [
+    "Operating cash flow starts at net income, adds back non-cash costs and adjusts for working capital. EBITDA stops before interest and tax, and never looks at when customers pay.",
+    "The gap between the two is a quick health check. If EBITDA rises every year and cash does not follow, look at receivables and inventory first.",
+    "Neither one includes capital spending. Take capex off operating cash flow and you get to free cash flow."
+  ],
+  "worked_example": {
+    "inputs": [
+      "EBITDA: $100",
+      "Interest paid: $15",
+      "Taxes paid: $20",
+      "Increase in working capital: $25"
+    ],
+    "steps": [
+      "After interest: $100 - $15 = $85",
+      "After taxes: $85 - $20 = $65",
+      "After working capital: $65 - $25 = $40"
+    ],
+    "result": "Operating cash flow is $40 on EBITDA of $100."
+  },
+  "follow_ups": [
+    {
+      "question": "Which one would a lender look at?",
+      "answer": "Both. EBITDA sets the size of the loan, and cash flow shows whether the interest can be paid."
+    },
+    {
+      "question": "Can operating cash flow be higher than EBITDA?",
+      "answer": "Yes, for example when customers pay a year up front and interest and taxes are small."
+    },
+    {
+      "question": "Where does capex go?",
+      "answer": "In investing cash flow, so it is in neither of these two numbers."
+    }
+  ],
+  "mistakes": [
+    "Saying the only difference is tax.",
+    "Forgetting working capital.",
+    "Putting capex inside operating cash flow."
+  ],
+  "related": [
+    "what-is-working-capital",
+    "levered-vs-unlevered-free-cash-flow",
+    "capex-vs-operating-expenses",
+    "accounts-receivable-goes-up-by-10"
+  ],
+  "guide": "statements",
+  "seo_title": "EBITDA vs Operating Cash Flow: The Difference",
+  "meta_description": "EBITDA is earnings before interest and tax. Operating cash flow is what reached the bank. See the bridge between them with numbers.",
+  "figure": {
+    "type": "bridge",
+    "title": "Same year, two very different numbers",
+    "pre": "$",
+    "rows": [
+      [
+        "EBITDA",
+        100,
+        "t"
+      ],
+      [
+        "Interest",
+        -15,
+        "+"
+      ],
+      [
+        "Taxes",
+        -20,
+        "+"
+      ],
+      [
+        "Working capital",
+        -25,
+        "+"
+      ],
+      [
+        "Operating cash flow",
+        40,
+        "t"
+      ]
+    ],
+    "note": "Customers who have not paid yet are the biggest gap here."
+  },
+  "everyday": "You earn $1,000 for a job this month, but the client pays in March and your rent is due today. The $1,000 is your EBITDA. What is in your account is your cash flow.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

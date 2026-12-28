@@ -47,10 +47,51 @@
   "related": [
     "how-are-the-three-financial-statements-linked",
     "depreciation-goes-up-by-10",
-    "walk-me-through-the-three-financial-statements"
+    "walk-me-through-the-three-financial-statements",
+    "company-buys-100-of-equipment"
   ],
   "guide": "statements",
   "checked_by": "content/questions/checks/company-raises-100-of-debt.py",
   "seo_title": "Company Raises $100 of Debt: Three-Statement Walk",
-  "meta_description": "A $100 debt raise on the three financial statements: day one, a year of 10% interest, a $20 repayment and the PIK interest follow-up."
+  "meta_description": "A $100 debt raise on the three financial statements: day one, a year of 10% interest, a $20 repayment and the PIK interest follow-up.",
+  "figure": {
+    "type": "split",
+    "title": "What is left of the $100 after one year",
+    "rows": [
+      [
+        "Cash the company has",
+        [
+          [
+            "Cash",
+            72.5,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "Debt it still owes",
+        [
+          [
+            "Debt",
+            80,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Interest cost, after tax",
+        [
+          [
+            "Equity down",
+            7.5,
+            "g"
+          ]
+        ]
+      ]
+    ],
+    "note": "$80 still owed, less $7.50 of lost equity, equals the $72.50 of cash.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "Borrowing from a friend does not make you richer. You have the money and you owe the money. Only the interest makes you poorer."
 }

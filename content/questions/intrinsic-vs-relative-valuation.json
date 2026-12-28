@@ -1,0 +1,61 @@
+{
+  "slug": "intrinsic-vs-relative-valuation",
+  "category": "valuation",
+  "question": "What is the difference between intrinsic and relative valuation?",
+  "short_answer": "Intrinsic valuation asks what a business is worth from the cash it will produce, and the DCF is the main tool. Relative valuation asks what the market pays for similar businesses, using trading comps and past deals. You use both, because one rests on your forecasts and the other on other people's prices.",
+  "full_answer": [
+    "A DCF can be right when the whole market is wrong, but it depends heavily on the growth rate and discount rate you choose.",
+    "Comps are quick and grounded in real prices. If the whole sector is overpriced, though, comps will say your company is worth an overpriced amount too.",
+    "When the two disagree, that is useful. Ask which assumption would close the gap, and whether you believe it."
+  ],
+  "follow_ups": [
+    {
+      "question": "Which one do bankers trust more?",
+      "answer": "They show both, usually side by side on a football field chart, and give more weight to the one with the best data."
+    },
+    {
+      "question": "Where do LBO models fit?",
+      "answer": "They are closer to intrinsic: what a fund could pay and still reach its target return."
+    },
+    {
+      "question": "When is relative valuation weak?",
+      "answer": "When there are no close peers or the few there are have just been through something unusual."
+    }
+  ],
+  "mistakes": [
+    "Saying one method is simply correct.",
+    "Calling precedent transactions intrinsic."
+  ],
+  "related": [
+    "how-do-you-value-a-company",
+    "what-is-a-football-field-chart",
+    "what-is-calendarization",
+    "how-do-you-value-a-bank"
+  ],
+  "guide": "dcf",
+  "seo_title": "Intrinsic vs Relative Valuation Explained",
+  "meta_description": "Cash flows against market prices: what each approach tells you, where each one fails, and what to do when they disagree.",
+  "figure": {
+    "type": "two",
+    "title": "Two questions about the same company",
+    "left": [
+      "Intrinsic",
+      [
+        "What cash will it make?",
+        "Tool: DCF",
+        "Weak spot: your forecasts"
+      ]
+    ],
+    "right": [
+      "Relative",
+      [
+        "What do similar ones sell for?",
+        "Tools: comps, past deals",
+        "Weak spot: other people's prices"
+      ]
+    ],
+    "note": "A gap between the two is a question to answer."
+  },
+  "everyday": "To price a house you can add up the rent it would earn, or look at what the neighbors' houses sold for. Good buyers do both.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

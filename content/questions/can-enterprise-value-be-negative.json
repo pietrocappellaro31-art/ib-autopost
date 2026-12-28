@@ -42,10 +42,40 @@
     "why-do-you-subtract-cash-from-enterprise-value",
     "enterprise-value-vs-equity-value",
     "equity-value-vs-book-value-of-equity",
-    "how-do-you-value-a-company-with-negative-ebitda"
+    "how-do-you-value-a-company-with-negative-ebitda",
+    "what-is-net-debt"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/can-enterprise-value-be-negative.py",
   "seo_title": "Can Enterprise Value Be Negative? Interview Answer",
-  "meta_description": "When enterprise value turns negative, what it usually tells you about a company, a worked example, and why equity value can never go below zero."
+  "meta_description": "When enterprise value turns negative, what it usually tells you about a company, a worked example, and why equity value can never go below zero.",
+  "figure": {
+    "type": "split",
+    "title": "A $80 company with $120 in the bank",
+    "rows": [
+      [
+        "What the shares cost",
+        [
+          [
+            "Equity value",
+            80,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "What is in the bank",
+        [
+          [
+            "Cash",
+            120,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "On paper, a buyer gets paid $40 to take the business.",
+    "pre": "$"
+  },
+  "everyday": "Somebody sells a wallet for $80 with $120 inside. Before you grab it, ask why. Perhaps the owner is about to spend the cash."
 }

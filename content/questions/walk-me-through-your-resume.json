@@ -49,5 +49,25 @@
   "guide": "why",
   "checked_by": null,
   "seo_title": "Walk Me Through Your Resume: IB Interview Answer",
-  "meta_description": "How to answer walk me through your resume in an investment banking interview: a short story structure, what to cut and how to land on banking."
+  "meta_description": "How to answer walk me through your resume in an investment banking interview: a short story structure, what to cut and how to land on banking.",
+  "figure": {
+    "type": "flow",
+    "title": "Each step explains the next",
+    "steps": [
+      [
+        "Where it started",
+        "The first thing that made you curious."
+      ],
+      [
+        "What you did next",
+        "Studies, clubs, jobs, each with a reason."
+      ],
+      [
+        "Why this job now",
+        "The next logical step."
+      ]
+    ],
+    "note": "End on why you are sitting in that chair today."
+  },
+  "everyday": "A good film trailer does not show every scene. It shows enough for you to want the next one."
 }

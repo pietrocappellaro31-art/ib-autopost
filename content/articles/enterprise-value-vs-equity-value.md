@@ -148,7 +148,7 @@ burned or doubts it will reach shareholders. Treat it as a warning. See [can ent
 miles apart. Don't mix them. See [equity value vs book value of equity](/questions/equity-value-vs-book-value-of-equity/).
 
 **Which number a buyer pays.** Yale's guide notes that a buyer typically sets a price for the equity, then takes on or
-refinances the debt. Equity value is the cheque to shareholders. Enterprise value is closer to what the business cost.
+refinances the debt. Equity value is the check to shareholders. Enterprise value is closer to what the business cost.
 
 ## How to say it in an interview
 

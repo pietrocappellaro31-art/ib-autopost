@@ -43,10 +43,31 @@
     "how-do-you-calculate-wacc",
     "how-much-of-a-dcf-comes-from-terminal-value",
     "does-adding-debt-lower-wacc",
-    "what-is-the-mid-year-convention"
+    "what-is-the-mid-year-convention",
+    "what-is-the-time-value-of-money"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-happens-to-a-dcf-if-the-discount-rate-goes-up.py",
   "seo_title": "What If the Discount Rate Goes Up in a DCF?",
-  "meta_description": "What happens to a DCF when WACC rises: why the terminal value falls most, why equity falls faster, and a worked 10% to 11% example."
+  "meta_description": "What happens to a DCF when WACC rises: why the terminal value falls most, why equity falls faster, and a worked 10% to 11% example.",
+  "figure": {
+    "type": "bars",
+    "title": "Value per share, one point apart",
+    "rows": [
+      [
+        "Discount rate 10%",
+        18.32,
+        "k"
+      ],
+      [
+        "Discount rate 11%",
+        15.32,
+        "r"
+      ]
+    ],
+    "note": "One point more, 16% less. Debt stays the same, so shareholders take the whole hit.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "The further away the mountain, the smaller it looks. A higher discount rate moves every mountain further away."
 }

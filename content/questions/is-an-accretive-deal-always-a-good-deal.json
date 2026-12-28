@@ -46,5 +46,25 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/is-an-accretive-deal-always-a-good-deal.py",
   "seo_title": "Is an Accretive Deal Always Good? IB Interview Answer",
-  "meta_description": "Why EPS accretion doesn't prove an acquisition creates value, with a worked stock deal that is accretive yet cuts the buyer's value per share."
+  "meta_description": "Why EPS accretion doesn't prove an acquisition creates value, with a worked stock deal that is accretive yet cuts the buyer's value per share.",
+  "figure": {
+    "type": "bars",
+    "title": "Value of one buyer share",
+    "rows": [
+      [
+        "Before the deal",
+        50,
+        "k"
+      ],
+      [
+        "After the deal",
+        46.88,
+        "r"
+      ]
+    ],
+    "note": "EPS went up by 0.7% and shareholders lost about 6%.",
+    "pre": "$",
+    "dec": 2
+  },
+  "everyday": "You buy a car with cheap credit, and the monthly payment looks great. You still paid twice what the car is worth."
 }

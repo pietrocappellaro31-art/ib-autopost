@@ -48,5 +48,34 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/company-raises-100-of-debt-effect-on-enterprise-value.py",
   "seo_title": "Raising $100 of Debt: Effect on Enterprise Value",
-  "meta_description": "How a $100 debt raise changes enterprise value and equity value, held as cash, used for a buyback or dividend, or spent on an acquisition."
+  "meta_description": "How a $100 debt raise changes enterprise value and equity value, held as cash, used for a buyback or dividend, or spent on an acquisition.",
+  "figure": {
+    "type": "bars",
+    "title": "Enterprise value after borrowing $100",
+    "rows": [
+      [
+        "Before",
+        1200,
+        "k"
+      ],
+      [
+        "Hold the cash",
+        1200,
+        "k"
+      ],
+      [
+        "Buy back stock",
+        1200,
+        "k"
+      ],
+      [
+        "Buy an asset",
+        1300,
+        "r"
+      ]
+    ],
+    "note": "Funding choices change who owns the pie. Investments change the size of it.",
+    "pre": "$"
+  },
+  "everyday": "You take a second loan on your house and leave the money in the bank. The house has not changed. Build a new room and it has."
 }

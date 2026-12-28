@@ -1,0 +1,61 @@
+{
+  "slug": "friendly-vs-hostile-takeover",
+  "category": "ma",
+  "question": "What is the difference between a friendly and a hostile takeover?",
+  "short_answer": "In a friendly deal the target's board agrees and recommends the offer to its shareholders. In a hostile one the board says no and the buyer goes around it, either by offering to buy shares directly from shareholders or by trying to replace the directors. Hostile bids are harder because the buyer sees only public information.",
+  "full_answer": [
+    "Going straight to shareholders with a price is a tender offer. Asking them to vote in new directors is a proxy fight. Buyers often use both to put pressure on the board.",
+    "Boards have defenses. The best known is the poison pill, which lets other shareholders buy new stock cheaply if one holder passes a set limit, so the bid becomes far more expensive.",
+    "Many bids that start hostile end friendly, at a higher price."
+  ],
+  "follow_ups": [
+    {
+      "question": "Why would a board refuse a premium?",
+      "answer": "It may think the company is worth more alone, or that a better buyer exists. It must be able to explain that to shareholders."
+    },
+    {
+      "question": "What is a white knight?",
+      "answer": "A second buyer the board prefers, brought in to beat the hostile one."
+    },
+    {
+      "question": "Can you make a hostile bid for a private company?",
+      "answer": "Not really. Without the owners' agreement there are no shares to buy."
+    }
+  ],
+  "mistakes": [
+    "Saying hostile takeovers are illegal.",
+    "Forgetting that shareholders have the last word on their own shares."
+  ],
+  "related": [
+    "what-is-a-control-premium",
+    "why-do-companies-make-acquisitions",
+    "what-is-a-fairness-opinion",
+    "what-is-a-breakup-fee"
+  ],
+  "guide": "why",
+  "seo_title": "Friendly vs Hostile Takeover: The Difference",
+  "meta_description": "Board approval is the dividing line. Tender offers, proxy fights and poison pills in plain words, plus the follow-ups you may get.",
+  "figure": {
+    "type": "two",
+    "title": "Who does the buyer talk to?",
+    "left": [
+      "Friendly",
+      [
+        "Buyer asks the board",
+        "Board opens the books",
+        "Board tells holders to accept"
+      ]
+    ],
+    "right": [
+      "Hostile",
+      [
+        "Board says no",
+        "Buyer goes to the holders",
+        "Only public information"
+      ]
+    ],
+    "note": "Same goal, two doors."
+  },
+  "everyday": "You want to buy a shared holiday house. You can agree it with the family member who runs it, or phone each cousin and offer to buy their share.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

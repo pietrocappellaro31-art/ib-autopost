@@ -1,0 +1,70 @@
+{
+  "slug": "when-do-you-use-ev-revenue",
+  "category": "valuation",
+  "question": "When would you use EV/Revenue instead of EV/EBITDA?",
+  "short_answer": "You use EV/Revenue when EBITDA is negative or too small to mean anything, which is common in young, fast-growing companies. Revenue is always positive, so the multiple always works. Its weakness is that it ignores whether a dollar of sales will ever turn into profit.",
+  "full_answer": [
+    "Two companies with the same revenue can deserve very different values. A software firm that keeps 80 cents of each dollar before overheads is worth more per dollar of sales than a store that keeps 20.",
+    "So you compare only companies with similar margins and growth, or you say what margin you expect once the business matures.",
+    "When a company becomes steadily profitable, switch to EBITDA or earnings."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Enterprise value to revenue: 4x",
+      "Company A EBITDA margin: 40%",
+      "Company B EBITDA margin: 10%"
+    ],
+    "steps": [
+      "Company A, EV/EBITDA: 4 / 40% = 10x",
+      "Company B, EV/EBITDA: 4 / 10% = 40x"
+    ],
+    "result": "4x revenue is 10x EBITDA for one company and 40x for the other."
+  },
+  "follow_ups": [
+    {
+      "question": "What could you use besides revenue?",
+      "answer": "Gross profit, or a sector measure such as subscribers, as long as it leads to profit in the end."
+    },
+    {
+      "question": "How do you turn a revenue multiple into an EBITDA multiple?",
+      "answer": "Divide it by the EBITDA margin."
+    },
+    {
+      "question": "Why does growth matter so much here?",
+      "answer": "Nearly all of the value sits in future years, so a small change in growth moves it a lot."
+    }
+  ],
+  "mistakes": [
+    "Using EV/Revenue across businesses with very different margins.",
+    "Pairing equity value with revenue."
+  ],
+  "related": [
+    "how-do-you-value-a-company-with-negative-ebitda",
+    "which-multiples-use-enterprise-value",
+    "ev-ebit-vs-ev-ebitda",
+    "intrinsic-vs-relative-valuation"
+  ],
+  "guide": "dcf",
+  "seo_title": "When to Use EV/Revenue: Interview Answer",
+  "meta_description": "Use EV/Revenue when EBITDA is negative or tiny. Why margins decide whether it means anything, with two companies compared.",
+  "figure": {
+    "type": "bars",
+    "title": "Both trade at 4x revenue. What is that in EBITDA terms?",
+    "suf": "x",
+    "rows": [
+      [
+        "EBITDA margin of 40%",
+        10,
+        "k"
+      ],
+      [
+        "EBITDA margin of 10%",
+        40,
+        "r"
+      ]
+    ],
+    "note": "The same revenue multiple hides a very different price."
+  },
+  "everyday": "Two market stalls each sell $1,000 a day. One keeps $400 and the other keeps $100. You would not pay the same for both, although their sales are equal.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

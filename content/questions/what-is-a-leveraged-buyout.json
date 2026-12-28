@@ -1,0 +1,93 @@
+{
+  "slug": "what-is-a-leveraged-buyout",
+  "category": "lbo",
+  "question": "What is a leveraged buyout, in simple terms?",
+  "short_answer": "It is buying a company mostly with borrowed money, where the company itself pays the debt back from its own cash. After several years the fund sells the company, and because part of the debt is gone and the business may have grown, its share is worth much more. The debt makes gains bigger, and losses bigger too.",
+  "full_answer": [
+    "Think of three numbers: what you pay, how much of it you borrow and what you sell for. Everything else in an LBO model explains how you get from one to the next.",
+    "Value for the fund comes from three places: earnings grow, debt is paid down, or the company sells for a higher multiple than you paid.",
+    "It works best with steady cash flow, because interest must be paid in bad years as well."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Purchase price: $1,000",
+      "Debt: $600",
+      "Debt repaid over 5 years: $300",
+      "Sale price: $1,200"
+    ],
+    "steps": [
+      "Fund's equity at the start: $1,000 - $600 = $400",
+      "Debt left at the end: $600 - $300 = $300",
+      "Fund's equity at the end: $1,200 - $300 = $900",
+      "Multiple of money: $900 / $400 = 2.25x"
+    ],
+    "result": "The fund turns $400 into $900, or 2.25x."
+  },
+  "follow_ups": [
+    {
+      "question": "Whose debt is it?",
+      "answer": "The company's. The fund normally does not guarantee it, so the most it can lose is the equity it put in."
+    },
+    {
+      "question": "How long does a fund hold a company?",
+      "answer": "Often around three to seven years."
+    },
+    {
+      "question": "What can go wrong?",
+      "answer": "Earnings fall, the interest stays the same, and lenders may end up owning the company."
+    }
+  ],
+  "mistakes": [
+    "Saying the fund pays back the debt.",
+    "Forgetting that leverage also makes losses bigger."
+  ],
+  "related": [
+    "walk-me-through-an-lbo-model",
+    "why-do-private-equity-firms-use-debt-in-an-lbo",
+    "how-much-debt-can-a-company-take-on",
+    "maintenance-vs-incurrence-covenants"
+  ],
+  "guide": "why",
+  "seo_title": "What Is a Leveraged Buyout? Simple Answer",
+  "meta_description": "Buying a company mostly with borrowed money that the company repays. The idea in one house example and one set of numbers.",
+  "figure": {
+    "type": "split",
+    "title": "The fund's share grows as debt is repaid",
+    "pre": "$",
+    "rows": [
+      [
+        "Bought for $1,000",
+        [
+          [
+            "Debt",
+            600,
+            "k"
+          ],
+          [
+            "Fund",
+            400,
+            "r"
+          ]
+        ]
+      ],
+      [
+        "Sold for $1,200",
+        [
+          [
+            "Debt",
+            300,
+            "k"
+          ],
+          [
+            "Fund",
+            900,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "The company grew by 20%. The fund's stake more than doubled."
+  },
+  "everyday": "You buy an apartment with a mortgage and let it out. The tenants' rent pays the mortgage. When you sell, the part that is yours has grown far more than the price of the flat.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

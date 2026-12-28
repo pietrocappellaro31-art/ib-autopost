@@ -45,10 +45,45 @@
     "walk-me-through-a-dcf",
     "how-do-changes-in-working-capital-affect-free-cash-flow",
     "stock-based-compensation-walk-through",
-    "what-is-working-capital"
+    "what-is-working-capital",
+    "capex-vs-operating-expenses"
   ],
   "guide": "dcf",
   "checked_by": "content/questions/checks/how-do-you-calculate-unlevered-free-cash-flow.py",
   "seo_title": "How to Calculate Unlevered Free Cash Flow",
-  "meta_description": "The formula for unlevered free cash flow, why interest is left out, and a worked example from EBIT and from EBITDA that gives the same answer."
+  "meta_description": "The formula for unlevered free cash flow, why interest is left out, and a worked example from EBIT and from EBITDA that gives the same answer.",
+  "figure": {
+    "type": "bridge",
+    "title": "From EBITDA of $50 to free cash flow of $26",
+    "rows": [
+      [
+        "EBITDA",
+        50,
+        "t"
+      ],
+      [
+        "Tax on EBIT",
+        -10,
+        "+"
+      ],
+      [
+        "Capex",
+        -12,
+        "+"
+      ],
+      [
+        "Working capital",
+        -2,
+        "+"
+      ],
+      [
+        "Free cash flow",
+        26,
+        "t"
+      ]
+    ],
+    "note": "No interest anywhere. This cash belongs to lenders and shareholders together.",
+    "pre": "$"
+  },
+  "everyday": "You run a food truck. After ingredients, tax, a new fridge and stock for next week, what is left in the till? Loan payments come after that."
 }

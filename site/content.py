@@ -1,50 +1,53 @@
 """Content for ib-interviews.pages.dev. Copied from the live site on 5 Dec 2026, with fixes.
 No em dashes anywhere. Never present Pietro as a banker."""
 
+import os
+
 SITE = "https://ib-interviews.pages.dev"
+MOTTO = "Don't just memorize. Understand."   # the brand line (24 Dec 2026); change it here only
 KIT = "https://app.kit.com/forms/{}/subscriptions"
 KIT_LANDING_DCF = "https://investment-banking-interviews.kit.com/c67cc65695"
 INSTAGRAM = "https://www.instagram.com/investmentbankinginterviews/"
 EMAIL = "pietrocappellaro10@gmail.com"
 
-FORMS = {"dcf": 10238361, "statements": 10238380, "why": 10238410, "crash": 10238474, "brief": 10238425}
+FORMS = {"dcf": 10238361, "statements": 10238380, "why": 10238410, "brief": 10238425}
 
 # ---------------- free guides ----------------
 GUIDES = [
-    dict(slug="dcf", hash="p-dcf", go="go-dcf", form="dcf", tag="VALUATION", kind="Free starter guide",
+    dict(slug="dcf", hash="p-dcf", go="go-dcf", form="dcf", tag="Valuation", kind="Free starter guide",
          title="Walk me through a DCF.",
-         blurb="The five-step answer interviewers expect, a worked example, and the follow-ups that come next.",
-         inside=[("The ninety-second answer", "Page 2"), ("Unlevered free cash flow, line by line", "Page 3"),
-                 ("Terminal value: two methods, when to use each", "Page 4"), ("The discount rate, with a worked WACC", "Page 5"),
-                 ("From enterprise value to a share price", "Page 6"), ("A full worked example", "Page 7"),
-                 ("Eight follow-up questions with answers", "Page 8"), ("The whole thing on one page", "Page 9")],
+         blurb="A clear five-step answer, a worked example, and the follow-ups that come next.",
+         inside=[("The idea, with a coffee cart", "Page 3"), ("The ninety-second answer", "Page 4"), ("Free cash flow, line by line", "Page 5"),
+                 ("Terminal value, two ways", "Pages 6-7"), ("The discount rate, with a worked WACC", "Page 8"),
+                 ("From enterprise value to a share price", "Page 9"), ("A full worked example", "Pages 10-11"),
+                 ("Eight follow-up questions with answers", "Pages 12-13"), ("The whole thing on one page", "Page 14")],
          sample_q="Walk me through a DCF.",
-         sample=["1. Project unlevered free cash flow for five to ten years.",
-                 "2. Estimate a terminal value, using a perpetuity growth rate or an exit multiple.",
-                 "3. Discount the cash flows and the terminal value to today at the weighted average cost of capital.",
-                 "4. Add them up. That is enterprise value.",
-                 "5. Subtract net debt and other non-equity claims to get equity value, then divide by diluted shares for a value per share."],
-         meta=[("FORMAT", "PDF"), ("LENGTH", "9 pages"), ("REGION", "US + UK/EU"), ("ROLE", "Investment banking, Private equity"),
-               ("STAGE", "First round, Final round"), ("LAST UPDATED", "24 November 2026")],
+         sample=["1. I project the company's unlevered free cash flow for five to ten years.",
+                 "2. I estimate a terminal value for all the years after that, with a perpetuity growth rate or an exit multiple.",
+                 "3. I discount the cash flows and the terminal value back to today at the weighted average cost of capital.",
+                 "4. I add them up. That is enterprise value.",
+                 "5. I subtract net debt and other claims to get equity value, and divide by diluted shares for a value per share."],
+         meta=[("Format", "PDF, in A4 and for your phone"), ("Length", "14 pages"), ("Region", "US + UK/EU"), ("Role", "Investment banking, Private equity"),
+               ("Stage", "First round, Final round"), ("Last updated", "December 25, 2026")],
          next="tech-400", region="US + UK/EU",
          headline="Answer the DCF question in <em>ninety</em> seconds.",
-         outcomes=[("The ninety-second answer", "Five steps, in the order interviewers expect to hear them."),
+         outcomes=[("The ninety-second answer", "Five steps, in an order that is easy to follow out loud."),
                    ("A full worked example", "From unlevered free cash flow to a value per share, every line shown."),
                    ("Eight follow-ups, answered", "The questions that come next, so the first answer is never the last.")]),
-    dict(slug="three-statements", hash="p-statements", go="go-statements", form="statements", tag="ACCOUNTING", kind="Free starter guide",
+    dict(slug="three-statements", hash="p-statements", go="go-statements", form="statements", tag="Accounting", kind="Free starter guide",
          title="How the three statements link.",
          blurb="Trace one change through the income statement, cash flow statement and balance sheet without losing the thread.",
-         inside=[("The sixty-second answer", "Page 2"), ("The four links, and a method for any question", "Page 3"),
-                 ("Six \"what happens if\" walk-throughs", "Pages 4-5"), ("Six follow-up questions with answers", "Page 6"),
-                 ("The whole thing on one page", "Page 7")],
+         inside=[("The idea, with a bakery", "Page 3"), ("The sixty-second answer, with the four links", "Page 4"), ("A method for any question", "Page 5"),
+                 ("Six \"what happens if\" walk-throughs", "Pages 6-8"), ("Your turn: practice on your own", "Page 9"),
+                 ("Six follow-up questions with answers", "Page 10"), ("The whole thing on one page", "Page 11")],
          sample_q="Depreciation goes up by $10. What happens to the three statements?",
          sample=["Assume a 25% tax rate for clean numbers (illustrative).",
                  "Income statement: pre-tax income falls by $10, so net income falls by $7.50.",
                  "Cash flow statement: net income is down $7.50, but the $10 of depreciation is added back, so cash rises by $2.50.",
                  "Balance sheet: PP&E falls by $10 and cash rises by $2.50, so assets fall by $7.50. Retained earnings fall by $7.50, so it balances."],
-         meta=[("FORMAT", "PDF"), ("LENGTH", "7 pages"), ("REGION", "US + UK/EU"), ("ROLE", "Investment banking, Private equity, Asset management"),
-               ("STAGE", "First round"), ("LAST UPDATED", "24 November 2026")],
-         next="crash-course", region="US + UK/EU",
+         meta=[("Format", "PDF, in A4 and for your phone"), ("Length", "11 pages"), ("Region", "US + UK/EU"), ("Role", "Investment banking, Private equity, Asset management"),
+               ("Stage", "First round"), ("Last updated", "December 25, 2026")],
+         next="tech-400", region="US + UK/EU",
          headline="Link the three statements <em>without</em> losing the thread.",
          outcomes=[("The sixty-second answer", "The four links, and one method that works for any question."),
                    ("Six walk-throughs", "Six \"what happens if\" changes traced through all three statements."),
@@ -52,16 +55,16 @@ GUIDES = [
     dict(slug="why-ib", hash="p-why-ib", go="go-why", form="why", tag="FIT", kind="Free fit starter",
          title="Why investment banking?",
          blurb="A three-part structure for the question every interview opens with, plus what weak answers have in common.",
-         inside=[("What the question is testing", "Page 2"), ("Origin, fit, proof: the three-part structure", "Page 3"),
-                 ("Two worked examples", "Page 4"), ("Six follow-up questions with answers", "Page 5"),
-                 ("A worksheet to draft your own answer", "Page 6")],
+         inside=[("What the question is testing", "Page 3"), ("Origin, fit, proof: the three-part structure", "Page 4"),
+                 ("Two worked examples", "Pages 5-6"), ("Six follow-up questions with answers", "Page 7"),
+                 ("A worksheet for your own answer", "Page 8")],
          sample_q="Why investment banking?",
          sample=["A strong answer has three parts and takes about a minute.",
                  "First, the origin: one specific moment that pointed you at finance.",
                  "Second, the fit: why banking in particular. The deal work, the pace of learning, the client side.",
                  "Third, the proof: what you have already done about it, such as a class, a deal you followed or a conversation with an analyst."],
-         meta=[("FORMAT", "PDF"), ("LENGTH", "6 pages"), ("REGION", "US + UK/EU"), ("ROLE", "Investment banking"),
-               ("STAGE", "Online assessments, First round, Final round"), ("LAST UPDATED", "24 November 2026")],
+         meta=[("Format", "PDF, in A4 and for your phone"), ("Length", "9 pages"), ("Region", "US + UK/EU"), ("Role", "Investment banking"),
+               ("Stage", "Online assessments, First round, Final round"), ("Last updated", "December 25, 2026")],
          next="behavioral", region="US + UK/EU",
          headline="Own the <em>first</em> question of every interview.",
          outcomes=[("A three-part structure", "Origin, fit, proof: a one-minute answer to why investment banking."),
@@ -69,91 +72,90 @@ GUIDES = [
                    ("Six follow-ups and a worksheet", "What they ask next, and a page to draft your own answer.")]),
 ]
 
-# ---------------- paid products (coming soon) ----------------
+# ---------------- paid products (finished; on sale once `buy` is filled) ----------------
 PRODUCTS = [
-    dict(slug="technical-interview-playbook", key="tech-400", hash="p-tech-400", tag="TECHNICALS", kind="Question bank", price="$24",
-         fmt="PDF", title="The Technical Interview Playbook.", blurb="605 original questions with model answers, across ten chapters, from accounting to restructuring and a rapid-fire round.",
-         buy="",  # Payhip checkout URL; while empty the page shows the launch sign-up instead of a Buy button
-         free_sample="/downloads/technical-interview-playbook-free-sample.pdf",
+    dict(slug="technical-interview-playbook", key="tech-400", hash="p-tech-400", tag="Technicals", kind="Question bank", price="$24",
+         fmt="PDF", title="The Technical Interview Playbook.", blurb="650 questions with model answers, pictures and plain examples, across eleven chapters, plus study plans and three full interviews.",
+         buy="https://payhip.com/b/6QNfr",  # Payhip checkout URL; while empty the page shows the launch sign-up instead of a Buy button
+         free_sample="/downloads/technical-interview-playbook-free-sample.pdf", free_sample_phone="/downloads/technical-interview-playbook-free-sample-phone.pdf",
          inside=[("Accounting and the three statements", "97 questions"), ("Enterprise value and equity value", "50 questions"),
                  ("Valuation: comps, precedents, DCF and WACC", "88 questions"), ("Mergers and acquisitions", "69 questions"),
-                 ("Leveraged buyouts", "61 questions"), ("Brain teasers and mental maths", "50 questions"), ("Restructuring basics", "47 questions"),
-                 ("Fit and behavioural questions", "42 questions"), ("Capital markets", "40 questions"), ("Rapid-fire round", "61 questions")],
+                 ("Leveraged buyouts", "61 questions"), ("Brain teasers and mental math", "50 questions"), ("Restructuring basics", "47 questions"),
+                 ("Fit and behavioral questions", "42 questions"), ("Capital markets", "40 questions"), ("Rapid-fire round", "61 questions"), ("How sectors are valued", "45 questions")],
+         included=[("Study plans", "for the last 30, 14 or 7 days"), ("Three technical interviews", "written out, with the interviewer's notes and marks"),
+                   ("A formula sheet", "every line points to the question that explains it"), ("A glossary", "94 terms in plain words"),
+                   ("650 flashcards", "a CSV file you can import into Anki")],
          sample_q="Share price $50, 100 basic shares, 10 options with a $30 strike. What is the diluted share count and equity value?",
          sample=["Proceeds = 10 × $30 = $300. Shares repurchased = 300 / 50 = 6. Net new shares = 4.",
                  "Diluted shares = 104. Equity value = 104 × $50 = $5,200.",
                  "Follow-up: what if the options had a $60 strike? They are out of the money at $50, so they are ignored: 100 diluted shares and $5,000 of equity value."],
-         meta=[("FORMAT", "PDF"), ("LENGTH", "605 questions, ten chapters"), ("LEVELS", "Basic, intermediate, advanced"), ("REGION", "US + UK/EU"),
-               ("ROLE", "Investment banking, Private equity"), ("STAGE", "First round, Superday, Final round")],
+         meta=[("Format", "PDF, in A4 and for your phone"), ("Length", "650 questions, 332 pages"), ("Levels", "Basic, intermediate, advanced"), ("Region", "US + UK/EU"),
+               ("Role", "Investment banking, Private equity"), ("Stage", "First round, Superday, Final round")],
          free="dcf", form="brief", region="US + UK/EU"),
     dict(slug="behavioral-question-bank", key="behavioral", hash="p-behavioral", tag="FIT", kind="Question bank", price="$19",
-         fmt="PDF", title="The behavioral question bank.", blurb="The fit questions that decide close calls, each with a structure and a worked example.",
+         buy="https://payhip.com/b/OIV1r", fmt="PDF", title="The behavioral question bank.", blurb="180 fit questions, what each one is really asking, a way to answer it and a sample to learn from.",
          inside=[("Your story and motivation", "25 questions"), ("Teamwork and conflict", "30 questions"), ("Leadership and initiative", "25 questions"),
-                 ("Failure, pressure and feedback", "25 questions"), ("Questions to ask your interviewer", "15 questions")],
+                 ("Failure, pressure and feedback", "25 questions"), ("Questions to ask your interviewer", "15 questions"), ("Alone with the camera", "15 questions"),
+                 ("What would you do?", "20 questions"), ("You and the business", "25 questions")],
+         included=[("Eighteen sample stories", "from three invented people, and one story told four ways"), ("Three full interviews", "with the interviewer's notes and marks"),
+                   ("A sheet to mark yourself", "after each practice round"), ("Six story cards", "to fill in with your own")],
          sample_q="Tell me about a time you disagreed with a teammate.",
          sample=["Use four beats and keep it under two minutes.", "Situation: one sentence of context.",
                  "Tension: what you disagreed on, stated fairly for both sides.", "Action: what you did to resolve it. This is most of the answer.",
                  "Result: what happened, and what you would do the same way again."],
-         meta=[("FORMAT", "PDF"), ("LENGTH", "120 questions (planned)"), ("REGION", "US + UK/EU"),
-               ("ROLE", "Investment banking, Sales and trading, Private equity, Asset management"), ("STAGE", "Online assessments, First round, Final round")],
+         meta=[("Format", "PDF, in A4 and for your phone"), ("Length", "180 questions, 130 pages"), ("Region", "US + UK/EU"),
+               ("Role", "Investment banking, Sales and trading, Private equity, Asset management"), ("Stage", "Online assessments, First round, Final round")],
          free="why-ib", form="brief", region="US + UK/EU"),
     dict(slug="lbo-model", key="lbo", hash="p-lbo-model", tag="LBO", kind="Excel model", price="$29",
-         fmt="Excel workbook and PDF walk-through", title="LBO model template.", blurb="A clean, fully linked LBO you can rebuild from a blank sheet before a modeling test.",
+         buy="https://payhip.com/b/WIXD2", fmt="Excel workbooks and PDF walk-through", title="LBO model template.", blurb="Three linked LBO models you can rebuild from a blank sheet, ten on paper, and the reason behind every number.",
          inside=[("Assumptions and transaction summary", "Tab 1"), ("Sources and uses", "Tab 2"), ("Operating model", "Tab 3"),
                  ("Debt schedule", "Tab 4"), ("Returns: IRR and multiple of money", "Tab 5"), ("Sensitivity tables", "Tab 6")],
+         included=[("Three companies", "a packaging maker, a group of clinics and a deal that goes badly on purpose, each with a solved and a practice workbook"),
+                   ("Ten paper LBOs", "no Excel, with worked answers"), ("When deals get complicated", "a dividend, a second purchase, shares for the managers and how much debt fits"),
+                   ("Forty interview questions", "with answers"), ("A 57-page walk-through", "PDF, in A4 and for your phone")],
          sample_q="What drives returns in an LBO?",
          sample=["Three things.", "EBITDA growth: the business earns more by the time it is sold.",
                  "Multiple expansion: it is sold at a higher multiple than it was bought for.",
                  "Debt paydown: cash flow repays debt during the holding period, so more of the exit value belongs to equity."],
-         meta=[("FORMAT", "Excel workbook and PDF walk-through"), ("LENGTH", "6 tabs (planned)"), ("REGION", "US + UK/EU"),
-               ("ROLE", "Private equity, Investment banking"), ("STAGE", "Final round")],
+         meta=[("Format", "Excel workbooks and PDF walk-through"), ("Length", "6 workbooks, 57-page walk-through"), ("Region", "US + UK/EU"),
+               ("Role", "Private equity, Investment banking"), ("Stage", "Final round")],
          free="three-statements", form="brief", region="US + UK/EU"),
-    dict(slug="resume-networking-pack", key="resume", hash="p-resume-pack", tag="APPLICATIONS", kind="Template pack", price="$12",
-         fmt="Word and PDF", title="Resume and networking email pack.", blurb="A one-page banking resume template and the emails that get replies from analysts and alumni.",
-         inside=[("One-page resume template, US format", "Word"), ("Bullet formulas for non-finance experience", "PDF"),
-                 ("Cold email, alumni email and follow-up", "3 emails"), ("Thank-you notes after calls and interviews", "3 emails"),
-                 ("Asking for a referral without asking for a job", "3 emails")],
+    dict(slug="resume-networking-pack", key="resume", hash="p-resume-pack", tag="Applications", kind="Template pack", price="$12",
+         buy="https://payhip.com/b/nC7bS", fmt="Word, Excel and PDF", title="Resume and networking email pack.", blurb="A one-page banking resume, four finished examples, twenty emails and three cover letters, with notes on how each one is built.",
+         inside=[("Blank templates: US resume and A4 CV", "Word"), ("Four finished pages", "Word"), ("Bullets, before and after", "40 bullets"),
+                 ("Networking emails", "20 emails"), ("Cover letters", "3 letters"), ("LinkedIn, a call and a 30-day plan", "PDF"), ("Networking tracker", "Excel")],
          sample_q="Cold email to an analyst (sample template)",
          sample=["Subject: [University] student interested in [group]", "Hi [First name],",
                  "I'm a [year] at [University] studying [major]. I saw that you moved from [their background] into [group], which is the path I'm working toward.",
                  "Would you have 15 minutes in the next two weeks for a quick call? I'd like to ask how you prepared for recruiting.",
                  "Thank you,", "[Your name]"],
-         meta=[("FORMAT", "Word and PDF"), ("LENGTH", "1 template, 9 emails (planned)"), ("REGION", "US"),
-               ("ROLE", "Investment banking, Sales and trading, Private equity, Asset management"), ("STAGE", "Application")],
-         free="why-ib", form="brief", region="US"),
-    dict(slug="technicals-crash-course", key="crash-course", hash="p-crash-course", tag="TECHNICALS", kind="Video course", price="$59",
-         fmt="Video lessons with PDF notes", title="Technicals crash course.", blurb="Accounting to LBOs in one sitting, built for the week before a first round.",
-         inside=[("The three statements", "Lesson 1"), ("Enterprise value and equity value", "Lesson 2"), ("Comparables and precedents", "Lesson 3"),
-                 ("DCF", "Lesson 4"), ("Merger math", "Lesson 5"), ("LBO basics", "Lesson 6")],
-         sample_q="In an all-stock deal, the buyer trades at 20x earnings and the target at 15x. Accretive or dilutive?",
-         sample=["Accretive, before synergies and other adjustments.",
-                 "The buyer is paying with shares valued at 20x earnings to buy earnings priced at 15x. Each share it issues brings in more earnings than a share already earns, so earnings per share go up."],
-         meta=[("FORMAT", "Video lessons with PDF notes"), ("LENGTH", "6 lessons (planned)"), ("REGION", "US + UK/EU"), ("ROLE", "Investment banking"), ("STAGE", "First round, Final round")],
-         free="three-statements", form="crash", region="US + UK/EU"),
-    dict(slug="all-access", key="all-access", hash="p-all-access", tag="EVERYTHING", kind="Bundle", price="Price at launch",
-         fmt="All formats", title="All-access bundle.", blurb="Every paid product in the library in one purchase, for less than buying them one by one.",
+         meta=[("Format", "Word, Excel and PDF"), ("Length", "9 Word files, 20 emails, 57-page guide"), ("Region", "US + UK"),
+               ("Role", "Investment banking, Sales and trading, Private equity, Asset management"), ("Stage", "Application")],
+         free="why-ib", form="brief", region="US + UK"),
+    dict(slug="all-access", key="all-access", hash="p-all-access", tag="Everything", kind="Bundle", price="$69",
+         buy="https://payhip.com/b/D302a", fmt="PDF, Excel and Word", title="All-access bundle.", blurb="The Playbook, the behavioral bank, the LBO model and the resume pack in one purchase, for less than buying them one by one.",
          inside=[("The Technical Interview Playbook", "Question bank"), ("The behavioral question bank", "Question bank"), ("LBO model template", "Excel model"),
-                 ("Resume and networking email pack", "Template pack"), ("Technicals crash course", "Video course")],
+                 ("Resume and networking email pack", "Template pack")],
          sample_q=None, sample=[],
-         meta=[("FORMAT", "All formats"), ("LENGTH", "5 products"), ("REGION", "US + UK/EU"),
-               ("ROLE", "Investment banking, Sales and trading, Private equity, Asset management"), ("STAGE", "Application, Online assessments, First round, Final round")],
+         meta=[("Format", "PDF, Excel and Word"), ("Length", "4 products, 25 files, 576 pages"), ("Region", "US + UK/EU"),
+               ("Role", "Investment banking, Sales and trading, Private equity, Asset management"), ("Stage", "Application, Online assessments, First round, Final round")],
          free="dcf", form="brief", region="US + UK/EU"),
 ]
 
 # ---------------- question of the day ----------------
 QUESTIONS = [
-    ("VALUATION", "Why might two companies with the same earnings trade at different multiples?",
+    ("Valuation", "Why might two companies with the same earnings trade at different multiples?",
      ["Growth. Investors pay more today for earnings they expect to be larger tomorrow.",
       "Risk. Steadier, more predictable earnings are discounted at a lower rate, so they are worth more.",
       "Returns on capital. A business that needs less reinvestment to grow turns more of its earnings into cash.",
       "Capital structure and earnings quality. Leverage, one-off items and accounting choices all change what a dollar of reported earnings is worth.",
       "Say the first two, then offer the others if they ask for more."]),
-    ("ACCOUNTING", "Depreciation goes up by $10. What happens to the three statements?",
+    ("Accounting", "Depreciation goes up by $10. What happens to the three statements?",
      ["Assume a 25% tax rate for clean numbers (illustrative).",
       "Income statement. Pre-tax income falls by $10, so net income falls by $7.50.",
       "Cash flow statement. Net income is down $7.50, but the $10 of depreciation is added back, so cash rises by $2.50.",
       "Balance sheet. PP&E falls by $10 and cash rises by $2.50, so assets fall by $7.50. Retained earnings fall by $7.50, so it balances."]),
-    ("VALUATION", "What is the difference between enterprise value and equity value?",
+    ("Valuation", "What is the difference between enterprise value and equity value?",
      ["Equity value. The value of the company to its shareholders.",
       "Enterprise value. The value of the core business to everyone who has funded it.",
       "The bridge. Start at equity value and add net debt, preferred stock and noncontrolling interests."]),
@@ -173,29 +175,29 @@ QUESTIONS = [
      ["Unlevered free cash flow is available to both debt and equity holders.",
       "So the discount rate has to reflect the cost of both: WACC weights the cost of equity and the after-tax cost of debt by their market values.",
       "The result is enterprise value. Discount levered free cash flow at the cost of equity instead and you get equity value."]),
-    ("VALUATION", "A company raises $100 of debt and keeps the cash. What happens to enterprise value?",
+    ("Valuation", "A company raises $100 of debt and keeps the cash. What happens to enterprise value?",
      ["Nothing, in the simple case.", "Debt goes up by $100 and cash goes up by $100, so net debt is unchanged.",
       "Equity value does not change either: the company has not done anything with the money yet."]),
-    ("ACCOUNTING", "A company buys $10 of inventory with cash. Walk me through the statements.",
+    ("Accounting", "A company buys $10 of inventory with cash. Walk me through the statements.",
      ["Income statement. No change: buying inventory is not an expense until it is sold.",
       "Cash flow statement. The increase in inventory reduces cash from operations by $10.",
       "Balance sheet. Cash falls by $10 and inventory rises by $10, so total assets are unchanged and it balances."]),
-    ("VALUATION", "What are the two ways to calculate terminal value?",
+    ("Valuation", "What are the two ways to calculate terminal value?",
      ["Perpetuity growth. Take the final year's cash flow, grow it one year at a long-term rate g, and divide by (discount rate - g).",
       "Exit multiple. Apply a multiple, often EV/EBITDA, to the final year's metric.",
       "Cross-check them: the multiple implied by your growth rate, and the growth rate implied by your multiple, should look sensible."]),
-    ("VALUATION", "Why is the cost of equity higher than the cost of debt?",
+    ("Valuation", "Why is the cost of equity higher than the cost of debt?",
      ["Equity holders are paid last if things go wrong, and their returns are not fixed, so they demand more.",
       "Debt holders have a prior claim and a contractual interest rate.",
       "Interest is also tax-deductible in most countries, which lowers the after-tax cost of debt further."]),
-    ("VALUATION", "What is beta, and where does it show up?",
+    ("Valuation", "What is beta, and where does it show up?",
      ["Beta measures how much a stock tends to move with the overall market.",
       "It feeds the cost of equity through CAPM: risk-free rate + beta x equity risk premium.",
       "A beta above 1 means more market risk than average, so a higher cost of equity."]),
     ("M&A", "Why is goodwill created in an acquisition?",
      ["The buyer pays more than the fair value of the target's identifiable net assets.",
       "That excess, which reflects things like brand, customer relationships and expected synergies, is recorded as goodwill on the balance sheet."]),
-    ("VALUATION", "Why do precedent transactions usually show higher multiples than trading comps?",
+    ("Valuation", "Why do precedent transactions usually show higher multiples than trading comps?",
      ["Precedents are prices paid to buy whole companies, so they include a control premium.",
       "Buyers may also pay up for expected synergies.",
       "Trading comps reflect the price of small, minority stakes traded on the market."]),
@@ -213,7 +215,7 @@ SUPERDAY = [
         ("Your story in 60 seconds", "Walk me through your resume is almost always first. Cover where you started, the two or three steps that led you to banking, and why now. Keep it to about a minute.", "Write it, then say it out loud three times with a timer."),
         ("Why banking, why this firm", "Use origin, fit and proof for why banking. For why this firm, name something specific: a group, a recent deal, a conversation you had. Generic praise does not count.", "Draft one sentence of firm-specific reasons for each firm on your list."),
         ("The three statements", "Know what each statement shows and the links: net income flows to the cash flow statement and retained earnings, and the change in cash flows to the balance sheet.", "Explain the links out loud in under 60 seconds."),
-        ("Walk-throughs, part 1", "Practise one-line changes: depreciation, inventory bought with cash, a new loan. Always go income statement, then cash flow, then balance sheet, and check it balances.", "Do three walk-throughs on paper with a 25% tax rate."),
+        ("Walk-throughs, part 1", "Practice one-line changes: depreciation, inventory bought with cash, a new loan. Always go income statement, then cash flow, then balance sheet, and check it balances.", "Do three walk-throughs on paper with a 25% tax rate."),
         ("Walk-throughs, part 2", "Add harder ones: an asset write-down, stock-based compensation, a debt repayment. Say what is cash and what is not before you start.", "Do three more walk-throughs, then explain one to a friend."),
         ("Review and rest", "Re-read your notes from the week and mark anything you could not explain cleanly. Rest matters: you learn faster when you are not exhausted.", "Pick the two weakest topics and put them on next week's list."),
     ]),
@@ -230,7 +232,7 @@ SUPERDAY = [
         ("M&A basics", "Why companies buy: growth, synergies, capabilities, scale. How they pay: cash, stock or a mix, each with trade-offs.", "List two reasons a buyer might prefer stock over cash."),
         ("Accretion and dilution", "Compare what the buyer pays for each dollar of earnings with what its own shares earn. In an all-stock deal, buying a lower P/E target with a higher P/E stock is accretive before adjustments.", "Work one accretion example with simple numbers."),
         ("LBO basics", "A sponsor buys a company with mostly debt, uses its cash flow to repay debt, and sells it later. Returns come from EBITDA growth, multiple expansion and debt paydown.", "Explain why more debt can raise returns, and why it adds risk."),
-        ("Paper LBO", "Practise a simple paper LBO: entry price, debt and equity, a few years of cash flow, exit value, then the multiple of money.", "Do one paper LBO with round numbers in under 10 minutes."),
+        ("Paper LBO", "Practice a simple paper LBO: entry price, debt and equity, a few years of cash flow, exit value, then the multiple of money.", "Do one paper LBO with round numbers in under 10 minutes."),
         ("A deal you can discuss", "Pick one recent deal you find interesting. Know the buyer, the target, the rough price and why it made sense. Use reliable financial press, and only facts you have checked.", "Write five bullet points on your deal."),
         ("Markets", "Know roughly where major indexes, interest rates and one sector you care about stand, and one reason why. Check figures on the day.", "Write a two-sentence market view you could say in an interview."),
         ("Review and rest", "Mix questions from all three weeks in one session, in random order.", "Answer ten mixed questions out loud."),
@@ -250,51 +252,70 @@ SUPERDAY = [
     ]),
 ]
 
-# ---------------- recruiting calendar (official pages only) ----------------
-CALENDAR_CHECKED = "5 December 2026"
-CALENDAR = [
-    dict(firm="Goldman Sachs", url="https://www.goldmansachs.com/careers/students/programs-and-internships/americas/2027-summer-analyst-program",
-         note="Summer Analyst Program: a nine to ten week summer internship (firm's 2027 Americas program page).",
-         status="Summer 2028 dates: not announced on the firm's site."),
-    dict(firm="J.P. Morgan", url="https://www.jpmorganchase.com/careers",
-         note="Students and graduate programs are listed on the firm's careers site.",
-         status="Summer 2028 dates: not announced on the firm's site."),
-    dict(firm="Morgan Stanley", url="https://www.morganstanley.com/people-opportunities/students-graduates/",
-         note="The firm says deadlines vary by division and country, and encourages applying as early as possible.",
-         status="Summer 2028 dates: not announced on the firm's site."),
-    dict(firm="Bank of America", url="https://careers.bankofamerica.com/en-us/students",
-         note="Summer internships typically last 10 weeks and are aimed at students in their penultimate year (firm's application process page).",
-         status="Summer 2028 dates: not announced on the firm's site."),
-    dict(firm="Citi", url="https://jobs.citi.com/early-careers",
-         note="Summer Analyst internships run 10 weeks for penultimate-year students (firm's internships page).",
-         status="Summer 2028 dates: not announced on the firm's site."),
+# ---------------- weekly brief: issues in docs/email/issues/, oldest first; the last one is the page ----------------
+BRIEF_ISSUES = [("2026-12-12-weekly-brief-01.md", "Week of 7 December 2026")]
+
+# ---------------- recommended courses. url stays empty until the affiliate program accepts us; then the link is marked #ad ----------------
+AFFILIATES = [
+    dict(name="Corporate Finance Institute: Self-Study", site="https://corporatefinanceinstitute.com/pricing", url="",
+         what="A yearly subscription with more than 250 courses on demand, including the financial modeling and valuation certificate (FMVA).",
+         price="A yearly subscription. The provider's page shows today's price and how to stop it renewing.",
+         good="You want to build models from scratch over several months, with exercises and a certificate at the end.",
+         skip="Your interview is in the next few weeks. A subscription is slow help, and interviewers test what you can explain."),
 ]
 
-NEWS_SAMPLE = [
-    ("Sample: a large company agrees to buy a smaller rival for cash.",
-     "Sample entry. The live brief gives two sentences here: buyer, target, price, premium and how the deal is financed, each taken from the linked source.",
-     "\"Tell me about a recent deal\" is asked in most first rounds. Know the rationale, the price and the multiple paid.",
-     "Why would a buyer pay in cash instead of stock?"),
-    ("Sample: a central bank holds interest rates steady.",
-     "Sample entry. The live brief gives the decision, the vote if there was one, and what the bank signalled next, each taken from the linked source.",
-     "Rates move valuations, deal financing and bank earnings. Interviewers like candidates who can connect them.",
-     "How do higher interest rates affect a DCF?"),
-    ("Sample: a high-growth company files to go public.",
-     "Sample entry. The live brief gives the company, the exchange, the planned size and how it is growing, each taken from the linked source.",
-     "Capital markets questions come up in most groups. Know why a company would choose an IPO over a private raise.",
-     "Why might a company choose an IPO over raising private capital?"),
-]
-
+HOW_MADE = ("With the help of AI tools, from public sources and standard finance methods. The numbers in the worked examples are recalculated by scripts. "
+            "Mistakes are still possible, so check anything that matters to you.")
 FAQ = [
     ("How do I get a free guide?", ["Tap the button on any free guide and enter your email. You get an email to confirm. Click the button in it and the PDF is yours.",
-                                     "You also join our weekly interview-prep email. Every email has an unsubscribe link."]),
+                                     "The page with your guide also has four short lessons. After that you get our weekly interview-prep email, and some emails mention our paid guides. Every email has an unsubscribe link."]),
     ("How do paid products reach me?", ["Checkout runs on Payhip. Right after paying you see a download page, and the same link arrives in your receipt email.",
-                                         "Guides and question banks are PDFs. Models are Excel workbooks. Courses are video lessons you watch online."]),
-    ("Can I get a refund?", ["Because the files are delivered at once, sales are final. If a file is faulty, you received the wrong item or you bought the same product twice, we refund you.",
+                                         "Guides and question banks are PDFs, each in A4 and for your phone. The LBO models are Excel workbooks. The resume pack adds Word files and an Excel tracker."]),
+    ("Can I get a refund?", ["Yes. Write to us within 30 days of buying and we refund you in full. You don't have to give a reason.",
                               "See the <a href=\"/refunds/\">full refund policy</a>."]),
     ("Who are the materials for?", ["University students, Master's and MBA students, and people switching into finance who are preparing for investment banking interviews. The site is written for US recruiting first. Each item shows whether it also fits the UK and Europe."]),
     ("Is sales tax or VAT included?", ["Prices are shown before tax. Payhip adds US sales tax, or VAT in the UK and EU, at checkout where it applies, and pays it to the tax authority."]),
     ("Are you connected to a bank?", ["No. Investment Banking Interviews is independent and is not affiliated with, sponsored by or endorsed by any bank or firm."]),
-    ("How is the weekly brief made?", ["It is compiled each week with AI assistance from Reuters, Bloomberg, the Wall Street Journal, the Financial Times, Yahoo Finance and Fortune. Every story is summarised in our own words and links to its source, and each figure is checked against the source before it goes up."]),
+    ("How is the weekly brief made?", ["It is compiled each week with AI assistance from central banks, company announcements and the financial press. Every story is summarized in our own words and links to its source, and each figure is checked against the source before it goes up."]),
+    ("How is the material made?", [HOW_MADE, "Found a mistake? Write to us and we correct it."]),
     ("Will this get me an offer?", ["Nothing can promise that. These materials help you prepare well. The interview is still yours to do."]),
+]
+
+# ---------------- who sells. Pietro fills in the empty ones; the launch gate stays shut until then ----------------
+SELLER = dict(name="Pietro Cappellaro", country="Italy", address="Contra' Pedemuro San Biagio 25, 36100 Vicenza", vat="", phone="")
+
+# ---------------- after a purchase, and test builds ----------------
+GUARANTEE_DAYS = 30
+BUNDLE_KEY = "all-access"
+NOT_IN_BUNDLE = set()   # keys of products sold on their own, so the bundle does not promise them
+PAIR = {"tech-400": "behavioral", "behavioral": "tech-400", "lbo": "tech-400", "resume": "behavioral"}
+
+if os.environ.get("IB_TEST_BUY"):   # QA only: builds every page in its "on sale" state with a link that goes nowhere real
+    for _p in PRODUCTS:
+        _p["buy"] = f"https://payhip.com/b/TEST-{_p['key']}"
+
+
+# False: the Payhip listings are still hidden, so every Buy button gives way to "tell me when it's on sale". Set to True the moment the listings are visible.
+SALES_OPEN = False
+for _p in PRODUCTS:
+    _p["listing"] = _p["buy"]
+    if not SALES_OPEN and not os.environ.get("IB_TEST_BUY"):
+        _p["buy"] = ""
+
+# Reels whose full working already sits on a free question page: (posted, the question as asked in the Reel, question slug). Newest first.
+# The page people reach from the Instagram bio (/links/) lists them, so a caption can end with "The full working is in our bio."
+REELS = [
+    ("2026-12-24", "How much of a DCF's value comes from the first five years?", "how-much-of-a-dcf-comes-from-terminal-value"),
+    ("2026-12-23", "How can a private equity firm double its money without growth?", "what-drives-returns-in-an-lbo"),
+    ("2026-12-16", "A $40 bonus, booked now, paid next year. Does cash fall?", "cash-vs-accrual-accounting"),
+    ("2026-12-12", "Buy the shares or the assets, both for $100M?", "asset-purchase-vs-stock-purchase"),
+    ("2026-12-12", "Customers now pay in 60 days, not 30. What happens to cash?", "how-do-changes-in-working-capital-affect-free-cash-flow"),
+    ("2026-12-11", "Staff paid $10M in stock. Does it cost $0 or $10M?", "stock-based-compensation-walk-through"),
+    ("2026-12-11", "It lost $20M last year. What's it worth?", "how-do-you-value-a-company-with-negative-ebitda"),
+    ("2026-12-08", "A $100M bond becomes $160M of stock. Who pays?", "convertible-bonds-in-diluted-share-count"),
+    ("2026-12-07", "The market says $500M. Past deals say $650M. Why?", "what-is-a-control-premium"),
+    ("2026-12-06", "It raises $100M. Enterprise value goes up $0. Why?", "company-issues-100-of-stock-effect-on-enterprise-value"),
+    ("2026-12-05", "Sell for $600M, make 3x. What can you pay today?", "how-do-you-use-an-lbo-to-value-a-company"),
+    ("2026-12-05", "Same EBITDA. One is worth $1B, the other $500M. Why?", "why-do-similar-companies-trade-at-different-multiples"),
+    ("2026-12-03", "Can you value a company in 30 seconds?", "walk-me-through-a-dcf"),
 ]

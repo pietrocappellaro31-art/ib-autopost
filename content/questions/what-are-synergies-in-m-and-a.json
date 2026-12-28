@@ -52,5 +52,30 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/what-are-synergies-in-m-and-a.py",
   "seo_title": "What Are Synergies in M&A? Cost vs Revenue Synergies",
-  "meta_description": "What cost and revenue synergies are, why bankers trust cost synergies more, and how synergies change EPS accretion in a merger model, with numbers."
+  "meta_description": "What cost and revenue synergies are, why bankers trust cost synergies more, and how synergies change EPS accretion in a merger model, with numbers.",
+  "figure": {
+    "type": "bars",
+    "title": "How much the deal adds to EPS",
+    "rows": [
+      [
+        "No synergies",
+        5.1,
+        "k"
+      ],
+      [
+        "Half of them",
+        7.8,
+        "g"
+      ],
+      [
+        "All of them",
+        10.5,
+        "r"
+      ]
+    ],
+    "note": "Savings take time. In year one you may see only half of them.",
+    "suf": "%",
+    "dec": 1
+  },
+  "everyday": "Two neighbors both own a lawnmower. If they share, one can be sold. That saving exists only because they got together."
 }

@@ -49,5 +49,39 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/share-buyback-and-dividend-effect-on-enterprise-value.py",
   "seo_title": "Buybacks and Dividends: Effect on EV and Share Price",
-  "meta_description": "What a share buyback and a dividend do to enterprise value, equity value and the share price, with one worked example for each."
+  "meta_description": "What a share buyback and a dividend do to enterprise value, equity value and the share price, with one worked example for each.",
+  "figure": {
+    "type": "split",
+    "title": "$100 leaves the company, the business stays the same",
+    "rows": [
+      [
+        "Before",
+        [
+          [
+            "Equity value",
+            1000,
+            "k"
+          ]
+        ]
+      ],
+      [
+        "After a buyback or a dividend",
+        [
+          [
+            "Equity value",
+            900,
+            "k"
+          ],
+          [
+            "Cash with shareholders",
+            100,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Less equity and less cash cancel out, so enterprise value stays at $1,100.",
+    "pre": "$"
+  },
+  "everyday": "You move $100 from the shop's till to your own pocket. You are not richer, and the shop still sells the same bread."
 }

@@ -47,5 +47,24 @@
   "guide": "dcf",
   "checked_by": "content/questions/checks/which-valuation-method-gives-the-highest-value.py",
   "seo_title": "Which Valuation Method Gives the Highest Value?",
-  "meta_description": "Why precedent transactions usually give the highest value, where a DCF and an LBO land, and the exceptions interviewers like to test."
+  "meta_description": "Why precedent transactions usually give the highest value, where a DCF and an LBO land, and the exceptions interviewers like to test.",
+  "figure": {
+    "type": "bars",
+    "title": "The usual order, on one example target",
+    "rows": [
+      [
+        "Trading comps, middle",
+        500,
+        "k"
+      ],
+      [
+        "Past deals, middle",
+        550,
+        "r"
+      ]
+    ],
+    "note": "Usual, not guaranteed. A DCF can land anywhere, because it depends on your forecast.",
+    "pre": "$"
+  },
+  "everyday": "A shirt has a price in the shop, a higher one at an auction where two people want it, and in your own head any price at all. That last one is the DCF."
 }

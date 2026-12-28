@@ -1,0 +1,77 @@
+{
+  "slug": "what-is-an-earnout",
+  "category": "ma",
+  "question": "What is an earnout, and when is it used?",
+  "short_answer": "An earnout is a part of the price that the buyer pays later, and only if the business hits agreed targets. It is used when the two sides disagree about the future: the seller believes the forecast and the buyer does not. It closes the gap, but it often leads to arguments after closing.",
+  "full_answer": [
+    "The target can be revenue, EBITDA or an event, such as the approval of a drug. The simpler it is to measure, the fewer disputes.",
+    "It is most common in private deals and in sectors where a lot depends on one product. In public deals it is rare, because thousands of shareholders would have to be paid later.",
+    "The usual fight is about control. After closing the buyer runs the business, and the seller may say the buyer's choices made the target impossible to reach."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Paid at closing: $90",
+      "Earnout: $30, paid in 1 year if the target is met",
+      "Chance of meeting it: 60%",
+      "Discount rate: 10%"
+    ],
+    "steps": [
+      "Expected payment: $30 x 60% = $18",
+      "Worth today: $18 / 1.10 = $16.4",
+      "Expected price: $90 + $16.4 = $106.4"
+    ],
+    "result": "The deal is worth about $106.4, not the $120 headline."
+  },
+  "follow_ups": [
+    {
+      "question": "Who prefers revenue as the target?",
+      "answer": "Usually the seller, because the buyer's costs cannot lower it. Buyers tend to prefer a profit measure."
+    },
+    {
+      "question": "How do you value an earnout?",
+      "answer": "Weight each outcome by its probability and discount it to today."
+    },
+    {
+      "question": "How does it appear in the accounts?",
+      "answer": "The buyer records its fair value as part of the price at closing, and later changes go through its income statement if it is payable in cash."
+    }
+  ],
+  "mistakes": [
+    "Adding the full earnout to the headline price.",
+    "Calling it a loan from the seller."
+  ],
+  "related": [
+    "walk-me-through-purchase-price-allocation",
+    "why-do-mergers-fail",
+    "friendly-vs-hostile-takeover",
+    "what-is-a-fairness-opinion"
+  ],
+  "guide": "why",
+  "seo_title": "What Is an Earnout in M&A? With an Example",
+  "meta_description": "Part of the price paid later if targets are met. When it is used, why it causes disputes, and how to value one with numbers.",
+  "figure": {
+    "type": "split",
+    "title": "Seller wants $120, buyer offers $90",
+    "pre": "$",
+    "rows": [
+      [
+        "Agreed deal",
+        [
+          [
+            "Paid now",
+            90,
+            "k"
+          ],
+          [
+            "Paid if the target is hit",
+            30,
+            "r"
+          ]
+        ]
+      ]
+    ],
+    "note": "Both can say they got their price. The next two years decide who was right."
+  },
+  "everyday": "You sell your lemonade stand and swear next summer will be huge. The buyer says: here is $90 now, and $30 more if it is.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}

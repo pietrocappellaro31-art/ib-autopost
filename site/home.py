@@ -1,9 +1,9 @@
-"""Home page (W2, 13 Dec 2026): the cinematic hero with the "deal room" scene, then [01] to [06].
+"""Home page (W2, 13 Dec 2026; reordered 25 Dec 2026): the motto shown on one question, products, quiz, guide with the "deal room" scene.
 Every number in the scene comes from hero_dcf(), which checks itself two ways before the page is built."""
 import html
 import json
 
-from content import FAQ, GUIDES, PRODUCTS, QUESTIONS, SUPERDAY
+from content import FAQ, GUIDES, MOTTO, PRODUCTS, SUPERDAY
 
 E = html.escape
 
@@ -61,7 +61,7 @@ def deal_scene():
              ("Discount at WACC", f"Everything brought back to today at {d['wacc'] * 100:.0f}%. The terminal value falls to ${fm(d['pv_tv'])}m."),
              ("Sum to enterprise value", f"${fm(sum(d['pv']))}m of discounted cash flow plus ${fm(d['pv_tv'])}m of terminal value: ${fm(d['ev'])}m."),
              ("Bridge to a share price", f"Less ${d['net_debt']}m of net debt is ${fm(d['eq'])}m of equity, over {d['shares']}m shares.")]
-    ol = "".join(f'<li data-s="{i}"><span class="idx">0{i}</span><span><b>{E(a)}</b><small>{E(b)}</small></span></li>' for i, (a, b) in enumerate(steps, 1))
+    ol = "".join(f'<li data-s="{i}"><span class="idx">{i}</span><span><b>{E(a)}</b><small>{E(b)}</small></span></li>' for i, (a, b) in enumerate(steps, 1))
     q = "Walk me through a DCF."
     return f"""<div class="deal" data-scene data-scale="{SCALE}" role="figure" aria-label="An illustrative DCF answer: five years of free cash flow and a terminal value, discounted at {d['wacc'] * 100:.0f}%, sum to an enterprise value of ${fm(d['ev'])}m; less ${d['net_debt']}m of net debt gives ${fm(d['eq'])}m of equity, or ${d['px']} per share.">
 <div class="wrap"><div class="deal__bar"><span class="idx"><i class="live"></i>The deal room</span><span class="idx deal__meta">Illustrative · $m · WACC {d['wacc'] * 100:.0f}% · g {d['g'] * 100:.1f}%</span>
@@ -71,95 +71,120 @@ def deal_scene():
 <div class="deal__chart" aria-hidden="true"><div class="wf">{html_cols}</div></div>
 <div class="deal__out"><p class="label">Value per share</p><p class="num deal__px" data-to="{d['px']}">${d['px']}</p>
 <p class="deal__note">Terminal value is <b>{d['tv_share']}%</b> of the enterprise value. Expect the follow-up.</p>
-<div class="deal__links"><a class="link" href="/go/dcf/">The full answer, free</a><a class="link" href="/build-a-dcf/">Build it yourself</a></div></div></div></div></div>"""
+<div class="deal__links"><a class="link" href="/build-a-dcf/">Build it yourself</a></div></div></div></div></div>"""
 
 
-def guide_cover(g):
-    pages = dict(g["meta"])["LENGTH"]
-    t = E(g["title"].rstrip(".")).replace("DCF", "<em>DCF</em>")
-    return (f'<div class="cover" aria-hidden="true" data-parallax="0.05"><i class="cover__sheet"></i><i class="cover__sheet"></i>'
-            f'<div class="cover__page"><p class="cover__top"><span>{E(g["kind"])}</span><span>No. 01</span></p>'
-            f'<p class="cover__title">{t}<b>.</b></p><p class="cover__foot"><span>Investment Banking <em>Interviews</em><b>.</b></span><span>{E(pages)} · PDF</span></p></div></div>')
+# ---------- one question, two ways (the motto, shown) ----------
+def two_ways():
+    paid, cash = 500_000, 50_000
+    house = paid - cash
+    assert house == 450_000 and cash / paid == 0.10
+    d = lambda n: f"${n:,}"
+    pic = """<svg viewBox="0 0 220 150" aria-hidden="true" data-s="500"><path class="g" pathLength="1" d="M8 140h204"/><path class="h" pathLength="1" d="M34 68v72h152V68"/><path class="h" pathLength="1" d="M20 78 110 16l90 62"/>
+<path class="h" pathLength="1" d="M52 140V96h30v44"/><rect class="s" x="112" y="88" width="52" height="44" rx="6"/><circle class="k" cx="138" cy="110" r="10"/><path class="k" pathLength="1" d="M138 104v12M132 110h12"/></svg>"""
+    return f"""<div class="tw" id="two-ways"><p class="tw__q"><span class="label">The interviewer asks</span>Why do you subtract cash to get to enterprise value?</p>
+<div class="tw__g"><div class="tw__c tw__c--mem" data-seq="the memorized answer"><p class="tw__k">Memorized</p><blockquote>Because that is the formula.</blockquote><p class="tw__fx" data-s="900">Equity value <i>+</i> debt <i>−</i> cash</p>
+<div class="tw__f" data-s="2000"><p class="label">Then the follow-up: what if the company has no debt?</p><p class="tw__a" data-s="3400">You… still subtract it? I think.</p></div></div>
+<div class="tw__c tw__c--und" data-seq="the understood answer"><p class="tw__k">Understood</p><blockquote>Because whoever buys the company gets its cash too, so the business itself costs less than the price.</blockquote>
+<div class="tw__ex"><div class="tw__pic">{pic}</div><p data-s="900"><b>Picture a house.</b> You pay {d(paid)}. Inside is a safe with {d(cash)} in it, and it is yours now. The house itself cost you {d(house)}.</p></div>
+<div class="tw__bars" role="img" aria-label="{d(paid)} paid equals {d(house)} for the house plus {d(cash)} of cash you get back"><p data-s="1900"><span>You pay</span><b>{d(paid)}</b></p><i class="full" data-s="1900"></i>
+<div class="tw__split" data-s="2600"><i style="flex:{house // 1000}"></i><i class="r" style="flex:{cash // 1000}"></i></div><p data-s="3000"><span>The house <b>{d(house)}</b></span><span class="r">Cash back <b>{d(cash)}</b></span></p></div>
+<div class="tw__f" data-s="3900"><p class="label">Then the follow-up: what if the company has no debt?</p><p class="tw__a" data-s="4700">Same answer. The buyer still gets the cash.</p></div></div></div></div>"""
 
 
-def plan_grid():
-    n, rows, first = 0, "", None
-    names = ["Foundations", "Valuation", "Deals", "Performance", "Final days"]
-    for wi, (wk, days) in enumerate(SUPERDAY):
-        tiles = ""
-        for t, lesson, task in days:
-            n += 1
-            first = first or (n, t, lesson, task)
-            tiles += (f'<a class="pg__d pg__d--w{wi + 1}" href="/superday-prep/#day-{n}" data-day="{n}" data-t="{E(t)}" data-l="{E(lesson)}" data-k="{E(task)}"'
-                      f' aria-label="Day {n}: {E(t)}"><span>{n:02d}</span></a>')
-        rows += f'<div class="pg__w"><p class="pg__wl"><span class="idx">W{wi + 1}</span>{E(names[wi])}</p><div class="pg__row">{tiles}</div></div>'
-    assert n == 30, n
-    fn, ft, fl, fk = first
-    read = (f'<div class="panel pg__read" aria-live="polite"><p class="kicker"><span data-pg="n">Day {fn:02d}</span> of 30</p>'
-            f'<h3 data-pg="t">{E(ft)}</h3><p data-pg="l">{E(fl)}</p><p class="task"><b>Today</b> <span data-pg="k">{E(fk)}</span></p></div>')
-    return f'<div class="pg" data-plan>{rows}</div>', read
+# ---------- the products, with a cover and a real page of each ----------
+SHELF = [("tech-400", "cover", 3, "650 questions, each one explained, with pictures and plain examples."),
+         ("behavioral", 1, 3, "180 questions about you, with sample answers and three full interviews."),
+         ("lbo", 1, 4, "Three LBOs to take apart, then rebuild from a blank sheet."),
+         ("resume", 1, 2, "A one-page resume, four finished examples and twenty emails.")]
+
+
+def shelf(G):
+    import products
+    from content import BUNDLE_KEY
+    assert [k for k, *_ in SHELF] == [p["key"] for p in products.IN_BUNDLE], "the shelf must show exactly what the bundle holds"
+    cards = ""
+    for key, front, page, line in SHELF:
+        p = G.PROD_BY[key]
+        src = lambda n: f'/img/pv/{p["slug"]}-{n}.webp'
+        state = "Available" if p.get("buy") else products.READY
+        cards += (f'<li><a class="sh" href="/products/{p["slug"]}/"><span class="sh__st" aria-hidden="true"><img class="sh__p" src="{src(page)}" width="480" height="680" loading="lazy" decoding="async" alt="">'
+                  f'<img class="sh__c" src="{src(front)}" width="480" height="680" loading="lazy" decoding="async" alt=""></span>'
+                  f'<span class="sh__b"><b>{E(p["title"].rstrip("."))}</b><span>{E(line)}</span><span class="sh__m"><strong>{E(p["price"])}</strong><em>{state}</em></span></span></a></li>')
+    b = G.PROD_BY[BUNDLE_KEY]
+    total, save = products.bundle_sum(), products.bundle_saving()
+    assert total - save == int(b["price"].strip("$")), (total, save)
+    return (f'<ul class="shs" aria-label="The products">{cards}</ul><div class="shb"><div><h3>All {products.NUM[len(products.IN_BUNDLE)]} for {E(b["price"])}<span class="dot">.</span></h3>'
+            f'<p>One by one they cost ${total}. Start with one if you prefer: you only pay the difference later.</p></div>'
+            f'<div class="actions"><a class="btn" href="/products/{b["slug"]}/">See the bundle</a><a class="link" href="/library/#which">Which one do I need?</a></div></div>')
+
+
+WEEKS = ["Foundations", "Valuation", "Deals", "Performance", "Final days"]
+
+
+def plan_teaser():
+    n, li = 0, ""
+    for name, (_, days) in zip(WEEKS, SUPERDAY):
+        a, n = n + 1, n + len(days)
+        li += f'<li><b>{E(name)}</b><span>{a} to {n}</span></li>'
+    assert n == 30 and len(WEEKS) == len(SUPERDAY), n
+    return f'<div class="panel pt"><p class="kicker">The 30-day plan</p><h3>Thirty days to your Superday.</h3><p>One short lesson and one task a day, in your browser. Less time than that? It fits itself to your date.</p><ol>{li}</ol><form class="pt__f" data-on><label for="on-date">My interview is on</label><div><input id="on-date" type="date" required><button class="btn" type="submit">Fit the plan</button></div></form><a class="link" href="/superday-prep/">Or open all 30 days</a></div>'
 
 
 def body(G):
-    """G is the gen module: s_head, kit_form, cta_band, qotd, marquee, CTA_LABEL, CTA_HREF, GUIDE_BY, PROD_BY."""
+    """G is the gen module: s_head, kit_form, cta_band, CTA_LABEL, CTA_HREF, GUIDE_BY, PROD_BY.
+    Order (25 Dec 2026): the motto shown on one question, the products, the readiness quiz, the free guide, daily practice, FAQ."""
+    import articles
+    import photos
+    import calc
+    import practice
+    import today
+    import questions
+    import quiz
     g0 = G.GUIDE_BY["dcf"]
-    pages = dict(g0["meta"])["LENGTH"]
+    pages = dict(g0["meta"])["Length"]
     pb = G.PROD_BY["tech-400"]
     pb_q = sum(int(n.split()[0]) for _, n in pb["inside"])
-    assert pb_q == 605 and "605" in pb["blurb"], pb_q
-    plan_days = sum(len(days) for _, days in SUPERDAY)
-    assert plan_days == 30, plan_days
-    stats = [(pb_q, "Questions in the Playbook, coming soon"), (plan_days, "Days in the free Superday plan"),
-             (len(QUESTIONS), "Worked questions of the day"), (len(GUIDES), "Free starter guides")]
-    stats_html = "".join(f'<div class="stat"><span class="num" data-count="{n}">{n}</span><p class="label">{E(l)}</p></div>' for n, l in stats)
+    assert pb_q == 650 and "650" in pb["blurb"], pb_q
+    on_sale = any(p.get("buy") for p in PRODUCTS)
+    head, tail = MOTTO.rstrip(".").rsplit(" ", 1)
 
-    hero = f"""<section class="hero hero--home" data-noreveal><div class="wrap"><div class="hero__top"><p class="label">[00] Investment banking interview preparation</p>
-<p class="label hero__ind">Independent · Not affiliated with any bank</p></div>
-<div class="hero__grid"><h1 data-split>Be ready for <em>every</em> question<span class="dot">.</span></h1>
-<div class="hero__side"><p class="lead">Guides, question banks and a 30-day plan for investment banking interviews. Watch a DCF answer build itself below.</p>
-<div class="actions"><a class="btn" href="{G.CTA_HREF}">{G.CTA_LABEL}</a><a class="link" href="#qotd">Try today's question</a></div>
-<ul class="assure"><li>Free {E(pages.replace(" pages", "-page"))} PDF</li><li>No card</li><li>Unsubscribe any time</li></ul></div></div></div>
-{deal_scene()}</section>"""
+    hero = f"""<section class="hero hero--home" data-noreveal><div class="hh phb s--night">{photos.back("earth", "phb__i--earth")}<div class="wrap"><div class="hero__top"><p class="label">Investment banking interview preparation</p>
+<p class="label hero__ind">Independent, not affiliated with any bank</p></div>
+<div class="hero__grid"><h1 data-split>{E(head)} <em>{E(tail)}</em><span class="dot">.</span></h1>
+<div class="hero__side"><p class="lead">Anyone can learn an answer by heart. The follow-up shows who understood it. Here every answer comes with the reason, a picture or a plain example.</p>
+<div class="actions"><a class="btn" href="{G.CTA_HREF}">{G.CTA_LABEL}</a><a class="link" href="/quiz/">Test yourself in two minutes</a></div>
+<ul class="assure"><li>Free {E(pages.replace(" pages", "-page"))} PDF</li><li>No card</li><li>Unsubscribe any time</li></ul></div></div></div></div>
+<div class="wrap">{two_ways()}</div></section>"""
 
-    import questions
+    s1 = f"""<section class="alt shelf"><div class="wrap">{G.s_head(1, "Open one. <em>See</em> how it explains.", "Real covers, real pages." + ("" if on_sale else " All finished, on sale soon. The weekly email hears first."), "The library")}
+{shelf(G)}</div></section>"""
+
+    s2 = f"""<section class="qzt"><div class="wrap">{quiz.teaser()}</div></section>"""
+
+    s6 = f"""<section class="who"><div class="wrap"><a class="who__c" href="/who-does-what/">{photos.pic("towers", False)}<div><p class="kicker">Start with the big picture</p>
+<h2>Who does what in a deal?</h2><p>A bank, a fund, a lender and an exchange. Follow one company through all four, in five minutes.</p><span class="link">Follow the deal</span></div></a></div></section>"""
+
+    s7 = f"""<section class="alt cities"><div class="wrap">{G.s_head(6, "Where do you want to <em>work</em>?", "New York hires about 18 months ahead, London about nine. Know the rules of the place you want.", "Banks and cities")}
+{articles.places("/banks-and-cities/")}</div></section>"""
+
+    s3 = f"""<section class="alt fg"><div class="wrap">{G.s_head(3, "Answer the DCF in <em>ninety</em> seconds.", "Watch the answer build itself. The free guide has every step, a full worked example and the follow-ups.", "The free guide")}</div>
+{deal_scene()}<div class="wrap"><div class="fg__g"><div>{photos.pic("study-library")}</div><div><h3>Get all {E(pages)}, free.</h3><p class="fg__p">Every step, written out to say aloud.</p>{G.kit_form('dcf')}<a class="link" href="/free-guides/">Two more free guides</a></div></div></div></section>"""
+
     qb = questions.stats()
-    s1 = f"""<section id="question"><div class="wrap">{G.s_head(1, "One question, <em>every</em> day.", "Say your answer out loud first, then open the model answer. A new question comes up each day.", "Question of the day")}
-<div class="two qrow"><div>{G.qotd()}</div><div class="qside"><p class="kicker">Ten more, free</p><h3>The Playbook sample.</h3>
-<p>Ten questions from The Technical Interview Playbook with model answers, as a PDF. No sign-up needed.</p>
-<a class="link" href="{E(pb['free_sample'])}" download>Download the free sample</a>
-<p class="fine" style="margin-top:28px">The full Playbook ({pb_q} questions, {E(pb['price'])}) is coming soon.</p>
-<div class="qside__bank"><p class="kicker">{qb['questions']} more, on this site</p><h3>The question bank.</h3>
-<p>Answers to say in the room, worked examples and the follow-ups, across {qb['topics']} topics. Free, no sign-up.</p>
-<a class="link" href="/questions/">Browse the questions</a></div></div></div></div></section>
-{G.marquee([q for _, q, _ in QUESTIONS])}"""
+    s4 = f"""<section id="question"><div class="wrap">{G.s_head(4, "A little, <em>every</em> day.", "Say your answer out loud before you open ours.", "Free practice")}
+<div class="two qrow"><div>{today.card(G.SITE)}</div>{plan_teaser()}</div>
+{practice.teaser()}
+{calc.teaser()}
+<div class="actions fp"><a class="link" href="/questions/">All {qb['questions']} questions, free</a><a class="link" href="{E(pb['free_sample'])}" download>Playbook sample, ten questions</a></div></div></section>"""
 
-    toc = "".join(f'<li><span>{E(a)}</span><span>{E(b)}</span></li>' for a, b in g0["inside"][:6])
-    others = "".join(f'<li><a href="/guides/{g["slug"]}/"><span class="idx">[{i:02d}]</span><span class="t">{E(g["title"].rstrip("."))}</span><span class="m">{E(dict(g["meta"])["LENGTH"])}</span></a></li>'
-                     for i, g in enumerate(GUIDES[1:], 2))
-    s2 = f"""<section class="alt offer"><div class="wrap">{G.s_head(2, "Answer the DCF in <em>ninety</em> seconds.", E(g0['blurb']), "The free guide")}
-<div class="two offer__grid"><div class="offer__obj">{guide_cover(g0)}</div>
-<div><p class="kicker">Free PDF · {E(pages)}</p><ul class="toc">{toc}</ul><p class="fine" style="margin-top:12px">And {len(g0['inside']) - 6} more pages: the follow-ups and the whole answer on one page.</p>
-{G.kit_form('dcf')}<div class="offer__more"><p class="label">Two more free starters</p><ul class="ix ix--sm">{others}</ul></div></div></div></div></section>"""
-
-    grid, read = plan_grid()
-    s3 = f"""<section class="plan"><div class="wrap">{G.s_head(3, "Thirty days to your <em>Superday</em>.", "One short lesson and one task a day. Technicals first, then deals, then performance. Free, in your browser.", "The 30-day plan")}
-<div class="two plan__grid"><div>{grid}<p class="fine pg__hint">Hover or tap a day to preview it.</p></div><div>{read}
-<div class="actions" style="margin-top:24px"><a class="btn" href="/superday-prep/">Open the plan</a></div></div></div></div></section>"""
-
-    rows = "".join(f'<li><a href="/products/{p["slug"]}/"><span class="idx">[{i:02d}]</span><span class="t">{E(p["title"].rstrip("."))}</span>'
-                   f'<span class="m">{E(p["kind"])} · {E(p["price"])}<em>{"Available" if p.get("buy") else "Coming soon"}</em></span></a></li>'
-                   for i, p in enumerate(PRODUCTS, 1))
-    s4 = f"""<section class="s--paper2 lib"><div class="wrap">{G.s_head(4, "Then go <em>deep</em>.", "Question banks, a model, templates and a course for the weeks before your interviews. None is on sale yet: the weekly email hears first.", "The library")}
-<div class="stats">{stats_html}</div><ul class="ix lib__ix">{rows}</ul>
-<div class="actions" style="margin-top:40px"><a class="link" href="/library/">The whole library</a><a class="link" href="/start-here/">Not sure where to start?</a></div></div></section>"""
-
-    picks = [FAQ[i] for i in (0, 3, 5, 1, 7)]
+    picks = [FAQ[i] for i in (3, 1, 7)]
     tiles = "".join(f"<details><summary>{E(q)}</summary>{''.join(f'<p>{a}</p>' for a in ans)}</details>" for q, ans in picks)
-    s5 = f"""<section class="faqs"><div class="wrap"><div class="two"><div>{G.s_head(5, "Before you <em>ask</em>.", "", "FAQ")}<a class="link" href="/faq/">Every question, answered</a></div>
-<div>{tiles}</div></div></div></section>"""
+    s5 = f"""<section class="faqs"><div class="wrap"><div class="two"><div>{G.s_head(5, "Before you <em>ask</em>.", "", "FAQ")}</div>
+<div>{tiles}<a class="link faqs__all" href="/faq/">Every question, answered</a></div></div></div></section>"""
 
     import re
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(re.sub(r"<[^>]+>", "", a) for a in ans)}} for q, ans in picks]}
     jsonld = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
-    return hero + s1 + s2 + s3 + s4 + s5 + G.cta_band("dcf", 6) + jsonld
+    return hero + s1 + s2 + s4 + s7 + s6 + s3 + s5 + jsonld

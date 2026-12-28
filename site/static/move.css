@@ -1,0 +1,62 @@
+/* Calm motion (move.js). The finished state is the plain page; everything here only applies while a drawing is being played. */
+.fg,.tw__c{position:relative}
+.mv-again{position:absolute;top:clamp(10px,2vw,28px);right:clamp(8px,2vw,28px);width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;transition:background-color .25s,color .25s}
+.mv-again:hover{background:var(--paper-2);color:var(--ink)}
+.mv-again svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease)}
+.mv-again:active svg{transform:rotate(-180deg)}
+html.js .fg figcaption{padding-right:36px}
+/* drawings */
+.mv li,.mv .fg-n,.mv .fg-tab{opacity:0;transform:translate3d(0,8px,0);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.mv .is-on{opacity:1;transform:none}
+.mv .fg-bars .fg-t i,.mv .fg-range .fg-t i,.mv .fg-s{transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease) .1s}
+.mv .fg-bars .is-neg .fg-t i{transform-origin:100% 50%}
+.mv .is-on .fg-t i,.mv .is-on .fg-s{transform:none}
+.mv .fg-range em{opacity:0;transition:opacity .4s .7s}.mv .is-on em{opacity:1}
+.mv .fg-bars b,.mv .fg-k{opacity:0;transition:opacity .45s .45s}.mv .is-on b,.mv .is-on .fg-k{opacity:1}
+.mv .fg-curve{clip-path:inset(-10% 100% -10% -2%);transition:clip-path 1.6s var(--ease)}.mv .fg-curve.is-on{clip-path:inset(-10% -2% -10% -2%)}
+.mv--set *,.sq--set *{transition:none!important}
+/* home page: memorized against understood */
+.sq [data-s]{opacity:0;transform:translate3d(0,8px,0);transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.sq [data-s].is-on{opacity:1;transform:none}
+.sq .tw__pic path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease)}
+.sq .tw__pic .is-on path{stroke-dashoffset:0}
+.sq .tw__pic .s,.sq .tw__pic .k{opacity:0;transition:opacity .4s .8s,stroke-dashoffset 0s}
+.sq .tw__pic .is-on .s,.sq .tw__pic .is-on .k{opacity:1}
+.sq .tw__bars i{transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease) .1s}.sq .tw__bars .r{transition-delay:.6s}
+.sq .tw__bars .is-on i,.sq .tw__bars i.is-on{transform:none}
+/* step by step */
+.wk{background:var(--card);border-radius:var(--r);padding:clamp(22px,3vw,40px);margin:0 0 14px;scroll-margin-top:calc(var(--hdr) + 12px)}
+.wk__k{margin:0 0 6px;font-weight:600;font-size:15px;color:var(--red-ink)}
+.wk .wk__t{font:600 clamp(23px,1.2rem + .7vw,30px)/1.2 var(--sans);letter-spacing:-.022em;margin:0 0 14px;text-wrap:balance}
+.wk__c{margin:0;padding:0 0 0 1.3em;font-size:clamp(17px,1rem + .25vw,20px);line-height:1.5;color:var(--ink);max-width:44em}
+.wk__c li{margin:0 0 8px;text-wrap:pretty}
+html.js .wk__c{display:grid;list-style:none;padding:0}
+html.js .wk__c li{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .35s var(--ease)}
+html.js .wk:not(.is-live) .wk__c li:first-child,html.js .wk__c li.is-on{opacity:1;visibility:visible}
+.wk__do{display:flex;align-items:center;gap:8px;margin:16px 0 0}
+html:not(.js) .wk__do{display:none}
+.wk__do button{min-height:44px;font-size:16px}
+.wk__do .btn{min-width:122px;padding:0 20px}
+.wk__do button:not(.btn){font:500 16px/1 var(--sans);color:var(--ink);background:var(--paper-2);border:0;border-radius:99px;padding:0 17px;cursor:pointer}
+.wk__do button:disabled{opacity:.45;cursor:default}
+.wk__do p{margin:0 0 0 auto;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wk__p{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 0}
+@media(min-width:641px){.wk__p{grid-template-columns:repeat(2,minmax(0,1fr))}.wk__s:nth-child(1){grid-area:1/1}.wk__s:nth-child(2){grid-area:2/1}.wk__s:nth-child(3){grid-area:1/2/3/3}}
+.wk__s{background:var(--paper);border-radius:var(--r-s);padding:14px 10px 10px}
+.wk__h{display:flex;align-items:center;gap:9px;margin:0 0 6px;padding:0 8px;font-weight:600;font-size:15px}
+.wk__h i{font-style:normal;font-size:13px;line-height:22px;width:22px;text-align:center;border-radius:50%;background:var(--ink);color:#fff}
+.wk ul{list-style:none;margin:0;padding:0}
+.wk__s li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:5px 8px;border-radius:8px;font-size:15px;line-height:1.35;color:var(--ink-2);transition:background-color .4s,color .4s}
+.wk__s li.is-t{font-weight:600;color:var(--ink)}
+.wk__s li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);transition:opacity .45s var(--ease) .15s}
+.is-live .wk__s li:not(.is-in) b{opacity:0;transition-delay:0s}
+.is-live .wk__s li.is-land b{transition-delay:.55s}
+.is-live .wk__s li:not(.is-in){color:var(--mute)}
+.is-live .wk__s li.is-now{background:#FBE4DD;color:var(--ink)}
+.is-live .wk__s li.is-from b{color:var(--red-ink);text-decoration:underline;text-underline-offset:4px}
+.wk__f{position:absolute;z-index:2;font:600 16px/1.2 var(--sans);color:#fff;background:var(--red-ink);border-radius:99px;padding:5px 11px;margin:-5px 11px 0 0;pointer-events:none;white-space:nowrap}
+.wk>.link{margin-top:14px;display:inline-flex;align-items:center;min-height:40px}
+.wk__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:640px){.wk__p{gap:8px}.wk__s{padding:11px 8px 8px}.wk__s li{padding:4px 8px}.wk__do{gap:6px}.wk__do .btn{min-width:104px;padding:0 10px}.wk__do button:not(.btn){padding:0 12px}.wk__do p{font-size:14px}}
+@media(max-width:350px){.wk__do p{display:none}}
+@media print{.mv li,.mv .fg-n,.mv .fg-tab,.mv *,.sq [data-s],.sq *{opacity:1!important;transform:none!important;clip-path:none!important;stroke-dashoffset:0!important}.mv-again,.wk__do{display:none!important}.is-live .wk__s li b{opacity:1!important}}

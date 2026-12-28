@@ -33,10 +33,31 @@
     "walk-me-through-the-three-financial-statements",
     "depreciation-goes-up-by-10",
     "what-is-working-capital",
-    "if-you-could-only-use-one-statement"
+    "if-you-could-only-use-one-statement",
+    "what-are-retained-earnings"
   ],
   "guide": "statements",
   "checked_by": null,
   "seo_title": "How Are the Three Financial Statements Linked?",
-  "meta_description": "The four links between the income statement, balance sheet and cash flow statement, explained the way you'd say it in an investment banking interview."
+  "meta_description": "The four links between the income statement, balance sheet and cash flow statement, explained the way you'd say it in an investment banking interview.",
+  "figure": {
+    "type": "flow",
+    "title": "Follow the net income",
+    "steps": [
+      [
+        "Income statement",
+        "Ends in net income."
+      ],
+      [
+        "Cash flow statement",
+        "Starts with net income and ends in cash."
+      ],
+      [
+        "Balance sheet",
+        "Takes the ending cash and adds the profit to equity."
+      ]
+    ],
+    "note": "Net income also goes straight into retained earnings, which is why the two sides still match."
+  },
+  "everyday": "You earn money, the bank account changes, and so does what you are worth. Three papers, one story. If they disagree, somebody made a mistake."
 }

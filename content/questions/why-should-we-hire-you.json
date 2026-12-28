@@ -1,0 +1,73 @@
+{
+  "slug": "why-should-we-hire-you",
+  "category": "fit",
+  "question": "Why should we hire you?",
+  "short_answer": "Give two or three reasons, each tied to what an analyst really does, and back each one with a short proof from your own experience. Good reasons are that you learn technical work fast, you are careful with details and you stay reliable under pressure. Finish with why this team, so the answer cannot be used at any other bank.",
+  "full_answer": [
+    "Work backwards from the job. Analysts build models, check pages and answer quickly when something changes. Show that you have already done a version of that.",
+    "Proof beats adjectives. Anyone can say hard-working. Few can say what they did at eleven at night before a deadline.",
+    "Do not compare yourself with other candidates. You have not met them."
+  ],
+  "worked_example": {
+    "inputs": [
+      "Final-year history student",
+      "Did an accounting course alone and helped in a small family business",
+      "Spoke with two analysts on the team"
+    ],
+    "steps": [
+      "Reason: I learn technical things quickly. I taught myself accounting in a summer and then used it on real books.",
+      "Reason: I am careful. In the family business I matched invoices to payments every week, and I was the one who found the mistakes.",
+      "Reason: I know what the job is. I asked two of your analysts about their worst week, and I still want it.",
+      "Why here: Both of them said that juniors on this team sit in on client calls early. That is how I learn best."
+    ],
+    "result": "Three reasons, three proofs, and an ending that only works for this team."
+  },
+  "follow_ups": [
+    {
+      "question": "What is your biggest gap?",
+      "answer": "Name a real one and what you are doing about it this month."
+    },
+    {
+      "question": "What would your last manager say?",
+      "answer": "Give one true sentence they have said, and one thing they asked you to improve."
+    },
+    {
+      "question": "What if you hate the work?",
+      "answer": "Say what you know about the hours and the routine tasks, and what you expect to learn from them."
+    }
+  ],
+  "mistakes": [
+    "Listing adjectives with no proof.",
+    "Repeating your resume from the top.",
+    "Giving an answer that would fit any bank."
+  ],
+  "related": [
+    "what-does-an-investment-banking-analyst-do",
+    "why-our-firm",
+    "tell-me-about-a-time-you-failed"
+  ],
+  "guide": "why",
+  "seo_title": "Why Should We Hire You? Investment Banking Answer",
+  "meta_description": "Two or three reasons tied to the analyst job, each with proof, then why this team. With an example answer built part by part.",
+  "figure": {
+    "type": "flow",
+    "title": "Claim, proof, job",
+    "steps": [
+      [
+        "Claim",
+        "I am careful with numbers."
+      ],
+      [
+        "Proof",
+        "I kept a club's accounts and closed every month without a gap."
+      ],
+      [
+        "Job",
+        "Analysts are trusted with pages nobody has time to check twice."
+      ]
+    ],
+    "note": "Repeat this twice, then say why this team."
+  },
+  "everyday": "When you choose a babysitter, responsible means nothing. She looked after my neighbor's twins for a year means everything.",
+  "checked_by": "content/questions/checks/_drawn.py"
+}
