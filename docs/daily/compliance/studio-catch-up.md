@@ -1,0 +1,23 @@
+# Creative Compliance Report: studio-catch-up (29 Dec 2026 slot A, built 28 Dec 13:49 ET run)
+
+Evidence from the actual files only.
+
+1. Angle chosen and why: the hurdle and the full GP catch-up in a PE fund waterfall (pillar B, private equity; slot A's last pillar was C, the 28 Dec DTL; no LBO this week). Binary numeric opening ("Manager's carry? $4.4M or $6M"). Five angles scored in the docstring of build/studio/catchup.py (47/55 over IRR vs MOIC and accretion/dilution, both used inside 60 days, participating preferred (close to the 9 Dec liquidation preference Reel) and weighted-average anti-dilution (its levelling picture is close to 27 Dec SOTP)). Never used: topics.md has no hurdle or catch-up line (the 26 Dec gross-vs-net Reel had no hurdle).
+2. Share motivation: "carry is 20% of the profit above the hurdle" is the answer many candidates give; the grid shows the catch-up handing the manager back the hurdle, two gold cells in every row of ten.
+3. Alternatives: above.
+4. Visual world: our own cairo/OpenCV render only (burgundy-ink; a 3 x 10 profit grid of $1M cells, sky for investors and gold for the manager, a $100M capital-back bar, tier brackets and labels, investors / manager counters, a live "manager's share of profit" trace with a dashed 20% line, a coral no-catch-up counterfactual). No real images, brand fonts only.
+5. Opening: question, both answers and "$100M in, $130M out" on screen at frame 0; the thirty cells light up as profit from 0.4 s; the three term chips land on "hurdle", "catch-up" and "carry"; the two answer pills pulse on "four point four" and "six".
+6. Attention timeline: 0 to 9 s question and terms; 9.5 s capital back; 12.4 to 14.3 s eight hurdle cells; 18 to 20 s two catch-up cells, the trace climbs to 20% ("2 of 10 = 20%", CAUGHT UP); 23 to 28.3 s twenty cells 4:1, the trace saw-tooths on 20%; 29 to 31.7 s each row's two gold cells glow, $6M quiz close; 35 to 42 s no-catch-up counterfactual (cells 9 and 10 turn 80/20, counters $25.6M / $4.4M, dashed 14.7% trace, the $22M above the hurdle outlined); 42.4 s back to the full catch-up, "+$1.6M to the manager", "= 20% of ALL profit"; 49 s ask and end card.
+7. Hero frames: build/out/studio-catch-up/sp_*.jpg and review sheets (not committed).
+8. Signature moment: the share trace climbing to the dashed 20% line as the two gold catch-up cells land.
+9. Duration: 55.9 s.
+10. Why: the trap ($4.4M) has a visible cause (20% of only the $22M above the hurdle) and the payoff is a rule the viewer can repeat: with a full catch-up, once cleared, carry is 20% of all the profit.
+11. Ending: one ask ("Send this to a friend with a superday coming up."), two summary rows (no catch-up $4.4M; full catch-up $6M = 20%), "Hypothetical fund, one year, before fees.", a row of ten with two gold cells.
+12. Factual verification: hypothetical model asserted in code: 30 cells; investors cells 1 to 8 (8% x $100M, one year), manager 9 and 10 (catch-up to 20%), then every fifth cell to the manager; manager 6 = 20% x 30; no catch-up 0.2 x (30 - 8) = 4.4 (14.7%); 6 - 4.4 = 1.6. Terminology: "hurdle" shown with "preferred return"; "full catch-up" = 100% to the manager until it holds 20% of profit; whole-fund waterfall and before fees stated on screen from 9.5 s. No real fund, statistic or market-practice claim.
+13. Asset rights: music "Motivation" by AtlasAudio (Pixabay Content License, LICENSED_FOR_ALL_REQUIRED_PLATFORMS, sha256 522a9d1a... checked); voice Kokoro af_heart; sound effects synthesised in build/studio/film.py.
+14. Technical: 1080x1920, 30 fps, H.264 Rec.709, AAC 48 kHz stereo, -14.4 LUFS, true peak -2.2 dBTP, no clipped samples; recogniser WER 0.000 on words (numbers excluded); safe-area audit 0 text boxes outside x 120 to 860, y 240 to 1450 or under 36 px; freezedetect (0.001, 2.5 s) clean; encoded frames either side of the commits checked (14.27/14.34, 20.0/20.1, 31.67/31.75, 35.43/35.5, 42.39/42.46 s): counters change on the landing frame of each cell; the counterfactual counters, legend and dashed trace commit together.
+15. Review: a fresh general-purpose subagent each round, contact sheets (2 fps) and the transcript only: 76 (gate: small dark text on the capital-back bar), 78 (gate risk: chart vs counter in the counterfactual), 82, 78, 80 (round 5, no gate; queued). SHA-256 dc953e174cee8377efd86427939731ae548d7f8adbb2304b9f6c1fff127ad6d0 on branch reel/studio-catch-up with its cover.
+16. AI disclosure: recommended ON (AI narration); caption carries the narration line.
+
+Scores: reel rubric 80/100, every hard gate passed. Cover 81/100 (build/covers/catchup_cover.py; cover_check mechanical gates OK). Caption ig-human PASS 74.2.
+Repetition register row added: yes.
