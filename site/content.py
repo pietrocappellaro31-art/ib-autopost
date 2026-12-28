@@ -296,7 +296,7 @@ if os.environ.get("IB_TEST_BUY"):   # QA only: builds every page in its "on sale
 
 
 # False: the Payhip listings are still hidden, so every Buy button gives way to "tell me when it's on sale". Set to True the moment the listings are visible.
-SALES_OPEN = False
+SALES_OPEN = True
 for _p in PRODUCTS:
     _p["listing"] = _p["buy"]
     if not SALES_OPEN and not os.environ.get("IB_TEST_BUY"):

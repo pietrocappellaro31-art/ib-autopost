@@ -31,11 +31,11 @@ DONE = {  # each needs Pietro, an account, or a real test
 }
 
 AFTER = {  # tried on the open site, one by one
-    "A test withdrawal sent on the open site arrived in the sheet and by email": False,
-    "Payhip: all five listings set to visible (still invisible on 28 Dec 2026; first step of launch day)": False,
+    "A test withdrawal sent on the open site arrived in the sheet and by email": True,
+    "Payhip: all five listings set to visible (28 Dec 2026)": True,
     "Payhip connected to Stripe or PayPal, and a test order bought and refunded": False,
     "Every Kit form tested with a real address, and each guide arrives": False,
-    "Kit has the custom fields utm_source and utm_campaign (added 28 Dec 2026), and a test sign-up from a tagged link shows them": False,
+    "Kit has the custom fields utm_source and utm_campaign (added 28 Dec 2026), and a test sign-up from a tagged link shows them": True,
     "Counting set up in Cloudflare (docs/website/numbers.md): database, password, Payhip webhook, and a test visit and test order show on /numbers": False,
 }
 
