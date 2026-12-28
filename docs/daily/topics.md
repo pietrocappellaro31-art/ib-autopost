@@ -123,6 +123,7 @@ number with no source is cut.
 | 2026-12-27 | Reel (studio, slot A) | Sum of the parts: steel $80M EBITDA at 6x = $480M, software $20M at 15x = $300M, SOTP $780M; averaging the multiples (10.5x on $100M = $1,050M) is $270M too high (+$360M on steel, -$90M on software); blended multiple EBITDA-weighted 7.8x (studio-sotp) |
 | 2026-12-27 | Reel (studio, slot B) | Minority (noncontrolling) interest in EV: market cap $600M + net debt $200M = $800M; consolidated EBITDA $100M includes 100% of a 60%-owned sub (EBITDA $20M, worth $200M); 800 / 100 = 8.0x puts 60% of the sub on top and 100% below; add the others' 40% = $80M: 880 / 100 = 8.8x; if EBITDA includes it, EV must too (studio-nci) |
 | 2026-12-28 | Reel (studio, slot A) | Deferred tax liability: $40M machine, books $10M a year (4 yrs), tax $20M a year (2 yrs), 25% rate; year 1 book $30M vs tax basis $20M, gap $10M x 25% = $2.5M, not 25% x $20M = $5M; year 2 gap $20M, DTL $5M; unwinds to $2.5M and $0; DTL = (book value - tax basis) x tax rate; same total tax, later (studio-dtl) |
+| 2026-12-28 | Reel (studio, slot B) | Takeover premium from the unaffected price: stock $24, a leak to $27, offer $30; from $27 the premium is $3 / $27 = 11.1%, from the unaffected $24 it is $6 / $24 = 25% (nine $3 copies fill $27, four $6 copies fill $24); premium = (offer / unaffected price) - 1 (studio-unaffected-premium) |
 
 ## Rejected (Reels)
 

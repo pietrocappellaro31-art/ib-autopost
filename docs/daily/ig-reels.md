@@ -205,3 +205,7 @@ Why minority interest is added to EV (EBITDA holds 100% of a controlled subsidia
 ### 28 Dec slot A (27 Dec 13:49 ET run): studio-dtl queued for 12:30 ET (#36)
 
 The deferred tax liability: book value vs tax basis, the gap times the tax rate, and how it unwinds. Pillar C (slot A's last pillar was A). 54.1 s, Finance by Paul Yudin (Pixabay), reel 80/100 (fresh reviewer, round 7, no gate; round 6 scored 82 with no gate, round 7 only keeps the leaving tile visible to its landing frame), cover 82, reviewer: fresh general-purpose subagent, sha256 8f1d746208006ea890828a579fff9c48604285540992fc76ccbbc3587fed3d76, branch reel/studio-dtl. Comment: "Interview check: book depreciation $15M a year, tax $30M, 25% rate. DTL after year 1?" Rescue check: today's (27 Dec) A published, B (studio-nci) queued for 18:00 ET; no api_block.
+
+### 28 Dec slot B (27 Dec 21:49 ET run): studio-unaffected-premium queued for 18:00 ET (#37)
+
+The takeover premium is measured from the unaffected price, not from the price after a leak. Pillar A (slot B's last pillar was C; complements the same day's slot A DTL tutorial). 44.1 s, Finance Background by The Mountain (Pixabay), reel 81/100 (fresh reviewer, round 12, no gate), cover 81, reviewer: fresh general-purpose subagent each round, sha256 596f286a01cc02e7ded47a91f9a9792c6e1a900a5909ca5b8ef619f56a095a93, branch reel/studio-unaffected-premium. Comment: "Interview check: unaffected price $40, $44 after a leak, offer $50. What premium?" Rescue check: today's (27 Dec) A and B published, tomorrow's A (studio-dtl) queued; no api_block.
