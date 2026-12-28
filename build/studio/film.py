@@ -22,6 +22,27 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "catchup": dict(
+        # 29 Dec 2026 slot A (built 28 Dec 13:49 ET run; Gazette constitution v1.0): a PE fund's hurdle and full GP
+        # catch-up, carry as 20% of ALL the profit (build/studio/catchup.py). Pillar B. CTA on screen.
+        slug="studio-catch-up", page=None, tail=.8,
+        music=dict(id="atlasaudio-motivation-631931", start=18.0),
+        lines=[
+            dict(key="L1", say="A hundred million in, a hundred thirty out. Eight percent hurdle, full catch-up, twenty percent carry. Four point four million, or six?", pause=.1),
+            dict(key="L2", say="First, investors get their money back, plus the hurdle: eight percent, eight million. The manager has nothing yet.", pause=.1),
+            dict(key="L3", say="Then the catch-up: the next two million go all to the manager. Two of the first ten: twenty percent. Caught up.", pause=.1),
+            dict(key="L4", say="After that, every five million splits four to investors, one to the manager.", pause=.1),
+            dict(key="L5", say="Every row of ten holds two for the manager. Six million: twenty percent of all thirty.", pause=.15),
+            dict(key="L6", say="Four point four is twenty percent of only the twenty two million above the hurdle. That's a fund with no catch-up.", pause=.1),
+            dict(key="L7", say="So check the catch-up first: here it moves one point six million to the manager. A full one, once cleared, makes carry twenty percent of all the profit.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("a hundred million", "$100 million"), ("a hundred thirty", "$130 million"), ("thirty million", "$30 million"),
+                 ("eight percent", "8%"), ("twenty percent", "20%"), ("four point four million", "$4.4 million"),
+                 ("four point four", "$4.4 million"), ("eight million", "$8 million"), ("two million", "$2 million"),
+                 ("five million", "$5 million"), ("six million", "$6 million"), ("twenty two million", "$22 million"),
+                 ("one point six million", "$1.6 million"), ("six", "$6 million"), ("thirty", "30"), ("two", "2"), ("ten", "10"), ("four", "4"), ("one", "1")],
+    ),
     "dtl": dict(
         # 28 Dec 2026 slot A (built 27 Dec 13:49 ET run; Gazette constitution v1.0): the deferred tax liability as the
         # gap between book value and tax value, times the tax rate (build/studio/dtl.py). Pillar C. CTA on screen.
