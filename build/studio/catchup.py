@@ -272,11 +272,16 @@ def render(stills=None, audit=False):
         pts = []
         for i in range(1, N + 1):
             a_, b_ = LAND[i]
+            blk = i > HURDLE + CATCH                               # after the catch-up the trace is read per $5M block,
+            if blk and (i - HURDLE - CATCH) % 5:                   # so it holds on the 20% line (no saw-tooth)
+                continue
+            if blk:
+                a_ = LAND[i - 4][0]
             if t >= b_:
                 pts.append((cx(i), cy(share_to(i))))
-            elif t >= a_:                                          # the trace grows with the cell in flight
+            elif t >= a_:                                          # the trace grows with the cell(s) in flight
                 k = eio((t - a_) / (b_ - a_))
-                p0 = (cx(i - 1), cy(share_to(i - 1))) if i > 1 else (cx(1), cy(0))
+                p0 = (cx(i - 5), cy(share_to(i - 5))) if blk else (cx(i - 1), cy(share_to(i - 1))) if i > 1 else (cx(1), cy(0))
                 p1 = (cx(i), cy(share_to(i)))
                 pts.append((lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k)))
                 break

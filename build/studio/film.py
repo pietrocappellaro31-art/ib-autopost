@@ -48,7 +48,7 @@ FILMS = {
         slug="studio-catch-up", page=None, tail=.8,
         music=dict(id="atlasaudio-motivation-631931", start=18.0),
         lines=[
-            dict(key="L1", say="A hundred million in, a hundred thirty out. Eight percent hurdle, full catch-up, twenty percent carry. Four point four million, or six?", pause=.1),
+            dict(key="L1", say="Eight percent hurdle, full catch-up, twenty percent carry. Four point four million, or six?", pause=.1),
             dict(key="L2", say="First, investors get their money back, plus the hurdle: eight percent, eight million. The manager has nothing yet.", pause=.1),
             dict(key="L3", say="Then the catch-up: the next two million go all to the manager. Two of the first ten: twenty percent. Caught up.", pause=.1),
             dict(key="L4", say="After that, every five million splits four to investors, one to the manager.", pause=.1),
