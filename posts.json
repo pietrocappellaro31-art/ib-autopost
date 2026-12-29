@@ -3529,13 +3529,15 @@
       "caption": "A fund turns $100M into $130M. 8% hurdle, full catch-up, 20% carry. Is the manager's carry $4.4M or $6M?\n\nIt's $6M. Here's how the waterfall pays out the $30M of profit.\n\nInvestors get their $100M back first, then the hurdle (the preferred return): 8% of $100M, so $8M. The manager has nothing yet.\n\nThen the catch-up. The next $2M goes all to the manager, until the manager holds 20% of the profit paid so far: $2M of $10M. After that, every $5M splits $4M to investors and $1M to the manager.\n\nCount the cells and every row of ten has two for the manager. $6M, which is 20% of all $30M.\n\n$4.4M is 20% of only the $22M above the hurdle. That's the answer for a fund with no catch-up. So in an interview, ask about the catch-up before you quote the carry. A full catch-up, once profit clears it, gives the manager 20% of everything.\n\nHypothetical fund, one year, whole-fund waterfall, before fees. Not investment advice.\n\nSave this for your PE interview prep.\n\nMusic: Motivation by AtlasAudio (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#PrivateEquity #CarriedInterest #PEInterview #WaterfallModel",
       "first_comment": "Interview check: $100M in, $150M out, 8% hurdle, full catch-up, 20% carry. Manager's carry?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "17906367063610936",
       "music": {
         "track": "atlasaudio-motivation-631931",
         "credit": "Music: Motivation by AtlasAudio (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 38
+      "series_no": 38,
+      "published_at_utc": "2026-12-29T17:35:00.368612+00:00",
+      "first_comment_id": "18201309403399730"
     },
     {
       "id": "reel-studio-return-the-fund",
