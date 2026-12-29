@@ -3536,6 +3536,26 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 38
+    },
+    {
+      "id": "reel-studio-return-the-fund",
+      "type": "reel",
+      "scheduled_utc": "2026-12-29T23:00:00",
+      "slot": "B",
+      "media_branch": "reel/studio-return-the-fund",
+      "video": "studio-return-the-fund.mp4",
+      "cover": "studio-return-the-fund.jpg",
+      "master": "library",
+      "caption": "A $100M venture fund buys 20% of a startup. By the exit it owns 10%. What exit pays the whole fund back: $500M or $1B?\n\nIt's $1B. If you said $500M, you used the wrong stake.\n\nAt 20%, every $100M of exit value sends $20M to the fund, so five floors of $100M look like enough. But later rounds bring in new investors and new shares, and by the exit you don't own 20% anymore. You own 10%. Each $100M of exit now sends back just $10M, so you need ten floors.\n\nThe rule: exit needed = fund size / stake at exit. Here $100M / 10% = $1B.\n\nThis is the math behind the question \"could this one company return the fund?\" If it comes up in a VC interview, use the ownership at exit, not the ownership you bought. And it's only 1x: gross proceeds, before fees, carry and any liquidation preferences.\n\nHypothetical numbers for teaching. Not investment advice.\n\nSend this to a friend with a superday coming up.\n\nMusic: Motivation by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#VentureCapital #VCInterview #StartupFunding #VentureFund",
+      "first_comment": "Interview check: a $200M fund owns 8% of a startup at exit. What exit returns the fund?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "paulyudin-motivation-motivation-music-573993",
+        "credit": "Music: Motivation by Paul Yudin (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 39
     }
   ],
   "reel_slots_et": {

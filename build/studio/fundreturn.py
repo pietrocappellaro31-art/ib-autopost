@@ -140,7 +140,7 @@ def render(stills=None, audit=False):
     for k_, wd in ((6, "six"), (7, "seven"), (8, "eight"), (9, "nine"), (10, "ten")):
         T[f"f{k_}"] = w("L5", wd, 1 if wd == "ten" else 0)
     T["bil5"] = w("L5", "billion")
-    T["l6"] = L["L6"]["a"]; T["over"] = w("L6", "over"); T["one6"] = w("L6", "one")
+    T["l6"] = L["L6"]["a"]; T["over"] = w("L6", "divided"); T["one6"] = w("L6", "one")
     T["cta"] = L["L7"]["a"] - .15; T["l7"] = T["cta"]
     BG = background()
 

@@ -33,7 +33,7 @@ FILMS = {
             dict(key="L3", say="Five floors, five hundred million, and it looks full. That's the trap.", pause=.15),
             dict(key="L4", say="At the exit you own ten percent. Half of every floor's share went to later investors.", pause=.1),
             dict(key="L5", say="Ten million a floor. Six, seven, eight, nine, ten. A billion dollar exit returns the fund.", pause=.15),
-            dict(key="L6", say="Fund over stake at exit: a hundred million divided by ten percent, one billion.", pause=.1),
+            dict(key="L6", say="Divide the fund by your stake at exit: a hundred million divided by ten percent, one billion.", pause=.1),
             dict(key="L7", say="Send this to a friend with a superday coming up.", pause=.05),
         ],
         display=[("a hundred million dollar", "$100 million"), ("a hundred million", "$100 million"), ("twenty percent", "20%"),
