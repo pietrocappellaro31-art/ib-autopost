@@ -126,6 +126,7 @@ number with no source is cut.
 | 2026-12-28 | Reel (studio, slot B) | Takeover premium from the unaffected price: stock $24, a leak to $27, offer $30; from $27 the premium is $3 / $27 = 11.1%, from the unaffected $24 it is $6 / $24 = 25% (nine $3 copies fill $27, four $6 copies fill $24); premium = (offer / unaffected price) - 1 (studio-unaffected-premium) |
 | 2026-12-29 | Reel (studio, slot A) | Hurdle and full catch-up in a PE fund: $100M in, $130M out after one year, $30M profit; 8% hurdle (preferred return) $8M to investors; 100% catch-up $2M to the manager (2 of 10 = 20%); then 80/20 ($16M / $4M); carry $6M = 20% of all $30M, not 20% x $22M = $4.4M (no catch-up, 14.7%); before fees, whole fund (studio-catch-up) |
 | 2026-12-29 | Reel (studio, slot B) | Return the fund (VC): $100M fund buys 20%, owns 10% at exit; exit needed = fund / stake at exit = $100M / 10% = $1B, not $500M (20%, the entry stake); at $500M the 10% stake returns $50M (half); gross, before fees, carry and preferences (studio-return-the-fund) | 81/100 after four review rounds, no gate; queued 29 Dec 18:00 ET |
+| 2026-12-30 | Reel (studio, slot A) | Goodwill in a stock deal with a new DTL: price $500M, book equity $300M, write-up $100M, 25% tax, no step-up; new DTL 25% x $100M = $25M, net assets $375M, goodwill $500M - $375M = $125M, not $100M (studio-goodwill-dtl) |
 
 ## Rejected (Reels)
 

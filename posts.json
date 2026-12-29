@@ -3558,6 +3558,26 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 39
+    },
+    {
+      "id": "reel-studio-goodwill-dtl",
+      "type": "reel",
+      "scheduled_utc": "2026-12-30T17:30:00",
+      "slot": "A",
+      "media_branch": "reel/studio-goodwill-dtl",
+      "video": "studio-goodwill-dtl.mp4",
+      "cover": "studio-goodwill-dtl.jpg",
+      "master": "library",
+      "caption": "You pay $500M for a company with $300M of book equity. You write its assets up by $100M. Tax is 25%. Goodwill: $100M or $125M?\n\nIt's $125M. $100M is the answer most people give, and it skips one line.\n\nStart with what you bought: $300M of book equity plus the $100M write-up is $400M. $500M minus $400M looks like $100M of goodwill.\n\nBut in a stock deal the tax basis doesn't step up. The assets are now worth $100M more on the books than for tax, so you record a new deferred tax liability: 25% of $100M, $25M. A liability lowers net assets to $375M, and goodwill is the gap that's left: $500M minus $375M, $125M.\n\nThe formula to say in an M&A interview: goodwill = price minus (book equity + write-ups minus the new DTL). In an asset deal, or an election that steps up the tax basis, there's no new DTL and the answer changes, so say which deal you're assuming.\n\nHypothetical numbers for teaching: stock deal, no tax step-up, no goodwill already on the target's books. Not investment advice.\n\nSave this for your next M&A interview.\n\nMusic: Corporate Business Background by Alex Morgan (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#MergersAndAcquisitions #InvestmentBanking #PurchasePriceAllocation #IBInterview",
+      "first_comment": "Interview check: pay $800M, book equity $500M, write-up $200M, 25% tax, stock deal. Goodwill?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "alex-morgan-corporate-business-background-568143",
+        "credit": "Music: Corporate Business Background by Alex Morgan (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "series_no": 40
     }
   ],
   "reel_slots_et": {

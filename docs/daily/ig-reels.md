@@ -224,3 +224,7 @@ The exit that returns a VC fund is the fund size over the stake AT EXIT: a $100M
 - Slot B studio-return-the-fund (18:00 ET): KEPT as queued (81/100). Polish round 5 (floor 1's slab leaving on "hundred million" to fill the 12.5 to 15.3 s lull, floors 2 to 5 following straight after, "of a $100M fund" under the vessel readout) scored 79 with no gate and was not kept.
 - Measure: day 1/3/7 insights (28, 26 and 22 Dec Reels) not available from this session (the Instagram token lives only in the publish workflow's secrets); performance.md from publish.py stays the latest.
 - Rescue: today's A and B both queued with their branch files; no api_block. Reserve: none built (reserve.md holds two qualifying Reels, studio-mid-year C and studio-breakeven D).
+
+### 30 Dec slot A (29 Dec 13:49 ET run): studio-goodwill-dtl queued for 12:30 ET (#40)
+
+Goodwill in a stock deal: the asset write-up creates a new deferred tax liability (25% of $100M = $25M), so net assets are $375M and goodwill is $125M, not $100M. Pillar A (slot A's last pillar was B). 49.1 s, Corporate Business Background by Alex Morgan (Pixabay), reel 81/100 (fresh reviewer, round 7, no gate), cover 81, reviewer: fresh general-purpose subagent each round, sha256 0ae1b7ff5f907e6ccbbb60588ef689afd459dff2403f2b15c0431a4c71cddce7, branch reel/studio-goodwill-dtl. Comment: "Interview check: pay $800M, book equity $500M, write-up $200M, 25% tax, stock deal. Goodwill?" Rescue check: today's (29 Dec) A (studio-catch-up) published, B (studio-return-the-fund) queued for 18:00 ET with its branch; no api_block.
