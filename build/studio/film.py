@@ -22,6 +22,28 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "goodwillppa": dict(
+        # 30 Dec 2026 slot A (built 29 Dec 13:49 ET run; Gazette constitution v1.0): goodwill in a stock deal, where the
+        # asset write-up creates a new deferred tax liability (build/studio/goodwillppa.py). Pillar A. CTA on screen.
+        slug="studio-goodwill-dtl", page=None, tail=.8,
+        music=dict(id="alex-morgan-corporate-business-background-568143", start=15.0),
+        lines=[
+            dict(key="L1", say="Pay five hundred million. Book equity three hundred, write-up a hundred, twenty five percent tax. Goodwill: a hundred million, or a hundred twenty five?", pause=.1),
+            dict(key="L2", say="Book equity plus the write-up: four hundred million of net assets.", pause=.1),
+            dict(key="L3", say="Five hundred minus four hundred, a hundred. That's the trap.", pause=.15),
+            dict(key="L4", say="In a plain stock deal, the tax basis doesn't step up. So the write-up creates a new deferred tax liability: twenty five percent of a hundred, twenty five million.", pause=.1),
+            dict(key="L5", say="That liability pulls net assets down to three hundred seventy five.", pause=.1),
+            dict(key="L6", say="Goodwill fills the gap: five hundred minus three seventy five, a hundred twenty five million.", pause=.15),
+            dict(key="L7", say="Goodwill is the price minus net assets, after the new deferred tax.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("five hundred million", "$500 million"), ("four hundred million", "$400 million"),
+                 ("a hundred twenty five million", "$125 million"), ("a hundred twenty five", "$125 million"),
+                 ("a hundred million", "$100 million"), ("twenty five million", "$25 million"), ("twenty five percent", "25%"),
+                 ("three hundred seventy five", "$375 million"), ("three seventy five", "$375 million"),
+                 ("five hundred", "$500 million"), ("four hundred", "$400 million"), ("three hundred", "$300 million"),
+                 ("a hundred", "$100 million")],
+    ),
     "fundreturn": dict(
         # 29 Dec 2026 slot B (built 28 Dec 21:49 ET run; Gazette constitution v1.0): the exit that returns a VC fund is
         # the fund size over the stake AT EXIT, not at entry (build/studio/fundreturn.py). Pillar E. CTA on screen.

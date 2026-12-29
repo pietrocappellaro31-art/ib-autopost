@@ -1,0 +1,18 @@
+You pay $500M for a company with $300M of book equity. You write its assets up by $100M. Tax is 25%. Goodwill: $100M or $125M?
+
+It's $125M. $100M is the answer most people give, and it skips one line.
+
+Start with what you bought: $300M of book equity plus the $100M write-up is $400M. $500M minus $400M looks like $100M of goodwill.
+
+But in a stock deal the tax basis doesn't step up. The assets are now worth $100M more on the books than for tax, so you record a new deferred tax liability: 25% of $100M, $25M. A liability lowers net assets to $375M, and goodwill is the gap that's left: $500M minus $375M, $125M.
+
+The formula to say in an M&A interview: goodwill = price minus (book equity + write-ups minus the new DTL). In an asset deal, or an election that steps up the tax basis, there's no new DTL and the answer changes, so say which deal you're assuming.
+
+Hypothetical numbers for teaching: stock deal, no tax step-up, no goodwill already on the target's books. Not investment advice.
+
+Save this for your next M&A interview.
+
+Music: Corporate Business Background by Alex Morgan (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#MergersAndAcquisitions #InvestmentBanking #PurchasePriceAllocation #IBInterview
