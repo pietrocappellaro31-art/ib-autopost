@@ -108,6 +108,28 @@ m26 = {"posts": [post(id="c", scheduled_utc="2026-11-27T02:00:00"),
 due = P.apply_daily_cap(m26, [m26["posts"][0]], datetime(2026, 11, 27, 2, 5, tzinfo=timezone.utc))
 check("26 Nov slot C still posts (old cap that day)", [x["id"] for x in due] == ["c"])
 
+# 7. refused trial settings: the Reel is NOT published as a normal one (29 Dec)
+calls.clear()
+P.call_graph = fake(refuse=("trial_params",))
+p = post(trial=True)
+try:
+    P.publish_one_reel("u", p, "", publish=False)
+    check("refused trial raises", False)
+except RuntimeError:
+    check("refused trial never retried without the trial settings", all("trial_params" in c[1] for c in calls) and "dropped" not in p)
+
+# 8. from 29 Dec: two main Reels plus one trial, each with its own allowance
+def ids(posts, hh):
+    m = {"posts": posts}
+    return [x["id"] for x in P.apply_daily_cap(m, [x for x in posts if not x.get("published_id")], datetime(2026, 12, 30, hh, 40, tzinfo=timezone.utc))]
+A = post(id="A", published_id="1", published_at_utc="2026-12-30T17:33:00")
+T1 = post(id="T1", published_id="2", published_at_utc="2026-12-30T20:33:00", trial=True)
+check("trial after A", ids([A, post(id="T", scheduled_utc="2026-12-30T20:30:00", trial=True)], 20) == ["T"])
+check("B still posts after A and a trial", ids([A, T1, post(id="B", scheduled_utc="2026-12-30T23:00:00")], 23) == ["B"])
+check("a second trial and a third main Reel are held",
+      ids([A, T1, post(id="B", scheduled_utc="2026-12-30T23:00:00"), post(id="C", scheduled_utc="2026-12-30T23:01:00"),
+           post(id="T2", scheduled_utc="2026-12-30T23:02:00", trial=True)], 23) == ["B"])
+
 if check.failed:
     sys.exit(1)
 print("all Reel publishing checks passed")

@@ -2,6 +2,15 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 29 Dec 2026 (22:47 Rome): one Trial Reel a day again, in the Playbook format
+
+Pietro: "Can we start autoposting trial reels?", then "Add one trial a day" on the options card, and two example Reels:
+"The trials reels will have this as example. For finance and for our niche and content."
+- One Trial Reel a day in slot D, 15:30 ET (21:30 Rome), beside the two main Reels, which do not change. publish.py
+  counts trials apart (MAX_TRIALS_PER_EASTERN_DAY = 1). This replaces "nothing else is posted" for slot D only.
+- If Instagram refuses the trial settings the Reel is held; it never goes out as a normal Reel.
+- Format: docs/production/playbook-standard.md, engine build/playbook/. First episode: playbook-lbo, sent for his review.
+
 ## 24 Dec 2026, 19:24 Rome: no slot is ever skipped; every Reel is built the day before
 
 Pietro, after slot A of 24 Dec was skipped at 79/100: "This should not be an excuse. If it is 79, you work and make it 80 and then post it. No slot should be skipped. Also, all videos should be made the day before so that you have enough time to keep working on it if you do not reach the right number immediately. No excuses from now on. Just work."

@@ -261,8 +261,10 @@ def main():
     # 10 Dec (Pietro): a fourth Reel a day, the 90-day format trial in slot D (15:30 ET), always a Trial Reel with the
     # day's format from build/trial_formats.py; slot C stays the hook trial
     if a.slot == "D":
+        # 29 Dec (Pietro: "Add one trial a day", with two example Reels): slot D is the daily Playbook trial
+        # (build/playbook/); the 90-day format calendar ended on 14 Dec
         import trial_formats
-        fmt = trial_formats.format_for(day)
+        fmt = dict(key="playbook", number=None) if day.isoformat() >= "2026-12-29" else trial_formats.format_for(day)
         if not a.trial:
             sys.exit("NOT QUEUED: slot D is the daily format trial; pass --trial")
         if fmt is None:
@@ -293,7 +295,8 @@ def main():
         entry["trial"] = True
     if a.slot == "D":
         entry["trial_format"] = a.trial_format
-        entry["trial_format_no"] = fmt["number"]
+        if fmt["number"]:
+            entry["trial_format_no"] = fmt["number"]
     if series_no:
         entry["series_no"] = series_no
     if not cover:

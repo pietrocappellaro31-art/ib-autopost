@@ -1,0 +1,18 @@
+How do you buy a company and make the company pay for it?
+
+Here's the example from the video. The price is $100M. The buyer puts in $40M and borrows $60M. But the loan isn't the buyer's. It sits in your company, so your company's cash pays it down: $8M a year for five years. That leaves $20M.
+
+Then the buyer sells for the same $100M, clears the last $20M and keeps $80M. That's 2.0x on $40M, and the price never moved. Paying down debt did all the work.
+
+That's a leveraged buyout. If you get this in an interview, name the three places the return can come from: paying down debt, growing EBITDA, and selling at a higher multiple. This example uses only the first one.
+
+The catch? If the cash falls short, the company can default, and the buyer can lose the whole $40M. It isn't free money.
+
+Simplified example with round numbers, after interest and tax, before fees. Not investment advice.
+
+Follow @investmentbankinginterviews for the finance tricks interviewers ask about.
+
+Music: Finance by Paul Yudin (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#LeveragedBuyout #PrivateEquity #InvestmentBanking #FinanceInterview

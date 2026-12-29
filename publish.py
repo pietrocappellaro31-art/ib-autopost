@@ -43,6 +43,8 @@ DEFAULT_SLOTS_ET = (clock(8, 0), clock(12, 30), clock(17, 30))
 REEL_CAP_OVERRIDE = {"2026-12-23": 3}   # 23 Dec (Pietro, 21:08 Rome): "Post one video now" (LBO V6, an extra Reel today; 3 because Pietro deleted that post and asked for a zoomed-out repost)
 ONE_KINETIC_FROM = "2026-12-15"  # 14 Dec (Pietro): from this Eastern day ONE Reel a day (slot A, 12:30 ET)
 TWO_REELS_FROM = "2026-12-24"    # 23 Dec (Pietro, constitution v1.0): from this Eastern day TWO Reels a day (A 12:30, B 18:00 ET)
+TRIALS_FROM = "2026-12-29"       # 29 Dec (Pietro: "Add one trial a day"): one Trial Reel a day (slot D, 15:30 ET) beside the two main Reels
+MAX_TRIALS_PER_EASTERN_DAY = 1   # counted apart from the main Reels, so neither can take the other's place
 MAX_REELS_PER_EASTERN_DAY = 4   # 10 Dec (Pietro): two main Reels (12:30, 18:00 ET), the format trial (15:30 ET, slot D) and the hook trial (21:00 ET); reel_queue enforces it
 ONE_REEL_FROM = "2026-11-27"     # before this Eastern day the earlier cap of 3 applies (26 Nov's slot C posts)
 # (26 Nov to 27 Nov the cap was 1; from 28 Nov it is 2. A day never posts more than 2.)
@@ -267,7 +269,9 @@ def reel_extras(post):
 
 def create_with_fallback(ig_user_id, params, post):
     """Create the Reel container. If Meta refuses the music (a track can stop being available between queueing and
-    posting) or the trial settings, post without that extra rather than miss the slot, and record what was dropped."""
+    posting), post without it rather than miss the slot, and record what was dropped. The trial settings are never
+    dropped (29 Dec, Pietro): a trial Meta refuses stays unpublished, because without them it would go out to every
+    follower as a normal Reel. It is tried 3 times, then waits for a person (find_due_posts)."""
     try:
         return call_graph(f"{ig_user_id}/media", params, method="POST")["id"]
     except RuntimeError as error:
@@ -290,10 +294,9 @@ def create_with_fallback(ig_user_id, params, post):
                     text = str(again)
                     if is_block_error(text):
                         raise
-        dropped = [k for k in ("audio_configuration", "trial_params") if k in params]
+        dropped = [k for k in ("audio_configuration",) if k in params]
         if not dropped:
             raise
-        # drop the music first; only if it still fails, drop the trial too
         for key in dropped:
             params = {k: v for k, v in params.items() if k != key}
             post.setdefault("dropped", {})[key] = text[:300]
@@ -518,9 +521,22 @@ def apply_daily_cap(manifest, due, now):
 
     # Reels (16 Nov): their own cap, at most MAX_REELS_PER_EASTERN_DAY a day, oldest first; they post at or
     # after their own scheduled slot and never use a carousel slot.
+    split = today.isoformat() >= TRIALS_FROM          # from then on a Trial Reel has its own allowance
+    trials = [post for post in reels if split and post.get("trial")]
+    reels = [post for post in reels if not (split and post.get("trial"))]
+    trials_today = sum(
+        1 for post in manifest["posts"]
+        if split and is_reel(post) and post.get("trial") and post.get("published_id") and post.get("published_at_utc")
+        and _utc(post["published_at_utc"]).astimezone(EASTERN).date() == today
+    )
+    trial_allowance = max(MAX_TRIALS_PER_EASTERN_DAY - trials_today, 0)
+    if len(trials) > trial_allowance:
+        print(f"Trial cap: {trials_today} Trial Reel(s) published today (ET). Holding: "
+              + ", ".join(post["id"] for post in trials[trial_allowance:]))
+    trials = trials[:trial_allowance]
     reels_today = sum(
         1 for post in manifest["posts"]
-        if is_reel(post) and post.get("published_id") and post.get("published_at_utc")
+        if is_reel(post) and not (split and post.get("trial")) and post.get("published_id") and post.get("published_at_utc")
         and _utc(post["published_at_utc"]).astimezone(EASTERN).date() == today
     )
     cap = MAX_REELS_PER_EASTERN_DAY if today.isoformat() >= ONE_REEL_FROM else 3
@@ -533,7 +549,7 @@ def apply_daily_cap(manifest, due, now):
     if len(reels) > reel_allowance:
         print(f"Reel cap: {reels_today} Reel(s) published today (ET). Holding: "
               + ", ".join(post["id"] for post in reels[reel_allowance:]))
-    reels = reels[:reel_allowance]
+    reels = reels[:reel_allowance] + trials
 
     published_today = sum(
         1 for post in feed
