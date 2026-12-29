@@ -1,0 +1,18 @@
+A $100M venture fund buys 20% of a startup. By the exit it owns 10%. What exit pays the whole fund back: $500M or $1B?
+
+It's $1B. If you said $500M, you used the wrong stake.
+
+At 20%, every $100M of exit value sends $20M to the fund, so five floors of $100M look like enough. But later rounds bring in new investors and new shares, and by the exit you don't own 20% anymore. You own 10%. Each $100M of exit now sends back just $10M, so you need ten floors.
+
+The rule: exit needed = fund size / stake at exit. Here $100M / 10% = $1B.
+
+This is the math behind the question "could this one company return the fund?" If it comes up in a VC interview, use the ownership at exit, not the ownership you bought. And it's only 1x: gross proceeds, before fees, carry and any liquidation preferences.
+
+Hypothetical numbers for teaching. Not investment advice.
+
+Send this to a friend with a superday coming up.
+
+Music: Motivation by Paul Yudin (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#VentureCapital #VCInterview #StartupFunding #VentureFund

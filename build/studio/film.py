@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "fundreturn": dict(
+        # 29 Dec 2026 slot B (built 28 Dec 21:49 ET run; Gazette constitution v1.0): the exit that returns a VC fund is
+        # the fund size over the stake AT EXIT, not at entry (build/studio/fundreturn.py). Pillar E. CTA on screen.
+        slug="studio-return-the-fund", page=None, tail=.8,
+        music=dict(id="paulyudin-motivation-motivation-music-573993", start=22.0),
+        lines=[
+            dict(key="L1", say="A hundred million dollar venture fund buys twenty percent of a startup. By the exit, it owns ten percent. Which exit returns the fund: five hundred million, or a billion?", pause=.1),
+            dict(key="L2", say="Each floor of the exit is a hundred million. Twenty percent of it sends twenty million to the fund.", pause=.1),
+            dict(key="L3", say="Five floors, five hundred million, and it looks full. That's the trap.", pause=.15),
+            dict(key="L4", say="At the exit you own ten percent. Half of every floor's share went to later investors.", pause=.1),
+            dict(key="L5", say="Ten million a floor. Six, seven, eight, nine, ten. A billion dollar exit returns the fund.", pause=.15),
+            dict(key="L6", say="Fund over stake at exit: a hundred million divided by ten percent, one billion.", pause=.1),
+            dict(key="L7", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("a hundred million dollar", "$100 million"), ("a hundred million", "$100 million"), ("twenty percent", "20%"),
+                 ("ten percent", "10%"), ("five hundred million", "$500 million"), ("a billion dollar", "$1 billion"),
+                 ("a billion", "$1 billion"), ("one billion", "$1 billion"), ("twenty million", "$20 million"),
+                 ("ten million", "$10 million"), ("twenty", "20%"), ("ten", "10"), ("five", "5"), ("six", "6"), ("seven", "7"),
+                 ("eight", "8"), ("nine", "9")],
+    ),
     "catchup": dict(
         # 29 Dec 2026 slot A (built 28 Dec 13:49 ET run; Gazette constitution v1.0): a PE fund's hurdle and full GP
         # catch-up, carry as 20% of ALL the profit (build/studio/catchup.py). Pillar B. CTA on screen.
