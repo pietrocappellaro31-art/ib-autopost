@@ -1,7 +1,7 @@
 {
  "lists": {
   "music|": {
-   "at": "2026-12-30T16:52:19+00:00",
+   "at": "2026-12-30T22:55:32+00:00",
    "tracks": [
     {
      "audio_id": "1707908052621636",
@@ -114,13 +114,23 @@
      "of": 50
     },
     {
+     "audio_id": "1556317719642797",
+     "title": "wassup, been a minute (vocals only)",
+     "artist": "Plu",
+     "type": "music",
+     "duration_ms": 92500,
+     "ads": false,
+     "rank": 12,
+     "of": 50
+    },
+    {
      "audio_id": "1158357507116923",
      "title": "I'm Leaving It All Behind",
      "artist": "Heaven Rivers",
      "type": "music",
      "duration_ms": 267200,
      "ads": false,
-     "rank": 12,
+     "rank": 13,
      "of": 50
     },
     {
@@ -130,7 +140,7 @@
      "type": "music",
      "duration_ms": 352026,
      "ads": false,
-     "rank": 13,
+     "rank": 14,
      "of": 50
     },
     {
@@ -140,7 +150,7 @@
      "type": "music",
      "duration_ms": 223200,
      "ads": false,
-     "rank": 14,
+     "rank": 15,
      "of": 50
     },
     {
@@ -150,7 +160,7 @@
      "type": "music",
      "duration_ms": 198573,
      "ads": false,
-     "rank": 15,
+     "rank": 16,
      "of": 50
     },
     {
@@ -160,7 +170,7 @@
      "type": "music",
      "duration_ms": 91666,
      "ads": false,
-     "rank": 16,
+     "rank": 17,
      "of": 50
     },
     {
@@ -170,7 +180,7 @@
      "type": "music",
      "duration_ms": 242320,
      "ads": false,
-     "rank": 17,
+     "rank": 18,
      "of": 50
     },
     {
@@ -180,7 +190,7 @@
      "type": "music",
      "duration_ms": 194144,
      "ads": false,
-     "rank": 18,
+     "rank": 19,
      "of": 50
     },
     {
@@ -190,7 +200,7 @@
      "type": "music",
      "duration_ms": 296673,
      "ads": false,
-     "rank": 19,
+     "rank": 20,
      "of": 50
     },
     {
@@ -200,7 +210,7 @@
      "type": "music",
      "duration_ms": 299887,
      "ads": false,
-     "rank": 20,
+     "rank": 21,
      "of": 50
     },
     {
@@ -210,7 +220,7 @@
      "type": "music",
      "duration_ms": 267440,
      "ads": false,
-     "rank": 21,
+     "rank": 22,
      "of": 50
     },
     {
@@ -220,7 +230,7 @@
      "type": "music",
      "duration_ms": 105987,
      "ads": false,
-     "rank": 22,
+     "rank": 23,
      "of": 50
     },
     {
@@ -230,7 +240,7 @@
      "type": "music",
      "duration_ms": 248866,
      "ads": false,
-     "rank": 23,
+     "rank": 24,
      "of": 50
     },
     {
@@ -240,7 +250,7 @@
      "type": "music",
      "duration_ms": 273893,
      "ads": false,
-     "rank": 24,
+     "rank": 25,
      "of": 50
     },
     {
@@ -250,7 +260,7 @@
      "type": "music",
      "duration_ms": 241426,
      "ads": false,
-     "rank": 25,
+     "rank": 26,
      "of": 50
     },
     {
@@ -260,7 +270,7 @@
      "type": "music",
      "duration_ms": 286023,
      "ads": false,
-     "rank": 26,
+     "rank": 27,
      "of": 50
     },
     {
@@ -270,7 +280,7 @@
      "type": "music",
      "duration_ms": 237735,
      "ads": false,
-     "rank": 27,
+     "rank": 28,
      "of": 50
     },
     {
@@ -280,7 +290,7 @@
      "type": "music",
      "duration_ms": 145546,
      "ads": false,
-     "rank": 28,
+     "rank": 29,
      "of": 50
     },
     {
@@ -290,215 +300,205 @@
      "type": "music",
      "duration_ms": 150857,
      "ads": false,
-     "rank": 29,
-     "of": 50
-    },
-    {
-     "audio_id": "1050932209337123",
-     "title": "Notun Shuru (New Beginning) (feat. Esha Chakraborty)",
-     "artist": "Jazzy Sadhu",
-     "type": "music",
-     "duration_ms": 181090,
-     "ads": null,
      "rank": 30,
      "of": 50
     },
     {
-     "audio_id": "9129948813734307",
-     "title": "Don't Wanna Be In Love",
-     "artist": "GEEZ",
+     "audio_id": "4532818566965597",
+     "title": "Back To The Floor",
+     "artist": "cloud cover",
      "type": "music",
-     "duration_ms": 197968,
+     "duration_ms": 64968,
      "ads": null,
      "rank": 31,
      "of": 50
     },
     {
-     "audio_id": "1111829537166177",
-     "title": "It's Good To Be Home",
-     "artist": "Jonny Houlihan",
+     "audio_id": "1391398235461004",
+     "title": "Good To Be Alone (Instrumental)",
+     "artist": "Julia Gartha",
      "type": "music",
-     "duration_ms": 220210,
+     "duration_ms": 122556,
      "ads": null,
      "rank": 32,
      "of": 50
     },
     {
-     "audio_id": "1540497320890354",
-     "title": "Best Behavior",
-     "artist": "Fellow Travelers",
+     "audio_id": "116139831296578",
+     "title": "All That Is Left",
+     "artist": "Global Genius",
      "type": "music",
-     "duration_ms": 61481,
+     "duration_ms": 203770,
      "ads": null,
      "rank": 33,
      "of": 50
     },
     {
-     "audio_id": "1391428169578763",
-     "title": "Secret Powers",
-     "artist": "Auralux",
+     "audio_id": "2049822528994440",
+     "title": "Some Kids",
+     "artist": "bbox",
      "type": "music",
-     "duration_ms": 61600,
+     "duration_ms": 67873,
      "ads": null,
      "rank": 34,
      "of": 50
     },
     {
-     "audio_id": "1046811964885869",
-     "title": "Counterstrike",
-     "artist": "Nick McEnally",
+     "audio_id": "1117685540117809",
+     "title": "Shoreline (Instrumental)",
+     "artist": "Giulio Cercato",
      "type": "music",
-     "duration_ms": 61620,
+     "duration_ms": 159119,
      "ads": null,
      "rank": 35,
      "of": 50
     },
     {
-     "audio_id": "1276485460069738",
-     "title": "Error (Reels Sound - Photo Dump)",
-     "artist": "Man DeLorean",
+     "audio_id": "6571470366234012",
+     "title": "Ice Fishin'",
+     "artist": "Trout Recording",
      "type": "music",
-     "duration_ms": 20500,
+     "duration_ms": 196124,
      "ads": null,
      "rank": 36,
      "of": 50
     },
     {
-     "audio_id": "1577143506571233",
-     "title": "Secret Serenade (feat. Pancho Tomaselli)",
-     "artist": "Ecklectic Music",
+     "audio_id": "253722677051404",
+     "title": "Hot XXXX Chicken",
+     "artist": "Brent Bourgeois",
      "type": "music",
-     "duration_ms": 178600,
+     "duration_ms": 158873,
      "ads": null,
      "rank": 37,
      "of": 50
     },
     {
-     "audio_id": "1792139258575693",
-     "title": "Launch",
-     "artist": "Sam Marshall",
+     "audio_id": "616876424676694",
+     "title": "Emi Sethura Linga (Instrumental)",
+     "artist": "Damini Bhatla",
      "type": "music",
-     "duration_ms": 178978,
+     "duration_ms": 190580,
      "ads": null,
      "rank": 38,
      "of": 50
     },
     {
-     "audio_id": "1723067628897957",
-     "title": "Harvest",
-     "artist": "Jesse Robitaille",
+     "audio_id": "1315978129784986",
+     "title": "Havana Dreams",
+     "artist": "Global Genius",
      "type": "music",
-     "duration_ms": 73280,
+     "duration_ms": 149390,
      "ads": null,
      "rank": 39,
      "of": 50
     },
     {
-     "audio_id": "1368096657184454",
-     "title": "Smile In Stereo",
-     "artist": "TrackTribe",
+     "audio_id": "1325075732367339",
+     "title": "Desertborn (feat. Loga Ramin Torkian)",
+     "artist": "Daria Novo",
      "type": "music",
-     "duration_ms": 106064,
+     "duration_ms": 168989,
      "ads": null,
      "rank": 40,
      "of": 50
     },
     {
-     "audio_id": "808023240731751",
-     "title": "Come Home Tonight (80’s Vintage Retro Lover’s Theme)",
-     "artist": "Makana",
+     "audio_id": "1278888264201782",
+     "title": "Put Your Hands Up",
+     "artist": "cloud cover",
      "type": "music",
-     "duration_ms": 219962,
+     "duration_ms": 63260,
      "ads": null,
      "rank": 41,
      "of": 50
     },
     {
-     "audio_id": "678065437083818",
-     "title": "Life",
-     "artist": "Tony Dark Eyes",
+     "audio_id": "1891400918224519",
+     "title": "Like A Win (Instrumental)",
+     "artist": "Phury",
      "type": "music",
-     "duration_ms": 169010,
+     "duration_ms": 204188,
      "ads": null,
      "rank": 42,
      "of": 50
     },
     {
-     "audio_id": "226065877006928",
-     "title": "Vayam",
-     "artist": "Satish Raghunathan",
+     "audio_id": "3000362566777182",
+     "title": "Virtual City",
+     "artist": "Sugartapes",
      "type": "music",
-     "duration_ms": 172040,
+     "duration_ms": 145850,
      "ads": null,
      "rank": 43,
      "of": 50
     },
     {
-     "audio_id": "1162583751352202",
-     "title": "Um",
-     "artist": "Jumbo",
+     "audio_id": "2206809489794688",
+     "title": "Relapse",
+     "artist": "Ross Lara",
      "type": "music",
-     "duration_ms": 197380,
+     "duration_ms": 143050,
      "ads": null,
      "rank": 44,
      "of": 50
     },
     {
-     "audio_id": "254744998559329",
-     "title": "Summer",
-     "artist": "Scary Potter",
+     "audio_id": "1427022751203521",
+     "title": "Waves Of Bliss",
+     "artist": "Lucid Mantra",
      "type": "music",
-     "duration_ms": 197760,
+     "duration_ms": 200050,
      "ads": null,
      "rank": 45,
      "of": 50
     },
     {
-     "audio_id": "492855763044836",
-     "title": "Like A Dream",
-     "artist": "Giulio Cercato",
+     "audio_id": "999302678391227",
+     "title": "Hang With The Man",
+     "artist": "Cy Curnin",
      "type": "music",
-     "duration_ms": 140372,
+     "duration_ms": 216280,
      "ads": null,
      "rank": 46,
      "of": 50
     },
     {
-     "audio_id": "1783668672994725",
-     "title": "That Girl",
-     "artist": "Giulio Cercato",
+     "audio_id": "1466364650953001",
+     "title": "Good Time (feat. Bryan Todd)",
+     "artist": "Ava Symone",
      "type": "music",
-     "duration_ms": 59710,
+     "duration_ms": 161925,
      "ads": null,
      "rank": 47,
      "of": 50
     },
     {
-     "audio_id": "586526506840536",
-     "title": "Merry Lane",
-     "artist": "Lance Taber",
+     "audio_id": "939045757063263",
+     "title": "Playing Pretend",
+     "artist": "Adam Griffith",
      "type": "music",
-     "duration_ms": 164117,
+     "duration_ms": 185929,
      "ads": null,
      "rank": 48,
      "of": 50
     },
     {
-     "audio_id": "1199398768262427",
-     "title": "Thank You (Reels Sound - Photo Dump)",
-     "artist": "POTG",
+     "audio_id": "801179817846399",
+     "title": "Água",
+     "artist": "Kolektivo",
      "type": "music",
-     "duration_ms": 20480,
+     "duration_ms": 202424,
      "ads": null,
      "rank": 49,
      "of": 50
     },
     {
-     "audio_id": "1180390383259256",
-     "title": "Legendary Love (Instrumental)",
-     "artist": "Secret Agent 23 Skidoo",
+     "audio_id": "642667278597580",
+     "title": "The Seasons",
+     "artist": "Ruby Amanfu",
      "type": "music",
-     "duration_ms": 174520,
+     "duration_ms": 176476,
      "ads": null,
      "rank": 50,
      "of": 50
@@ -731,7 +731,7 @@
    ]
   },
   "music|dark piano": {
-   "at": "2026-12-30T16:52:19+00:00",
+   "at": "2026-12-30T22:55:32+00:00",
    "tracks": [
     {
      "audio_id": "1579921342191993",
@@ -836,7 +836,7 @@
    ]
   },
   "original_sound|": {
-   "at": "2026-12-30T16:52:19+00:00",
+   "at": "2026-12-30T22:55:32+00:00",
    "tracks": [
     {
      "audio_id": "29606502552342327",
@@ -1059,23 +1059,13 @@
      "of": 25
     },
     {
-     "audio_id": "285192784590236",
-     "title": "Gifts to your future self",
-     "artist": "adam.dodson",
-     "type": "original_sound",
-     "duration_ms": 39101,
-     "ads": null,
-     "rank": 23,
-     "of": 25
-    },
-    {
      "audio_id": "3132622323696161",
      "title": "I Know What You Want x Madison Calley",
      "artist": "madisoncalley",
      "type": "original_sound",
      "duration_ms": 57885,
      "ads": null,
-     "rank": 24,
+     "rank": 23,
      "of": 25
     },
     {
@@ -1084,6 +1074,16 @@
      "artist": "alexcisse",
      "type": "original_sound",
      "duration_ms": 24217,
+     "ads": null,
+     "rank": 24,
+     "of": 25
+    },
+    {
+     "audio_id": "1107660630498769",
+     "title": "Audio originale",
+     "artist": "erewhon",
+     "type": "original_sound",
+     "duration_ms": 29465,
      "ads": null,
      "rank": 25,
      "of": 25
@@ -1196,7 +1196,7 @@
    ]
   },
   "music|luxury": {
-   "at": "2026-12-30T15:50:29+00:00",
+   "at": "2026-12-30T22:55:32+00:00",
    "tracks": [
     {
      "audio_id": "1945352069623138",
@@ -1738,6 +1738,7 @@
    "1627547662013117",
    "832229768738606",
    "3489381707982232",
+   "1556317719642797",
    "1158357507116923",
    "1218662460696401",
    "2136966506961211",
@@ -1756,27 +1757,26 @@
    "978576956681624",
    "1657771209379545",
    "1983900752266678",
-   "1050932209337123",
-   "9129948813734307",
-   "1111829537166177",
-   "1540497320890354",
-   "1391428169578763",
-   "1046811964885869",
-   "1276485460069738",
-   "1577143506571233",
-   "1792139258575693",
-   "1723067628897957",
-   "1368096657184454",
-   "808023240731751",
-   "678065437083818",
-   "226065877006928",
-   "1162583751352202",
-   "254744998559329",
-   "492855763044836",
-   "1783668672994725",
-   "586526506840536",
-   "1199398768262427",
-   "1180390383259256"
+   "4532818566965597",
+   "1391398235461004",
+   "116139831296578",
+   "2049822528994440",
+   "1117685540117809",
+   "6571470366234012",
+   "253722677051404",
+   "616876424676694",
+   "1315978129784986",
+   "1325075732367339",
+   "1278888264201782",
+   "1891400918224519",
+   "3000362566777182",
+   "2206809489794688",
+   "1427022751203521",
+   "999302678391227",
+   "1466364650953001",
+   "939045757063263",
+   "801179817846399",
+   "642667278597580"
   ]
  },
  "features": {
