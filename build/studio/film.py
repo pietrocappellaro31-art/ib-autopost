@@ -22,6 +22,25 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "synergyrisk": dict(
+        # 30 Dec 2026 slot B (built 29 Dec 21:49 ET run; Gazette constitution v1.0): who carries the synergy risk in a
+        # stock deal vs a cash deal (build/studio/synergyrisk.py). Pillar A, complement to slot A's goodwill in a stock deal.
+        slug="studio-synergy-risk", page=None, tail=.8,
+        music=dict(id="mickeyscat-business-promotion-background-music-n", start=7.0),
+        lines=[
+            dict(key="L1", say="Three hundred million, paid in stock. A hundred million of synergies vanish. Do the sellers lose nothing, or thirty million?", pause=.1),
+            dict(key="L2", say="Buyer seven hundred, target two hundred, synergies a hundred. A billion dollar company, ten million a square.", pause=.1),
+            dict(key="L3", say="The sellers got three hundred million of new shares: thirty percent. Three columns are theirs, including three squares of the synergies.", pause=.1),
+            dict(key="L4", say="Now the synergies vanish. Three squares were the sellers': thirty million. Seven were the buyer's: seventy.", pause=.15),
+            dict(key="L5", say="Nothing is the cash answer. Paid in cash at closing, the sellers keep it all, and the buyer loses the whole hundred.", pause=.1),
+            dict(key="L6", say="Pay in stock, and the sellers share the synergy risk, in proportion to what they own. Unsure of the synergies? Pay in stock. And sellers prefer cash.", pause=.1),
+            dict(key="L7", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("three hundred million", "$300 million"), ("a hundred million", "$100 million"), ("thirty million", "$30 million"),
+                 ("seven hundred", "$700 million"), ("two hundred", "$200 million"), ("a billion dollar", "$1 billion"),
+                 ("ten million", "$10 million"), ("thirty percent", "30%"), ("a hundred", "$100 million"), ("hundred", "$100 million"),
+                 ("seventy", "$70 million"), ("three", "3"), ("seven", "7")],
+    ),
     "goodwillppa": dict(
         # 30 Dec 2026 slot A (built 29 Dec 13:49 ET run; Gazette constitution v1.0): goodwill in a stock deal, where the
         # asset write-up creates a new deferred tax liability (build/studio/goodwillppa.py). Pillar A. CTA on screen.
