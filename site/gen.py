@@ -137,6 +137,12 @@ def page(path, title, body, desc, sticky=True, noindex=False, progress=False, mi
         _OG[og] = title
     noindex = noindex or DRAFT
     old_links = REDIRECT_JS if path in ("/", "/404.html") else ""   # old #hash links only ever pointed at the home page
+    # 30 Dec 2026: the Instagram bio points at the home page, so a visit arriving from Instagram opens on /links/, where the shop is.
+    # Once per visit: after that, "/" is the home page as usual.
+    if path == "/":
+        old_links = ('<script>try{if(!location.hash&&!sessionStorage.getItem("ibi-bio")'
+                     '&&(/^https?:\\/\\/([a-z]+\\.)?instagram\\.com/.test(document.referrer)||(!document.referrer&&/Instagram/.test(navigator.userAgent)))){'
+                     'sessionStorage.setItem("ibi-bio","1");location.replace("/links/?utm_source=instagram&utm_medium=social&utm_campaign=bio")}}catch(e){}</script>') + old_links
     draft = '<aside class="draft" data-noreveal aria-label="Preview">Private preview. Not live.</aside>' if DRAFT else ""
     find = ('<meta name="claude:search" content="Private preview of the new Investment Banking Interviews website: free guides, 136 interview questions with drawings and worked examples, flashcards, guides by bank type and city, articles, a 30-day plan, '
             'a mock interview kit, a recruiting calendar, product pages and a bundle. White, ink and red, one clean typeface. Not live.">') if DRAFT and path == "/" else ""

@@ -15,6 +15,7 @@ easy or necessary to buy."
   `product_stories.json` stops both. The older "Question of the day" Stories stay paused (`stories_paused`).
 - The API takes no link stickers, so frame 3 says "link in our bio". `/links/` opens with the shop (each Buy button goes
   straight to Payhip); `/shop` leads there too.
+- The bio link is the bare home page (Pietro, 30 Dec), so `site/gen.py` opens a visit that comes from Instagram on `/links/`, once per visit.
 - Numbers (reach, navigation, profile visits, replies) are read while a Story is up and kept in its posts.json entry.
 
 ## Keeping the openings right
