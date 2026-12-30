@@ -839,6 +839,111 @@
      "of": 25
     }
    ]
+  },
+  "music|dark cinematic": {
+   "at": "2026-12-30T10:04:43+00:00",
+   "tracks": [
+    {
+     "audio_id": "5513486825393122",
+     "title": "Hidden Beneath",
+     "artist": "Sam Marshall",
+     "type": "music",
+     "duration_ms": 219924,
+     "ads": null,
+     "rank": 1,
+     "of": 10
+    },
+    {
+     "audio_id": "1615649653514803",
+     "title": "Stronger",
+     "artist": "LAVLO",
+     "type": "music",
+     "duration_ms": 63194,
+     "ads": null,
+     "rank": 2,
+     "of": 10
+    },
+    {
+     "audio_id": "1269497901643904",
+     "title": "Galactic",
+     "artist": "Sam Marshall",
+     "type": "music",
+     "duration_ms": 199113,
+     "ads": null,
+     "rank": 3,
+     "of": 10
+    },
+    {
+     "audio_id": "1852688158814799",
+     "title": "Hypnotized (Instrumental)",
+     "artist": "Company Money",
+     "type": "music",
+     "duration_ms": 172973,
+     "ads": null,
+     "rank": 4,
+     "of": 10
+    },
+    {
+     "audio_id": "1068592065620532",
+     "title": "Legendary",
+     "artist": "LAVLO",
+     "type": "music",
+     "duration_ms": 67490,
+     "ads": null,
+     "rank": 5,
+     "of": 10
+    },
+    {
+     "audio_id": "1866485437031985",
+     "title": "Understory",
+     "artist": "Ross Lara",
+     "type": "music",
+     "duration_ms": 317873,
+     "ads": null,
+     "rank": 6,
+     "of": 10
+    },
+    {
+     "audio_id": "1361915537947793",
+     "title": "Smooth Like Silk",
+     "artist": "Brian Withycombe",
+     "type": "music",
+     "duration_ms": 168044,
+     "ads": null,
+     "rank": 7,
+     "of": 10
+    },
+    {
+     "audio_id": "2378693045729917",
+     "title": "Stronger Now",
+     "artist": "Jumbo",
+     "type": "music",
+     "duration_ms": 165490,
+     "ads": null,
+     "rank": 8,
+     "of": 10
+    },
+    {
+     "audio_id": "540038253374475",
+     "title": "Laconia",
+     "artist": "Adam Griffith",
+     "type": "music",
+     "duration_ms": 161079,
+     "ads": null,
+     "rank": 9,
+     "of": 10
+    },
+    {
+     "audio_id": "1197857668796525",
+     "title": "Carry On (Instrumental)",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 139805,
+     "ads": null,
+     "rank": 10,
+     "of": 10
+    }
+   ]
   }
  },
  "trend_days": {
