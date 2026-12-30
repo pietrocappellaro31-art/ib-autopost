@@ -2,6 +2,15 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 30 Dec 2026 (10:48 Rome): trending Instagram music on every automatic Reel
+
+Pietro: "Starting today, December 30, 2026, I want our automatically published Instagram Reels to include relevant, popular
+and trending music directly from Instagram's audio library." At no cost, with a fallback, an off switch and a log.
+- Replaces the 28 Nov rule "No Instagram trending track" for Instagram. The library-music mix is still made for every Reel:
+  it is the YouTube file and the fallback.
+- Built: trending_audio.py, music.json, build/ig_clean.py; publish.py and build/reel_queue.py use them.
+  Guide: docs/production/instagram-music.md.
+
 ## 29 Dec 2026 (22:47 Rome): one Trial Reel a day again, in the Playbook format
 
 Pietro: "Can we start autoposting trial reels?", then "Add one trial a day" on the options card, and two example Reels:

@@ -25,6 +25,7 @@ on:
           - publish         # publish anything that is due
           - reel-selftest   # upload a Reel from a reel/<slug> branch with the AI label, publish nothing
           - insights        # record how recent posts did (docs/daily/performance.*)
+          - music-selftest  # choose a track for the next Reel and build its container, publish nothing
           - audio           # list trending licensed music for Reels (docs/daily/trending-audio.json)
       reel_branch:
         description: "reel-selftest: the media branch, e.g. reel/selftest-newton-1720"
@@ -42,6 +43,10 @@ on:
         description: "reel-selftest: 1 to create the container as a Trial Reel"
         required: false
         default: ""
+      post_id:
+        description: "music-selftest: a queued Reel's id (empty = the next one)"
+        required: false
+        default: ""
       audio_query:
         description: "audio: optional search words (empty = trending)"
         required: false
@@ -49,6 +54,9 @@ on:
 
 permissions:
   contents: write           # needed to write published ids back into posts.json
+
+env:
+  MUSIC_ENABLED: ${{ vars.MUSIC_ENABLED }}   # repository variable; "false" switches Instagram music off at once (music.json too)
 
 concurrency:
   group: instagram-publish  # never let two runs publish the same post
@@ -82,6 +90,14 @@ jobs:
           REEL_TRIAL: ${{ inputs.reel_trial }}
         run: python publish.py --reel-selftest "$REEL_BRANCH" "$REEL_FILE"
 
+      - name: Music self-test (attaches an Instagram track to an unpublished container)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'music-selftest'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          POST_ID: ${{ inputs.post_id }}
+        run: python publish.py --music-selftest $POST_ID
+
       - name: Record performance
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'insights'
         env:
@@ -107,9 +123,10 @@ jobs:
         run: python publish.py
 
       - name: Record what was published
-        if: always() && (github.event_name != 'workflow_dispatch' || inputs.mode == 'publish' || inputs.mode == 'insights' || inputs.mode == 'audio')
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.mode == 'publish' || inputs.mode == 'insights' || inputs.mode == 'audio' || inputs.mode == 'music-selftest')
         run: |
-          files="posts.json docs/daily/performance.json docs/daily/performance.md docs/daily/trending-audio.json"
+          files="posts.json docs/daily/performance.json docs/daily/performance.md docs/daily/trending-audio.json docs/daily/music-log.json docs/daily/music-cache.json"
+          for f in $files; do [ -e "$f" ] || files=$(echo " $files " | sed "s# $f # #"); done
           if [ -n "$(git status --porcelain $files)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -24,6 +24,8 @@ import urllib.request
 from datetime import datetime, time as clock, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import trending_audio as audio_engine   # trending_audio() below is the older one-off list
+
 EASTERN = ZoneInfo("America/New_York")
 
 # The manifest holds carousels and Stories. Since 10 Nov 2026 the page runs
@@ -395,9 +397,162 @@ def cleanup_media_branches(manifest):
             delete_branch(branch)
 
 
+# 30 Dec 2026 (Pietro): every Reel carries a relevant, trending track from Instagram's own library, chosen at posting
+# time by trending_audio.py. reel_queue.py puts a music-free copy (video_clean) beside the library-music file. The
+# engine only ever touches that copy, so two tracks never play together. Whatever goes wrong with the music, the
+# library-music file is posted exactly as before. Off switch: "enabled": false in music.json, or MUSIC_ENABLED=false.
+def voice_loudness(url):
+    try:
+        return audio_engine.listen(url, seconds=30)["lufs"] if audio_engine.ensure_tools() else None
+    except Exception:
+        return None
+
+
+def music_engine(ig_user_id):
+    return audio_engine.Engine(call_graph, ig_user_id, fatal=is_block_error)
+
+
+def reel_with_instagram_music(ig_user_id, post):
+    """A finished container of the music-free copy with an Instagram track attached, or None: then the caller posts the
+    library-music file. Never raises. Bounded: at most 4 tracks offered, at most 2 containers processed."""
+    post.pop("ig_music", None)
+    branch, clean = post.get("media_branch"), post.get("video_clean")
+    if post.get("audio"):
+        return None                              # a track was chosen by hand when the Reel was queued
+    if not branch or not clean:
+        post["ig_music_skipped"] = "no music-free copy: the file already carries music"
+        print(f"  music: {post['ig_music_skipped']}")
+        return None
+    reason = "no eligible track"
+    try:
+        engine = music_engine(ig_user_id)
+        if not audio_engine.switched_on(engine.cfg):
+            post["ig_music_skipped"] = "switched off"
+            print("  music: switched off")
+            return None
+        url = branch_url(branch, clean)
+        tracks = engine.choose(dict(id=post["id"], text=post["caption"], profile=post.get("audio_profile"),
+                                    seconds=post.get("seconds"), voice_lufs=voice_loudness(url),
+                                    commercial=post.get("commercial")))
+        processed = 0
+        for track in tracks:
+            name = f"{track['title']} - {track['artist']}"
+            params = {"media_type": "REELS", "video_url": url, "share_to_feed": "true",
+                      "caption": audio_engine.without_credit(post["caption"]),
+                      "audio_configuration": audio_engine.audio_configuration(track, engine.cfg)}
+            if post.get("ai_label", True):
+                params["is_ai_generated"] = "true"
+            if post.get("cover"):
+                params["cover_url"] = branch_url(branch, post["cover"])
+            params.update(reel_extras(post))     # the trial settings stay on: a refused trial is never a normal Reel
+            try:
+                if not engine.still_available(track):
+                    reason = f"{name}: no longer available"
+                    continue
+                container_id = call_graph(f"{ig_user_id}/media", params, method="POST")["id"]
+                processed += 1
+                wait_until_ready(container_id, attempts=REEL_POLL_ATTEMPTS // 2)
+            except Exception as error:
+                if is_block_error(error):
+                    raise
+                reason = f"{name}: {str(error)[:200]}"
+                print(f"  music: {reason}")
+                if processed >= 2:
+                    break
+                continue
+            check = audio_engine.copyright_result(call_graph, container_id)
+            if (check or {}).get("matches_found"):
+                reason = f"{name}: Meta's copyright check found a match"
+                print(f"  music: {reason}")
+                if processed >= 2:
+                    break
+                continue
+            post["ig_music"] = dict(track, copyright_check=check)
+            post.pop("ig_music_skipped", None)
+            print(f"  music: attached {name} at volume {track['volume']}; copyright check: {check}")
+            return container_id
+    except Exception as error:
+        reason = f"{type(error).__name__}: {str(error)[:200]}"
+    post["ig_music_skipped"] = reason[:300]
+    print(f"  music: not used ({reason[:200]}); posting the library-music file")
+    return None
+
+
+def record_music(ig_user_id, manifest, post):
+    """The Reel's line in docs/daily/music-log.json, with or without a track. The Reel is live: never raises."""
+    try:
+        track = post.pop("ig_music", None)
+        if track:                                # the queue keeps the short version, the log has the rest
+            post["instagram_track"] = dict(audio_id=track["audio_id"], title=track["title"], artist=track["artist"],
+                                           volume=track["volume"])
+        music_engine(ig_user_id).record(post["id"], post["published_id"], manifest.get("account"), track,
+                                        reason=None if track else post.get("ig_music_skipped"),
+                                        copyright_check=(track or {}).get("copyright_check"),
+                                        extra=dict(slot=post.get("slot"), trial=bool(post.get("trial")),
+                                                   file_music=None if track else (post.get("music") or {}).get("credit")))
+    except Exception as error:
+        print(f"  music log not written: {error}", file=sys.stderr)
+
+
+def find_live(ig_user_id, post, days=3):
+    """The id of this Reel if it is already on the account (same opening line, posted in the last days), else None."""
+    line = lambda text: (text or "").strip().split("\n")[0].strip()
+    want = line(post.get("caption"))
+    if not want:
+        return None
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    for m in call_graph(f"{ig_user_id}/media", {"fields": "id,caption,timestamp", "limit": "25"}).get("data", []):
+        if line(m.get("caption")) == want and _utc(m["timestamp"].replace("+0000", "+00:00")) >= since:
+            return m["id"]
+    return None
+
+
+def publish_reel_once(ig_user_id, post, container_id):
+    """media_publish, once. When the answer is lost or is an error, look before anyone tries again: a Reel that did go up
+    is recorded, and one whose outcome cannot be told is held for a person, never sent twice."""
+    try:
+        return publish_container(ig_user_id, container_id)
+    except Exception as error:
+        time.sleep(POLL_SECONDS)
+        try:
+            live = find_live(ig_user_id, post)
+            code = None if live else call_graph(container_id, {"fields": "status_code"}).get("status_code")
+        except Exception:
+            live, code = None, "unknown" if not isinstance(error, RuntimeError) else None
+        if live:
+            print(f"  the answer was lost but the Reel is live: {live}")
+            return live
+        if code in ("PUBLISHED", "unknown"):
+            post["hold"] = True
+            post["hold_reason"] = f"container {container_id} is {code}: check the profile before posting this again"
+        raise
+
+
 def publish_one_reel(ig_user_id, post, image_base, publish=True):
-    """Upload, transcode and publish a single Reel. Entries made by build/reel_queue.py carry media_branch, video
-    (a file name on that branch) and cover; an entry whose video is a full URL uses the older URL path."""
+    """Publish a single Reel: with an Instagram track when one fits, otherwise the file as queued."""
+    if publish:
+        try:
+            live = find_live(ig_user_id, post)
+        except Exception as error:               # a first attempt may go on; a repeat never posts blind
+            if post.get("attempts") or is_block_error(error):
+                raise
+            live = None
+        if live:
+            print(f"  already on the account as {live}; not posted again")
+            return live
+    container_id = reel_with_instagram_music(ig_user_id, post) or reel_container(ig_user_id, post, image_base)
+    if not publish:
+        return container_id
+    media_id = publish_reel_once(ig_user_id, post, container_id)
+    print(f"  published as {media_id}")
+    if post.get("media_branch"):
+        delete_branch(post["media_branch"])
+    return media_id
+
+
+def reel_container(ig_user_id, post, image_base):
+    """Upload and transcode a single Reel; returns the finished container. Entries made by build/reel_queue.py carry
+    media_branch, video (a file name on that branch) and cover; an entry whose video is a full URL uses the older URL path."""
     branch = post.get("media_branch")
     # 16 Nov, measured: the resumable binary upload (and its file_url variant) refused every Reel of 40 s or more
     # tried (ProcessingFailedError), while the same 55 s file went through by video_url. So video_url is the default
@@ -442,13 +597,7 @@ def publish_one_reel(ig_user_id, post, image_base, publish=True):
     print(f"  reel container: {container_id}")
     # Transcoding a 60-second reel can take several minutes.
     wait_until_ready(container_id, attempts=REEL_POLL_ATTEMPTS)
-    if not publish:
-        return container_id
-    media_id = publish_container(ig_user_id, container_id)
-    print(f"  published as {media_id}")
-    if branch:
-        delete_branch(branch)
-    return media_id
+    return container_id
 
 
 def load_manifest():
@@ -728,6 +877,10 @@ def collect_insights(ig_user_id, limit=40):
 
 
 def write_performance(perf):
+    try:                                          # 30 Dec: the same figures, next to each Reel's track
+        audio_engine.Engine(None, None).update_metrics(perf["media"])
+    except Exception as error:
+        print(f"  music log not updated: {error}", file=sys.stderr)
     with open(PERF_JSON, "w") as handle:
         json.dump(perf, handle, indent=1, ensure_ascii=False)
         handle.write("\n")
@@ -809,6 +962,32 @@ def reel_selftest(ig_user_id, branch, name):
     return 0
 
 
+def music_selftest(ig_user_id, manifest, post_id=None):
+    """30 Dec: the whole music path on the next queued Reel, or on `post_id`, up to a finished container. Posts nothing;
+    the container expires after 24 hours."""
+    waiting = [p for p in manifest["posts"] if is_reel(p) and not p.get("published_id") and not p.get("hold")]
+    post = next((p for p in waiting if p["id"] == post_id), None) if post_id else (
+        sorted(waiting, key=lambda p: p["scheduled_utc"]) or [None])[0]
+    if not post:
+        print("FAIL - no such queued Reel")
+        return 1
+    post = json.loads(json.dumps(post))
+    print(f"Music self-test on {post['id']} (nothing is published)")
+    engine = music_engine(ig_user_id)
+    for kind, query in (("music", None), ("original_sound", None), ("music", (engine.cfg["search_terms"] or ["piano"])[0])):
+        tracks = engine.fetch(kind, query)
+        print(f"  ig_audio {kind} {query or '(trending)'}: {len(tracks)} tracks; first: "
+              + "; ".join(f"{t['title'][:40]} - {t['artist'][:30]}" for t in tracks[:4]))
+    print(f"  duplicate guard: already live = {find_live(ig_user_id, post)}")
+    container_id = reel_with_instagram_music(ig_user_id, post)
+    if not container_id:
+        print(f"FAIL - no track attached: {post.get('ig_music_skipped')}")
+        return 1
+    print(f"  container {container_id}: {call_graph(container_id, {'fields': 'status_code'}).get('status_code')}")
+    print("PASS - a Reel with an Instagram track is ready to publish. Nothing was posted.")
+    return 0
+
+
 def main():
     now = datetime.now(timezone.utc)
     manifest = load_manifest()
@@ -819,6 +998,9 @@ def main():
 
     if "--selftest" in sys.argv:
         return selftest(resolve_ig_user_id(), manifest)
+    if "--music-selftest" in sys.argv:
+        i = sys.argv.index("--music-selftest")
+        return music_selftest(resolve_ig_user_id(), manifest, sys.argv[i + 1] if len(sys.argv) > i + 1 else None)
     if "--reel-selftest" in sys.argv:
         i = sys.argv.index("--reel-selftest")
         return reel_selftest(resolve_ig_user_id(), sys.argv[i + 1], sys.argv[i + 2])
@@ -897,6 +1079,8 @@ def main():
             )
             post["published_at_utc"] = datetime.now(timezone.utc).isoformat()
             save_manifest(manifest)
+            if is_reel(post):
+                record_music(ig_user_id, manifest, post)
             if not is_story(post):
                 post_first_comment(post["published_id"], post)
             save_manifest(manifest)

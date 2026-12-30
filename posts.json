@@ -3579,7 +3579,9 @@
         "credit": "Music: Corporate Business Background by Alex Morgan (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 40
+      "series_no": 40,
+      "video_clean": "studio-goodwill-dtl-clean.mp4",
+      "seconds": 49.0
     },
     {
       "id": "reel-studio-synergy-risk",
@@ -3599,7 +3601,9 @@
         "credit": "Music: Business Promotion by MickeysCat (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 41
+      "series_no": 41,
+      "video_clean": "studio-synergy-risk-clean.mp4",
+      "seconds": 52.3
     },
     {
       "id": "reel-playbook-lbo",
@@ -3620,7 +3624,9 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "trial": true,
-      "trial_format": "playbook"
+      "trial_format": "playbook",
+      "video_clean": "playbook-lbo-clean.mp4",
+      "seconds": 39.7
     }
   ],
   "reel_slots_et": {

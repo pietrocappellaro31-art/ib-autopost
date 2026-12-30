@@ -194,6 +194,10 @@ def main():
     ap.add_argument("--format", dest="trial_format", help="10 Dec: slot D format-trial key (build/trial_formats.py); checked against the day's format")
     ap.add_argument("--series-no", type=int, help="the Reel's number in posts.json reel_series (default: next free)")
     ap.add_argument("--no-music", action="store_true", help="only if Pietro asks for a Reel without music")
+    ap.add_argument("--no-instagram-music", action="store_true", help="30 Dec: post the library-music file as it is")
+    ap.add_argument("--audio-profile", choices=["voiceover", "dialogue", "tutorial", "text", "cinematic"],
+                    help="30 Dec: how loud Instagram's track may be (music.json volumes); default: the channel's, voiceover")
+    ap.add_argument("--commercial", action="store_true", help="30 Dec: sponsored or promotional: only tracks Meta clears for ads")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     # 28 Nov (Pietro: "the music on instagram appears terrible"): no Instagram trending track unless he asks again
@@ -282,10 +286,29 @@ def main():
         sys.exit(f"{pid} is already in posts.json")
 
     files = [(master, f"{a.slug}.mp4")] + ([(cover, f"{a.slug}.jpg")] if cover else [])
+    # 30 Dec 2026 (Pietro: trending music from Instagram's library on every Reel): a music-free copy travels with the
+    # library-music file. publish.py puts an Instagram track on the copy at posting and posts the library file if it
+    # cannot (docs/production/instagram-music.md). Without the copy the Reel posts with the library music, as before.
+    clean = None
+    if lib and not a.no_instagram_music:
+        try:
+            import ig_clean
+            clean, crep = ig_clean.make(a.slug)
+            files.append((clean, f"{a.slug}-clean.mp4"))
+            print(f"music-free copy for Instagram's track: {clean} {crep}")
+        except Exception as error:
+            print(f"NO INSTAGRAM TRACK FOR THIS REEL: the music-free copy could not be made ({error}). It needs voice.wav and "
+                  f"sfx.wav in build/out/{a.slug}/. Fix it and queue again; as it is, the Reel posts with the library music.")
     branch = push_media_branch(a.slug, files, a.dry_run)
     entry = dict(id=pid, type="reel", scheduled_utc=when_utc.strftime("%Y-%m-%dT%H:%M:%S"), slot=a.slot,
                  media_branch=branch, video=f"{a.slug}.mp4", cover=f"{a.slug}.jpg" if cover else None,
                  master=kind, caption=caption, first_comment=a.comment.strip(), ai_label=True, published_id=None)
+    if clean:
+        entry.update(video_clean=f"{a.slug}-clean.mp4", seconds=round(p["dur"], 1))
+    if a.audio_profile:
+        entry["audio_profile"] = a.audio_profile
+    if a.commercial:
+        entry["commercial"] = True
     if a.audio_id:
         entry["audio"] = dict(audio_id=a.audio_id, title=a.audio_title, audio_volume=a.music_volume, video_volume=100)
         entry["audio_backups"] = backup_tracks(a.audio_id, a.music_volume)
