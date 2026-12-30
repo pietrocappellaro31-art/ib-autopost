@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "unlever": dict(
+        # 31 Dec 2026 slot A (built 30 Dec 13:49 ET run; Gazette constitution v1.0): unlevering beta, where the debt
+        # counts after tax (build/studio/unlever.py). Pillar C. First people hook: `clock` (docs/production/reel-hooks.md).
+        slug="studio-unlever-beta", page=None, tail=.8,
+        music=dict(id="sergepavkinmusic-time-151115", start=6.0),
+        lines=[
+            dict(key="HK", say="You have five seconds. What's the unlevered beta?", pause=.05),
+            dict(key="L1", say="Zero point nine three is the trap. Each chip is a tenth of beta.", pause=3.1),
+            dict(key="L2", say="Levered beta one point four: on average, when the market moves ten percent, this stock moves fourteen.", pause=.1),
+            dict(key="L3", say="Equity, a hundred million. Debt, fifty. Debt gets a fixed payment, so equity takes every swing.", pause=.1),
+            dict(key="L4", say="Spread that risk over all one fifty, and you get zero point nine three. But interest cuts tax. At twenty percent, count forty of the fifty.", pause=.1),
+            dict(key="L5", say="With no debt, in theory, the business is worth one forty. One point four, times a hundred over one forty: one point zero.", pause=.15),
+            dict(key="L6", say="Unlever to compare companies with different debt. Then relever at your target's: at a quarter debt to equity, one point two.", pause=.1),
+            dict(key="L7", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("zero point nine three", "0.93"), ("one point four", "1.4"), ("one point zero", "1.0"), ("one point two", "1.2"), ("a quarter", "0.25"),
+                 ("ten percent", "10%"), ("twenty percent", "20%"), ("a hundred million", "$100 million"),
+                 ("one fifty", "$150 million"), ("one forty", "$140 million"), ("fourteen", "14%"), ("fifty", "$50 million"),
+                 ("forty", "$40 million"), ("a hundred", "100"), ("five", "5")],
+    ),
     "synergyrisk": dict(
         # 30 Dec 2026 slot B (built 29 Dec 21:49 ET run; Gazette constitution v1.0): who carries the synergy risk in a
         # stock deal vs a cash deal (build/studio/synergyrisk.py). Pillar A, complement to slot A's goodwill in a stock deal.
@@ -1045,7 +1065,7 @@ def check(final, work, film, tl):
     heard = transcribe(str(work / "heard.wav"))
     said = " ".join(l["say"] for l in film["lines"])
     def plain(s):
-        s = s.lower().replace("super day", "superday").replace("break even", "breakeven").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
+        s = s.lower().replace("re-lever", "relever").replace("'s ", "s ").replace("'s.", "s.").replace("super day", "superday")  # 30 Dec: recogniser spelling.replace("break even", "breakeven").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
         nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
                 "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
                 "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty",

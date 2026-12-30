@@ -128,6 +128,7 @@ number with no source is cut.
 | 2026-12-29 | Reel (studio, slot B) | Return the fund (VC): $100M fund buys 20%, owns 10% at exit; exit needed = fund / stake at exit = $100M / 10% = $1B, not $500M (20%, the entry stake); at $500M the 10% stake returns $50M (half); gross, before fees, carry and preferences (studio-return-the-fund) | 81/100 after four review rounds, no gate; queued 29 Dec 18:00 ET |
 | 2026-12-30 | Reel (studio, slot A) | Goodwill in a stock deal with a new DTL: price $500M, book equity $300M, write-up $100M, 25% tax, no step-up; new DTL 25% x $100M = $25M, net assets $375M, goodwill $500M - $375M = $125M, not $100M (studio-goodwill-dtl) |
 | 2026-12-30 | Reel (studio, slot B) | Who carries the synergy risk, stock vs cash: buyer $700M, target $200M, synergies $100M, price $300M in new shares at the buyer's value = 30% of a $1B company; synergies vanish: sellers $300M to $270M (-$30M), buyer $700M to $630M (-$70M); cash deal: sellers keep $300M, buyer $700M to $600M (-$100M); unsure buyer pays stock, sellers prefer cash (hypothetical, fixed number of shares) |
+| 2026-12-31 | Reel (studio, slot A) | Unlevering beta with the tax term (Hamada, debt beta zero): levered beta 1.4, D/E 0.5, tax 20%; no tax 1.4 x 100 / 150 = 0.93 (the trap); debt counts as $50M x 80% = $40M, unlevered value $140M, 1.4 x 100 / 140 = 1.0; relevered at D/E 0.25: 1.2. First people hook (clock) |
 
 ## Rejected (Reels)
 

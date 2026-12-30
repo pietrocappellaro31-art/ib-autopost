@@ -272,6 +272,8 @@ PHONEMES = {
     "karl": "kˈɑɹl",
     "janet": "ʤˈænɪt",
     "unlevered": "ʌnlˈɛvəɹd",
+    "unlever": "ʌnlˈɛvəɹ",
+    "relever": "ɹilˈɛvəɹ",
 }
 
 VOICELESS = set("ptkfθsʃʧ")

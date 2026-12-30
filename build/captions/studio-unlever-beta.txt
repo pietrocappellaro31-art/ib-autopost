@@ -1,0 +1,18 @@
+Levered beta 1.4, debt to equity 0.5, tax 20%. What's the unlevered beta: 0.93 or 1.0?
+
+It's 1.0. 0.93 is what you get when you leave out the tax.
+
+Beta 1.4 means that, on average, when the market moves 10% this stock moves 14%. With $100M of equity and $50M of debt, the lenders get a fixed payment, so the equity carries all of the business's swings.
+
+Spread that over the whole $150M and you get 0.93. But interest is tax deductible, so at a 20% tax rate the $50M of debt counts as $40M. The business without debt is worth $140M in this model, and 1.4 x 100 / 140 = 1.0. The formula: levered beta / (1 + (1 - tax) x D/E) = 1.4 / (1 + 0.8 x 0.5).
+
+Why interviewers ask: in a DCF you take peers' betas, unlever each one to strip out its debt, compare them, then relever at your target's debt. At a D/E of 0.25 this one becomes 1.0 x (1 + 0.8 x 0.25) = 1.2.
+
+Hypothetical numbers for teaching, using the Hamada formula: fixed debt, debt beta of zero. Other conventions exist, so say which one you're using. Not investment advice.
+
+Send this to a friend with a superday coming up.
+
+Music: Time by SergePavkinMusic (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#WACC #DCF #Beta #InvestmentBanking #FinanceInterview

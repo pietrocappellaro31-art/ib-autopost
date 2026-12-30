@@ -1,0 +1,24 @@
+# Creative Compliance Report: studio-unlever-beta (31 Dec 2026 slot A, built 30 Dec 13:49 ET run)
+
+Evidence from the actual files only.
+
+1. Angle chosen and why: unlevering beta, where the debt counts after tax (pillar C, corporate finance; slot A ran A on 30 Dec, so C is allowed; no LBO within a week). Five angles scored in the docstring of build/studio/unlever.py (48/55 over a PP&E roll-forward, the cash conversion cycle, preferred stock in the EV bridge and the interest tax shield). Not in topics.md "Used" (the 24 Nov Reel was beta and CAPM, not unlevering).
+2. Share motivation: most candidates divide by (1 + D/E) and forget the tax; the picture shows why the tax is in the formula.
+3. Alternatives: above.
+4. Visual world: our own cairo/OpenCV render only (warm charcoal and copper; risk columns of $10M each holding chips of 0.1 beta; the people hook from build/studio/hooks.py). No real images, brand fonts only.
+5. Opening: the approved people hook `clock` (Pietro, 30 Dec, docs/production/reel-hooks.md, first use): "You have five seconds. What's the unlevered beta?", the givens (levered beta 1.4, D/E 0.5, tax 20%), a five-second countdown, the trap 0.93 crossed out; then the working.
+6. Attention timeline: 0 to 6.3 s hook; 6.4 s "0.93 is the trap", chips stack, unit legend; 11 to 17 s market +10% vs stock +14% bars, equity stacks bob in proportion to beta; 17.8 to 24 s equity $100M and debt $50M (empty slots, "Beta 0"), equity shakes on "every swing"; 24.6 to 30 s the 140 chips pour over all 15 columns to 0.93 (coral level line); 30.4 s the tax: chips pour back, the fifth debt column is hatched out, "$50M counts as $40M"; 34.2 s "Unlevered value: $140M, $100M + $40M"; 35.8 to 41.0 s four waves of ten chips, the readout 1.4, 1.3, 1.2, 1.1, 1.0 commits with the mint level line and the pill tick; 42.5 s formula card with the relever at D/E 0.25 = 1.2; ask and end card.
+7. Hero frames: build/out/studio-unlever-beta/sp_*.jpg and review sheets r1 to r6 (not committed).
+8. Signature moment: the waves of chips leaving the top of every equity column until all fourteen columns stand level at 1.0.
+9. Duration: 54.0 s.
+10. Why: the trap has a visible cause (the debt counted at full value) and the payoff is the formula the viewer can repeat, plus how it is used (unlever peers, relever at the target's D/E).
+11. Ending: one ask ("Send this to a friend with a superday coming up."), two rows (0.93: forgets the tax; 1.0 = 1.4 / (1 + 0.8 x 0.5)), "Hypothetical figures. Hamada: MM with taxes, debt beta zero."
+12. Factual verification: hypothetical model asserted in code (E 100, D 50, t 20%, levered beta 1.4 -> 140 chips; 140 / 15 = 9.33 -> 0.93; (1 - t) D = 40, 140 / 14 = 10 -> 1.0; relever 1.0 x (1 + 0.8 x 0.25) = 1.2). The relation is the standard Hamada unlevering formula with a debt beta of zero; the value without debt of $140M is V_L - tD under Modigliani-Miller with taxes and fixed debt. Assumptions on screen and in the caption ("other conventions exist"). No real company, statistic or market-practice claim.
+13. Asset rights: music "Time" by SergePavkinMusic (Pixabay Content License, LICENSED_FOR_ALL_REQUIRED_PLATFORMS, sha256 3fb5f5c9... checked after loading the two parts from the IB Music Library artifact); voice Kokoro af_heart; sound effects synthesised in build/studio/film.py. Instagram's trending track is attached at posting by trending_audio.py on the music-free copy.
+14. Technical: 1080x1920, 30 fps, H.264 Rec.709, AAC 48 kHz stereo, -14.4 LUFS, true peak -2.2 dBTP, no clipped samples, voice about 11.7 dB over the music bed before ducking; every spoken word heard by the recogniser (the 0.022 figure is digit and hyphen formatting only); safe-area audit 0 text boxes outside x 120 to 860, y 240 to 1450 or under 36 px (film part; the hook is the shared hooks.py drawing); freezedetect (0.001, 1 s): no hold; encoded frames at 41.0 / 41.2 / 41.5 s around the commit: readout, pill and level line agree.
+15. Review: a fresh general-purpose subagent each round, contact sheets (2 fps, half scale) and the transcript only: 74 (round 1, gates: "Debt $40M" relabel and debt chips under "Beta 0"), 80 (round 2, no gate), 77 (round 3, no gate), 78 (round 4, gate: squeezed chips broke the unit), 78 (round 5, gate: "Debt-free value" is the banking term for EV), 82 (round 6, no gate; queued).
+16. AI disclosure: recommended ON (AI narration); caption carries the narration line.
+
+Scores: reel rubric 82/100, every hard gate passed. Cover 83/100 (build/covers/unlever_beta_cover.py; cover_check mechanical gates OK). Caption ig-human PASS 82.5.
+Repetition register row added: yes.
+SHA-256 4efa121488c084336211e4b69886f8e9099941c9558dbaa35842f73cfa884e43 (library-music file) and music-free copy 279f39051793c94807928e170575ddcf133abbefe1468543328dea7225d22b38 on branch reel/studio-unlever-beta with its cover.

@@ -44,3 +44,4 @@ three times, against the 24 to 28 Dec Reels without a hook (average watch 5.7 to
 
 | Date | Slot | Slug | Hook | Reach | Avg watch | Note |
 |---|---|---|---|---|---|---|
+| 2026-12-31 | A | studio-unlever-beta | clock | | | first use, drawing as it is; ask "the unlevered beta", three givens, trap 0.93 |
