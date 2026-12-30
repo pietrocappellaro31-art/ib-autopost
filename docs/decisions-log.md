@@ -4,6 +4,9 @@ What has been settled, and what is still open. Newest first.
 
 ## 30 Dec 2026, 17:47 Rome: Pietro's song list
 
+18:05 Rome: Pietro sent the whole playlist (17 songs seen in the screenshots, exact artists in `music.json`). Same result: only the Alan Fitzpatrick
+one can be used.
+
 Slowed, dark, cinematic songs he would like in our videos: Insonamia, Goth (Sidewalks and Skeletons), Everything In Its Right Place, Roi,
 Golden Brown, La leçon particulière, Cult Classic, We Do What We Want, L.E.S. (`music.json` "favourites"). Looked up the same evening: none is in
 the licensed music the API gives us; only copies uploaded by other users as "original sounds", which we do not use. The engine looks again
