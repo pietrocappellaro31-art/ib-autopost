@@ -6,7 +6,7 @@
  "default_profile": "voiceover",
  "volumes": {"voiceover": [15, 22]},
  "voice_gap_db": 10,
- "search_terms": ["luxury", "money", "cinematic tension", "power", "dark piano"],
+ "search_terms": ["dark cinematic", "slowed", "cinematic tension", "luxury", "dark piano", "dark ambient"],
  "moods": {
   "buyout": ["power", "dark cinematic"],
   "debt": ["dark cinematic"],
@@ -14,6 +14,18 @@
   "venture": ["energetic"],
   "premium": ["luxury"]
  },
+ "favourites": [
+  {"title": "Insonamia"},
+  {"title": "Goth", "artist": "Sidewalks and Skeletons"},
+  {"title": "Everything In Its Right Place", "artist": "Radiohead"},
+  {"title": "Roi", "artist": "Videoclub"},
+  {"title": "Golden Brown", "artist": "Stranglers"},
+  {"title": "La leçon particulière"},
+  {"title": "Cult Classic"},
+  {"title": "We Do What We Want"},
+  {"title": "L.E.S.", "artist": "Childish Gambino"}
+ ],
+ "likes": {"dark": 1.0, "cinematic": 1.0, "electronic": 0.7, "hiphop": 0.7, "rnb": 0.3, "pop": 0.3, "soft": 0.25},
  "blocked_words": ["patria"],
  "blocked_artists": [],
  "blocked_ids": [],

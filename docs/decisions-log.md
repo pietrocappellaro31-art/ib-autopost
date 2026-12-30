@@ -2,6 +2,13 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 30 Dec 2026, 17:47 Rome: Pietro's song list
+
+Slowed, dark, cinematic songs he would like in our videos: Insonamia, Goth (Sidewalks and Skeletons), Everything In Its Right Place, Roi,
+Golden Brown, La leçon particulière, Cult Classic, We Do What We Want, L.E.S. (`music.json` "favourites"). Looked up the same evening: none is in
+the licensed music the API gives us; only copies uploaded by other users as "original sounds", which we do not use. The engine looks again
+every 3 days and uses one in every other Reel once licensed. The taste moved to dark and cinematic; soft pop and soul count less.
+
 ## 30 Dec 2026, 17:14 to 17:18 Rome: two daily Stories that sell the products
 
 Pietro chose "Question, answer, product" for a daily Story, then: "No need to show me - make it so for people is easy or necessary
