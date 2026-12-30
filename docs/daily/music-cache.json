@@ -944,6 +944,121 @@
      "of": 10
     }
    ]
+  },
+  "music|luxury": {
+   "at": "2026-12-30T15:50:29+00:00",
+   "tracks": [
+    {
+     "audio_id": "1945352069623138",
+     "title": "Drift Away",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 192609,
+     "ads": null,
+     "rank": 1,
+     "of": 11
+    },
+    {
+     "audio_id": "1502210593693676",
+     "title": "Who I Was To You",
+     "artist": "Julia Gartha",
+     "type": "music",
+     "duration_ms": 164270,
+     "ads": null,
+     "rank": 2,
+     "of": 11
+    },
+    {
+     "audio_id": "2882485818586067",
+     "title": "Intoku (Giving In Secret)",
+     "artist": "Ross Lara",
+     "type": "music",
+     "duration_ms": 152050,
+     "ads": null,
+     "rank": 3,
+     "of": 11
+    },
+    {
+     "audio_id": "1592278071424531",
+     "title": "My Life (Instrumental)",
+     "artist": "Afro Sound Machine",
+     "type": "music",
+     "duration_ms": 127830,
+     "ads": null,
+     "rank": 4,
+     "of": 11
+    },
+    {
+     "audio_id": "1398708005534148",
+     "title": "Walk",
+     "artist": "LAVLO",
+     "type": "music",
+     "duration_ms": 63400,
+     "ads": null,
+     "rank": 5,
+     "of": 11
+    },
+    {
+     "audio_id": "2263439694405407",
+     "title": "Golden Ascent",
+     "artist": "Afterlight",
+     "type": "music",
+     "duration_ms": 65244,
+     "ads": null,
+     "rank": 6,
+     "of": 11
+    },
+    {
+     "audio_id": "9121939431256694",
+     "title": "Heart & Soul (Instrumental)",
+     "artist": "Company Money",
+     "type": "music",
+     "duration_ms": 153380,
+     "ads": null,
+     "rank": 7,
+     "of": 11
+    },
+    {
+     "audio_id": "592271352837708",
+     "title": "Beautiful",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 152054,
+     "ads": null,
+     "rank": 8,
+     "of": 11
+    },
+    {
+     "audio_id": "1033616122917539",
+     "title": "Seasons",
+     "artist": "LAVLO",
+     "type": "music",
+     "duration_ms": 60975,
+     "ads": null,
+     "rank": 9,
+     "of": 11
+    },
+    {
+     "audio_id": "1384365937138378",
+     "title": "This Feeling",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 50880,
+     "ads": null,
+     "rank": 10,
+     "of": 11
+    },
+    {
+     "audio_id": "348215759196053",
+     "title": "Luxury",
+     "artist": "G.No",
+     "type": "music",
+     "duration_ms": 216557,
+     "ads": null,
+     "rank": 11,
+     "of": 11
+    }
+   ]
   }
  },
  "trend_days": {
@@ -998,6 +1113,30 @@
    "energy": 0.73,
    "brightness": 0.34,
    "grow_db": 1.7,
+   "seconds": 60
+  },
+  "348215759196053": {
+   "lufs": -13.1,
+   "tempo": 89,
+   "energy": 0.63,
+   "brightness": 0.41,
+   "grow_db": 8.1,
+   "seconds": 60
+  },
+  "1579921342191993": {
+   "lufs": -18.2,
+   "tempo": 123,
+   "energy": 0.57,
+   "brightness": 0.29,
+   "grow_db": 0.7,
+   "seconds": 60
+  },
+  "1041859307965419": {
+   "lufs": -14.9,
+   "tempo": 74,
+   "energy": 0.55,
+   "brightness": 0.11,
+   "grow_db": 6.8,
    "seconds": 60
   }
  }
