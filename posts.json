@@ -3603,7 +3603,7 @@
       "caption": "A buyer pays $300M for a company, all in its own shares. Then $100M of promised savings never show up. What do the sellers lose: $0 or $30M?\n\n$30M. If you said $0, you answered for a cash deal.\n\nPicture the combined company as 100 squares of $10M each: buyer $700M, target $200M, and $100M of expected synergies on top. The sellers took $300M of new shares, so they own 30%. Three columns. When that top row falls, three of its squares were theirs. They're down $30M. The buyer's holders eat the other $70M.\n\nCash is different. The sellers got paid at closing and keep every dollar, so the buyer takes the whole $100M hit.\n\nPay in stock and you share the risk with the people you bought from, in proportion to what they own. That's why a buyer who isn't sure about the savings might want to pay in shares, and why a seller who doubts the plan asks for cash. Expect it in an M&A interview as \"stock or cash?\"\n\nHypothetical numbers for teaching, with shares issued at the buyer's value. Not investment advice.\n\nSend this to a friend with a superday coming up.\n\nMusic: Business Promotion by MickeysCat (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#MergersAndAcquisitions #InvestmentBanking #MAInterview #IBInterview",
       "first_comment": "Interview check: paid $400M in stock for 40% of the combined company. $50M of synergies vanish. What do the sellers lose?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18001115036839714",
       "music": {
         "track": "mickeyscat-business-promotion-background-music-n",
         "credit": "Music: Business Promotion by MickeysCat (Pixabay)",
@@ -3611,7 +3611,15 @@
       },
       "series_no": 41,
       "video_clean": "studio-synergy-risk-clean.mp4",
-      "seconds": 52.3
+      "seconds": 52.3,
+      "published_at_utc": "2026-12-30T23:35:39.941359+00:00",
+      "instagram_track": {
+        "audio_id": "1213759944403168",
+        "title": "The Boy Who Lived (from \"Harry Potter and the Philosopher's Stone\")",
+        "artist": "Hans Zimmer, Kara Talve, Anže Rozman",
+        "volume": 45
+      },
+      "first_comment_id": "18085147739780207"
     },
     {
       "id": "reel-playbook-lbo",
@@ -3665,32 +3673,32 @@
         "18117652142127622"
       ],
       "insights": {
-        "read_utc": "2026-12-30T20:36:50+00:00",
+        "read_utc": "2026-12-30T23:35:41+00:00",
         "frames": [
           {
-            "reach": 84,
-            "views": 115,
+            "reach": 95,
+            "views": 133,
             "replies": 0,
             "shares": 0,
-            "navigation": 96,
+            "navigation": 118,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 60,
-            "views": 95,
+            "reach": 72,
+            "views": 116,
             "replies": 0,
             "shares": 0,
-            "navigation": 79,
-            "profile_visits": 0,
+            "navigation": 102,
+            "profile_visits": 2,
             "follows": 0
           },
           {
-            "reach": 54,
-            "views": 69,
+            "reach": 65,
+            "views": 85,
             "replies": 0,
             "shares": 0,
-            "navigation": 70,
+            "navigation": 85,
             "profile_visits": 0,
             "follows": 0
           }
@@ -3738,7 +3746,39 @@
         "17916160113308102",
         "17989951911142998",
         "18115964528281329"
-      ]
+      ],
+      "insights": {
+        "read_utc": "2026-12-30T23:35:41+00:00",
+        "frames": [
+          {
+            "reach": 20,
+            "views": 31,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 25,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 14,
+            "views": 15,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 14,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 12,
+            "views": 14,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 14,
+            "profile_visits": 0,
+            "follows": 0
+          }
+        ]
+      }
     }
   ],
   "reel_slots_et": {
