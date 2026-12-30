@@ -3600,6 +3600,27 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 41
+    },
+    {
+      "id": "reel-playbook-lbo",
+      "type": "reel",
+      "scheduled_utc": "2026-12-30T20:30:00",
+      "slot": "D",
+      "media_branch": "reel/playbook-lbo",
+      "video": "playbook-lbo.mp4",
+      "cover": "playbook-lbo.jpg",
+      "master": "library",
+      "caption": "How do you buy a company and make the company pay for it?\n\nHere's the example from the video. The price is $100M. The buyer puts in $40M and borrows $60M. But the loan isn't the buyer's. It sits in your company, so your company's cash pays it down: $8M a year for five years. That leaves $20M.\n\nThen the buyer sells for the same $100M, clears the last $20M and keeps $80M. That's 2.0x on $40M, and the price never moved. Paying down debt did all the work.\n\nThat's a leveraged buyout. If you get this in an interview, name the three places the return can come from: paying down debt, growing EBITDA, and selling at a higher multiple. This example uses only the first one.\n\nThe catch? If the cash falls short, the company can default, and the buyer can lose the whole $40M. It isn't free money.\n\nSimplified example with round numbers, after interest and tax, before fees. Not investment advice.\n\nFollow @investmentbankinginterviews for the finance tricks interviewers ask about.\n\nMusic: Finance by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#LeveragedBuyout #PrivateEquity #InvestmentBanking #FinanceInterview",
+      "first_comment": "Interview check: buy at $200M with $80M of equity, pay down $60M of debt, sell at $200M. What multiple of money?",
+      "ai_label": true,
+      "published_id": null,
+      "music": {
+        "track": "paulyudin-finance-finance-music-632476",
+        "credit": "Music: Finance by Paul Yudin (Pixabay)",
+        "source": "Pietro's library (Pixabay), in the file"
+      },
+      "trial": true,
+      "trial_format": "playbook"
     }
   ],
   "reel_slots_et": {
@@ -3608,7 +3629,7 @@
     "C": "21:00",
     "D": "15:30"
   },
-  "reel_slots_note": "23 Dec (Pietro, constitution v1.0): from 24 Dec TWO Reels a day, slot A 12:30 ET and slot B 18:00 ET (publish.py TWO_REELS_FROM). C and D stay defined but unused. Earlier: 14 Dec one Reel a day.",
+  "reel_slots_note": "29 Dec (Pietro): slot D 15:30 ET is the daily Trial Reel (docs/production/playbook-standard.md), beside slot A 12:30 ET and slot B 18:00 ET. C stays defined but unused. Earlier: 23 Dec, constitution v1.0, two Reels a day.",
   "carousels_paused": true,
   "carousels_paused_note": "14 Dec (Pietro): 'one video like this, and everything else is not needed.' Carousels paused again; the queued decks stay in posts.json (their dates will need moving if they ever return).",
   "reel_series": {

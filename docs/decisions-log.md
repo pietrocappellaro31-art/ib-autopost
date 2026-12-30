@@ -10,6 +10,8 @@ Pietro: "Can we start autoposting trial reels?", then "Add one trial a day" on t
   counts trials apart (MAX_TRIALS_PER_EASTERN_DAY = 1). This replaces "nothing else is posted" for slot D only.
 - If Instagram refuses the trial settings the Reel is held; it never goes out as a normal Reel.
 - Format: docs/production/playbook-standard.md, engine build/playbook/. First episode: playbook-lbo, sent for his review.
+- 30 Dec (10:45 Rome): shown the sample, he chose "Post it and make one daily": playbook-lbo posts 30 Dec 15:30 ET, then one
+  new Playbook trial is built and posted every day with no approval each time.
 
 ## 24 Dec 2026, 19:24 Rome: no slot is ever skipped; every Reel is built the day before
 

@@ -17,6 +17,9 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 30 Dec (Pietro, 29 and 30 Dec): one TRIAL Reel a day in slot D, 15:30 ET, in the Playbook format
+  (`docs/production/playbook-standard.md`, `build/playbook/`), beside the two main Reels, which do not change. Built and
+  posted daily with no approval. A trial Instagram refuses is held, never posted as a normal Reel.**
 - **From 24 Dec (Pietro, 19:24 Rome): NO SLOT IS EVER SKIPPED and every Reel is built THE DAY BEFORE it posts (task runs 05:49 rescue/polish, 13:49 next-day A, 21:49 next-day B ET). Under 80 is never posted and never abandoned: keep improving it until it reaches 80 with every gate. `docs/decisions-log.md` 24 Dec.**
 - **From 23 Dec (Pietro, constitution v1.0): `docs/production/gazette-constitution.md` is the operating
   configuration and wins over every line below where they conflict: TWO original educational Reels a day (A 12:30
