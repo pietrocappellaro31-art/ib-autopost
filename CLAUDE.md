@@ -17,6 +17,10 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 30 Dec (Pietro, 30 Dec): EVERY NEW MAIN REEL (slots A and B) OPENS ON A PEOPLE HOOK, one of the six he approved,
+  in rotation: `docs/production/reel-hooks.md` (rules and log), `build/studio/hooks.py` (drawn, voiced, timed). It speaks to
+  the viewer about their own career, then hands over to the finance question. First use: 31 Dec slot A, `clock`. Log every use.
+  Do not re-cut Reels already queued. This wins over "the question alone" (11 Nov) and any older opening rule.**
 - **From 30 Dec (Pietro, 30 Dec): TWO Stories a day, posted by `publish.py` with no approval: a question Story (12:00 ET) and an
   internship opening Story (15:00 ET), each ending on a product. `docs/production/product-stories.md`. The old "Question of the
   day" Stories stay paused; Reels do not change.**

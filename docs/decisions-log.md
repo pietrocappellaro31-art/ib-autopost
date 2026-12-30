@@ -2,6 +2,14 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 30 Dec 2026: people hooks on every new main Reel
+
+- Pietro: "our reels do not have hooks - we need to build and add some - give me some ideas and i will approve or refuse", then
+  "It needs to be hooks for the people". Approved: the interview clock ("This is good"), the night before ("This is also
+  good"), the rejection, non-target and the banker salary dare ("Yes"), and his own "wanna get into goldman sachs?".
+- Built as `build/studio/hooks.py`; rules, rotation and log in `docs/production/reel-hooks.md`. From the 31 Dec slot A Reel. The Reels
+  already queued on 30 Dec are not re-cut, and the trial Reels keep their "If I wanted to ..." hook.
+
 ## 30 Dec 2026, 17:47 Rome: Pietro's song list
 
 18:05 Rome: Pietro sent the whole playlist (17 songs seen in the screenshots, exact artists in `music.json`). Same result: only the Alan Fitzpatrick

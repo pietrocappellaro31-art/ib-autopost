@@ -46,6 +46,7 @@ compliance gate, the no-invention rule, the music library, the voice).
 - Topic database: docs/daily/topics.md (Used, Rejected, Ideas) plus docs/production/repetition-register.md (hooks,
   mechanisms, stories). Score a concept before building (curiosity, interview relevance, value, originality,
   usefulness, animation potential, accuracy, payoff, shares, saves, follows); reject weak ones early.
+- **Opening (Pietro, 30 Dec): a people hook first, then the question: `docs/production/reel-hooks.md`.**
 - Every Reel teaches something the viewer can then explain, answer or apply. Hooks make the premise clear in about a
   second and are paid off. Distinguish EV, equity value, gross and net debt, excess cash, revenue, EBITDA, EBIT, net
   income, FCF, operating cash flow, gross and net returns, hypothetical and realized. Hypothetical examples say so;
