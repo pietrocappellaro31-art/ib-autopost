@@ -30,7 +30,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-VERSION = "1.0"
+VERSION = "1.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 DEFAULTS = {
@@ -54,6 +54,7 @@ DEFAULTS = {
     "trend_pages": 2,                # Meta gives 25 tracks a page
     "min_score": 45,                 # a trending track under this waits behind the licensed music that does fit
     "blocked_words": [],
+    "promo_words": [],               # a caption with one of these sells something: no song Meta marks "not ads eligible"
     "blocked_artists": [],
     "blocked_ids": [],
     "repeat_days": 7,
@@ -384,6 +385,8 @@ class Engine:
                     return "out of season"
         if post.get("commercial") and t.get("ads") is not True:
             return "not cleared for commercial content"
+        if t.get("ads") is False and any(w.lower() in (post.get("text") or "").lower() for w in cfg["promo_words"]):
+            return "not cleared for a promotional caption"
         if seconds and t["duration_ms"] and t["duration_ms"] < seconds * 1000:
             return "shorter than the Reel"
         if t["type"] == "original_sound" and re.match(r"(original|audio|sonido|son|som)\s*(original\w*|audio|sound)\b", t["title"].strip().lower()):
@@ -642,6 +645,43 @@ def copyright_result(call, container_id, tries=6, pause=10, sleep=time.sleep):
             return res
         sleep(pause)
     return res
+
+
+def attach(engine, post, create, ready, max_uploads=2):
+    """Generic hook for a publisher: offers the chosen tracks one by one until a container is ready.
+
+    create(audio_configuration) makes an unpublished container of the music-free copy and returns its id; ready(id)
+    waits for it and raises on failure. Returns ({container_id, track, copyright_check}, None) or (None, reason).
+    Never raises: on any trouble the caller publishes its usual file, and a real account problem shows up there."""
+    reason, made = "no suitable track", 0
+    try:
+        for t in engine.choose(post):
+            name = f"{t['title']} - {t['artist']}"
+            try:
+                if not engine.still_available(t):
+                    reason = f"{name}: no longer available"
+                    continue
+                cid = create(audio_configuration(t, engine.cfg))
+                made += 1
+                ready(cid)
+                check = copyright_result(engine.call, cid)
+                if check and check.get("matches_found"):
+                    reason = f"{name}: copyright match"
+                    engine.say(f"  music: {reason}")
+                else:
+                    engine.say(f"  music: attached {name} at volume {t['volume']}; copyright check: {check}")
+                    return dict(container_id=cid, track=t, copyright_check=check), None
+            except Exception as error:
+                reason = f"{name}: {str(error)[:200]}"
+                engine.say(f"  music: {reason}")
+                if engine.fatal(error):
+                    break
+            if made >= max_uploads:
+                break
+    except Exception as error:
+        reason = f"{type(error).__name__}: {str(error)[:200]}"
+    engine.say(f"  music: none attached ({reason})")
+    return None, reason
 
 
 def without_credit(caption):
