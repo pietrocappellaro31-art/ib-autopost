@@ -256,3 +256,13 @@ button.link{color:var(--red-ink);padding-block:11px}
 .wd dl{margin:20px 0;display:grid;gap:12px}.wd dt{color:var(--mute);font-size:15px}.wd dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .wd .actions{margin-top:26px}.wd [hidden]{display:none}
 .wd-m{white-space:pre-line;background:var(--paper);border-radius:var(--r-s);padding:20px}
+/* 30 Dec 2026: the shop at the top of /links/ (Story visitors): one tap to the checkout */
+.lk__s{list-style:none;margin:14px 0 14px;padding:4px 18px;background:var(--card);border-radius:var(--r)}
+.lk__s li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lk__s li:last-child{border:0}
+.lk__s img{width:52px;height:auto;border-radius:5px;flex:none}
+.lk__s div{flex:1;min-width:0}
+.lk__s h3{font:600 17px/1.25 var(--sans);margin:0 0 2px}
+.lk__s p{margin:0;font-size:14px;line-height:1.35;color:var(--mute)}
+.lk__in{display:inline-block;padding:6px 0 0;font-size:14px}
+.lk__s .btn{flex:none;min-height:46px;padding-inline:16px;white-space:nowrap}

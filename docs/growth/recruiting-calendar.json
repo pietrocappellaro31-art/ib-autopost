@@ -1,6 +1,6 @@
 {
   "title": "IB recruiting calendar, official careers pages only",
-  "checked": "2026-12-26",
+  "checked": "2026-12-30",
   "how_built": "Each firm's own careers pages and applicant system, opened on 2026-12-13 (some served by the fetch tool as stored copies of 26 Oct to 13 Dec 2026, noted per entry). No third-party trackers, forums or news. A date appears only if the page states it; 'typical' timing is the firm's own wording about its usual cycle, not a dated window. Refreshed on 2026-12-14 and 2026-12-26: each row carries its own 'checked' date (the day its page was last read).",
   "status_values": {
     "open": "the page says applications are open, or shows a live posting (an end date after the checked date, or marked live with an Apply button)",
@@ -59,7 +59,7 @@
           "evidence": "Applications for select businesses will open January 1, 2027.",
           "source_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/2028-summer-analyst-program",
           "verify": false,
-          "checked": "2026-12-14"
+          "checked": "2026-12-30"
         },
         {
           "name": "New Analyst Program",
@@ -289,7 +289,7 @@
           "source_url": "https://jobs.citi.com/job/new-york/banking-investment-banking-summer-analyst-new-york-us-2028/287/104042601824",
           "verify": false,
           "note": "an anticipated close, not a firm deadline",
-          "checked": "2026-12-26"
+          "checked": "2026-12-30"
         },
         {
           "name": "Banking - Capital Markets LatAm, Summer Analyst, New York City - US, 2028",
@@ -305,7 +305,7 @@
           "evidence": "The 10-week Summer Analyst program starts in June and begins with a 1.5 week training program.",
           "source_url": "https://jobs.citi.com/job/new-york/banking-capital-markets-latam-summer-analyst-new-york-city-us-2028/287/104042601328",
           "verify": false,
-          "checked": "2026-12-26"
+          "checked": "2026-12-30"
         },
         {
           "name": "Summer Analyst (all regions, overview)",
@@ -378,7 +378,7 @@
           "evidence": "Date live: 11/23/2026",
           "source_url": "https://search.jobs.barclays/job/san-francisco/banking-analyst-summer-internship-program-2028-san-francisco/13015/103680420464",
           "verify": false,
-          "checked": "2026-12-26",
+          "checked": "2026-12-30",
           "note": "added 14 Dec 2026; live posting with Apply buttons; no deadline stated"
         },
         {
@@ -419,7 +419,7 @@
           "evidence": "15 December 2026 – 16 January 2027",
           "source_url": "https://careers.db.com/students-graduates/your-application/",
           "verify": false,
-          "checked": "2026-12-26"
+          "checked": "2026-12-30"
         },
         {
           "name": "US 2027 Summer Internship, New York (IBCM Coverage and Capital Markets)",
@@ -579,7 +579,7 @@
           "evidence": "1 February - 7 March 2027",
           "source_url": "https://careers.db.com/students-graduates/your-application/",
           "verify": false,
-          "checked": "2026-12-26"
+          "checked": "2026-12-30"
         },
         {
           "name": "2027 Spring into Banking, London",
@@ -692,7 +692,7 @@
           "source_url": "https://www.wellsfargojobs.com/en/jobs/r-588577/2028-investment-banking-summer-internship-early-careers/",
           "verify": false,
           "note": "the posting says it may come down early due to volume of applicants",
-          "checked": "2026-12-26"
+          "checked": "2026-12-30"
         },
         {
           "name": "EMEA Banking Summer Analyst (London)",
@@ -1149,7 +1149,23 @@
           "evidence": "2028 US Advisory Summer Analyst – NY, CHI, FL, LA, SF ... Application Deadline: 5 Jan 2027",
           "source_url": "https://pwpcareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-pwpext/brand-4/xf-1e4e063aaf90/candidate/jobboard/vacancy/2/adv/",
           "verify": false,
-          "checked": "2026-12-26"
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "2028 Capital Markets Advisory Summer Analyst (NY)",
+          "level": "summer_analyst",
+          "region": "US",
+          "status": "open",
+          "timing": "dated",
+          "opens": null,
+          "closes": "Application Deadline: 17 Jan 2027",
+          "opens_iso": null,
+          "closes_iso": "2027-01-17",
+          "programme_dates": null,
+          "evidence": "2028 Capital Markets Advisory Summer Analyst - NY ... Application Deadline: 17 Jan 2027",
+          "source_url": "https://pwpcareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-pwpext/brand-4/xf-1e4e063aaf90/candidate/jobboard/vacancy/2/adv/",
+          "verify": false,
+          "checked": "2026-12-30"
         },
         {
           "name": "Advisory Full-Time Analysts (US)",
@@ -1499,6 +1515,14 @@
       "not_reread": [
         "Goldman Sachs program pages (site error); its 2028 program was due to open 1 Jan 2027",
         "all rows that were already closed or undated, except those on the Deutsche Bank and Lazard pages"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "line": "Eight dated rows re-read for the daily openings Story (Perella Weinberg advisory, Goldman Sachs 2028, Deutsche Bank early recruitment and September seasonal, Wells Fargo, Citi NY and LatAm, Barclays San Francisco): every date unchanged. New row: Perella Weinberg 2028 Capital Markets Advisory, closes 17 Jan 2027.",
+      "pages_reread": 7,
+      "not_reread": [
+        "Every other row keeps its earlier checked date"
       ]
     }
   ]

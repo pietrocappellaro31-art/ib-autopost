@@ -17,6 +17,9 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 30 Dec (Pietro, 30 Dec): TWO Stories a day, posted by `publish.py` with no approval: a question Story (12:00 ET) and an
+  internship opening Story (15:00 ET), each ending on a product. `docs/production/product-stories.md`. The old "Question of the
+  day" Stories stay paused; Reels do not change.**
 - **From 30 Dec (Pietro, 30 Dec): EVERY Reel gets a trending track from Instagram's own library, chosen and attached at
   posting by `trending_audio.py` (`docs/production/instagram-music.md`). Build exactly as before, library mix and credit line
   included: `reel_queue.py` also makes the music-free copy the track goes on, from voice.wav and sfx.wav in build/out/<slug>/.

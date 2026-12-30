@@ -379,12 +379,23 @@ def links_body(G):
              ("/calendar/", "Recruiting calendar", "From the firms' own pages"), ("/news/", "The weekly brief", "Five stories, five questions"), ("/mock-interviews/", "Mock interview kit", "Run one tonight"),
              ("/library/", "The library", "Everything, side by side")]
     lis = "".join(f'<li><a href="{h}"><span class="t">{E(t)}</span><span class="m">{E(m)}</span></a></li>' for h, t, m in items)
+    # 30 Dec 2026 (Pietro: make buying easy): Story visitors land here, so the shop comes first and each button opens the checkout itself
+    order = sorted((p for p in P.PRODUCTS if p.get("buy")), key=lambda p: p["key"] == BUNDLE_KEY)
+    lines = {"tech-400": "650 technical questions, answered", "behavioral": "180 fit questions, with samples", "lbo": "Three LBOs in Excel, with a walk-through",
+             "resume": "Resume templates and 20 emails", BUNDLE_KEY: f"All {len(P.IN_BUNDLE)} above, ${P.bundle_sum()} one by one"}
+    shop = ""
+    for p in order:
+        pic = "" if p["key"] == BUNDLE_KEY else f'<img src="/img/pv/{P.front(p)}.webp" width="480" height="680" alt="">'
+        shop += (f'<li class="{"lk__all" if not pic else ""}">{pic}<div><h3>{E(p["title"].rstrip("."))}</h3><p>{E(lines[p["key"]])}</p><a class="lk__in" href="{P.href(p)}">Look inside</a></div>'
+                 f'<a class="btn btn--sm" href="{E(p["buy"])}" data-item="{p["slug"]}" aria-label="Buy {E(p["title"].rstrip("."))}, {E(p["price"])}">Buy {E(p["price"])}</a></li>')
+    shop = (f'<div id="shop"><h2 class="lk__h">From the Stories</h2><ul class="lk__s">{shop}</ul>'
+            f'<p class="fine">Download right after you pay. {GUARANTEE_DAYS}-day money-back guarantee. You pay on Payhip, our checkout partner. Tax is added there if it applies. <a href="/refunds/">Refunds</a></p></div>')
     qs = Q.load()["qs"]
     assert all(r[2] in qs for r in REELS) and [r[0] for r in REELS] == sorted((r[0] for r in REELS), reverse=True), "REELS: unknown question or wrong order"
     cat = Q.load()["cat_of"]
     row = lambda r: f'<li><a href="{Q.href(r[2])}" data-reel="{r[2]}"><span class="t">{E(r[1])}</span><span class="m">{E(cat[r[2]]["name"])}</span></a></li>'
     reels, older = "".join(map(row, REELS[:6])), "".join(map(row, REELS[6:]))
-    return (f'<section class="lk" data-noreveal><div class="wrap"><h1>Investment Banking <em>Interviews</em><span class="dot">.</span></h1><p class="fine"><a href="{INSTAGRAM}">@investmentbankinginterviews</a></p>'
+    return (f'<section class="lk" data-noreveal><div class="wrap"><h1>Investment Banking <em>Interviews</em><span class="dot">.</span></h1><p class="fine"><a href="{INSTAGRAM}">@investmentbankinginterviews</a></p>{shop}'
             f'<div class="lk__top"><p class="label">Free guide · {E(dict(g["meta"])["Length"])}</p><h2 class="lk__t">{E(g["title"].rstrip("."))}<b>.</b></h2><p>The answer to say out loud, a full worked example and eight follow-ups.</p>'
             f'<div class="lk__f">{G.kit_form(g["form"], "Send me the guide", "You also get our weekly prep email. Some emails mention our paid guides. Unsubscribe any time.")}</div></div>'
             f'<h2 class="lk__h">From the Reels</h2><p class="lk__p">Saw the question? Here is the full working, free, with the follow-ups they ask next.</p>'

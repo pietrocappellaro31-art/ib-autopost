@@ -169,6 +169,76 @@ def publish_one_story(ig_user_id, post, image_base):
     return media_id
 
 
+# 30 Dec 2026 (Pietro): TWO product Stories a day, three frames each, from product_stories.json: a question
+# (question, answer, product) and an internship opening (firm and date, what to have ready, product).
+# Guide: docs/production/product-stories.md. The older "Question of the day" Stories stay paused (stories_paused).
+PRODUCT_STORIES = os.path.join(os.path.dirname(__file__), "product_stories.json")
+OPENING_FRESH_DAYS = 8       # an internship date is only shown if the firm's own page was read this recently
+STORY_METRICS = ("reach", "views", "replies", "shares", "navigation", "profile_visits", "follows")
+
+
+def product_story_entries(plan, posts, now):
+    """Today's product Stories that are due and not in the manifest yet."""
+    today = now.astimezone(EASTERN).date()
+    day, out = today.isoformat(), []
+    if not plan.get("enabled") or day < plan["start"]:
+        return out
+    last = {p["story_set"]: i for i, p in enumerate(posts) if p.get("product_story")}
+    longest_wait = lambda sets: min(sets, key=lambda s: last.get(s["id"], -1))   # ties: the order of the file
+
+    def opening():
+        valid = [o for o in plan["openings"] if (not o["on"] or o["on"] == day) and (not o["last_day"] or o["last_day"] >= day)
+                 and 0 <= (today - datetime.fromisoformat(o["checked"]).date()).days <= OPENING_FRESH_DAYS]
+        pinned = [o for o in valid if o["on"]]
+        if not valid:
+            print("  No internship opening read from its firm's page in the last "
+                  f"{OPENING_FRESH_DAYS} days; posting the calendar Story instead.", file=sys.stderr)
+        return pinned[0] if pinned else longest_wait(valid) if valid else plan["opening_fallback"]
+
+    for kind, at, choose in (("question", plan["question_et"], lambda: longest_wait(plan["evergreen"])), ("opening", plan["opening_et"], opening)):
+        slot = datetime.combine(today, clock(*map(int, at.split(":"))), EASTERN)
+        post_id = f"story-{kind}-{day}"
+        if now < slot or any(p["id"] == post_id for p in posts):
+            continue
+        pick = choose()
+        out.append({"id": post_id, "type": "story", "product_story": kind, "story_set": pick["id"], "product": pick["product"],
+                    "scheduled_utc": slot.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"),
+                    "images": list(pick["images"]), "caption": "", "published_id": None, "published_at_utc": None})
+    return out
+
+
+def queue_product_stories(manifest, now):
+    """Add today's product Stories to the manifest. A problem here must never stop a Reel."""
+    try:
+        with open(PRODUCT_STORIES, encoding="utf-8") as handle:
+            for entry in product_story_entries(json.load(handle), manifest["posts"], now):
+                manifest["posts"].append(entry)
+                print(f"Today's {entry['product_story']} Story: {entry['story_set']}")
+    except Exception as error:
+        print(f"  product Stories not queued: {error}", file=sys.stderr)
+
+
+def publish_product_story(ig_user_id, post, manifest):
+    """Publish the frames in order, saving after each, so a retry goes on where it stopped and never repeats a frame."""
+    done = post.setdefault("frame_ids", [])
+    for name in post["images"][len(done):]:
+        done.append(publish_one_story(ig_user_id, {"images": [name]}, manifest["image_base"]))
+        save_manifest(manifest)
+    return done[0]
+
+
+def record_story_insights(manifest, now):
+    """Meta keeps Story numbers for 24 hours only, so read them on every publishing run while a Story is up."""
+    for post in manifest["posts"]:
+        if not post.get("product_story") or not post.get("published_id") or not post.get("published_at_utc"):
+            continue
+        if (now - _utc(post["published_at_utc"])).total_seconds() < 24 * 3600:
+            frames = [media_metrics(media_id, STORY_METRICS)[0] for media_id in post["frame_ids"]]
+            if any(frames):
+                post["insights"] = dict(read_utc=now.isoformat(timespec="seconds"), frames=frames)
+                save_manifest(manifest)
+
+
 def publish_one_post(ig_user_id, post, image_base):
     """Run the three-stage carousel flow for a single manifest entry."""
     print(f"  {len(post['images'])} slides")
@@ -621,7 +691,9 @@ def find_due_posts(manifest, now):
             continue
         if manifest.get("carousels_paused") and not is_reel(post) and not post["id"].startswith("story-"):
             continue                                 # 1 Dec (Pietro): carousels paused for the trial; they stay queued
-        if manifest.get("stories_paused") and is_story(post):
+        if post.get("product_story") and not post["id"].endswith(now.astimezone(EASTERN).date().isoformat()):
+            continue                                 # 30 Dec: a product Story belongs to its own day and never posts late
+        if manifest.get("stories_paused") and is_story(post) and not post.get("product_story"):
             continue                                 # 14 Dec (Pietro): one Kinetic Reel a day and nothing else
         if post.get("attempts", 0) >= 3:            # 16 Nov: a post that failed 3 times waits for a person
             print(f"Skipping {post['id']}: failed {post['attempts']} times ({post.get('last_error', '')[:120]})")
@@ -1028,6 +1100,8 @@ def main():
         print(f"token permissions: {perf.get('token_permissions')}; comments access: {perf.get('comments_access')}")
         return 0
 
+    if not manifest.get("api_block"):
+        queue_product_stories(manifest, now)
     due = apply_daily_cap(manifest, find_due_posts(manifest, now), now)
 
     # 16 Nov: a circuit breaker. Meta blocked the app on 2 Nov and again on 16 Nov ("API access blocked", subcode
@@ -1074,9 +1148,8 @@ def main():
         try:
             publisher = (publish_one_story if is_story(post)
                          else publish_one_reel if post.get("video") else publish_one_post)
-            post["published_id"] = publisher(
-                ig_user_id, post, manifest["image_base"]
-            )
+            post["published_id"] = (publish_product_story(ig_user_id, post, manifest) if post.get("product_story")
+                                    else publisher(ig_user_id, post, manifest["image_base"]))
             post["published_at_utc"] = datetime.now(timezone.utc).isoformat()
             save_manifest(manifest)
             if is_reel(post):
@@ -1100,6 +1173,10 @@ def main():
                       file=sys.stderr)
                 break
 
+    try:
+        record_story_insights(manifest, datetime.now(timezone.utc))
+    except Exception as error:
+        print(f"  Story numbers not read: {error}", file=sys.stderr)
     try:
         insights_if_stale(ig_user_id)
     except Exception as error:                     # measuring must never fail a publishing run

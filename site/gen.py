@@ -346,7 +346,7 @@ def build():
     (DIST / "_redirects").write_text("\n".join([
         "/free /free-guides/ 301", "/guide /go/dcf/ 301", "/guides /guides/articles/ 301", "/dcf /go/dcf/ 301", "/landing /go/dcf/ 301",
         "/go /go/dcf/ 301", "/products /library/ 301", "/superday /superday-prep/ 301", "/prep /superday-prep/ 301",
-        "/statements /go/statements/ 301", "/products/400-technical-questions/ /products/technical-interview-playbook/ 301", "/why /go/why/ 301", "/articles /guides/articles/ 301", "/flashcards /practice/ 301", "/question /today/ 301", "/calculator /calculators/ 301", "/lbo-calculator /calculators/ 301", "/bundle /products/all-access/ 301", "/mock /mock-interviews/ 301", "/courses /recommended/ 301", "/refund /refunds/ 301", "/withdraw /cancel/ 301", "/recesso /cancel/ 301", "/why-ib /go/why/ 301", ""]))
+        "/statements /go/statements/ 301", "/products/400-technical-questions/ /products/technical-interview-playbook/ 301", "/why /go/why/ 301", "/articles /guides/articles/ 301", "/flashcards /practice/ 301", "/question /today/ 301", "/calculator /calculators/ 301", "/lbo-calculator /calculators/ 301", "/shop /links/ 301", "/bundle /products/all-access/ 301", "/mock /mock-interviews/ 301", "/courses /recommended/ 301", "/refund /refunds/ 301", "/withdraw /cancel/ 301", "/recesso /cancel/ 301", "/why-ib /go/why/ 301", ""]))
     if (ROOT / "static").exists():
         shutil.copytree(ROOT / "static", DIST, dirs_exist_ok=True)
         for f in DIST.glob("*.css"):

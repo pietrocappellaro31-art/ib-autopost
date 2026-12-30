@@ -497,7 +497,7 @@
       tags.utm_source = tags.utm_source || "instagram"; tags.utm_campaign = "reel-" + a.getAttribute("data-reel");
       if (meter) sess("ib-src", JSON.stringify(tags));
       count("reel");
-    } else count("buy", (/^\/products\/([\w-]+)/.exec(location.pathname) || [])[1] || "");
+    } else count("buy", (/^\/products\/([\w-]+)/.exec(location.pathname) || [])[1] || (a.getAttribute("data-item") || ""));
   });
   $$("form.sub").forEach(function (f) {
     Object.keys(tags).forEach(function (k) {

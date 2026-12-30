@@ -2,6 +2,15 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 30 Dec 2026, 17:14 to 17:18 Rome: two daily Stories that sell the products
+
+Pietro chose "Question, answer, product" for a daily Story, then: "No need to show me - make it so for people is easy or necessary
+to buy", an idea to show "which finance internships and applications are opening and then suggesting the right guide", and "Make
+sure one story of this kind is posted each day".
+- Built: `build/product_stories.py`, `product_stories.json`, publish.py, `docs/production/product-stories.md`. Question 12:00 ET, opening
+  15:00 ET. The old Stories stay paused.
+- `/links/` now opens with the shop and direct Buy buttons; `/shop` redirects there.
+
 ## 30 Dec 2026, 16:58 Rome: Instagram music a little louder
 
 Pietro: "Music needs to be a little bit louder". Voiceover Reels go from volume 8-15 to 15-22 of 100 (chart songs 12 -> 18, about
