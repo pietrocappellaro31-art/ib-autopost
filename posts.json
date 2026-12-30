@@ -3625,7 +3625,7 @@
       "caption": "How do you buy a company and make the company pay for it?\n\nHere's the example from the video. The price is $100M. The buyer puts in $40M and borrows $60M. But the loan isn't the buyer's. It sits in your company, so your company's cash pays it down: $8M a year for five years. That leaves $20M.\n\nThen the buyer sells for the same $100M, clears the last $20M and keeps $80M. That's 2.0x on $40M, and the price never moved. Paying down debt did all the work.\n\nThat's a leveraged buyout. If you get this in an interview, name the three places the return can come from: paying down debt, growing EBITDA, and selling at a higher multiple. This example uses only the first one.\n\nThe catch? If the cash falls short, the company can default, and the buyer can lose the whole $40M. It isn't free money.\n\nSimplified example with round numbers, after interest and tax, before fees. Not investment advice.\n\nFollow @investmentbankinginterviews for the finance tricks interviewers ask about.\n\nMusic: Finance by Paul Yudin (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#LeveragedBuyout #PrivateEquity #InvestmentBanking #FinanceInterview",
       "first_comment": "Interview check: buy at $200M with $80M of equity, pay down $60M of debt, sell at $200M. What multiple of money?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "17985659757172517",
       "music": {
         "track": "paulyudin-finance-finance-music-632476",
         "credit": "Music: Finance by Paul Yudin (Pixabay)",
@@ -3634,7 +3634,15 @@
       "trial": true,
       "trial_format": "playbook",
       "video_clean": "playbook-lbo-clean.mp4",
-      "seconds": 39.7
+      "seconds": 39.7,
+      "published_at_utc": "2026-12-30T20:36:24.011433+00:00",
+      "instagram_track": {
+        "audio_id": "2136966506961211",
+        "title": "Avengers: Doomsday End Credits (From \"Avengers: Doomsday\"/Score)",
+        "artist": "Alan Silvestri",
+        "volume": 18
+      },
+      "first_comment_id": "17963495454017312"
     },
     {
       "id": "story-question-2026-12-30",
@@ -3655,7 +3663,39 @@
         "17943340773127041",
         "18199753540406379",
         "18117652142127622"
-      ]
+      ],
+      "insights": {
+        "read_utc": "2026-12-30T20:36:50+00:00",
+        "frames": [
+          {
+            "reach": 84,
+            "views": 115,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 96,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 60,
+            "views": 95,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 79,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 54,
+            "views": 69,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 70,
+            "profile_visits": 0,
+            "follows": 0
+          }
+        ]
+      }
     },
     {
       "id": "reel-studio-unlever-beta",
@@ -3678,6 +3718,27 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 42
+    },
+    {
+      "id": "story-opening-2026-12-30",
+      "type": "story",
+      "product_story": "opening",
+      "story_set": "open-pwp-advisory",
+      "product": "resume",
+      "scheduled_utc": "2026-12-30T20:00:00",
+      "images": [
+        "product-stories/open-pwp-advisory-1.jpg",
+        "product-stories/open-pwp-advisory-2.jpg",
+        "product-stories/open-pwp-advisory-3.jpg"
+      ],
+      "caption": "",
+      "published_id": "17916160113308102",
+      "published_at_utc": "2026-12-30T20:36:50.262460+00:00",
+      "frame_ids": [
+        "17916160113308102",
+        "17989951911142998",
+        "18115964528281329"
+      ]
     }
   ],
   "reel_slots_et": {

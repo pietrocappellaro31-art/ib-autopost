@@ -52,6 +52,40 @@
     "total_watch_ms": 0,
     "read_utc": "2026-12-30T17:37:40+00:00"
    }
+  },
+  {
+   "account": "investmentbankinginterviews",
+   "post_id": "reel-playbook-lbo",
+   "media_id": "17985659757172517",
+   "category": "finance",
+   "published_utc": "2026-12-30T20:36:24+00:00",
+   "music": true,
+   "title": "Avengers: Doomsday End Credits (From \"Avengers: Doomsday\"/Score)",
+   "artist": "Alan Silvestri",
+   "audio_id": "2136966506961211",
+   "audio_type": "music",
+   "trend_rank": 14,
+   "trend_of": 50,
+   "search": null,
+   "favourite": false,
+   "volume": 18,
+   "profile": "voiceover",
+   "score": 78.8,
+   "score_parts": {
+    "trend": 0.84,
+    "relevance": 0.55,
+    "emotion": 1.0,
+    "performance": null,
+    "variety": 1.0
+   },
+   "sound": null,
+   "copyright_check": {
+    "status": "complete",
+    "matches_found": false
+   },
+   "slot": "D",
+   "trial": true,
+   "file_music": null
   }
  ]
 }
