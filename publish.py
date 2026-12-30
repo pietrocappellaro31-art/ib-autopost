@@ -17,6 +17,8 @@ Nothing here ever prints the token.
 
 import json
 import os
+import re
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -1081,6 +1083,22 @@ def main():
     if "--audio" in sys.argv:
         i = sys.argv.index("--audio")
         query = sys.argv[i + 1] if len(sys.argv) > i + 1 and sys.argv[i + 1] else None
+        if query and query.startswith("loudness:"):      # our own published Reels, measured as Instagram plays them; nothing kept
+            audio_engine.ensure_tools()
+            for mid in query.split(":", 1)[1].split():
+                try:
+                    link = call_graph(mid, {"fields": "media_url"}).get("media_url")
+                    if not link:
+                        print(f"  {mid}: Instagram gives no video link")
+                        continue
+                    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", link, "-map", "0:a:0", "-af", "ebur128=framelog=info",
+                                          "-f", "null", "-"], capture_output=True, text=True, timeout=120).stderr
+                    m = sorted(float(x) for x in re.findall(r"M:\s*(-?[\d.]+)", err) if float(x) > -100)
+                    print(f"  {mid}: whole {re.findall(r'I:\s*(-?[0-9.]+)', err)[-1]} LUFS; quiet moments (5/10/20%) "
+                          f"{[m[int(len(m) * k)] for k in (.05, .1, .2)]}; loud (90%) {m[int(len(m) * .9)]}")
+                except Exception as error:
+                    print(f"  {mid}: {type(error).__name__}")
+            return 0
         if query and ";" in query:                # several searches, licensed music and original sounds, only printed
             uid = resolve_ig_user_id()
             for q in [x.strip() for x in query.split(";") if x.strip()]:
