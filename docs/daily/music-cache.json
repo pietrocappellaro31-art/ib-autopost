@@ -1663,6 +1663,66 @@
      "of": 10
     }
    ]
+  },
+  "music|Insonamia Ronald Figo": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|Everything In Its Right Place Alexandra Fever": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|Roi Mckyyy": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|La leçon particulière Francis Lai": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|Cult Classic ta2cute": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|Les Fironn": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|Make You Whole Andronicus": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|The Lost Soul Down NBSPLV": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|SimpsonWave1995 FrankJavCee": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|God's promise daniel.mp3": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|Chasing Cities Tyron": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|lilacs azrxel": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|Liverpool Street In The Rain Mall Grab": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|All For Nothing Zachariehs": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
+  },
+  "music|We Do What We Want Alan Fitzpatrick": {
+   "at": "2026-12-30T17:34:06+00:00",
+   "tracks": []
   }
  },
  "trend_days": {
@@ -1778,8 +1838,8 @@
   }
  },
  "favourites": {
-  "for": "[{\"title\": \"Insonamia\"}, {\"artist\": \"Sidewalks and Skeletons\", \"title\": \"Goth\"}, {\"artist\": \"Radiohead\", \"title\": \"Everything In Its Right Place\"}, {\"artist\": \"Videoclub\", \"title\": \"Roi\"}, {\"artist\": \"Stranglers\", \"title\": \"Golden Brown\"}, {\"title\": \"La le\\u00e7on particuli\\u00e8re\"}, {\"title\": \"Cult Classic\"}, {\"account\": \"alanfitzpatrick\", \"search\": \"we do what we want\", \"title\": \"We Do What We Want\"}, {\"artist\": \"Childish Gambino\", \"title\": \"L.E.S.\"}]",
-  "at": "2026-12-30T16:58:55+00:00",
+  "for": "[{\"artist\": \"Ronald Figo\", \"title\": \"Insonamia\"}, {\"artist\": \"Sidewalks and Skeletons\", \"title\": \"Goth\"}, {\"artist\": \"Alexandra Fever\", \"title\": \"Everything In Its Right Place\"}, {\"artist\": \"Radiohead\", \"title\": \"Everything In Its Right Place\"}, {\"artist\": \"Mckyyy\", \"title\": \"Roi\"}, {\"artist\": \"Videoclub\", \"title\": \"Roi\"}, {\"artist\": \"Stranglers\", \"title\": \"Golden Brown\"}, {\"artist\": \"Francis Lai\", \"title\": \"La le\\u00e7on particuli\\u00e8re\"}, {\"artist\": \"ta2cute\", \"title\": \"Cult Classic\"}, {\"artist\": \"Fironn\", \"title\": \"Les\"}, {\"artist\": \"Andronicus\", \"title\": \"Make You Whole\"}, {\"artist\": \"NBSPLV\", \"title\": \"The Lost Soul Down\"}, {\"artist\": \"FrankJavCee\", \"title\": \"SimpsonWave1995\"}, {\"artist\": \"daniel.mp3\", \"title\": \"God's promise\"}, {\"artist\": \"Tyron\", \"title\": \"Chasing Cities\"}, {\"artist\": \"azrxel\", \"title\": \"lilacs\"}, {\"artist\": \"Mall Grab\", \"title\": \"Liverpool Street In The Rain\"}, {\"artist\": \"Zachariehs\", \"title\": \"All For Nothing\"}, {\"artist\": \"Alan Fitzpatrick\", \"title\": \"We Do What We Want\"}, {\"account\": \"alanfitzpatrick\", \"search\": \"we do what we want\", \"title\": \"We Do What We Want\"}]",
+  "at": "2026-12-30T17:34:06+00:00",
   "tracks": [
    {
     "audio_id": "1446031437532090",

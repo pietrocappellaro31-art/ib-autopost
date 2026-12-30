@@ -1,0 +1,57 @@
+{
+ "reels": [
+  {
+   "account": "investmentbankinginterviews",
+   "post_id": "reel-studio-goodwill-dtl",
+   "media_id": "18149243164719609",
+   "category": "finance",
+   "published_utc": "2026-12-30T17:36:31+00:00",
+   "music": true,
+   "title": "We Do What We Want ‘26",
+   "artist": "alanfitzpatrick",
+   "audio_id": "1446031437532090",
+   "audio_type": "original_sound",
+   "trend_rank": null,
+   "trend_of": null,
+   "search": null,
+   "favourite": true,
+   "volume": 22,
+   "profile": "voiceover",
+   "score": 33.1,
+   "score_parts": {
+    "trend": 0.0,
+    "relevance": 0.3,
+    "emotion": 0.79,
+    "performance": null,
+    "variety": 1.0
+   },
+   "sound": {
+    "lufs": -11.4,
+    "tempo": 66,
+    "energy": 0.83,
+    "brightness": 0.39,
+    "grow_db": 4.2,
+    "seconds": 51
+   },
+   "copyright_check": {
+    "status": "complete",
+    "matches_found": false
+   },
+   "slot": "A",
+   "trial": false,
+   "file_music": null,
+   "metrics": {
+    "hours_live": 0.0,
+    "likes": 0,
+    "comments": 1,
+    "reach": 0,
+    "views": 0,
+    "saves": 0,
+    "shares": 0,
+    "avg_watch_ms": 0,
+    "total_watch_ms": 0,
+    "read_utc": "2026-12-30T17:37:40+00:00"
+   }
+  }
+ ]
+}

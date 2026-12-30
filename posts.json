@@ -3573,7 +3573,7 @@
       "caption": "You pay $500M for a company with $300M of book equity. You write its assets up by $100M. Tax is 25%. Goodwill: $100M or $125M?\n\nIt's $125M. $100M is the answer most people give, and it skips one line.\n\nStart with what you bought: $300M of book equity plus the $100M write-up is $400M. $500M minus $400M looks like $100M of goodwill.\n\nBut in a stock deal the tax basis doesn't step up. The assets are now worth $100M more on the books than for tax, so you record a new deferred tax liability: 25% of $100M, $25M. A liability lowers net assets to $375M, and goodwill is the gap that's left: $500M minus $375M, $125M.\n\nThe formula to say in an M&A interview: goodwill = price minus (book equity + write-ups minus the new DTL). In an asset deal, or an election that steps up the tax basis, there's no new DTL and the answer changes, so say which deal you're assuming.\n\nHypothetical numbers for teaching: stock deal, no tax step-up, no goodwill already on the target's books. Not investment advice.\n\nSave this for your next M&A interview.\n\nMusic: Corporate Business Background by Alex Morgan (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#MergersAndAcquisitions #InvestmentBanking #PurchasePriceAllocation #IBInterview",
       "first_comment": "Interview check: pay $800M, book equity $500M, write-up $200M, 25% tax, stock deal. Goodwill?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18149243164719609",
       "music": {
         "track": "alex-morgan-corporate-business-background-568143",
         "credit": "Music: Corporate Business Background by Alex Morgan (Pixabay)",
@@ -3581,7 +3581,15 @@
       },
       "series_no": 40,
       "video_clean": "studio-goodwill-dtl-clean.mp4",
-      "seconds": 49.0
+      "seconds": 49.0,
+      "published_at_utc": "2026-12-30T17:36:31.380212+00:00",
+      "instagram_track": {
+        "audio_id": "1446031437532090",
+        "title": "We Do What We Want ‘26",
+        "artist": "alanfitzpatrick",
+        "volume": 22
+      },
+      "first_comment_id": "18150555643594019"
     },
     {
       "id": "reel-studio-synergy-risk",
@@ -3627,6 +3635,27 @@
       "trial_format": "playbook",
       "video_clean": "playbook-lbo-clean.mp4",
       "seconds": 39.7
+    },
+    {
+      "id": "story-question-2026-12-30",
+      "type": "story",
+      "product_story": "question",
+      "story_set": "pb-depreciation",
+      "product": "tech-400",
+      "scheduled_utc": "2026-12-30T17:00:00",
+      "images": [
+        "product-stories/pb-depreciation-1.jpg",
+        "product-stories/pb-depreciation-2.jpg",
+        "product-stories/pb-depreciation-3.jpg"
+      ],
+      "caption": "",
+      "published_id": "17943340773127041",
+      "published_at_utc": "2026-12-30T17:36:58.379105+00:00",
+      "frame_ids": [
+        "17943340773127041",
+        "18199753540406379",
+        "18117652142127622"
+      ]
     }
   ],
   "reel_slots_et": {
