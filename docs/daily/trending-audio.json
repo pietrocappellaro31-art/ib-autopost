@@ -1,182 +1,232 @@
 {
- "updated_utc": "2026-11-28T13:18:56+00:00",
- "query": "lofi",
+ "updated_utc": "2026-12-30T09:50:13+00:00",
+ "query": null,
  "graph_root": "https://graph.facebook.com/v21.0",
  "tracks": [
   {
-   "audio_id": "544713431841568",
-   "title": "Lofi Street",
-   "display_artist": "bbox",
-   "duration_in_ms": 182050,
-   "audio_type": "music"
+   "audio_id": "1707908052621636",
+   "title": "Nuestro Día (Ya Viene Llegando)",
+   "display_artist": "Willy Chirino",
+   "duration_in_ms": 420866,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1707908052621636/"
   },
   {
-   "audio_id": "1567253696692852",
-   "title": "Jing Wu Shan (feat. Chinese Performing Arts of North America)",
-   "display_artist": "Mike Block (Producer)",
-   "duration_in_ms": 265477,
-   "audio_type": "music"
+   "audio_id": "472269787264806",
+   "title": "Patria y Vida (feat. Maykel Osorbo, El Funky)",
+   "display_artist": "Yotuel, Gente de Zona, Descemer Bueno",
+   "duration_in_ms": 245149,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/472269787264806/"
   },
   {
-   "audio_id": "534836465627737",
-   "title": "Midnight Dreamer",
-   "display_artist": "Giulio Cercato",
-   "duration_in_ms": 135460,
-   "audio_type": "music"
+   "audio_id": "3066000936878288",
+   "title": "is it new years yet?",
+   "display_artist": "Sabrina Carpenter",
+   "duration_in_ms": 158580,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/3066000936878288/"
   },
   {
-   "audio_id": "393903371411311",
-   "title": "The Nerve",
-   "display_artist": "Elad Marish",
-   "duration_in_ms": 216262,
-   "audio_type": "music"
+   "audio_id": "2368953103910396",
+   "title": "Close Up (Sollos Relax Mix)",
+   "display_artist": "Olivia Dean",
+   "duration_in_ms": 196945,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/2368953103910396/"
   },
   {
-   "audio_id": "1852688158814799",
-   "title": "Hypnotized (Instrumental)",
-   "display_artist": "Company Money",
-   "duration_in_ms": 172973,
-   "audio_type": "music"
+   "audio_id": "157664248261611",
+   "title": "Por Si Acaso No Regreso",
+   "display_artist": "Celia Cruz",
+   "duration_in_ms": 347666,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/157664248261611/"
   },
   {
-   "audio_id": "649135317201397",
-   "title": "Pyar Ka Kalma (Instrumental)",
-   "display_artist": "Prateek Gandhi",
-   "duration_in_ms": 202370,
-   "audio_type": "music"
+   "audio_id": "1925792488382219",
+   "title": "Get Ready for 2027",
+   "display_artist": "SVBenz",
+   "duration_in_ms": 141207,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1925792488382219/"
   },
   {
-   "audio_id": "920231970522157",
-   "title": "Open Air",
-   "display_artist": "Tokay",
-   "duration_in_ms": 179761,
-   "audio_type": "music"
+   "audio_id": "312552925178658",
+   "title": "Raise Your Glass",
+   "display_artist": "P!NK",
+   "duration_in_ms": 203306,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/312552925178658/"
   },
   {
-   "audio_id": "2263439694405407",
-   "title": "Golden Ascent",
-   "display_artist": "Afterlight",
-   "duration_in_ms": 65244,
-   "audio_type": "music"
+   "audio_id": "2141197403260645",
+   "title": "What's Up - Deep house",
+   "display_artist": "HARDMAX",
+   "duration_in_ms": 515482,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/2141197403260645/"
   },
   {
-   "audio_id": "1277541923560144",
-   "title": "She's In Love (But Ooh)",
-   "display_artist": "GEEZ",
-   "duration_in_ms": 197750,
-   "audio_type": "music"
+   "audio_id": "1627547662013117",
+   "title": "Gingerbread Cookie",
+   "display_artist": "Godeye",
+   "duration_in_ms": 107500,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1627547662013117/"
   },
   {
-   "audio_id": "1899119408160179",
-   "title": "Mango",
-   "display_artist": "cloud cover",
-   "duration_in_ms": 48050,
-   "audio_type": "music"
+   "audio_id": "832229768738606",
+   "title": "End of Beginning",
+   "display_artist": "Djo",
+   "duration_in_ms": 159245,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/832229768738606/"
   },
   {
-   "audio_id": "912937830269606",
-   "title": "Lofi Return",
-   "display_artist": "half.cool",
-   "duration_in_ms": 118860,
-   "audio_type": "music"
+   "audio_id": "3489381707982232",
+   "title": "Mirrors",
+   "display_artist": "Justin Timberlake",
+   "duration_in_ms": 483880,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/3489381707982232/"
   },
   {
-   "audio_id": "722014056738966",
-   "title": "Lofi Funk",
-   "display_artist": "half.cool",
-   "duration_in_ms": 138400,
-   "audio_type": "music"
+   "audio_id": "1556317719642797",
+   "title": "wassup, been a minute (vocals only)",
+   "display_artist": "Plu",
+   "duration_in_ms": 92500,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1556317719642797/"
   },
   {
-   "audio_id": "1066045312481746",
-   "title": "Lofi Dreams",
-   "display_artist": "Neon Avenue",
-   "duration_in_ms": 63847,
-   "audio_type": "music"
+   "audio_id": "1158357507116923",
+   "title": "I'm Leaving It All Behind",
+   "display_artist": "Heaven Rivers",
+   "duration_in_ms": 267200,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1158357507116923/"
   },
   {
-   "audio_id": "624445130386044",
-   "title": "Lofi Love",
-   "display_artist": "Ella Joy Meir",
-   "duration_in_ms": 186050,
-   "audio_type": "music"
+   "audio_id": "1218662460696401",
+   "title": "frank’s interlude (acoustic version)",
+   "display_artist": "blond",
+   "duration_in_ms": 352026,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1218662460696401/"
   },
   {
-   "audio_id": "496700212782181",
-   "title": "Lofi Magic",
-   "display_artist": "Ella Joy Meir",
-   "duration_in_ms": 152890,
-   "audio_type": "music"
+   "audio_id": "2136966506961211",
+   "title": "Avengers: Doomsday End Credits (From \"Avengers: Doomsday\"/Score)",
+   "display_artist": "Alan Silvestri",
+   "duration_in_ms": 223200,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/2136966506961211/"
   },
   {
-   "audio_id": "1308088923495332",
-   "title": "Lofi Swag",
-   "display_artist": "bbox",
-   "duration_in_ms": 157890,
-   "audio_type": "music"
+   "audio_id": "4788446534767417",
+   "title": "sweet n salty",
+   "display_artist": "Doja Cat",
+   "duration_in_ms": 198573,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/4788446534767417/"
   },
   {
-   "audio_id": "1340976656950287",
-   "title": "Lofi Vibes (Reels Sound - Reaction)",
-   "display_artist": "POTG",
-   "duration_in_ms": 19710,
-   "audio_type": "music"
+   "audio_id": "1048449591131661",
+   "title": "Simple Joys",
+   "display_artist": "Lowtone Music",
+   "duration_in_ms": 91666,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1048449591131661/"
   },
   {
-   "audio_id": "902471383520180",
-   "title": "LoFi Monday",
-   "display_artist": "Otis McDonald",
-   "duration_in_ms": 179317,
-   "audio_type": "music"
+   "audio_id": "831551163011127",
+   "title": "Sunday Morning",
+   "display_artist": "Maroon 5",
+   "duration_in_ms": 242320,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/831551163011127/"
   },
   {
-   "audio_id": "1272137963366391",
-   "title": "Lofi Love (feat. Plum Soul)",
-   "display_artist": "Jumbo",
-   "duration_in_ms": 208743,
-   "audio_type": "music"
+   "audio_id": "1183886391162658",
+   "title": "Geeked",
+   "display_artist": "West Coast 4 Life",
+   "duration_in_ms": 194144,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1183886391162658/"
   },
   {
-   "audio_id": "37788696224111486",
-   "title": "Lofi Jingle Bells",
-   "display_artist": "Afterlight",
-   "duration_in_ms": 62951,
-   "audio_type": "music"
+   "audio_id": "1213759944403168",
+   "title": "The Boy Who Lived (from \"Harry Potter and the Philosopher's Stone\")",
+   "display_artist": "Hans Zimmer, Kara Talve, Anže Rozman",
+   "duration_in_ms": 296673,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1213759944403168/"
   },
   {
-   "audio_id": "1213218503365575",
-   "title": "Lofi Memoir",
-   "display_artist": "Adam Griffith",
-   "duration_in_ms": 174780,
-   "audio_type": "music"
+   "audio_id": "2383926925733368",
+   "title": "My Only Vice (feat. The Weeknd)",
+   "display_artist": "Justice, The Weeknd",
+   "duration_in_ms": 299887,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/2383926925733368/"
   },
   {
-   "audio_id": "1116990936786838",
-   "title": "Lofi Magic (Reels Sound - Before & After)",
-   "display_artist": "Ella Joy Meir",
-   "duration_in_ms": 26520,
-   "audio_type": "music"
+   "audio_id": "912443781725928",
+   "title": "Dead (feat. Summer Walker)",
+   "display_artist": "Cardi B",
+   "duration_in_ms": 267440,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/912443781725928/"
   },
   {
-   "audio_id": "6649404295148094",
-   "title": "Lofi Sunset",
-   "display_artist": "Neko Fuzz",
-   "duration_in_ms": 190708,
-   "audio_type": "music"
+   "audio_id": "1475122551355970",
+   "title": "Velvet Sunrise Letter",
+   "display_artist": "XUAN HOANG LE",
+   "duration_in_ms": 105987,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1475122551355970/"
   },
   {
-   "audio_id": "963982810863384",
-   "title": "LoFi&Chill (feat. My City Glory)",
-   "display_artist": "Ross Lara",
-   "duration_in_ms": 172376,
-   "audio_type": "music"
+   "audio_id": "1258821776191042",
+   "title": "Coming Up Roses",
+   "display_artist": "Harry Styles",
+   "duration_in_ms": 248866,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/1258821776191042/"
   },
   {
-   "audio_id": "602395363936390",
-   "title": "LoFiLand",
-   "display_artist": "Ella Joy Meir",
-   "duration_in_ms": 149631,
-   "audio_type": "music"
+   "audio_id": "559236458836817",
+   "title": "Colder Weather",
+   "display_artist": "Zac Brown Band",
+   "duration_in_ms": 273893,
+   "audio_type": "music",
+   "is_ads_eligible": false,
+   "on_platform_audio_preview_link": "https://www.instagram.com/reels/audio/559236458836817/"
   }
  ]
 }
