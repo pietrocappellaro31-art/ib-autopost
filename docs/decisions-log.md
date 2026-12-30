@@ -2,6 +2,11 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 30 Dec 2026, 16:58 Rome: Instagram music a little louder
+
+Pietro: "Music needs to be a little bit louder". Voiceover Reels go from volume 8-15 to 15-22 of 100 (chart songs 12 -> 18, about
++3.5 dB), aiming 10 dB under the voice. `music.json`. Songs with "patria" in the title (political) are blocked.
+
 ## 30 Dec 2026 (10:48 Rome): trending Instagram music on every automatic Reel
 
 Pietro: "Starting today, December 30, 2026, I want our automatically published Instagram Reels to include relevant, popular
