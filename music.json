@@ -22,7 +22,7 @@
   {"title": "Golden Brown", "artist": "Stranglers"},
   {"title": "La leçon particulière"},
   {"title": "Cult Classic"},
-  {"title": "We Do What We Want"},
+  {"title": "We Do What We Want", "search": "we do what we want", "account": "alanfitzpatrick"},
   {"title": "L.E.S.", "artist": "Childish Gambino"}
  ],
  "likes": {"dark": 1.0, "cinematic": 1.0, "electronic": 0.7, "hiphop": 0.7, "rnb": 0.3, "pop": 0.3, "soft": 0.25},
