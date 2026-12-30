@@ -22,3 +22,5 @@ Evidence from the actual files only.
 Scores: reel rubric 81/100, every hard gate passed. Cover 81/100 (build/covers/goodwill_dtl_cover.py; cover_check mechanical gates OK). Caption ig-human PASS 84.8.
 Repetition register row added: yes.
 SHA-256 0ae1b7ff5f907e6ccbbb60588ef689afd459dff2403f2b15c0431a4c71cddce7 on branch reel/studio-goodwill-dtl with its cover.
+
+30 Dec 05:49 ET polish (round 9): same script, numbers, music, cover and caption; layout and timing changes only (pit above the bottom bar, sequenced hand-over, chip path, larger mini chart labels). Fresh independent review 82/100, no hard gate. Re-queued: SHA-256 649b41703018ac7d70526518776e1cadb9948a89a52b8ce681f1b4f18f898b77 (library-music file), music-free copy 80c0d1c4d50cb1e67b3a983fc6e8bd165078ae7d823bbe7eafb1bfa0a7f6ce36, on reel/studio-goodwill-dtl. Measured: -14.4 LUFS, TP -2.1 dBTP, 0 clipped, WER 0, voice 11.3 dB over the bed before ducking.

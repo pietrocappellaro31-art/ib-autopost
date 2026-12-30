@@ -122,8 +122,9 @@ def background(slots=True):
         for q in range(10):
             rrect(c, cx(q) + 4, y0 + 4, cx(q) + P - 4, y1 - 4, 6)
             c.set_source_rgba(*rgba(GREY, .16)); c.set_line_width(2); c.stroke()
-    c.move_to(GX0 - 14, TRAY[0] - 12); c.line_to(GX0 + 10 * P + 14, TRAY[0] - 12)
-    c.set_source_rgba(*rgba(GREY, .35)); c.set_line_width(2); c.stroke()
+    if slots:                                                # the board's tray line (not under the side-by-side close)
+        c.move_to(GX0 - 14, TRAY[0] - 12); c.line_to(GX0 + 10 * P + 14, TRAY[0] - 12)
+        c.set_source_rgba(*rgba(GREY, .35)); c.set_line_width(2); c.stroke()
     return over(np.zeros((H, W, 3), np.uint8), s)
 
 
@@ -167,6 +168,10 @@ def render(stills=None, audit=False):
     CASH = R0 + 1.0                                                 # commit: sellers paid, buyer owns all $700M
     CF0, CFALL = T["whole5"] - .35, T["whole5"] + .1                # the synergy row falls: buyer -$100M
     BACK = w("L6", "sellers") - .1                                        # every panel back to the stock case
+    CMP0 = T["unsure6"] - .3                                         # polish 30 Dec: side-by-side close, cash vs stock
+    CDROP0, CDROP = T["unsure6"] + .35, T["unsure6"] + .85           # both synergy rows fall together; losses commit on CDROP
+    ST2, CSH = w("L6", "stock", 1), w("L6", "cash")
+    assert BACK + 2.0 < CMP0 and CDROP < ST2 < CSH < T["cta"] - .3
     assert ROWLAND[-1] < T["q0"], (ROWLAND[-1], T["q0"])
     assert OWN1 < T["col3"] + .3 and T["van4"] < FS0 and FS < FB0 and FALL < CASH - .6 and CASH < BACK - .6 < T["cta"]
 
@@ -429,7 +434,7 @@ def render(stills=None, audit=False):
             sq(lerp(cx(q), cx(dq), k_), lerp(ry(r)[0], ry(dr)[0], k_), SKY)
         for i, (r, q) in enumerate(leave):
             k_ = eio(prog(t, R0, .8))
-            col = GOLD                                              # the $300M of cash, one gold block
+            col = GOLD if q < NCOLS_S else lerp_c(SKY, GOLD, min(1, 3 * k_))   # the $300M of cash; 3 buyer squares turn gold only as they go
             sq(cx(q) - 520 * k_, ry(r)[0] - 60 * k_ * math.sin(i), col, a=1 - k_)
         for q in range(10):                                         # the synergy row, all the buyer's in a cash deal
             k_ = eio(prog(t, R0 + .3, .7))
@@ -462,8 +467,52 @@ def render(stills=None, audit=False):
         if t >= CFALL:
             text(img, "Buyer -$100M", "display", 62, SKYT, GX0 + 5 * P, TRAY[1] + 6, ease_out(prog(t, CFALL, .25)), anchor="c", t=t)
 
+    def compare(img, t):
+        """Cash and stock side by side; the two synergy rows fall on the same frame (one model: LOSS_S, LOSS_B, SYN)."""
+        s, c = surface()
+        pw, ph, top_ = 34, 44, 760
+        kin = ease_out(prog(t, CMP0, .45))
+        kd = prog(t, CDROP0, CDROP - CDROP0)
+        done = t >= CDROP
+        boards = (("CASH", 132, [SKY] * 10, (0, SYN)), ("STOCK", 516, [GOLD] * NCOLS_S + [SKY] * (10 - NCOLS_S), (LOSS_S, LOSS_B)))
+        tray_y = top_ + 10 * ph + 22
+        hl = {"CASH": pulse(t, CSH - .1, T["cta"] - .1, 1.1), "STOCK": pulse(t, ST2 - .1, CSH - .2, 1.0)}
+        for name, x0, cols, lo in boards:
+            rows = 6 if name == "CASH" else 9                       # cash: the buyer's $600M left after paying $300M
+            for r in range(1, rows + 1):
+                y = top_ + (10 - r) * ph
+                for q in range(10):
+                    grad_fill(c, x0 + q * pw + 2, y + 2, x0 + (q + 1) * pw - 2, y + ph - 2, cols[q] if name == "STOCK" else SKY, a=kin, r=5)
+            yr0 = top_ + (10 - (rows + 1)) * ph                     # the synergy row, on top, then in the tray
+            yr = lerp(yr0, tray_y, kd * kd)
+            for q in range(10):
+                grad_fill(c, x0 + q * pw + 2, yr + 2, x0 + (q + 1) * pw - 2, yr + ph - 2, cols[q], a=kin, r=5)
+                rrect(c, x0 + q * pw + 2, yr + 2, x0 + (q + 1) * pw - 2, yr + ph - 2, 5)
+                c.set_source_rgba(*rgba(CORAL if t >= CDROP0 else MINT, .9 * kin)); c.set_line_width(3); c.stroke()
+            if t >= CDROP0:
+                c.set_dash([8, 6]); rrect(c, x0 + 2, yr0 + 2, x0 + 10 * pw - 2, yr0 + ph - 2, 6)
+                c.set_source_rgba(*rgba(CORAL, .5)); c.set_line_width(2); c.stroke(); c.set_dash([])
+            c.move_to(x0 - 6, tray_y - 10); c.line_to(x0 + 10 * pw + 6, tray_y - 10); c.set_source_rgba(*rgba(GREY, .5 * kin)); c.set_line_width(2); c.stroke()
+            g_ = max(math.sin(math.pi * prog(t, CDROP, .5)), hl[name])
+            if g_ > 0:
+                rrect(c, x0 - 8, top_ - 8, x0 + 10 * pw + 8, tray_y + ph + 8, 12)
+                c.set_source_rgba(*rgba(GOLD if name == "STOCK" else SKY, .9 * g_)); c.set_line_width(4 + 3 * g_); c.stroke()
+        img[:] = over(img, s)
+        for name, x0, cols, lo in boards:
+            xc = x0 + 5 * pw
+            text(img, name, "display", 64, GOLD if name == "STOCK" else SKYT, xc, top_ - 84, kin, anchor="c", t=t)
+            if done:
+                kl = ease_out(prog(t, CDROP, .25))
+                ls, lb = lo
+                l1, l2 = ("Sellers $0" if ls == 0 else f"Sellers -${ls:.0f}M"), f"Buyer -${lb:.0f}M"
+                sz = min(fit("Sellers -$30M", "display", 58, 10 * pw), fit("Buyer -$100M", "display", 58, 10 * pw))
+                text(img, l1, "display", sz, GOLD, xc, tray_y + ph + 22, kl, anchor="c", t=t)
+                text(img, l2, "display", sz, SKYT, xc, tray_y + ph + 22 + sz + 12, kl, anchor="c", t=t)
+
     def readouts(img, t):
         a = 1 - prog(t, T["cta"] - .4, .3)
+        if t >= CMP0:
+            return
         if CASH0 - .1 <= t < CASH or BACK - .45 <= t < BACK:
             return
         m = mode(t)
@@ -485,8 +534,9 @@ def render(stills=None, audit=False):
             return
         res = t >= RES
         kres = ease_out(prog(t, RES, .3))
-        yb, ph = 484, 92
-        for i, (lab, kk) in enumerate((("Lose $0", T["q0"]), ("Lose $30M", T["q30"]))):
+        yb, ph = 540, 90
+        text(img, "The sellers lose:", "display", 58, IVORY, X, 466, a, t=t)   # polish 30 Dec: whose loss
+        for i, (lab, kk) in enumerate((("$0", T["q0"]), ("$30M", T["q30"]))):
             x0 = X + i * 360
             pul = 0 if (res or t >= T["l2"]) else max(0, math.sin(math.pi * min(1, prog(t, kk - .1, .8))))
             win = res and i == 1
@@ -499,7 +549,7 @@ def render(stills=None, audit=False):
                 c.move_to(ccx - 16, ccy); c.line_to(ccx - 4, ccy + 13); c.line_to(ccx + 18, ccy - 14)
                 c.set_source_rgba(*rgba(INKD, a * kres)); c.set_line_width(7); c.stroke()
             img[:] = over(img, s)
-            text(img, lab, "display", fit("Lose $30M", "display", 64, 250), INKD if win else IVORY, x0 + 165 - (22 if win else 0) * kres, yb + 9, a, anchor="c", shadow=None, t=t)
+            text(img, lab, "display", 68, INKD if win else IVORY, x0 + 165 - (22 if win else 0) * kres, yb + 9, a, anchor="c", shadow=None, t=t)
 
     def header(img, t):
         FF = lambda s_, sz: min(sz, fit(s_, "display", sz, TW))
@@ -537,6 +587,8 @@ def render(stills=None, audit=False):
             a = seg(T["l5"], T["l6"])
             if m != "cash":
                 line("What if cash?", IVORY, 294, a, 82)
+                if t >= CASH0:                                      # polish 30 Dec: name the rewind
+                    line("Same deal, paid in cash", SKYT, 380, a * ease_out(prog(t, CASH0, .25)), 80)
             if m == "cash":
                 line("$300M to sellers", GOLD, 294, a, 82)
                 if t >= CFALL:
@@ -581,8 +633,8 @@ def render(stills=None, audit=False):
         text(img, r1, "display", fit(r1, "display", 56, 650), IVORY, X + 368, 704, k3, anchor="c", t=t)
         text(img, r2, "display", fit(r2, "display", 56, 650), INKD, X + 368, 828, k3b, anchor="c", shadow=None, t=t)
         k4 = ac * ease_out(prog(t, T["cta"] + .9, .3))
-        for i_, q_ in enumerate(("Hypothetical; a fixed number of", "shares, issued at the buyer's value.")):
-            text(img, q_, "display", fit(q_, "display", 50, TW), IVORY, X, 960 + 64 * i_, k4, t=t)
+        for i_, q_ in enumerate(("Hypothetical figures.", "A fixed number of shares,", "issued at the buyer's value.")):
+            text(img, q_, "display", fit(q_, "display", 56, TW), IVORY, X, 960 + 70 * i_, k4, t=t)
 
     GL = np.zeros((H + 400, W + 400), np.float32)
     cv2.circle(GL, (W // 2 + 200, H // 2 + 200), 420, 1.0, -1)
@@ -598,6 +650,12 @@ def render(stills=None, audit=False):
                 im_s = img.copy(); scene(im_s, CASH0 - .01 if t < R0 else BACK)
                 im_c = img.copy(); cash_scene(im_c, t)
                 img[:] = cv2.addWeighted(im_c, kx, im_s, 1 - kx, 0)
+            elif t >= CMP0:                                         # the side-by-side close
+                kx = ease_out(prog(t, CMP0, .4))
+                im_s = img.copy(); scene(im_s, t)
+                im_c = np.clip(BGC.astype(np.float32) + GL[dy:dy + H, dx:dx + W, None] * np.array([.35, .5, .3], np.float32), 0, 255).astype(np.uint8)
+                compare(im_c, t)
+                img[:] = cv2.addWeighted(im_c, kx, im_s, 1 - kx, 0)
             else:
                 scene(img, t)
             readouts(img, t)
@@ -605,8 +663,8 @@ def render(stills=None, audit=False):
             header(img, t)
         else:
             base_img = np.clip(BGC.astype(np.float32) + GL[dy:dy + H, dx:dx + W, None] * np.array([.35, .5, .3], np.float32), 0, 255).astype(np.uint8)
-            sub = np.clip(BG.astype(np.float32) + GL[dy:dy + H, dx:dx + W, None] * np.array([.35, .5, .3], np.float32), 0, 255).astype(np.uint8)
-            scene(sub, T["cta"] - .2, False)
+            sub = base_img.copy()
+            compare(sub, T["cta"] - .2)
             k = ease_out(prog(t, T["cta"] - .1, .35))
             img[:] = cv2.addWeighted(base_img, k, sub, 1 - k, 0)
             cta(img, t)

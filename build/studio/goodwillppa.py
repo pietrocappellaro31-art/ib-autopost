@@ -50,8 +50,8 @@ NET0, NET1 = BOOK + WRITEUP, BOOK + WRITEUP - DTL
 GW = PRICE - NET1
 assert (DTL, NET0, NET1, GW) == (25, 400, 375, 125)
 
-S = 1.65
-FLOOR = 1420
+S = 1.6
+FLOOR = 1388                                              # 30 Dec polish: the pit clears the bottom bar
 CX0, CX1 = 128, 512                                       # the price frame and the stack
 LX0, LX1 = 552, 860                                       # the ledger
 TOP = FLOOR - PRICE * S                                   # 595
@@ -148,9 +148,11 @@ def render(stills=None, audit=False):
     WU = (T["written"] - .1, T["written"] + .4)
     PRESS0 = max(T["presses"], w("L5", "down") - .1)         # and presses it into the floor; NET and the gap commit on
     PRESS1 = max(PRESS0 + .45, w("L5", "three") + .1)      # PRESS1, as "three hundred seventy five" is spoken
-    MC0, MC1 = T["basis"] - .1, PRESS0 - .3                # the book vs tax basis mini chart in the ledger column
     CHIP0, CHIP1 = T["dtl"] + .05, T["dtl"] + .75          # the $25M chip flies from the chart into the pit
-    assert CHIP1 < MC1
+    MC0, MC1 = T["basis"] - .1, CHIP1 + .3                # the book vs tax basis mini chart; out right after the chip lands
+    RET = MC1 + .25                                         # then the ledger's net and goodwill entries come back
+    TAG = RET + .35                                         # then the pit's tag: one change at a time (polish 30 Dec)
+    assert CHIP1 < MC1 and TAG + .3 < PRESS0
     GW0, GW1 = T["fills"] - .05, T["gw"] + .15             # goodwill pours down; commits on GW1
     RES = GW1
     assert WU[1] < T["q100"]
@@ -166,6 +168,7 @@ def render(stills=None, audit=False):
         top = FLOOR + sink(tt) * S - (BOOK + WRITEUP) * S
         assert abs((FLOOR - top) / S - net_label(tt)) < 1e-6, tt
     assert abs((FLOOR + sink(T["dtl"]) * S - (BOOK + WRITEUP) * S - TOP) / S - 100) < 1e-6
+    assert FLOOR + DTL * S + 4 < 1440
 
     def pulse(t, a0, a1, per=1.0):
         if not (a0 <= t < a1):
@@ -322,7 +325,7 @@ def render(stills=None, audit=False):
                 text(img, "Gap: $100M?", "display", 52, CORAL, cx, TOP + 36, kg2, anchor="c", t=t)
             else:
                 text(img, "Gap: $125M", "display", 56, GOLD, cx, TOP + 70, kg2, anchor="c", t=t)
-        kpl = ease_out(prog(t, MC1, .3)) * (1 - prog(t, T["cta"] - .5, .3))
+        kpl = ease_out(prog(t, TAG, .3)) * (1 - prog(t, T["cta"] - .5, .3))
         if kpl > 0:                                        # the pit's tag, under the ledger, with an arrow to the pit
             s_, c_ = surface()
             c_.move_to(LX0 - 6, 1402); c_.line_to(CX1 + 12, FLOOR + 18); c_.set_source_rgba(*rgba(CORAL, .9 * kpl)); c_.set_line_width(4); c_.stroke()
@@ -344,10 +347,11 @@ def render(stills=None, audit=False):
         ents.append(("price", GOLD, kp, max(bump(t, T["price"]), bump(t, T["five3"]), bump(t, T["price7"]))))
         kbs = ease_out(prog(t, T["basis"] - .1, .3)) * a
         ents.append(("dtl", CORAL if t >= T["dtl"] else SKY, kbs, max(bump(t, T["dtl"]), bump(t, PRESS1), bump(t, T["def7"]), pulse(t, T["basis"] + .3, T["deferred"], 1.0))))
-        kmc = ease_out(prog(t, MC0, .3)) * (1 - ease_out(prog(t, MC1, .3)))
-        kn = ease_out(prog(t, T["plus"] - .1, .3)) * a * (1 - kmc)
+        kmc = ease_out(prog(t, MC0, .3)) * (1 - ease_out(prog(t, MC1, .22)))
+        hide = ease_out(prog(t, MC0, .3)) * (1 - ease_out(prog(t, RET, .3)))
+        kn = ease_out(prog(t, T["plus"] - .1, .3)) * a * (1 - hide)
         ents.append(("net", IVORY, kn, max(bump(t, T["four2"]), bump(t, PRESS1, .7), bump(t, T["four3"]), bump(t, T["net7"]))))
-        kg = ease_out(prog(t, T["l3"] - .1, .3)) * a * (1 - kmc)
+        kg = ease_out(prog(t, T["l3"] - .1, .3)) * a * (1 - hide)
         ents.append(("gw", GOLD, kg, bump(t, GW1, .7)))
         for key, col, k, gl in ents:
             if k <= 0:
@@ -391,16 +395,17 @@ def render(stills=None, audit=False):
             kk = eio(prog(t, CHIP0, CHIP1 - CHIP0))
             src = (bx + 4, MB - 300 * MS - 25 * MS, bx + bw - 4, MB - 300 * MS)
             dst = (CX0, FLOOR, CX1, FLOOR + DTL * S)
-            r_ = [lerp(src[q], dst[q], kk) for q in range(4)]
-            lift = -60 * math.sin(math.pi * kk)
+            kx_, ky_ = eio(prog(kk, .4, .6)), eio(prog(kk, 0, .45))   # down beside the stack first, then under it
+            r_ = [lerp(src[q], dst[q], kx_ if q % 2 == 0 else ky_) for q in range(4)]
+            lift = 0
             grad_fill(c, r_[0], r_[1] + lift, r_[2], r_[3] + lift, CORAL, r=6)
         img[:] = over(img, s)
         if kmc > 0:
-            kb_ = ease_out(prog(t, MC0, .5)) * kmc
-            text(img, "Book", "display", 40, IVORY, bx + bw / 2, MB + 8, kb_, anchor="c", t=t)
-            text(img, "$400M", "display", 44, SKY, bx + bw / 2, MB + 54, kb_, anchor="c", t=t)
-            text(img, "Tax", "display", 40, IVORY, tx_ + bw / 2, MB + 8, kb_, anchor="c", t=t)
-            text(img, "$300M", "display", 44, MINT, tx_ + bw / 2, MB + 54, kb_, anchor="c", t=t)
+            kb_ = ease_out(prog(t, MC0, .5)) * kmc * (1 - prog(t, CHIP0, .2))   # clear the chip's path down
+            text(img, "Book", "display", 44, IVORY, bx + bw / 2, MB + 8, kb_, anchor="c", t=t)
+            text(img, "$400M", "display", 46, SKY, bx + bw / 2, MB + 54, kb_, anchor="c", t=t)
+            text(img, "Tax", "display", 44, IVORY, tx_ + bw / 2, MB + 8, kb_, anchor="c", t=t)
+            text(img, "$300M", "display", 46, MINT, tx_ + bw / 2, MB + 54, kb_, anchor="c", t=t)
             kd_ = ease_out(prog(t, T["deferred"] - .1, .3)) * kmc
             if kd_ > 0:
                 lab = "$100M x 25%" if t >= T["tw4"] - .1 else "$100M apart"
