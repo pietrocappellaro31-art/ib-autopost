@@ -1558,6 +1558,111 @@
   "music|L.E.S. Childish Gambino": {
    "at": "2026-12-30T16:52:19+00:00",
    "tracks": []
+  },
+  "original_sound|we do what we want": {
+   "at": "2026-12-30T16:58:55+00:00",
+   "tracks": [
+    {
+     "audio_id": "742046448631559",
+     "title": "CORTIS (코르티스) Documentary ‘What We Want'",
+     "artist": "khoolofficial",
+     "type": "original_sound",
+     "duration_ms": 37000,
+     "ads": null,
+     "rank": 1,
+     "of": 10
+    },
+    {
+     "audio_id": "1446031437532090",
+     "title": "We Do What We Want ‘26",
+     "artist": "alanfitzpatrick",
+     "type": "original_sound",
+     "duration_ms": 51040,
+     "ads": null,
+     "rank": 2,
+     "of": 10
+    },
+    {
+     "audio_id": "1717562865824367",
+     "title": "what do we want?",
+     "artist": "nadia.tries",
+     "type": "original_sound",
+     "duration_ms": 24636,
+     "ads": null,
+     "rank": 3,
+     "of": 10
+    },
+    {
+     "audio_id": "24899182886425939",
+     "title": "Do What We Want (Waters x Picasso)",
+     "artist": "djwaterss",
+     "type": "original_sound",
+     "duration_ms": 25966,
+     "ads": null,
+     "rank": 4,
+     "of": 10
+    },
+    {
+     "audio_id": "25364358046558768",
+     "title": "We Do What We Want ‘26",
+     "artist": "alanfitzpatrick",
+     "type": "original_sound",
+     "duration_ms": 49120,
+     "ads": null,
+     "rank": 5,
+     "of": 10
+    },
+    {
+     "audio_id": "25372465955762994",
+     "title": "WE DO WHAT WE WANT(when we want when we want to)",
+     "artist": "the.artist.cello",
+     "type": "original_sound",
+     "duration_ms": 6433,
+     "ads": null,
+     "rank": 6,
+     "of": 10
+    },
+    {
+     "audio_id": "25615739014785749",
+     "title": "We Do What We Want ‘26",
+     "artist": "alanfitzpatrick",
+     "type": "original_sound",
+     "duration_ms": 32855,
+     "ads": null,
+     "rank": 7,
+     "of": 10
+    },
+    {
+     "audio_id": "25641168612158780",
+     "title": "We Do What We Want",
+     "artist": "freek_co",
+     "type": "original_sound",
+     "duration_ms": 41958,
+     "ads": null,
+     "rank": 8,
+     "of": 10
+    },
+    {
+     "audio_id": "25652152874416650",
+     "title": "DO WHAT WE WANT - MADHOUSESTATE",
+     "artist": "madhousestate",
+     "type": "original_sound",
+     "duration_ms": 234701,
+     "ads": null,
+     "rank": 9,
+     "of": 10
+    },
+    {
+     "audio_id": "26155601170715340",
+     "title": "We Do What We Want",
+     "artist": "motionrosh",
+     "type": "original_sound",
+     "duration_ms": 37166,
+     "ads": null,
+     "rank": 10,
+     "of": 10
+    }
+   ]
   }
  },
  "trend_days": {
@@ -1662,11 +1767,31 @@
    "brightness": 0.11,
    "grow_db": 6.8,
    "seconds": 60
+  },
+  "1446031437532090": {
+   "lufs": -11.4,
+   "tempo": 66,
+   "energy": 0.83,
+   "brightness": 0.39,
+   "grow_db": 4.2,
+   "seconds": 51
   }
  },
  "favourites": {
-  "for": "[{\"title\": \"Insonamia\"}, {\"artist\": \"Sidewalks and Skeletons\", \"title\": \"Goth\"}, {\"artist\": \"Radiohead\", \"title\": \"Everything In Its Right Place\"}, {\"artist\": \"Videoclub\", \"title\": \"Roi\"}, {\"artist\": \"Stranglers\", \"title\": \"Golden Brown\"}, {\"title\": \"La le\\u00e7on particuli\\u00e8re\"}, {\"title\": \"Cult Classic\"}, {\"title\": \"We Do What We Want\"}, {\"artist\": \"Childish Gambino\", \"title\": \"L.E.S.\"}]",
-  "at": "2026-12-30T16:52:19+00:00",
-  "tracks": []
+  "for": "[{\"title\": \"Insonamia\"}, {\"artist\": \"Sidewalks and Skeletons\", \"title\": \"Goth\"}, {\"artist\": \"Radiohead\", \"title\": \"Everything In Its Right Place\"}, {\"artist\": \"Videoclub\", \"title\": \"Roi\"}, {\"artist\": \"Stranglers\", \"title\": \"Golden Brown\"}, {\"title\": \"La le\\u00e7on particuli\\u00e8re\"}, {\"title\": \"Cult Classic\"}, {\"account\": \"alanfitzpatrick\", \"search\": \"we do what we want\", \"title\": \"We Do What We Want\"}, {\"artist\": \"Childish Gambino\", \"title\": \"L.E.S.\"}]",
+  "at": "2026-12-30T16:58:55+00:00",
+  "tracks": [
+   {
+    "audio_id": "1446031437532090",
+    "title": "We Do What We Want ‘26",
+    "artist": "alanfitzpatrick",
+    "type": "original_sound",
+    "duration_ms": 51040,
+    "ads": null,
+    "rank": 2,
+    "of": 10,
+    "approved": true
+   }
+  ]
  }
 }
