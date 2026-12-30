@@ -503,6 +503,7 @@ def reel_with_instagram_music(ig_user_id, post):
         url = branch_url(branch, clean)
         tracks = engine.choose(dict(id=post["id"], text=post["caption"], profile=post.get("audio_profile"),
                                     seconds=post.get("seconds"), voice_lufs=voice_loudness(url),
+                                    louder_db=engine.cfg.get("trial_louder_db") if post.get("trial") else 0,
                                     commercial=post.get("commercial")))
         processed = 0
         for track in tracks:

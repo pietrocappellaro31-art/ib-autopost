@@ -4,8 +4,9 @@
  "category": "finance",
  "languages": ["en"],
  "default_profile": "voiceover",
- "volumes": {"voiceover": [15, 22]},
- "voice_gap_db": 10,
+ "volumes": {"voiceover": [15, 50]},
+ "voice_gap_db": 9.5,
+ "trial_louder_db": 2,
  "search_terms": ["dark cinematic", "slowed", "cinematic tension", "luxury", "dark piano", "dark ambient"],
  "moods": {
   "buyout": ["power", "dark cinematic"],

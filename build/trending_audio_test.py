@@ -98,6 +98,8 @@ check("a loud master is kept inside 8 to 15", 8 <= e.volume("voiceover", SOUND, 
 check("a very loud master goes to the floor", e.volume("voiceover", dict(SOUND, lufs=-4), -14.5) == 8)
 check("a quiet track goes to the ceiling", e.volume("voiceover", dict(SOUND, lufs=-22), -14.5) == 15)
 check("text-only Reels play it louder", 30 <= e.volume("text", SOUND, None) <= 60)
+check("an unmeasured film score is played louder than an unmeasured pop song",
+      e.volume("voiceover", None, -14.5, "cinematic") > e.volume("voiceover", None, -14.5, "pop"))
 check("nobody listened: the middle of the range", e.volume("voiceover", None, None) in (11, 12))
 
 # 4. variety and performance
