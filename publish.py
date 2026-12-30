@@ -1079,6 +1079,21 @@ def main():
     if "--audio" in sys.argv:
         i = sys.argv.index("--audio")
         query = sys.argv[i + 1] if len(sys.argv) > i + 1 and sys.argv[i + 1] else None
+        if query and ";" in query:                # several searches, licensed music and original sounds, only printed
+            uid = resolve_ig_user_id()
+            for q in [x.strip() for x in query.split(";") if x.strip()]:
+                for kind in ("music", "original_sound"):
+                    try:
+                        res = call_graph("ig_audio", {"audio_type": kind, "user_id": uid, "search_query": q})
+                        items = res.get("data") or res.get("audio") or []
+                    except RuntimeError as error:
+                        print(f"[{q}] {kind}: {str(error)[:160]}")
+                        continue
+                    print(f"[{q}] {kind}: {len(items)}")
+                    for t in items[:8]:
+                        print(f"    {t.get('audio_id') or t.get('id')}  {t.get('title')} - {t.get('display_artist') or t.get('ig_username')} "
+                              f"({(t.get('duration_in_ms') or 0) / 1000:.0f} s) ads {t.get('is_ads_eligible')}")
+            return 0
         tracks, root = trending_audio(resolve_ig_user_id(), query)
         for t in tracks:
             t.pop("download_url", None)          # temporary signed links: not worth committing
