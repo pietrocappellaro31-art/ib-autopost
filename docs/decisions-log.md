@@ -12,6 +12,7 @@ Pietro: "Can we start autoposting trial reels?", then "Add one trial a day" on t
 - Format: docs/production/playbook-standard.md, engine build/playbook/. First episode: playbook-lbo, sent for his review.
 - 30 Dec (10:45 Rome): shown the sample, he chose "Post it and make one daily": playbook-lbo posts 30 Dec 15:30 ET, then one
   new Playbook trial is built and posted every day with no approval each time.
+- 30 Dec (10:45 Rome): "From now on - one daily will be built and posted. At this level." The bar is playbook-lbo.
 
 ## 24 Dec 2026, 19:24 Rome: no slot is ever skipped; every Reel is built the day before
 

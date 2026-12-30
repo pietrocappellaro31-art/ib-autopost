@@ -23,3 +23,8 @@ report `reel_queue.py` checks. Queue: `python3 build/reel_queue.py <slug> --slot
 
 Posting: one Trial Reel a day, slot D, 15:30 ET (21:30 in Rome), beside the two main Reels and counted apart from them.
 If Instagram refuses the trial settings, the Reel is held, never posted as a normal one.
+
+Quality bar (Pietro, 30 Dec: "one daily will be built and posted. At this level."): playbook-lbo. Before queueing, put
+the new episode's 2 fps contact sheet beside one of playbook-lbo (render it from ep_lbo.py). It must match it on: about
+ten different drawn sets, characters acting in every one, props that carry the numbers, a signature moment, pans with no
+dead time, clean text. If it looks simpler or emptier, improve it before it is queued.
