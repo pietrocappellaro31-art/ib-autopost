@@ -1,7 +1,7 @@
 {
  "lists": {
   "music|": {
-   "at": "2026-12-30T10:00:20+00:00",
+   "at": "2026-12-30T16:52:19+00:00",
    "tracks": [
     {
      "audio_id": "1707908052621636",
@@ -11,7 +11,7 @@
      "duration_ms": 420866,
      "ads": false,
      "rank": 1,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "472269787264806",
@@ -21,7 +21,7 @@
      "duration_ms": 245149,
      "ads": false,
      "rank": 2,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "3066000936878288",
@@ -31,7 +31,7 @@
      "duration_ms": 158580,
      "ads": false,
      "rank": 3,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "2368953103910396",
@@ -41,7 +41,7 @@
      "duration_ms": 196945,
      "ads": false,
      "rank": 4,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "157664248261611",
@@ -51,7 +51,7 @@
      "duration_ms": 347666,
      "ads": false,
      "rank": 5,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "1925792488382219",
@@ -61,7 +61,7 @@
      "duration_ms": 141207,
      "ads": false,
      "rank": 6,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "312552925178658",
@@ -71,7 +71,7 @@
      "duration_ms": 203306,
      "ads": false,
      "rank": 7,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "2141197403260645",
@@ -81,7 +81,7 @@
      "duration_ms": 515482,
      "ads": false,
      "rank": 8,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "1627547662013117",
@@ -91,7 +91,7 @@
      "duration_ms": 107500,
      "ads": false,
      "rank": 9,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "832229768738606",
@@ -101,7 +101,7 @@
      "duration_ms": 159245,
      "ads": false,
      "rank": 10,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "3489381707982232",
@@ -111,17 +111,7 @@
      "duration_ms": 483880,
      "ads": false,
      "rank": 11,
-     "of": 25
-    },
-    {
-     "audio_id": "1556317719642797",
-     "title": "wassup, been a minute (vocals only)",
-     "artist": "Plu",
-     "type": "music",
-     "duration_ms": 92500,
-     "ads": false,
-     "rank": 12,
-     "of": 25
+     "of": 50
     },
     {
      "audio_id": "1158357507116923",
@@ -130,8 +120,8 @@
      "type": "music",
      "duration_ms": 267200,
      "ads": false,
-     "rank": 13,
-     "of": 25
+     "rank": 12,
+     "of": 50
     },
     {
      "audio_id": "1218662460696401",
@@ -140,8 +130,8 @@
      "type": "music",
      "duration_ms": 352026,
      "ads": false,
-     "rank": 14,
-     "of": 25
+     "rank": 13,
+     "of": 50
     },
     {
      "audio_id": "2136966506961211",
@@ -150,8 +140,8 @@
      "type": "music",
      "duration_ms": 223200,
      "ads": false,
-     "rank": 15,
-     "of": 25
+     "rank": 14,
+     "of": 50
     },
     {
      "audio_id": "4788446534767417",
@@ -160,8 +150,8 @@
      "type": "music",
      "duration_ms": 198573,
      "ads": false,
-     "rank": 16,
-     "of": 25
+     "rank": 15,
+     "of": 50
     },
     {
      "audio_id": "1048449591131661",
@@ -170,8 +160,8 @@
      "type": "music",
      "duration_ms": 91666,
      "ads": false,
-     "rank": 17,
-     "of": 25
+     "rank": 16,
+     "of": 50
     },
     {
      "audio_id": "831551163011127",
@@ -180,8 +170,8 @@
      "type": "music",
      "duration_ms": 242320,
      "ads": false,
-     "rank": 18,
-     "of": 25
+     "rank": 17,
+     "of": 50
     },
     {
      "audio_id": "1183886391162658",
@@ -190,8 +180,8 @@
      "type": "music",
      "duration_ms": 194144,
      "ads": false,
-     "rank": 19,
-     "of": 25
+     "rank": 18,
+     "of": 50
     },
     {
      "audio_id": "1213759944403168",
@@ -200,8 +190,8 @@
      "type": "music",
      "duration_ms": 296673,
      "ads": false,
-     "rank": 20,
-     "of": 25
+     "rank": 19,
+     "of": 50
     },
     {
      "audio_id": "2383926925733368",
@@ -210,8 +200,8 @@
      "type": "music",
      "duration_ms": 299887,
      "ads": false,
-     "rank": 21,
-     "of": 25
+     "rank": 20,
+     "of": 50
     },
     {
      "audio_id": "912443781725928",
@@ -220,8 +210,8 @@
      "type": "music",
      "duration_ms": 267440,
      "ads": false,
-     "rank": 22,
-     "of": 25
+     "rank": 21,
+     "of": 50
     },
     {
      "audio_id": "1475122551355970",
@@ -230,8 +220,8 @@
      "type": "music",
      "duration_ms": 105987,
      "ads": false,
-     "rank": 23,
-     "of": 25
+     "rank": 22,
+     "of": 50
     },
     {
      "audio_id": "1258821776191042",
@@ -240,8 +230,8 @@
      "type": "music",
      "duration_ms": 248866,
      "ads": false,
-     "rank": 24,
-     "of": 25
+     "rank": 23,
+     "of": 50
     },
     {
      "audio_id": "559236458836817",
@@ -250,8 +240,268 @@
      "type": "music",
      "duration_ms": 273893,
      "ads": false,
+     "rank": 24,
+     "of": 50
+    },
+    {
+     "audio_id": "370698360073920",
+     "title": "Viva La Vida",
+     "artist": "Coldplay",
+     "type": "music",
+     "duration_ms": 241426,
+     "ads": false,
      "rank": 25,
-     "of": 25
+     "of": 50
+    },
+    {
+     "audio_id": "1166275563957646",
+     "title": "Anything Could Happen",
+     "artist": "Ellie Goulding",
+     "type": "music",
+     "duration_ms": 286023,
+     "ads": false,
+     "rank": 26,
+     "of": 50
+    },
+    {
+     "audio_id": "978576956681624",
+     "title": "Life Is Good (feat. Drake)",
+     "artist": "Future",
+     "type": "music",
+     "duration_ms": 237735,
+     "ads": false,
+     "rank": 27,
+     "of": 50
+    },
+    {
+     "audio_id": "1657771209379545",
+     "title": "I'm My Own Kind of Beautiful",
+     "artist": "The Unhinged Lasses",
+     "type": "music",
+     "duration_ms": 145546,
+     "ads": false,
+     "rank": 28,
+     "of": 50
+    },
+    {
+     "audio_id": "1983900752266678",
+     "title": "Return to Sender",
+     "artist": "John Luther",
+     "type": "music",
+     "duration_ms": 150857,
+     "ads": false,
+     "rank": 29,
+     "of": 50
+    },
+    {
+     "audio_id": "1050932209337123",
+     "title": "Notun Shuru (New Beginning) (feat. Esha Chakraborty)",
+     "artist": "Jazzy Sadhu",
+     "type": "music",
+     "duration_ms": 181090,
+     "ads": null,
+     "rank": 30,
+     "of": 50
+    },
+    {
+     "audio_id": "9129948813734307",
+     "title": "Don't Wanna Be In Love",
+     "artist": "GEEZ",
+     "type": "music",
+     "duration_ms": 197968,
+     "ads": null,
+     "rank": 31,
+     "of": 50
+    },
+    {
+     "audio_id": "1111829537166177",
+     "title": "It's Good To Be Home",
+     "artist": "Jonny Houlihan",
+     "type": "music",
+     "duration_ms": 220210,
+     "ads": null,
+     "rank": 32,
+     "of": 50
+    },
+    {
+     "audio_id": "1540497320890354",
+     "title": "Best Behavior",
+     "artist": "Fellow Travelers",
+     "type": "music",
+     "duration_ms": 61481,
+     "ads": null,
+     "rank": 33,
+     "of": 50
+    },
+    {
+     "audio_id": "1391428169578763",
+     "title": "Secret Powers",
+     "artist": "Auralux",
+     "type": "music",
+     "duration_ms": 61600,
+     "ads": null,
+     "rank": 34,
+     "of": 50
+    },
+    {
+     "audio_id": "1046811964885869",
+     "title": "Counterstrike",
+     "artist": "Nick McEnally",
+     "type": "music",
+     "duration_ms": 61620,
+     "ads": null,
+     "rank": 35,
+     "of": 50
+    },
+    {
+     "audio_id": "1276485460069738",
+     "title": "Error (Reels Sound - Photo Dump)",
+     "artist": "Man DeLorean",
+     "type": "music",
+     "duration_ms": 20500,
+     "ads": null,
+     "rank": 36,
+     "of": 50
+    },
+    {
+     "audio_id": "1577143506571233",
+     "title": "Secret Serenade (feat. Pancho Tomaselli)",
+     "artist": "Ecklectic Music",
+     "type": "music",
+     "duration_ms": 178600,
+     "ads": null,
+     "rank": 37,
+     "of": 50
+    },
+    {
+     "audio_id": "1792139258575693",
+     "title": "Launch",
+     "artist": "Sam Marshall",
+     "type": "music",
+     "duration_ms": 178978,
+     "ads": null,
+     "rank": 38,
+     "of": 50
+    },
+    {
+     "audio_id": "1723067628897957",
+     "title": "Harvest",
+     "artist": "Jesse Robitaille",
+     "type": "music",
+     "duration_ms": 73280,
+     "ads": null,
+     "rank": 39,
+     "of": 50
+    },
+    {
+     "audio_id": "1368096657184454",
+     "title": "Smile In Stereo",
+     "artist": "TrackTribe",
+     "type": "music",
+     "duration_ms": 106064,
+     "ads": null,
+     "rank": 40,
+     "of": 50
+    },
+    {
+     "audio_id": "808023240731751",
+     "title": "Come Home Tonight (80’s Vintage Retro Lover’s Theme)",
+     "artist": "Makana",
+     "type": "music",
+     "duration_ms": 219962,
+     "ads": null,
+     "rank": 41,
+     "of": 50
+    },
+    {
+     "audio_id": "678065437083818",
+     "title": "Life",
+     "artist": "Tony Dark Eyes",
+     "type": "music",
+     "duration_ms": 169010,
+     "ads": null,
+     "rank": 42,
+     "of": 50
+    },
+    {
+     "audio_id": "226065877006928",
+     "title": "Vayam",
+     "artist": "Satish Raghunathan",
+     "type": "music",
+     "duration_ms": 172040,
+     "ads": null,
+     "rank": 43,
+     "of": 50
+    },
+    {
+     "audio_id": "1162583751352202",
+     "title": "Um",
+     "artist": "Jumbo",
+     "type": "music",
+     "duration_ms": 197380,
+     "ads": null,
+     "rank": 44,
+     "of": 50
+    },
+    {
+     "audio_id": "254744998559329",
+     "title": "Summer",
+     "artist": "Scary Potter",
+     "type": "music",
+     "duration_ms": 197760,
+     "ads": null,
+     "rank": 45,
+     "of": 50
+    },
+    {
+     "audio_id": "492855763044836",
+     "title": "Like A Dream",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 140372,
+     "ads": null,
+     "rank": 46,
+     "of": 50
+    },
+    {
+     "audio_id": "1783668672994725",
+     "title": "That Girl",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 59710,
+     "ads": null,
+     "rank": 47,
+     "of": 50
+    },
+    {
+     "audio_id": "586526506840536",
+     "title": "Merry Lane",
+     "artist": "Lance Taber",
+     "type": "music",
+     "duration_ms": 164117,
+     "ads": null,
+     "rank": 48,
+     "of": 50
+    },
+    {
+     "audio_id": "1199398768262427",
+     "title": "Thank You (Reels Sound - Photo Dump)",
+     "artist": "POTG",
+     "type": "music",
+     "duration_ms": 20480,
+     "ads": null,
+     "rank": 49,
+     "of": 50
+    },
+    {
+     "audio_id": "1180390383259256",
+     "title": "Legendary Love (Instrumental)",
+     "artist": "Secret Agent 23 Skidoo",
+     "type": "music",
+     "duration_ms": 174520,
+     "ads": null,
+     "rank": 50,
+     "of": 50
     }
    ]
   },
@@ -481,7 +731,7 @@
    ]
   },
   "music|dark piano": {
-   "at": "2026-12-30T10:00:20+00:00",
+   "at": "2026-12-30T16:52:19+00:00",
    "tracks": [
     {
      "audio_id": "1579921342191993",
@@ -586,7 +836,7 @@
    ]
   },
   "original_sound|": {
-   "at": "2026-12-30T10:00:20+00:00",
+   "at": "2026-12-30T16:52:19+00:00",
    "tracks": [
     {
      "audio_id": "29606502552342327",
@@ -809,21 +1059,21 @@
      "of": 25
     },
     {
-     "audio_id": "3132622323696161",
-     "title": "I Know What You Want x Madison Calley",
-     "artist": "madisoncalley",
-     "type": "original_sound",
-     "duration_ms": 57885,
-     "ads": null,
-     "rank": 23,
-     "of": 25
-    },
-    {
      "audio_id": "285192784590236",
      "title": "Gifts to your future self",
      "artist": "adam.dodson",
      "type": "original_sound",
      "duration_ms": 39101,
+     "ads": null,
+     "rank": 23,
+     "of": 25
+    },
+    {
+     "audio_id": "3132622323696161",
+     "title": "I Know What You Want x Madison Calley",
+     "artist": "madisoncalley",
+     "type": "original_sound",
+     "duration_ms": 57885,
      "ads": null,
      "rank": 24,
      "of": 25
@@ -1059,6 +1309,255 @@
      "of": 11
     }
    ]
+  },
+  "music|Insonamia": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": []
+  },
+  "music|Goth Sidewalks and Skeletons": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": []
+  },
+  "music|Everything In Its Right Place Radiohead": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": []
+  },
+  "music|Roi Videoclub": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": []
+  },
+  "music|Golden Brown Stranglers": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": []
+  },
+  "music|La leçon particulière": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": [
+    {
+     "audio_id": "1375849874508217",
+     "title": "Let's Talk About It",
+     "artist": "Bloom",
+     "type": "music",
+     "duration_ms": 63185,
+     "ads": null,
+     "rank": 1,
+     "of": 1
+    }
+   ]
+  },
+  "music|Cult Classic": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": [
+    {
+     "audio_id": "2066615510241403",
+     "title": "Ethiopia",
+     "artist": "Jayme Stone",
+     "type": "music",
+     "duration_ms": 246251,
+     "ads": null,
+     "rank": 1,
+     "of": 10
+    },
+    {
+     "audio_id": "1230234233801424",
+     "title": "Yefeker Eroro (feat. Debo Band)",
+     "artist": "Mike Block (Producer)",
+     "type": "music",
+     "duration_ms": 232152,
+     "ads": null,
+     "rank": 2,
+     "of": 10
+    },
+    {
+     "audio_id": "2821317758248024",
+     "title": "Feels So Good",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 59200,
+     "ads": null,
+     "rank": 3,
+     "of": 10
+    },
+    {
+     "audio_id": "1115228880029100",
+     "title": "Westside",
+     "artist": "Tony Dark Eyes",
+     "type": "music",
+     "duration_ms": 139850,
+     "ads": null,
+     "rank": 4,
+     "of": 10
+    },
+    {
+     "audio_id": "738343045653257",
+     "title": "Voice Of The Nomad (Instrumental)",
+     "artist": "Symphonic Planet",
+     "type": "music",
+     "duration_ms": 222711,
+     "ads": null,
+     "rank": 5,
+     "of": 10
+    },
+    {
+     "audio_id": "1239436176785052",
+     "title": "The Good Life",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 103815,
+     "ads": null,
+     "rank": 6,
+     "of": 10
+    },
+    {
+     "audio_id": "1145119257391358",
+     "title": "A Day In Life (Reels Sound - Listicle)",
+     "artist": "POTG",
+     "type": "music",
+     "duration_ms": 13550,
+     "ads": null,
+     "rank": 7,
+     "of": 10
+    },
+    {
+     "audio_id": "2074989519695963",
+     "title": "Earth (Instrumental)",
+     "artist": "Sugartapes",
+     "type": "music",
+     "duration_ms": 164620,
+     "ads": null,
+     "rank": 8,
+     "of": 10
+    },
+    {
+     "audio_id": "1604453540016996",
+     "title": "A Thousand Stars (feat. Prashanth Techno)",
+     "artist": "Jayanthi Kumaresh",
+     "type": "music",
+     "duration_ms": 233140,
+     "ads": null,
+     "rank": 9,
+     "of": 10
+    },
+    {
+     "audio_id": "821171648364587",
+     "title": "My Love",
+     "artist": "Tokay",
+     "type": "music",
+     "duration_ms": 205960,
+     "ads": null,
+     "rank": 10,
+     "of": 10
+    }
+   ]
+  },
+  "music|We Do What We Want": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": [
+    {
+     "audio_id": "1123342089228911",
+     "title": "The Best Day",
+     "artist": "Ruby Amanfu",
+     "type": "music",
+     "duration_ms": 130317,
+     "ads": null,
+     "rank": 1,
+     "of": 10
+    },
+    {
+     "audio_id": "546205077598768",
+     "title": "Good Thing (Instrumental)",
+     "artist": "Faver",
+     "type": "music",
+     "duration_ms": 211652,
+     "ads": null,
+     "rank": 2,
+     "of": 10
+    },
+    {
+     "audio_id": "1723877611365392",
+     "title": "Today Was A Good Day",
+     "artist": "CaroMia",
+     "type": "music",
+     "duration_ms": 171040,
+     "ads": null,
+     "rank": 3,
+     "of": 10
+    },
+    {
+     "audio_id": "2096607451228502",
+     "title": "Looks Like Reindeer",
+     "artist": "Magnetic Sirens",
+     "type": "music",
+     "duration_ms": 61983,
+     "ads": null,
+     "rank": 4,
+     "of": 10
+    },
+    {
+     "audio_id": "1309901057821448",
+     "title": "Sledding Down The Avenue (Reels Sound - Listicle)",
+     "artist": "Jumbo",
+     "type": "music",
+     "duration_ms": 33548,
+     "ads": null,
+     "rank": 5,
+     "of": 10
+    },
+    {
+     "audio_id": "951029311908601",
+     "title": "Guess Who",
+     "artist": "Jumbo",
+     "type": "music",
+     "duration_ms": 151628,
+     "ads": null,
+     "rank": 6,
+     "of": 10
+    },
+    {
+     "audio_id": "868648898493565",
+     "title": "I Was Made For You",
+     "artist": "Charlie Peacock",
+     "type": "music",
+     "duration_ms": 172570,
+     "ads": null,
+     "rank": 7,
+     "of": 10
+    },
+    {
+     "audio_id": "1599935171754666",
+     "title": "I Heart NY",
+     "artist": "Mark Rudin",
+     "type": "music",
+     "duration_ms": 63210,
+     "ads": null,
+     "rank": 8,
+     "of": 10
+    },
+    {
+     "audio_id": "2536946069842090",
+     "title": "Want It All (feat. Poccex)",
+     "artist": "Jumbo",
+     "type": "music",
+     "duration_ms": 65930,
+     "ads": null,
+     "rank": 9,
+     "of": 10
+    },
+    {
+     "audio_id": "1399560784369394",
+     "title": "Cinnamon (Instrumental)",
+     "artist": "Sugartapes",
+     "type": "music",
+     "duration_ms": 155373,
+     "ads": null,
+     "rank": 10,
+     "of": 10
+    }
+   ]
+  },
+  "music|L.E.S. Childish Gambino": {
+   "at": "2026-12-30T16:52:19+00:00",
+   "tracks": []
   }
  },
  "trend_days": {
@@ -1074,7 +1573,6 @@
    "1627547662013117",
    "832229768738606",
    "3489381707982232",
-   "1556317719642797",
    "1158357507116923",
    "1218662460696401",
    "2136966506961211",
@@ -1087,7 +1585,33 @@
    "912443781725928",
    "1475122551355970",
    "1258821776191042",
-   "559236458836817"
+   "559236458836817",
+   "370698360073920",
+   "1166275563957646",
+   "978576956681624",
+   "1657771209379545",
+   "1983900752266678",
+   "1050932209337123",
+   "9129948813734307",
+   "1111829537166177",
+   "1540497320890354",
+   "1391428169578763",
+   "1046811964885869",
+   "1276485460069738",
+   "1577143506571233",
+   "1792139258575693",
+   "1723067628897957",
+   "1368096657184454",
+   "808023240731751",
+   "678065437083818",
+   "226065877006928",
+   "1162583751352202",
+   "254744998559329",
+   "492855763044836",
+   "1783668672994725",
+   "586526506840536",
+   "1199398768262427",
+   "1180390383259256"
   ]
  },
  "features": {
@@ -1139,5 +1663,10 @@
    "grow_db": 6.8,
    "seconds": 60
   }
+ },
+ "favourites": {
+  "for": "[{\"title\": \"Insonamia\"}, {\"artist\": \"Sidewalks and Skeletons\", \"title\": \"Goth\"}, {\"artist\": \"Radiohead\", \"title\": \"Everything In Its Right Place\"}, {\"artist\": \"Videoclub\", \"title\": \"Roi\"}, {\"artist\": \"Stranglers\", \"title\": \"Golden Brown\"}, {\"title\": \"La le\\u00e7on particuli\\u00e8re\"}, {\"title\": \"Cult Classic\"}, {\"title\": \"We Do What We Want\"}, {\"artist\": \"Childish Gambino\", \"title\": \"L.E.S.\"}]",
+  "at": "2026-12-30T16:52:19+00:00",
+  "tracks": []
  }
 }
