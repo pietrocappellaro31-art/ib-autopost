@@ -49,6 +49,10 @@ DEFAULTS = {
     "moods": {},                     # caption word -> search terms for that subject
     "target": {"tempo": [80, 130], "energy": 0.5, "brightness": 0.4},
     "original_sounds": True,
+    "artists": {},                   # additions to ARTISTS, by kind
+    "likes": {},                     # how well each kind of artist suits the channel, 0 to 1
+    "trend_pages": 2,                # Meta gives 25 tracks a page
+    "min_score": 45,                 # a trending track under this waits behind the licensed music that does fit
     "blocked_words": [],
     "blocked_artists": [],
     "blocked_ids": [],
@@ -64,44 +68,84 @@ DEFAULTS = {
 # Category presets: a new channel can start from one of these with {"category": "..."} and override any line.
 PRESETS = {
     "finance": {
+        "likes": dict(dark=.95, hiphop=.85, cinematic=.9, electronic=.8, classic=.6, rnb=.6, pop=.5, soft=.25, italian=.3),
         "search_terms": ["luxury", "money", "cinematic tension", "power", "dark piano"],
         "affinity": "money cash rich gold paid million billion bank boss power win winner success king queen empire work hustle "
                     "dream wall street business diamond luxury suit wolf crown price".split(),
         "target": {"tempo": [85, 130], "energy": 0.55, "brightness": 0.4}},
     "ai_technology": {
+        "likes": dict(electronic=1., dark=.8, cinematic=.8, hiphop=.6, pop=.5, rnb=.4, classic=.4, soft=.2, italian=.2),
         "search_terms": ["futuristic", "electronic", "synthwave", "cinematic technology"],
         "affinity": "future robot machine digital cyber neon electric system code android computer technologic synth space".split(),
         "target": {"tempo": [100, 140], "energy": 0.65, "brightness": 0.55}},
     "psychology": {
+        "likes": dict(dark=1., cinematic=.95, soft=.55, electronic=.6, hiphop=.55, rnb=.5, classic=.5, pop=.35, italian=.2),
         "search_terms": ["dark cinematic", "mysterious", "suspense", "dark ambient", "revenge"],
         "affinity": "mind control secret lies liar power dark shadow game games mirror mask villain revenge silence truth "
                     "obsession sweater dangerous head thoughts".split(),
         "target": {"tempo": [70, 115], "energy": 0.45, "brightness": 0.3}},
     "self_improvement": {
+        "likes": dict(cinematic=1., dark=.7, hiphop=.8, electronic=.7, classic=.7, soft=.5, pop=.5, rnb=.4, italian=.2),
         "search_terms": ["motivational", "cinematic build", "inspirational instrumental", "epic"],
         "affinity": "rise strong stronger fight freedom free warrior believe unstoppable champion change alive hero power "
                     "discipline mountain survivor".split(),
         "target": {"tempo": [80, 130], "energy": 0.6, "brightness": 0.4}},
     "cybersecurity": {
+        "likes": dict(dark=1., cinematic=.9, electronic=.85, hiphop=.5, classic=.3, pop=.3, rnb=.3, soft=.2, italian=.1),
         "search_terms": ["suspense", "documentary tension", "dark electronic", "investigation"],
         "affinity": "danger hacker watching trap alert stranger shadow secret dark code system lies alarm".split(),
         "target": {"tempo": [80, 125], "energy": 0.5, "brightness": 0.35}},
     "making_money_ai": {
+        "likes": dict(hiphop=.95, electronic=.95, pop=.7, dark=.6, cinematic=.6, classic=.6, rnb=.5, soft=.2, italian=.2),
         "search_terms": ["upbeat electronic", "entrepreneur", "motivational beat", "energetic"],
         "affinity": "money cash rich paid boss hustle win million success work future grind".split(),
         "target": {"tempo": [105, 145], "energy": 0.7, "brightness": 0.5}},
     "dating": {
+        "likes": dict(rnb=1., soft=.85, dark=.7, classic=.7, pop=.65, electronic=.5, cinematic=.5, hiphop=.4, italian=.5),
         "search_terms": ["romantic", "golden hour", "slow r&b", "late night"],
         "affinity": "love lover heart kiss girl boy her you eyes night sunset golden dance crush date baby feelings honey "
                     "tonight close beautiful".split(),
         "target": {"tempo": [70, 115], "energy": 0.4, "brightness": 0.35}},
     "italian": {
+        "likes": dict(italian=1., classic=.75, pop=.7, soft=.6, electronic=.5, rnb=.5, cinematic=.5, hiphop=.3, dark=.25),
         "languages": ["en", "it"],
         "search_terms": ["italian", "dolce vita", "italia", "mandolin"],
         "affinity": "italia italian italiano amore roma napoli vita dolce bella ciao sole mare estate volare notte cuore "
                     "caffe gelato vespa sunday sun summer".split(),
         "target": {"tempo": [90, 130], "energy": 0.5, "brightness": 0.5}},
     "general": {"search_terms": ["trending instrumental", "cinematic"], "affinity": []},
+}
+
+# Chart songs come without a preview link, so nobody can measure them. For those, this hand-written guide says what kind of
+# music an artist is known for. It is an editorial judgement, used for mood and to recognise a famous name; it says
+# nothing about how popular a song is, and an artist who is not in it is simply unknown (no bonus, no penalty).
+# Add to it per channel in music.json: "artists": {"dark": ["name"]}.
+ARTISTS = {
+    "cinematic": "hans zimmer|alan silvestri|ludwig goransson|ludwig göransson|john williams|ennio morricone|howard shore|max richter|"
+                 "ramin djawadi|junkie xl|two steps from hell|audiomachine|trent reznor|atticus ross|michael giacchino|nicholas britell|"
+                 "lorne balfe|kara talve|thomas bergersen|cliff martinez|johann johannsson|hildur guðnadóttir|daniel pemberton",
+    "dark": "the weeknd|billie eilish|lorde|massive attack|portishead|depeche mode|banks|the neighbourhood|chase atlantic|bring me the horizon|"
+            "artemas|mareux|isabel larosa|travis scott|don toliver|metro boomin|kordhell|playboi carti|ghostemane|nine inch nails|"
+            "radiohead|fka twigs|tame impala|deftones|woodkid|hidden citizens|the xx|moby|kavinsky|justice",
+    "hiphop": "drake|kendrick lamar|jay-z|kanye west|ye|eminem|50 cent|dr. dre|snoop dogg|j. cole|future|21 savage|lil baby|gunna|cardi b|"
+              "nicki minaj|megan thee stallion|doja cat|latto|asap rocky|a$ap rocky|tyler, the creator|central cee|dave|pop smoke|"
+              "lil wayne|rick ross|nas|the notorious b.i.g.|2pac|mobb deep|post malone|jack harlow|big sean|migos|offset|quavo|glorilla|yfn lucci",
+    "electronic": "daft punk|fred again..|calvin harris|deadmau5|avicii|swedish house mafia|kygo|odesza|disclosure|the chemical brothers|"
+                  "m83|empire of the sun|porter robinson|skrillex|martin garrix|david guetta|tiësto|tiesto|peggy gou|john summit|fisher|"
+                  "kaytranada|flume|rüfüs du sol|rufus du sol|gesaffelstein|anyma|artbat|bicep|jamie xx|eric prydz|boards of canada",
+    "rnb": "sza|frank ocean|blond|blonded|brent faiyaz|summer walker|usher|giveon|daniel caesar|h.e.r.|kehlani|partynextdoor|bryson tiller|"
+           "leon thomas|jhené aiko|jhene aiko|steve lacy|miguel|alicia keys|beyoncé|beyonce|rihanna|olivia dean|raye|sade|marvin gaye|al green",
+    "pop": "taylor swift|harry styles|dua lipa|sabrina carpenter|olivia rodrigo|ariana grande|justin bieber|justin timberlake|bruno mars|"
+           "lady gaga|katy perry|miley cyrus|charli xcx|chappell roan|tate mcrae|ed sheeran|p!nk|gwen stefani|britney spears|madonna|"
+           "michael jackson|abba|maroon 5|onerepublic|imagine dragons|benson boone|alex warren|teddy swims|gracie abrams|shakira|rosé|troye sivan",
+    "soft": "lana del rey|adele|cigarettes after sex|mazzy star|phoebe bridgers|bon iver|hozier|novo amor|james arthur|lewis capaldi|"
+            "birdy|sam smith|coldplay|keane|the fray|djo|men i trust|laufey|norah jones|jeff buckley|radical face|zac brown band",
+    "classic": "queen|fleetwood mac|the rolling stones|the beatles|pink floyd|led zeppelin|david bowie|eagles|earth, wind & fire|bee gees|"
+               "tears for fears|the police|eurythmics|frank sinatra|dean martin|elvis presley|stevie wonder|nina simone|etta james|"
+               "the 5th dimension|a-ha|toto|journey|ac/dc|nirvana|u2|simple minds|phil collins",
+    "italian": "laura pausini|eros ramazzotti|andrea bocelli|måneskin|maneskin|domenico modugno|lucio dalla|lucio battisti|mina|"
+               "adriano celentano|renato carosone|jovanotti|mahmood|annalisa|elodie|marco mengoni|paolo conte|pino daniele|ricchi e poveri|"
+               "toto cutugno|umberto tozzi|raffaella carrà|achille lauro|tiziano ferro|zucchero|olly|lucio corsi|geolier|blanco|gigi d'agostino",
 }
 
 EXPLICIT = ("shit", "fuck", "bitch", "nigg", "pussy", "dick", "sex", "cocaine", "drug", "kill", "suicide", "whore", "slut",
@@ -258,7 +302,22 @@ class Engine:
         if query:
             params["search_query"] = query
         res = self.call("ig_audio", params)
-        items = res.get("data") or res.get("audio") or []
+        items = list(res.get("data") or res.get("audio") or [])
+        for _ in range(self.cfg["trend_pages"] - 1 if audio_type == "music" and not query else 0):
+            after = ((res.get("paging") or {}).get("cursors") or {}).get("after")
+            if not after:
+                break
+            try:
+                res = self.call("ig_audio", dict(params, after=after))
+            except Exception as error:           # the first page is enough
+                if self.fatal(error):
+                    raise
+                break
+            seen = {str(x.get("audio_id") or x.get("id")) for x in items}
+            more = [x for x in res.get("data") or res.get("audio") or [] if str(x.get("audio_id") or x.get("id")) not in seen]
+            items += more
+            if not more:
+                break
         tracks = []
         for pos, x in enumerate(items):
             tid = str(x.get("audio_id") or x.get("id") or "")
@@ -327,6 +386,8 @@ class Engine:
             return "not cleared for commercial content"
         if seconds and t["duration_ms"] and t["duration_ms"] < seconds * 1000:
             return "shorter than the Reel"
+        if t["type"] == "original_sound" and re.match(r"(original|audio|sonido|son|som)\s*(original\w*|audio|sound)\b", t["title"].strip().lower()):
+            return "unnamed original sound"
         if t["type"] == "original_sound" and profile in ("voiceover", "dialogue", "tutorial") and not any(w in name for w in MUSICAL):
             return "may contain speech, which would fight the narration"
         used = self.uses(t["audio_id"])
@@ -364,6 +425,16 @@ class Engine:
         return {k: v + extra if k == "performance" else v * (1 - extra / rest) for k, v in w.items()}
 
     # -------------------------------------------------------- scoring
+    def kind(self, artist):
+        """What the artist is known for, from the editorial guide, or None. Every credited name is looked up."""
+        names = [n.strip() for n in re.split(r",|&| feat\.? | x ", " " + artist.lower() + " ")] + [artist.lower().strip()]
+        found = []
+        for kind in ARTISTS:
+            known = ARTISTS[kind].split("|") + [a.lower() for a in self.cfg["artists"].get(kind, [])]
+            if any(n in known for n in names if n):
+                found.append(kind)
+        return max(found, key=lambda k: self.cfg["likes"].get(k, .5)) if found else None
+
     def metrics(self, t, text, features=None):
         cfg, m = self.cfg, {}
         # trend: the place in Meta's list (0 when it is not in it), and staying power in our own snapshots
@@ -378,6 +449,9 @@ class Engine:
         title = words(t["title"])
         r = .3 + .25 * min(2, sum(w in cfg["affinity"] for w in set(title)))
         r += .1 * min(2, len(set(w for w in title if len(w) > 4) & set(words(text))))
+        kind = self.kind(t["artist"])
+        if kind:
+            r += .15                             # a name people recognise (editorial guide, not a statistic)
         if t.get("query"):
             r += .25 * (1 - .5 * (t["rank"] - 1) / max(1, t["of"]))
         if "instrumental" in t["title"].lower() or "score" in t["title"].lower():
@@ -388,7 +462,8 @@ class Engine:
         elif foreign and not (set(cfg["languages"]) - {"en"} and not foreign):
             r -= .25
         m["relevance"] = min(1., max(0., r))
-        # emotion: measured sound against the channel's target. None when nobody could listen
+        # emotion: measured sound against the channel's target; for a song nobody can listen to, what its artist is known
+        # for; None when neither is known
         f = features or self.cache["features"].get(t["audio_id"])
         if f:
             lo, hi = cfg["target"]["tempo"]
@@ -396,6 +471,8 @@ class Engine:
             off = min(near(f["tempo"]), near(f["tempo"] * 2), near(f["tempo"] / 2))      # half or double time feels the same
             m["emotion"] = (max(0, 1 - off / 40) + max(0, 1 - abs(f["energy"] - cfg["target"]["energy"]) / .5)
                             + max(0, 1 - abs(f["brightness"] - cfg["target"]["brightness"]) / .5)) / 3
+        elif kind:
+            m["emotion"] = cfg["likes"].get(kind, .5)
         else:
             m["emotion"] = None
         ratio = self.track_ratio(t)
@@ -484,6 +561,8 @@ class Engine:
         for g in groups:
             g.sort(key=lambda t: -t["score"])
         trending, sounds, licensed = groups
+        fits = [t for t in trending if t["score"] >= cfg["min_score"]]
+        trending = fits if fits or not (sounds or licensed) else []
         order = trending[:2] + sounds[:1] + licensed[:1]
         order += [t for t in trending[2:] + licensed[1:] if t not in order]
         order = order[:cfg["candidates"]]

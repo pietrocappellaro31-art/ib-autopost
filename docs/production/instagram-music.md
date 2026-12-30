@@ -27,7 +27,8 @@ account; after a lost answer it looks again and holds the Reel rather than risk 
 Trend 35, relevance 30, emotion 20, performance 10, variety 5. A metric with no data gives its share to the others.
 - Trend: place in Meta's list, plus how many of our last 7 daily snapshots had it. Meta gives no play counts; none are claimed.
 - Relevance: words in the title, whether it answered a search for the subject, language. 0.3 means no evidence.
-- Emotion: measured tempo, energy and brightness against the channel's target.
+- Emotion: measured tempo, energy and brightness against the channel's target. Chart songs have no preview link, so for them it is
+  what the artist is known for (the `ARTISTS` guide in trending_audio.py: our judgement, not a statistic).
 - Performance: reach of Reels with that track (or artist) against the channel's median, from 2 Reels and 72 hours. Its weight
   grows after 20 finished Reels, to 25% at most.
 - Variety: no track twice in 7 days unless it did 30% better than the median.

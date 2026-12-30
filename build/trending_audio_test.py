@@ -82,6 +82,11 @@ check("in season, a Christmas song is allowed", engine(now=datetime(2026, 12, 20
     dict(audio_id="2", title="Last Christmas", artist="Wham", type="music", duration_ms=200000), {}, "voiceover", 40) is None)
 check("commercial content takes only ad-cleared tracks", e.choose(dict(POST, commercial=True)) == [])
 
+check("an unnamed original sound is never used", e.refusal(dict(audio_id="9", title="Audio originale", artist="nasa", type="original_sound", duration_ms=9e5), {}, "text", 40) == "unnamed original sound")
+check("a known artist gives a mood when the song cannot be heard", e.kind("Justice, The Weeknd") == "dark" and e.kind("Nobody") is None)
+known = lambda artist: e.score(e.metrics(dict(audio_id="77", title="Song", artist=artist, trending=True, trend_rank=5, trend_of=25, rank=5, of=25), ""))
+check("finance prefers The Weeknd to a ballad singer", known("The Weeknd") > known("Adele"))
+
 # 2. weights: a metric without data gives its share away, nothing is invented
 m = e.metrics(dict(e.fetch("music")[0], trending=True, trend_rank=1, trend_of=8), "")
 check("no history: performance is unknown, not zero", m["performance"] is None)
