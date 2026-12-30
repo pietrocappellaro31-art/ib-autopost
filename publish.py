@@ -539,7 +539,8 @@ def reel_with_instagram_music(ig_user_id, post):
                 continue
             post["ig_music"] = dict(track, copyright_check=check)
             post.pop("ig_music_skipped", None)
-            print(f"  music: attached {name} at volume {track['volume']}; copyright check: {check}")
+            print(f"  music: attached {name} at volume {track['volume']}; copyright check: {check}"
+                  + ("; as a Trial Reel" if "trial_params" in params else ""))
             return container_id
     except Exception as error:
         reason = f"{type(error).__name__}: {str(error)[:200]}"
