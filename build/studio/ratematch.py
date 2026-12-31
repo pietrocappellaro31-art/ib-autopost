@@ -128,7 +128,7 @@ def render(stills=None, audit=False, picture=False):
     T["cta"] = L["L7"]["a"] - .15
 
     # ---------------- the state model: sand levels ($M of value) and the completed states
-    IN = [(T["pour2"] - .2, T["pour2"] + .5), (T["wacc4"] - .1, T["wacc4"] + .5), (T["wacc5"] - .1, T["wacc5"] + .5)]
+    IN = [(T["l2"] + .05, T["pour2"] + .5), (T["wacc4"] - .1, T["wacc4"] + .5), (T["wacc5"] - .1, T["wacc5"] + .5)]
     P1 = (T["pour2"] + .55, T["res1"])                 # one continuous pour from "pour" to the answer
     P2 = (T["pour4"], T["inv"] + .1)
     P3 = (T["tw1"], T["f150"])

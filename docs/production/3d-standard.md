@@ -58,6 +58,9 @@ Cover: `studio3d/cover3d.make(out, solids, kicker, line1, line2, ...)`; a Playbo
 6. Do not make a big face glow (`em` over .1 on a large block looks flat). Glow is for lines, coins and moments.
 7. Words stay flat and in front. Raised letters only for signs, price tags, one big number.
 
+8. cairo gradients (`set_source`) do not exist on `c`: use `c.sheet(points, [(colour, opacity), ...])` for beams and `c.glow` for halos.
+   Render a still of EVERY beat, state changes included: one missed call stops a ten-minute render near its end.
+
 ## Checks before queueing (added to the usual ones)
 
 Stills of every set and state change, looked at at full size, before the full render. Then on the file: a one-frame-a-second sheet

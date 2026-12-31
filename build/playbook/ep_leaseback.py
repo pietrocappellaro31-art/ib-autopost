@@ -336,12 +336,11 @@ def build(T, S, amp):
         if t > t_ask - .1:                                     # a torch finds the rent
             ty = mix(1240, 1058, lit); d = math.hypot(cx - hx1, ty - hy1); ux, uy = (cx - hx1) / d, (ty - hy1) / d
             if lit > 0:
-                g = E.cairo.LinearGradient(hx1, hy1, cx + 100, ty)
-                g.add_color_stop_rgba(0, *hx(TEAL, .55 * lit)); g.add_color_stop_rgba(1, *hx(TEAL, .16 * lit))
-                c.new_path(); c.move_to(hx1 + ux * 60 - uy * 20, hy1 + uy * 60 + ux * 20); c.line_to(cx + 150, ty + 62); c.line_to(cx + 150, ty - 72); c.line_to(hx1 + ux * 60 + uy * 20, hy1 + uy * 60 - ux * 20)
-                c.close_path(); c.set_source(g); c.fill()
+                near, far = (TEAL, .50 * lit), (TEAL, .14 * lit)
+                c.sheet([(hx1 + ux * 60 - uy * 20, hy1 + uy * 60 + ux * 20, 150), (cx + 150, ty + 62, 175), (cx + 150, ty - 72, 175), (hx1 + ux * 60 + uy * 20, hy1 + uy * 60 - ux * 20, 150)],
+                        [near, far, far, near])
                 with solid(c, 180): box(c, cx - 150, 998, 300, 122, 14, None, TEAL, 8, lit)
-            with at(c, hx1, hy1, 1, math.atan2(uy, ux)):
+            with solid(c, 100), at(c, hx1, hy1, 1, math.atan2(uy, ux)):
                 box(c, -34, -14, 74, 28, 8, G4, WHITE, 4); poly(c, [(40, -16), (66, -26), (66, 26), (40, 16)], TEAL, WHITE, 4)
         b = pr(t, t_sale - .05, .22) * (1 - pr(t, t_ask - .1, .2))
         if b > 0:

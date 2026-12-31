@@ -245,3 +245,13 @@ Unlevering beta: levered 1.4, D/E 0.5, tax 20%; the debt counts after tax ($40M)
 ### 31 Dec slot B (30 Dec 21:49 ET run): studio-rate-match queued for 18:00 ET (#43)
 
 Match the cash flow to the discount rate: levered FCF $10M forever at the 10% cost of equity is $100M of equity; at the 8% WACC it is $125M, $25M invented; unlevered $12M / 8% = $150M EV, less $50M of debt = $100M. Pillar F (slot B's last pillar was A; complements slot A's unlevered beta). People hook `goldman` (first use). 56.9 s, Cinematic Piano Orchestral by Draganov89 (Pixabay) in the file, Instagram track at posting on the music-free copy; reel 80/100 (fresh reviewer, round 4, no gate), cover 82, reviewer: fresh general-purpose subagent each round, sha256 cb7f20c595c136e59c27b7767a004ced3f28a38998dcc14f40dd2774e6bb1658 (music-free copy a5e5a2ebe66de0f1b57fe9fb4b7532544de6631f19925d741837c99f9191f497), branch reel/studio-rate-match. Comment: "Interview check: levered FCF $12M a year forever, cost of equity 12%, WACC 9%. Equity value?" Rescue check: today's (30 Dec) A and B published; tomorrow's A (studio-unlever-beta) queued with its branch; no api_block.
+
+### 31 Dec, 13:40 to 14:30 Rome: today's three queued Reels got a 3D picture (Pietro: "animations needs to be in 3d, not in 2d")
+
+Same slots, captions, comments, posts.json entries and sound (audio streams identical to the queued files, checked by MD5); new picture and
+3D cover, pushed as a normal commit on each reel/ branch. Checked: 1080 x 1920, 30 fps, same frame count, no black or frozen stretch, sheet looked at
+start to end, safe-area audit clean on A and B. Not re-scored by a fresh reviewer; the 82 and 80 belong to the 2D pictures. Pietro on the first one:
+"Amazing job on the 3d reels". The files that post:
+- studio-unlever-beta: sha256 40f82e2509a58c4ede73ac2c0d54429df33e39de6227c0f1e7245bd511291075 (music-free copy 64f631f257a34209ee667e65c3330768556ae88cc1bb77f4cea372e56170a521)
+- studio-rate-match: sha256 a27faa6bbe6cff9ba577a5eb325e8adf1c9f26ebb55301bfb1533ef7894752e9 (music-free copy c611f73c71ec2ed79b9b37e04b7cb05bb98de93e2e5f8089c118fe17981521ba)
+- playbook-leaseback: sha256 08ce022861e13e53406f5dde99723a87968e8f09319f4c2dfb2e3769e9f78b96 (music-free copy dc4d90b2cdbc3396d9ae79f976d3f29563b9ced1b9ee6ed87b709aa371f1b5e9)
