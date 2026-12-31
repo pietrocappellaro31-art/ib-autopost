@@ -45,3 +45,4 @@ three times, against the 24 to 28 Dec Reels without a hook (average watch 5.7 to
 | Date | Slot | Slug | Hook | Reach | Avg watch | Note |
 |---|---|---|---|---|---|---|
 | 2026-12-31 | A | studio-unlever-beta | clock | | | first use, drawing as it is; ask "the unlevered beta", three givens, trap 0.93 |
+| 2026-12-31 | B | studio-rate-match | goldman | | | first use, drawing as it is (rotation: first kind not in the last five rows); "Not affiliated with Goldman Sachs" raised from 36 to 42 px ivory in hooks.py (reviewers read 36 grey as small), also on the end card; question line after it: "$10M of levered cash flow forever: $100M or $125M?" |

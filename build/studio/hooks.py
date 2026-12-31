@@ -233,7 +233,7 @@ class Hook:
         person(c, 490, 1650 - 50 * eio(prog(t, 0, self.hk)), hh, (10, 14, 26), GOLD, bag=True, step=t * 7)
         img[:] = over(img, s)
         self.words(img, [("Wanna get into", IVORY, 0), ("Goldman Sachs?", GOLD, 0), ("Try this one.", IVORY, self.at("try") - .1, 72)], t)
-        C.text(img, "Not affiliated with Goldman Sachs", "display", 36, GREY, X, 600, .9, shadow="dark")
+        C.text(img, "Not affiliated with Goldman Sachs", "display", 42, IVORY, X, 600, .85, shadow="dark")   # 30 Dec: 36 px read as small
 
     # ---- 2. five real seconds
     def _clock(self, c, t, img, s):

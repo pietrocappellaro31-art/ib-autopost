@@ -1,0 +1,20 @@
+$10M of levered free cash flow a year, forever. Cost of equity 10%, WACC 8%. Is the equity worth $100M or $125M?
+
+It's $100M. You only get $125M if you pair the cash with the wrong rate.
+
+Levered free cash flow is what's left for shareholders once the lenders have had their interest. So it's discounted at the shareholders' own rate, the cost of equity. $10M / 10% = $100M. Done.
+
+Here's the trap. The WACC is lower because it blends in cheaper debt, and it's the rate for lenders and shareholders together. Divide the shareholders' $10M by 8% and you've just invented $25M of equity that doesn't exist.
+
+So where does the WACC go? On unlevered free cash flow, the cash before anyone's paid. Add the interest back after tax ($50M x 5% x 80% = $2M) and you're at $12M. $12M / 8% = $150M of enterprise value. Take off the $50M of debt and you're back at $100M.
+
+Why they ask it: "which discount rate?" is really asking who the cash belongs to. Levered cash, cost of equity, equity value. Unlevered cash, WACC, enterprise value. Match them and both roads agree.
+
+Hypothetical numbers: no growth, no excess cash, debt constant at $50M, WACC weights at market value (2/3 x 10% + 1/3 x 4% = 8%). Not investment advice. Not affiliated with Goldman Sachs.
+
+Send this to a friend with a superday coming up.
+
+Music: Cinematic Piano Orchestral by Draganov89 (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#DCF #WACC #CostOfEquity #InvestmentBanking #FinanceInterview

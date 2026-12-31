@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "ratematch": dict(
+        # 31 Dec 2026 slot B (built 30 Dec 21:49 ET run; Gazette constitution v1.0): match the cash flow to the discount
+        # rate (build/studio/ratematch.py). Pillar F, complement to slot A's unlevered beta. People hook `goldman`.
+        slug="studio-rate-match", page=None, tail=.8,
+        music=dict(id="draganov89-cinematic-piano-orchestral-553806", start=3.0),
+        lines=[
+            dict(key="HK", say="Wanna get into Goldman Sachs? Try this one.", pause=.05),
+            dict(key="L1", say="Ten million a year of levered cash flow, forever. Equity worth a hundred million, or one twenty five?", pause=.25),
+            dict(key="L2", say="Forever, value is cash over rate. Pour a year of cash into a slot as wide as the rate: the height is the value.", pause=.1),
+            dict(key="L3", say="Levered cash is what shareholders get, so use their rate: ten percent. Ten over ten percent: a hundred million.", pause=.15),
+            dict(key="L4", say="One twenty five is the trap. The WACC blends in cheaper debt. Pour shareholders' cash into that narrower slot, and you invent twenty five million.", pause=.7),
+            dict(key="L5", say="The WACC goes with unlevered cash: add back two million of interest after tax. Twelve over eight percent: one fifty. Minus fifty of debt: a hundred.", pause=.15),
+            dict(key="L6", say="Levered cash with the cost of equity, unlevered with the WACC. Both roads land on a hundred.", pause=.1),
+            dict(key="L7", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("ten million", "$10 million"), ("a hundred million", "$100 million"), ("one twenty five", "$125 million"),
+                 ("ten percent", "10%"), ("eight percent", "8%"), ("twenty five million", "$25 million"),
+                 ("two million", "$2 million"), ("one fifty", "$150 million"), ("twelve", "$12 million"), ("fifty", "$50 million"),
+                 ("a hundred", "$100 million")],
+    ),
     "unlever": dict(
         # 31 Dec 2026 slot A (built 30 Dec 13:49 ET run; Gazette constitution v1.0): unlevering beta, where the debt
         # counts after tax (build/studio/unlever.py). Pillar C. First people hook: `clock` (docs/production/reel-hooks.md).
@@ -1065,7 +1085,7 @@ def check(final, work, film, tl):
     heard = transcribe(str(work / "heard.wav"))
     said = " ".join(l["say"] for l in film["lines"])
     def plain(s):
-        s = s.lower().replace("re-lever", "relever").replace("'s ", "s ").replace("'s.", "s.").replace("super day", "superday")  # 30 Dec: recogniser spelling.replace("break even", "breakeven").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
+        s = s.lower().replace("re-lever", "relever").replace("'s ", "s ").replace("'s.", "s.").replace("super day", "superday").replace("whack", "wacc").replace("poor ", "pour ")  # 30 Dec: WACC is said "wack"; pour/poor  # 30 Dec: recogniser spelling.replace("break even", "breakeven").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
         nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
                 "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
                 "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty",
