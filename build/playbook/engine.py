@@ -194,6 +194,7 @@ LOOKS = {
     "you": dict(skin="#111115", line=WHITE, body="#E9E7EE", leg="#111115", kind="apron", hair="bun", hc=WHITE),
     "banker": dict(skin="#111115", line=LINE, body=G3, leg="#111115", kind="suit", hair="bowler", hc=G4),
     "buyer": dict(skin="#111115", line=LINE, body=G4, leg="#111115", kind="suit", hair="short", hc=G5),
+    "landlord": dict(skin="#111115", line=LINE, body=G2, leg="#111115", kind="coat", hair="fedora", hc=G3),
     "c1": dict(skin="#111115", line=LINE, body=G4, leg="#111115", kind="tee", hair="curly", hc=G3),
     "c2": dict(skin="#111115", line=LINE, body=G5, leg="#111115", kind="dress", hair="long", hc=G5),
     "c3": dict(skin="#111115", line=LINE, body=G3, leg="#111115", kind="tee", hair="cap", hc=LINE),
@@ -297,6 +298,10 @@ def hair(c, L, back_layer):
     if k == "bowler":
         c.new_path(); c.arc(0, -.915, .082, math.pi, 2 * math.pi); c.close_path(); paint(c, col, ln, o)
         box(c, -.12, -.925, .24, .022, .011, col, ln, o)
+    elif k == "fedora":
+        poly(c, [(-.078, -.915), (-.066, -1.0), (-.02, -.985), (.02, -.985), (.066, -1.0), (.078, -.915)], col, ln, o)
+        box(c, -.078, -.935, .156, .024, .004, ln)
+        box(c, -.135, -.917, .27, .02, .01, col, ln, o)
     elif k == "cap":
         c.new_path(); c.arc(0, -.895, .088, math.pi, 2 * math.pi); c.close_path(); paint(c, col, ln, o)
         box(c, .02, -.905, .13, .02, .01, col, ln, o)
@@ -335,6 +340,8 @@ def person(c, who, x, y, h, t, pose=REST, mood="flat", look=0., talk=0., lean=0.
     c.new_path()
     if K == "dress":
         c.move_to(-.085, -.70); c.line_to(.085, -.70); c.line_to(.07, -.54); c.line_to(.15, -.30); c.line_to(-.15, -.30); c.line_to(-.07, -.54)
+    elif K == "coat":
+        c.move_to(-.105, -.715); c.curve_to(-.05, -.735, .05, -.735, .105, -.715); c.line_to(.10, -.45); c.line_to(.135, -.20); c.line_to(-.135, -.20); c.line_to(-.10, -.45)
     else:
         c.move_to(-.105, -.715); c.curve_to(-.05, -.735, .05, -.735, .105, -.715); c.line_to(.092, -.385); c.line_to(-.092, -.385)
     c.close_path(); paint(c, L["body"], L["line"], o * 2)
@@ -346,6 +353,13 @@ def person(c, who, x, y, h, t, pose=REST, mood="flat", look=0., talk=0., lean=0.
         for s in (-1, 1):
             poly(c, [(s * .047, -.725), (s * .066, -.65), (s * .002, -.55)], None, ln, o * 1.2, close=False)
         disc(c, 0, -.49, .008, ln); disc(c, 0, -.44, .008, ln)
+    elif K == "coat":                                                # double-breasted, belted, collar up
+        for s in (-1, 1):
+            poly(c, [(s * .02, -.725), (s * .075, -.70), (s * .035, -.60)], G4, L["line"], o)
+            for j in range(3):
+                disc(c, s * .034, -.56 + j * .055, .008, L["line"])
+        box(c, -.10, -.435, .20, .026, .006, G4, L["line"], o)
+        poly(c, [(0, -.40), (0, -.205)], None, L["line"], o, close=False)
     elif K == "apron":
         poly(c, [(-.055, -.64), (.055, -.64), (.088, -.39), (-.088, -.39)], G3)
         for s in (-1, 1):
@@ -466,6 +480,86 @@ def bubble(c, s, x, y, p, size=42, col="#0E0E12", line=WHITE, tail=1):
         poly(c, [(tail * 10, 30), (tail * 46, 30), (tail * 44, 66)], line)
         box(c, -w / 2, -42, w, 84, 24, col, line, 4)
         text(c, s, 0, size * .35, size)
+
+
+def crate(c, x, y, w, h, txt, size=44, fill="#D9D7DE", line=WHITE, col="#17171C", a=1., rot=0., sub=None):
+    """A strapped crate, base centre at x, y."""
+    with at(c, x, y, 1, rot):
+        box(c, -w / 2, -h, w, h, 8, fill, line, 4, a)
+        for s in (-1, 1):
+            box(c, s * w * .36 - 4, -h + 5, 8, h - 10, 2, G5 if fill != RED else "#FF9A7C", a=.55 * a)
+        text(c, txt, 0, -h / 2 + size * .36 - (size * .30 if sub else 0), size, col, a)
+        if sub:
+            text(c, sub, 0, -h / 2 + size * .36 + size * .62, 34, col, a, heavy=.02)
+
+
+def hook(c, x, y, top=-300, w=170):
+    """A crane hook on two cables, its spreader bar at y."""
+    for s in (-1, 1):
+        poly(c, [(x + s * 7, top), (x + s * 7, y - 70)], None, LINE, 5, close=False)
+        poly(c, [(x, y - 40), (x + s * w, y)], None, LINE, 5, close=False)
+    box(c, x - 30, y - 92, 60, 46, 8, "#8F230B", RED, 5)
+    c.new_path(); c.arc(x, y - 34, 14, -math.pi / 2, math.pi); paint(c, None, RED, 7)
+    box(c, x - w - 8, y - 5, 2 * w + 16, 13, 5, G4, LINE, 3)
+
+
+def dial(c, x, y, r, frac, mark=None, a=1.):
+    """A weighing dial: frac 0 to 1 sweeps 270 degrees; mark draws a reference tick."""
+    disc(c, x, y, r, "#101015", WHITE, 8); disc(c, x, y, r - 16, None, G3, 3)
+    ang = lambda f: math.pi * (.75 + 1.5 * f)
+    for i in range(16):
+        q, k = ang(i / 15), (.80 if i % 5 else .74)
+        poly(c, [(x + r * k * math.cos(q), y + r * k * math.sin(q)), (x + r * .88 * math.cos(q), y + r * .88 * math.sin(q))], None, G5, 5, close=False)
+    if mark is not None:
+        q = ang(mark)
+        poly(c, [(x + r * .70 * math.cos(q), y + r * .70 * math.sin(q)), (x + r * .98 * math.cos(q), y + r * .98 * math.sin(q))], None, TEAL, 11, close=False)
+    q = ang(frac)
+    poly(c, [(x + 13 * math.cos(q + 1.57), y + 13 * math.sin(q + 1.57)), (x + r * .72 * math.cos(q), y + r * .72 * math.sin(q)), (x - 13 * math.cos(q + 1.57), y - 13 * math.sin(q + 1.57))], RED, "#FF9A7C", 3)
+    disc(c, x, y, 20, RED, "#FF9A7C", 4)
+
+
+def paper_bill(c, x, y, w, h, title, big, sub, q=1., rot=0., warn=None):
+    """A sheet that unrolls downward from y (top edge) with q 0 to 1."""
+    if q <= 0:
+        return
+    with at(c, x, y, 1, rot):
+        box(c, -w / 2, 0, w, h * q, 6, "#F4F2F8", WHITE, 3)
+        c.save(); c.rectangle(-w / 2, 0, w, h * q); c.clip()
+        text(c, title, 0, h * .24, h * .17, "#17171C")
+        for i in range(8):
+            box(c, -w * .42 + i * w * .108, h * .30, w * .07, 4, 2, G4)
+        text(c, big, 0, h * .62, h * .28, "#D93A12" if warn else "#17171C")
+        text(c, sub, 0, h * .85, max(34, h * .13), G3, heavy=.02)
+        c.restore()
+        box(c, -w / 2 - 12, -9, w + 24, 18, 9, G5, WHITE, 3)
+
+
+def rain(c, t, n=90, x0=-200, x1=1280, y1=None, a=.35):
+    y1 = GY if y1 is None else y1
+    for i in range(n):
+        x = x0 + (i * 137.5) % (x1 - x0); sp = 1500 + (i * 53) % 700
+        y = (i * 211 + t * sp) % (y1 + 200) - 200
+        poly(c, [(x, y), (x - 10, y + 52)], None, "#B9B6C6", 3, a, close=False)
+
+
+def umbrella(c, x, y, r, col=G3, line=LINE):
+    poly(c, [(x, y), (x, y + r * 1.55)], None, line, 8, close=False)
+    c.new_path(); c.arc(x, y + r * .42, r, math.pi * 1.08, math.pi * 1.92); c.close_path(); paint(c, col, line, 5)
+    for s in (-.36, .36):
+        poly(c, [(x, y - r * .57), (x + s * r, y + r * .12)], None, line, 3, close=False)
+
+
+def tag(c, s, x, y, size=46, p=1., rot=0., string=None, fill="#0E0E12", line=LINE, col=WHITE):
+    """A key tag with a hole; string: y where its thread starts."""
+    if p <= 0:
+        return
+    w = face().width(s, size) + size * 1.3
+    if string is not None:
+        poly(c, [(x, string), (x, y - size * 1.25)], None, G5, 4, close=False)
+    with at(c, x, y, back(p), rot):
+        poly(c, [(-w / 2, -size * .7), (-size * .5, -size * 1.35), (size * .5, -size * 1.35), (w / 2, -size * .7), (w / 2, size * .85), (-w / 2, size * .85)], fill, line, 5)
+        disc(c, 0, -size * 1.02, size * .15, INK, line, 4)
+        text(c, s, 0, size * .42, size, col)
 
 
 # ------------------------------------------------------------------ backdrops (drawn with a slower parallax)

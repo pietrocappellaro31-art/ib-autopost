@@ -1,0 +1,18 @@
+Would you sell the building you work in, then rent it back?
+
+Here's the example from the video. The company makes $20M of EBITDA a year and buyers pay 6x, so it's worth $120M with its building. Sell the building alone for $50M and rent it back for $5M a year. EBITDA drops to $15M, and 6x that is $90M. Add the $50M of cash and you're at $140M. That's $20M more, and nobody moved a chair.
+
+Why? The building sold at 10x its rent. The same $5M was only worth 6x inside the company.
+
+It's called a sale and leaseback. If you get this in an interview, say where the gain comes from (10x against 6x), then say why it may not be real. A careful buyer counts the lease as debt, and that can wipe out the whole $20M. Also ask which accounting rules apply: under IFRS 16 the rent mostly leaves EBITDA, so the 6x needs a second look.
+
+The risk? The rent is fixed. It comes due in a bad year too, and the building is no longer yours to sell or borrow against.
+
+Simplified example with round numbers, before tax and fees. Not investment advice.
+
+Follow @investmentbankinginterviews for the finance moves interviewers ask about.
+
+Music: Finance Money Trading Investment by ApalonBeats (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#SaleAndLeaseback #CorporateFinance #InvestmentBanking #FinanceInterview

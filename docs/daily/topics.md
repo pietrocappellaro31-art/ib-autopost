@@ -130,6 +130,7 @@ number with no source is cut.
 | 2026-12-30 | Reel (studio, slot B) | Who carries the synergy risk, stock vs cash: buyer $700M, target $200M, synergies $100M, price $300M in new shares at the buyer's value = 30% of a $1B company; synergies vanish: sellers $300M to $270M (-$30M), buyer $700M to $630M (-$70M); cash deal: sellers keep $300M, buyer $700M to $600M (-$100M); unsure buyer pays stock, sellers prefer cash (hypothetical, fixed number of shares) |
 | 2026-12-31 | Reel (studio, slot A) | Unlevering beta with the tax term (Hamada, debt beta zero): levered beta 1.4, D/E 0.5, tax 20%; no tax 1.4 x 100 / 150 = 0.93 (the trap); debt counts as $50M x 80% = $40M, unlevered value $140M, 1.4 x 100 / 140 = 1.0; relevered at D/E 0.25: 1.2. First people hook (clock) |
 | 2026-12-31 | Reel (studio, slot B) | Match the cash flow to the discount rate: levered FCF $10M a year forever at the cost of equity 10% = equity $100M; at the WACC 8% = $125M (the trap, $25M invented); unlevered FCF = 10 + $50M x 5% x 80% = $12M, / 8% = EV $150M, less $50M debt = $100M; WACC 2/3 x 10% + 1/3 x 4% = 8% at market weights; no growth, no excess cash, debt constant. People hook `goldman` |
+| 2026-12-31 | Trial Reel (Playbook, slot D) | Sale and leaseback: EBITDA $20M at 6x = $120M with the building; building sold for $50M, rent $5M a year (10x the rent); EBITDA $15M at 6x = $90M, plus $50M cash = $140M, +$20M on paper (10x vs 6x on $5M); counting the lease as debt takes the gain away; IFRS 16 note in the caption (playbook-leaseback) |
 
 ## Rejected (Reels)
 
