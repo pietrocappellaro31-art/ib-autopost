@@ -212,6 +212,40 @@
    "slot": "D",
    "trial": true,
    "file_music": null
+  },
+  {
+   "account": "investmentbankinginterviews",
+   "post_id": "reel-studio-rate-match",
+   "media_id": "18131691340917341",
+   "category": "finance",
+   "published_utc": "2026-12-31T23:36:07+00:00",
+   "music": true,
+   "title": "Return to Sender",
+   "artist": "John Luther",
+   "audio_id": "1983900752266678",
+   "audio_type": "music",
+   "trend_rank": 8,
+   "trend_of": 50,
+   "search": null,
+   "favourite": false,
+   "volume": 29,
+   "profile": "voiceover",
+   "score": 65.7,
+   "score_parts": {
+    "trend": 0.91,
+    "relevance": 0.3,
+    "emotion": null,
+    "performance": null,
+    "variety": 1.0
+   },
+   "sound": null,
+   "copyright_check": {
+    "status": "complete",
+    "matches_found": false
+   },
+   "slot": "B",
+   "trial": false,
+   "file_music": null
   }
  ]
 }
