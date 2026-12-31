@@ -13,7 +13,7 @@ after it. He approved the six below. Nothing else is approved: a new wording goe
 | nontarget | "Not at a target school? Then you can't miss this one." | "Yes" |
 | salary | "You want the banker salary? Prove it." | "Yes" |
 
-Drawn, voiced and timed in `build/studio/hooks.py` (its docstring shows the wiring).
+Voiced and timed in `build/studio/hooks.py` (its docstring shows the wiring), drawn in 3D in `build/studio/hooks3d.py` since 31 Dec.
 
 ## Rules
 

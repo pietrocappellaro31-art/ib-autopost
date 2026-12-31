@@ -19,6 +19,10 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 - **From 1 Jan 2027 (Pietro, 31 Dec): ONE 3D CAROUSEL A DAY, 08:00 ET: 4 regular a week, 3 about open internships or a finance or consulting
   firm, each ending on one of our products. `docs/production/carousel-3d.md`, `build/carousel3d/`. This replaces "no carousels" below.**
+- **From 31 Dec (Pietro, 31 Dec): EVERY ANIMATION IS IN 3D, never flat 2D: both main Reels, the daily trial, the hooks, the covers.
+  Everything else (text, voice, timing, captions, format) stays as it was. `docs/production/3d-standard.md` (the look, how to render it,
+  depth rules), `build/studio3d/`. A new Reel with a flat main animation does not publish. This wins over every older line that says
+  cairo, 2D or line drawing.**
 - **From 30 Dec (Pietro, 30 Dec): EVERY NEW MAIN REEL (slots A and B) OPENS ON A PEOPLE HOOK, one of the six he approved,
   in rotation: `docs/production/reel-hooks.md` (rules and log), `build/studio/hooks.py` (drawn, voiced, timed). It speaks to
   the viewer about their own career, then hands over to the finance question. First use: 31 Dec slot A, `clock`. Log every use.

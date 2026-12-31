@@ -15,6 +15,14 @@ What has been settled, and what is still open. Newest first.
   the card: 4 regular ones a week. So 7 a week, 08:00 ET. `docs/production/carousel-3d.md`, `build/carousel3d/`.
 - The pause of 14 Dec ends. The three old flat decks still queued are out of the queue (posts.json `retired_2d_carousels`).
 
+## 31 Dec 2026, 13:40 Rome: animations in 3D
+
+- Pietro: "animations needs to be in 3d, not in 2d - keep the same format for the rest." Read as: the animated objects in all Reels, trials
+  included, become lit solids; text, voice, hooks, timing, captions and layout stay.
+- `docs/production/3d-standard.md`; kit `build/studio3d/`, hooks `build/studio/hooks3d.py`, Playbook figures `build/playbook/play3.py`.
+- The three Reels already queued for 31 Dec got a 3D picture and cover the same day; their sound, caption and slot did not change. For that,
+  `unlever.py` and `ratematch.py` were put back to the queued versions (rounds 6 and 4): the later candidates scored lower and never posted.
+
 ## 30 Dec 2026, 23:52 Rome: music louder on trials, and on film scores everywhere
 
 - Pietro on the 21:36 trial (Avengers: Doomsday End Credits at 18): "The music in the trial reel you posted is clearly not loud enough".

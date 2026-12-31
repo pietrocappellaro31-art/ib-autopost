@@ -52,6 +52,8 @@ compliance gate, the no-invention rule, the music library, the voice).
   income, FCF, operating cash flow, gross and net returns, hypothetical and realized. Hypothetical examples say so;
   nothing is investment advice.
 
+- **Animation (Pietro, 31 Dec): always 3D, `docs/production/3d-standard.md`. A flat 2D main animation is a hard-gate failure.**
+
 ## On-screen text
 
 - 1080 x 1920, 30 fps, H.264, Rec.709, AAC stereo 48 kHz, -14 to -16 LUFS, true peak at or under -1 dBTP.

@@ -30,14 +30,17 @@ LAYOUT (Instagram-safe): essential text inside x 120 to 860, y 240 to 1450; ever
 
     python3 build/studio/ratematch.py [--stills '{"name": t}'] [--audit]
 """
-import argparse, json, math, os, subprocess
+import argparse, json, math, os, subprocess, sys
 
 import cairocffi as cairo
 import cv2
 import numpy as np
 
 import cut as C
+
+sys.path.append(str(C.BUILD))
 import hooks
+from studio3d import film3d as S3
 from cut import fit, ease_out, prog, W, H, FPS
 from fig35 import rgba, surface, over
 
@@ -96,18 +99,7 @@ def rrect(c, x0, y0, x1, y1, r):
     c.arc(x0 + r, y1 - r, r, math.pi / 2, math.pi); c.arc(x0 + r, y0 + r, r, math.pi, 3 * math.pi / 2); c.close_path()
 
 
-def background():
-    s, c = surface()
-    g = cairo.LinearGradient(0, 0, 0, H)
-    g.add_color_stop_rgba(0, *rgba(BG0)); g.add_color_stop_rgba(1, *rgba(BG1))
-    c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
-    g = cairo.RadialGradient(500, 1050, 40, 500, 1050, 860)
-    g.add_color_stop_rgba(0, *rgba(TEAL, .16)); g.add_color_stop_rgba(1, 0, 0, 0, 0)
-    c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
-    return over(np.zeros((H, W, 3), np.uint8), s)
-
-
-def render(stills=None, audit=False):
+def render(stills=None, audit=False, picture=False):
     global AUDIT
     AUDIT = [] if audit else None
     os.environ["REEL_NO_ASK"] = "1"
@@ -123,7 +115,7 @@ def render(stills=None, audit=False):
     HK = HOOK.start(tl)
     T = {}
     T["l1"] = L["L1"]["a"]; T["lev1"] = w("L1", "levered"); T["h1"] = w("L1", "hundred"); T["t1"] = w("L1", "twenty")
-    T["l2"] = L["L2"]["a"]; T["val2"] = w("L2", "value"); T["pour2"] = w("L2", "pour"); T["wide"] = w("L2", "wide"); T["height"] = w("L2", "height")
+    T["l2"] = L["L2"]["a"]; T["pour2"] = w("L2", "pour"); T["wide"] = w("L2", "wide"); T["height"] = w("L2", "height")
     T["l3"] = L["L3"]["a"]; T["sh3"] = w("L3", "shareholders"); T["coe3"] = w("L3", "their"); T["over3"] = w("L3", "over")
     T["res1"] = w("L3", "million", 0, True)
     T["l4"] = L["L4"]["a"]; T["trap"] = w("L4", "trap"); T["wacc4"] = w("L4", "wacc"); T["pour4"] = w("L4", "pour")
@@ -134,10 +126,9 @@ def render(stills=None, audit=False):
     T["l6"] = L["L6"]["a"]; T["match"] = L["L6"]["a"]; T["lev6"] = w("L6", "levered"); T["unl6"] = w("L6", "unlevered")
     T["both"] = w("L6", "both")
     T["cta"] = L["L7"]["a"] - .15
-    BG = background()
 
     # ---------------- the state model: sand levels ($M of value) and the completed states
-    IN = [(T["val2"] - .2, T["val2"] + .5), (T["wacc4"] - .1, T["wacc4"] + .5), (T["wacc5"] - .1, T["wacc5"] + .5)]
+    IN = [(T["pour2"] - .2, T["pour2"] + .5), (T["wacc4"] - .1, T["wacc4"] + .5), (T["wacc5"] - .1, T["wacc5"] + .5)]
     P1 = (T["pour2"] + .55, T["res1"])                 # one continuous pour from "pour" to the answer
     P2 = (T["pour4"], T["inv"] + .1)
     P3 = (T["tw1"], T["f150"])
@@ -183,112 +174,93 @@ def render(stills=None, audit=False):
     def dim2(t):                                            # the mismatched slot steps back once both roads agree
         return .55 * ease_out(prog(t, T["match"], .5))
 
-    # ---------------- drawing
-    def slots(img, t, labels=True):
-        s, c = surface()
+    # ---------------- drawing (3D since 31 Dec: tanks on plinths, sand, hoppers; docs/production/3d-standard.md)
+    PH = 118                                                # plinth height; the rate stands on its front
+    EDGE = (GOLD, CORAL, MINT)
+
+    def solids(c, t):
         for i, ch in enumerate(CHS):
             k = slide(i, t)
             if k <= 0:
                 continue
-            x0, wd = ch["x"], ch["w"]
-            dy = 0
-            al = min(1, k * 1.4) * (1 - (dim2(t) if i == 1 else 0))
-            edge = (GOLD, CORAL, MINT)[i]
-            # glass
-            rrect(c, x0, lerp(BASE - 30, GT, k), x0 + wd, BASE + 6, 16)          # the glass grows up from the base
-            c.set_source_rgba(1, 1, 1, .045 * al); c.fill_preserve()
-            c.set_source_rgba(*rgba(edge, .55 * al)); c.set_line_width(3); c.stroke()
-            # faint value ruling every $25M
-            for v in range(25, 151, 25):
-                if lvl(v) < lerp(BASE - 30, GT, k):
-                    continue
-                c.move_to(x0 + 6, lvl(v) + dy); c.line_to(x0 + wd - 6, lvl(v) + dy)
-                c.set_source_rgba(1, 1, 1, .05 * al); c.set_line_width(1); c.stroke()
-            # the width arrow under the slot: the rate
-            ya = BASE + 34 + dy
-            gw = 0
-            if i == 0:
-                gw = bump(t, T["wide"], 1.0) + bump(t, T["coe3"], .9)
-            if i == 1:
-                gw = bump(t, T["narrow"], 1.0)
-            c.set_line_width(4 + 3 * gw); c.set_source_rgba(*rgba(edge, (.7 + .3 * gw) * al))
-            c.move_to(x0 + 8, ya); c.line_to(x0 + wd - 8, ya); c.stroke()
-            for sx, d in ((x0 + 8, 1), (x0 + wd - 8, -1)):
-                c.move_to(sx + d * 16, ya - 11); c.line_to(sx, ya); c.line_to(sx + d * 16, ya + 11); c.stroke()
-            # sand
-            lv = level(i, t)
+            x0, wd = ch["x"], ch["w"]; cx = x0 + wd / 2; edge = EDGE[i]
+            d2 = dim2(t) if i == 1 else 0
+            al = min(1, k * 1.4) * (1 - d2)
+            top = lerp(BASE - 30, GT, k)
+            sink = 260 * (1 - k)                            # the plinth rises out of the floor and the glass grows from it
+            c.box(cx, BASE + 6 + PH / 2 + sink, wd + 12, PH, lerp_c((24, 58, 62), (12, 30, 33), d2), d=190, r=10, z=26)
+            # a glass tank: back, sides and rim in the slot's colour
+            c.box(cx, (top + BASE) / 2, wd, BASE - top, edge, d=6, r=6, z=-146, a=.10 * al, mt="glass", ns=1)
+            for sx in (x0 + 2, x0 + wd - 2):
+                c.box(sx, (top + BASE) / 2, 5, BASE - top, edge, d=150, r=2, z=2, a=.30 * al, mt="glass", ns=1)
+                for z in (0, -148):
+                    c.rod((sx, top, z), (sx, BASE, z), 2.4, edge, a=al, em=.35)
+            for z in (0, -148):
+                c.rod((x0 + 2, top, z), (x0 + wd - 2, top, z), 2.4, edge, a=al, em=.35)
+            for v in range(25, 151, 25):                    # faint value ruling every $25M, on the back glass
+                if lvl(v) > top:
+                    c.rod((x0 + 6, lvl(v), -140), (x0 + wd - 6, lvl(v), -140), 1.2, IVORY, a=.22 * al)
+            # the width arrow along the plinth's top edge: the rate
+            ya = BASE + 34 + sink
+            gw = bump(t, T["wide"], 1.0) + bump(t, T["coe3"], .9) if i == 0 else bump(t, T["narrow"], 1.0) if i == 1 else 0
+            rr = 2.6 + 2.2 * gw
+            c.wire([(x0 + 10, ya), (x0 + wd - 10, ya)], rr, edge, al, z=32, em=.4 + .4 * gw)
+            for sx, d in ((x0 + 10, 1), (x0 + wd - 10, -1)):
+                c.wire([(sx + d * 15, ya - 11), (sx, ya), (sx + d * 15, ya + 11)], rr, edge, al, z=32, em=.4 + .4 * gw)
+            # the sand: a solid block of it, with a pile on top while it pours
+            lv = level(i, t); P = (P1, P2, P3)[i]; pouring = P[0] < t < P[1]
+            st = lvl(lv)
+            def sand(y0, y1, col, a=1.0, em=0.0):
+                if y1 - y0 > 1 and a > 0:
+                    c.box(cx, (y0 + y1) / 2, wd - 12, y1 - y0, lerp_c(col, INKD, .10), d=134, r=5, z=-6, a=a, em=em, mt="matte" if a > .95 else "glass")
             if lv > .05:
-                top = lvl(lv) + dy
-                if i == 2:
-                    lf = lift(t)
+                sa = al
+                if i == 2:                                  # equity first, then the debt band turns sky on top of it
                     skyk = ease_out(prog(t, SKYON, .35))
-                    # equity part (0..100)
-                    eqtop = lvl(min(lv, EQ)) + dy
-                    col_e = lerp_c(MINT, GOLD, skyk)
-                    sand(c, x0, wd, eqtop, BASE + dy, col_e, al, t, wave=lv < EV - .01)
+                    sand(lvl(min(lv, EQ)), BASE, lerp_c(MINT, GOLD, skyk), sa)
                     if lv > EQ:
-                        lt = top - lf * 200
-                        sand(c, x0, wd, lt, eqtop - lf * 200, lerp_c(MINT, SKY, skyk), al * (1 - lf), t, wave=lv < EV - .01)
+                        sand(st, lvl(EQ) - (2 if skyk > 0 else 0), lerp_c(MINT, SKY, skyk), sa)
+                elif i == 1 and lv > EQ:                    # the invented part: coral, banded
+                    ka = ease_out(prog(t, RES2 - .6, .6))
+                    sand(lvl(EQ), BASE, GOLD, sa)
+                    sand(st, lvl(EQ), lerp_c(GOLD, CORAL, ka), sa, em=.10 * ka)
+                    if ka > .05:
+                        for q in range(1, 5):
+                            yy = st + (lvl(EQ) - st) * q / 5
+                            c.box(cx, yy, wd - 11, 5, lerp_c(CORAL, INKD, .55), d=135, r=1, z=-5.5, a=ka * sa)
                 else:
-                    col = GOLD if i == 0 else GOLD
-                    sand(c, x0, wd, top, BASE + dy, col, al, t, wave=prog(t, *( (P1[0], P1[1] - P1[0]) if i == 0 else (P2[0], P2[1] - P2[0]))) < 1)
-                    if i == 1 and lv > EQ:                  # the invented part: coral, hatched
-                        y100 = lvl(EQ) + dy
-                        ka = ease_out(prog(t, RES2 - .6, .6))
-                        c.save(); c.rectangle(x0 + 3, top, wd - 6, y100 - top); c.clip()
-                        c.set_source_rgba(*rgba(CORAL, .75 * ka * al)); c.paint()
-                        c.set_line_width(5); c.set_source_rgba(*rgba(INKD, .45 * ka * al))
-                        for yy in range(int(top) - 80, int(y100) + 40, 20):
-                            c.move_to(x0 - 10, yy); c.line_to(x0 + wd + 10, yy + 30); c.stroke()
-                        c.restore()
-            # the pouring stream from the spout
-            P = (P1, P2, P3)[i]
+                    sand(st, BASE, GOLD, sa)
+                if pouring:                                 # the pile under the stream
+                    m = 26 * min(1, (t - P[0]) / .3, (P[1] - t) / .25)
+                    if m > 2:
+                        c.cone((cx, st + 1, -72), (cx, st - m, -72), 60, 9, GOLD if i < 2 else MINT, em=.12, mt="matte")
+            # the stream and its grains
             if P[0] - .05 <= t < P[1] + .15 and k >= 1:
                 fade = min(1, (t - P[0] + .05) / .15, (P[1] + .15 - t) / .15)
-                cx = x0 + wd / 2
-                ytop = GT - 6
-                ysurf = lvl(lv)
-                c.set_source_rgba(*rgba(GOLD if i < 2 else MINT, .85 * fade))
-                c.rectangle(cx - 5, ytop, 10, max(0, ysurf - ytop)); c.fill()
-                for g in range(26):
-                    ph = (t * 2.3 + g * .618) % 1.0
-                    yy = ytop + ph * max(1, ysurf - ytop)
-                    xx = cx + 13 * math.sin(g * 12.9898 + t * 9) * ph
-                    c.arc(xx, yy, 3.2, 0, 2 * math.pi); c.fill()
-            # the hopper (funnel) above the slot
-            if k > 0:
-                cx = x0 + wd / 2
-                c.move_to(cx - 52, GT - 54 + dy); c.line_to(cx + 52, GT - 54 + dy); c.line_to(cx + 9, GT - 12 + dy); c.line_to(cx - 9, GT - 12 + dy)
-                c.close_path(); c.set_source_rgba(*rgba(edge, .35 * al)); c.fill_preserve()
-                c.set_source_rgba(*rgba(edge, .8 * al)); c.set_line_width(3); c.stroke()
+                ytop = GT - 14; col = GOLD if i < 2 else MINT
+                if st - ytop > 14:
+                    c.rod((cx, ytop, -72), (cx, st - 6, -72), 5.5 * fade, col, em=.35)
+                    for g in range(26):
+                        ph = (t * 2.3 + g * .618) % 1.0
+                        an = g * 2.39996 + t * 4
+                        c.ball(cx + 17 * math.cos(an) * ph, ytop + ph * (st - ytop - 6), 4.2 * fade, col, z=-72 + 17 * math.sin(an) * ph, em=.35)
+            # the hopper above the tank
+            c.cone((cx, GT - 14, -72), (cx, GT - 54, -72), 10, 54, edge, a=al, em=.45, mt="satin" if al > .95 else "glass")
+            c.ball(cx, GT - 54, 52, lerp_c(edge, INKD, .45), ry=5, rz=52, z=-72, a=al)
         # the dashed $100M line from slot 1 across the trap slot (once the trap passes 100)
         if t >= P2[0] and level(1, t) > EQ:
             ka = ease_out(prog(t, RES2 - .6, .5)) * (1 - prog(t, T["match"] - .2, .3))
             if ka > 0:
                 y = lvl(EQ)
-                c.set_dash([12, 9]); c.move_to(CHS[0]["x"], y); c.line_to(CHS[1]["x"] + CHS[1]["w"] + 4, y)
-                c.set_source_rgba(*rgba(IVORY, .8 * ka)); c.set_line_width(3); c.stroke(); c.set_dash([])
+                c.set_dash([14, 11]); c.wire([(CHS[0]["x"], y), (CHS[1]["x"] + CHS[1]["w"] + 4, y)], 2.4, IVORY, .9 * ka, z=14, em=.6); c.set_dash(None)
         # the match line: both roads at $100M
         if t >= T["match"] - .05:
             km = ease_out(prog(t, T["match"] - .05, .7))
-            y = lvl(EQ)
-            x1 = lerp(CHS[0]["x"] - 4, CHS[2]["x"] + CHS[2]["w"] + 4, km)
-            c.move_to(CHS[0]["x"] - 4, y); c.line_to(x1, y)
-            c.set_source_rgba(*rgba(MINT, 1)); c.set_line_width(6 + 4 * bump(t, T["both"], .9)); c.stroke()
-        ka = min(1, prog(t, T["add"] - .05, .2)) * (1 - prog(t, U2 + .1, .25))
-        if ka > 0:                                          # + $2M of interest after tax streams into the third hopper
-            cx = CHS[2]["x"] + CHS[2]["w"] / 2
-            c.set_source_rgba(*rgba(MINT, .95 * ka))
-            for g in range(18):
-                ph = (t * 1.6 + g / 18) % 1.0
-                xx = lerp(1060, cx + 30, ph); yy = GT - 32 - 14 * math.sin(math.pi * ph) + 6 * math.sin(g * 7.1 + t * 5)
-                c.arc(xx, yy, 5, 0, 2 * math.pi); c.fill()
-        # the base line
-        c.move_to(X - 4, BASE + 8); c.line_to(860, BASE + 8)
-        c.set_source_rgba(*rgba(IVORY, .7 * slide(0, t))); c.set_line_width(4); c.stroke()
-        img[:] = over(img, s)
-        if not labels:
-            return
+            y = lvl(EQ); x1 = lerp(CHS[0]["x"] - 4, CHS[2]["x"] + CHS[2]["w"] + 4, km)
+            c.wire([(CHS[0]["x"] - 4, y), (x1, y)], 4 + 2.5 * bump(t, T["both"], .9), MINT, 1, z=16, em=.8)
+        board(c, t); arrow(c, t); keys3(c, t)
+
+    def slots(img, t):                                      # the flat labels only
         for i, ch in enumerate(CHS):
             k = slide(i, t)
             if k < .6:
@@ -329,24 +301,40 @@ def render(stills=None, audit=False):
                 text(img, "$50M", "display", 48, INKD, cx, yb + 54, ka, anchor="c", shadow=None, t=t)
             if i == 1 and t >= RES2 - .2:
                 ka = ease_out(prog(t, RES2 - .2, .3)) * (1 - (dim2(t)))
-                text(img, "+$25M", "display", 50, CORAL, cx, lvl(TRAP) - 64, ka, anchor="c", t=t)
+                text(img, "+$25M", "display", 50, CORAL, cx, lvl(TRAP) - 90, ka, anchor="c", t=t)
 
-    def sand(c, x0, wd, top, bot, col, al, t, wave=False):
-        if bot - top < 1 or al <= 0:
+    def board(c, t):                                        # the givens' board
+        a = ease_out(prog(t, HK - .05, .3)) * (1 - prog(t, T["l2"] - .2, .3))
+        if a > 0:
+            up = 60 * (1 - a)
+            c.box((X + 856) / 2, 975 + up, 864 - X, 670, (15, 48, 52), d=46, r=26, z=-4, a=a)
+            c.frame((X + 856) / 2, 975 + up, 864 - X, 670, TEAL, lw=5, d=12, r=26, z=3, a=a, em=.35)
+            for j in range(3):
+                c.rod((X + 24, 668 + 138 * (j + 1) + 3 + up, 0), (832, 668 + 138 * (j + 1) + 3 + up, 0), 1.3, TEAL, a=.55 * a)
+
+    def arrow(c, t):                                        # L2: the height arrow, base to the $100M mark
+        a = ease_out(prog(t, T["pour2"] + .2, .3)) * (1 - prog(t, T["l3"] - .1, .3)) * ease_out(prog(t, T["height"] - .1, .25))
+        if a > 0:
+            xh = 402; y1 = lvl(EQ)
+            c.rod((xh, BASE, 4), (xh, y1 + 22, 4), 3.5, MINT, a=a, em=.5)
+            c.cone((xh, y1 + 26, 4), (xh, y1, 4), 13, 1, MINT, a=a, em=.5)
+
+    def keys3(c, t):                                        # the two answers: solid keys
+        a = ease_out(prog(t, HK - .05, .3)) * (1 - prog(t, T["trap"] - .4, .25))
+        if a <= 0:
             return
-        g = cairo.LinearGradient(0, top, 0, bot)
-        g.add_color_stop_rgba(0, *rgba(lerp_c(col, (255, 255, 255), .25), .96 * al))
-        g.add_color_stop_rgba(1, *rgba(lerp_c(col, INKD, .3), .96 * al))
-        c.save(); rrect(c, x0 + 3, GT - 400, x0 + wd - 3, bot + 3, 13); c.clip()
-        c.new_path()
-        c.move_to(x0, bot + 4)
-        n = 24
-        for q in range(n + 1):
-            xx = x0 + wd * q / n
-            yy = top + (6 * math.sin(q / n * math.pi) * (1 if wave else 0)) - (8 * math.sin(math.pi * q / n) if wave else 0)
-            c.line_to(xx, yy)
-        c.line_to(x0 + wd, bot + 4); c.close_path(); c.set_source(g); c.fill()
-        c.restore()
+        yb, ph = 404, 84
+        kres = ease_out(prog(t, T["res1"], .3))
+        for i in range(2):
+            cx = X + i * 380 + 165; cy = yb + ph / 2; edge = GOLD if i == 0 else CORAL
+            pul = 0 if t >= T["res1"] else max(bump(t, (T["h1"], T["t1"])[i], 1.0), .3 + .2 * math.sin(2 * math.pi * t / 1.4))
+            win = kres if i == 0 else 0
+            c.box(cx, cy, 330, ph, lerp_c((24, 60, 64), GOLD, win), d=52, r=34, z=-2, a=a, em=.12 * win)
+            c.frame(cx, cy, 330, ph, edge, lw=5 + 3 * pul, d=14, r=36, z=2, a=a, em=.3 + .5 * pul)
+            if i == 1 and kres > 0:
+                c.wire([(cx - 109, cy), (cx - 109 + 218 * kres, cy)], 4, CORAL, a, z=12, em=.6)
+            if i == 0 and kres > .3:
+                c.wire([(cx + 99, cy), (cx + 111, cy + 13), (cx + 133, cy - 14)], 4.5, INKD, a, z=8)
 
     def givens(img, t):
         a = ease_out(prog(t, HK - .05, .3)) * (1 - prog(t, T["l2"] - .2, .3))
@@ -354,10 +342,6 @@ def render(stills=None, audit=False):
             return
         rows = (("Levered FCF", "$10M a year, forever", GOLD, T["lev1"]), ("Cost of equity", "10%", GOLD, HK),
                 ("WACC", "8%", CORAL, HK), ("Debt", "$50M at 5%, tax 20%", SKY, HK))
-        s, c = surface()
-        rrect(c, X - 4, 640, 860, 1310, 28); c.set_source_rgba(*rgba(INKD, .7 * a)); c.fill_preserve()
-        c.set_source_rgba(*rgba(TEAL, .6 * a)); c.set_line_width(3); c.stroke()
-        img[:] = over(img, s)
         for j, (k_, v_, col, at) in enumerate(rows):
             y = 668 + j * 138
             kk = a * ease_out(prog(t, at - .1, .25)) if at > HK else a
@@ -375,14 +359,6 @@ def render(stills=None, audit=False):
         for (s_, at, col), y in zip(rows, ys):
             kk = a * ease_out(prog(t, at - .1, .25))
             text(img, s_, "display", fit(s_, "display", 54, 440), col, 420, y, kk, t=t)
-        s, c = surface()
-        kk = a * ease_out(prog(t, T["height"] - .1, .25))
-        if kk > 0:                                          # the height arrow, base to the $100M mark
-            xh = 400
-            c.set_source_rgba(*rgba(MINT, kk)); c.set_line_width(4)
-            c.move_to(xh, BASE); c.line_to(xh, lvl(EQ)); c.stroke()
-            c.move_to(xh - 11, lvl(EQ) + 16); c.line_to(xh, lvl(EQ)); c.line_to(xh + 11, lvl(EQ) + 16); c.stroke()
-        img[:] = over(img, s)
 
     def pills(img, t):
         a = ease_out(prog(t, HK - .05, .3)) * (1 - prog(t, T["trap"] - .4, .25))
@@ -393,23 +369,6 @@ def render(stills=None, audit=False):
         for i in range(2):
             x0 = X + i * 380
             win = i == 0 and t >= T["res1"]
-            lose = i == 1 and t >= T["res1"]
-            pul = 0 if t >= T["res1"] else max(bump(t, (T["h1"], T["t1"])[i], 1.0), .4 + .4 * math.sin(2 * math.pi * t / 1.4 + i * math.pi))
-            s, c = surface()
-            rrect(c, x0, yb, x0 + 330, yb + ph, 40)
-            c.set_source_rgba(*rgba(GOLD if win else (24, 50, 54), .96 * a)); c.fill_preserve()
-            neutral = t < T["res1"]
-            edge = (150, 215, 212) if neutral else (GOLD if i == 0 else CORAL)   # neutral until the verdict
-            c.set_source_rgba(*rgba(edge, ((.3 + .7 * pul) if neutral else (.6 + .4 * pul)) * a)); c.set_line_width(4 + 3 * pul); c.stroke()
-            if lose:
-                kl = ease_out(prog(t, T["res1"], .3))
-                c.move_to(x0 + 56, yb + ph / 2); c.line_to(x0 + 56 + 218 * kl, yb + ph / 2)
-                c.set_source_rgba(*rgba(CORAL, a)); c.set_line_width(6); c.stroke()
-            if win:
-                cx, cy = x0 + 280, yb + ph / 2
-                c.move_to(cx - 16, cy); c.line_to(cx - 4, cy + 13); c.line_to(cx + 18, cy - 14)
-                c.set_source_rgba(*rgba(INKD, a * kres)); c.set_line_width(7); c.stroke()
-            img[:] = over(img, s)
             lab = ("$100M", "$125M")[i]
             text(img, lab, "display", 60, INKD if win else IVORY, x0 + 165 - (20 if win else 0) * kres, yb + 4, a, anchor="c", shadow=None, t=t)
 
@@ -441,7 +400,7 @@ def render(stills=None, audit=False):
                 return
             line("$125M is the trap", CORAL, 270, a * ease_out(prog(t, T["trap"] - .15, .15)))
             q = "2/3 x 10% + 1/3 x 5% x 80% = 8%"
-            text(img, q, "display", fit(q, "display", 48, TW), IVORY, X, 426, a * ease_out(prog(t, T["wacc4"] + .35, .25)), t=t)
+            text(img, q, "display", fit(q, "display", 44, TW), IVORY, X, 426, a * ease_out(prog(t, T["wacc4"] + .35, .25)), t=t)
             if t < RES2:
                 line("WACC: lenders + shareholders", IVORY, 350, a * ease_out(prog(t, T["wacc4"] - .1, .2)), 60)
             else:
@@ -494,17 +453,13 @@ def render(stills=None, audit=False):
                                  "Not affiliated with Goldman Sachs.")):
             text(img, q_, "display", fit(q_, "display", 44, TW), IVORY, X, 880 + 62 * i_, k4, t=t)
 
-    GL = np.zeros((H + 400, W + 400), np.float32)
-    cv2.circle(GL, (W // 2 + 200, H // 2 + 200), 420, 1.0, -1)
-    GL = cv2.GaussianBlur(GL, (0, 0), 160) * 12
+    SET = S3.Set(bg=(12, 40, 44), glow=TEAL, floor=BASE + 6 + PH, floor_col=(9, 30, 33), cut=HK)
 
     def draw(t):
         if t < HK:
             return HOOK.frame(t)
-        dx, dy = int(200 + 150 * math.sin(t / 3.3)), int(200 + 120 * math.cos(t / 3.9))
-        base_img = np.clip(BG.astype(np.float32) + GL[dy:dy + H, dx:dx + W, None] * np.array([.6, .55, .25], np.float32), 0, 255).astype(np.uint8)
-        img = base_img.copy()
         if t < T["cta"] - .1:
+            img = SET.shot(lambda c: solids(c, t), t)
             slots(img, t)
             givens(img, t)
             legend(img, t)
@@ -513,11 +468,11 @@ def render(stills=None, audit=False):
             kin = 1 - ease_out(prog(t, HK, .25))
             if kin > 0:
                 img[:] = (img * (1 - .6 * kin)).astype(np.uint8)
-        else:
-            sub = base_img.copy()
-            slots(sub, T["cta"] - .2, False)
+        else:                                               # the matched tanks stay on their floor, out of focus, behind the ask
             k = ease_out(prog(t, T["cta"] - .1, .35))
-            img[:] = cv2.addWeighted(base_img, k, sub, 1 - k, 0)
+            img = SET.shot(lambda c: solids(c, T["cta"] - .2), t)
+            img = cv2.resize(cv2.GaussianBlur(cv2.resize(img, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), .1 + 5 * k), (W, H))
+            img = (img * (1 - .72 * k)).astype(np.uint8)
             cta(img, t)
         return img
 
@@ -542,13 +497,9 @@ def render(stills=None, audit=False):
     events += [(T["match"], "light", .45), (T["cta"], "settle", .35)]
     n = int(round(total * FPS))
     vid = work / "video.mp4"
-    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
-                            "-i", "-", "-c:v", "libx264", "-preset", "medium", "-b:v", "12M", "-maxrate", "14M", "-bufsize", "24M",
-                            "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(vid)],
-                           stdin=subprocess.PIPE)
-    for i in range(n):
-        enc.stdin.write(draw(i / FPS).tobytes())
-    enc.stdin.close(); enc.wait()
+    S3.render(draw, n, vid)
+    if picture:                                             # only the picture: the sound of an earlier build goes back on it
+        return meta
     music = dict(film["music"])
     libj = json.load(open(C.BUILD / "music_library" / "library.json"))
     tr = next(x for x in libj["tracks"] if x["id"] == music["id"])
@@ -574,5 +525,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--picture", action="store_true")
     a = ap.parse_args()
-    print(json.dumps(render(json.loads(a.stills) if a.stills else None, a.audit), indent=1, default=str))
+    print(json.dumps(render(json.loads(a.stills) if a.stills else None, a.audit, a.picture), indent=1, default=str))

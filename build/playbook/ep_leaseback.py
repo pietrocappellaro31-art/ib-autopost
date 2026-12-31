@@ -103,15 +103,17 @@ def build(T, S, amp):
         person(c, "boss", bp, GY, 610, t, keys(t, [(0, POSE["point_r"]), (t_cash0 - .1, POSE["rub"]), (t_sell0 - .1, ((-.10, -.40), (.33, -.40))), (YANK, ((-.20, -.34), (.12, -.34)))], .2),
                step(t, [(0, "smirk"), (FALL, "laugh")]), look=1, talk=talk(t) if t < FALL else 0, seed=1, lean=-.10 * q)
         X0 = mix(370, -190, q)                                 # the slab, pulled out like a tablecloth, under his arm
-        box(c, X0, top, 520, 52, 8, "#E9E7EE", WHITE, 4)
-        for i in range(5):
-            poly(c, [(X0 + 90 + i * 85, top + 4), (X0 + 90 + i * 85, top + 48)], None, G5, 3, close=False)
+        front = 90 * q                                         # it comes out in front of him
+        with solid(c, front + 60, 190):
+            box(c, X0, top, 520, 52, 8, "#E9E7EE", WHITE, 4)
+            for i in range(5):
+                poly(c, [(X0 + 90 + i * 85, top + 4), (X0 + 90 + i * 85, top + 48)], None, G5, 3, close=False)
         if YANK < t < YANK + .5:
             for i in range(5):
                 poly(c, [(X0 + 540, top + 8 + i * 10), (X0 + 540 + 200 * (1 - pr(t, YANK, .5)), top + 8 + i * 10)], None, WHITE, 4, .5, close=False)
         st = pr(t, t_sell0 - .05, .16)
         if st > 0:
-            with at(c, X0 + mix(250, 385, q), top + 100, back(st), -.05):
+            with solid(c, front + 66, 22), at(c, X0 + mix(250, 385, q), top + 100, back(st), -.05):
                 box(c, -128, -44, 256, 88, 12, "#160A07", RED, 7); text(c, "FOR SALE", 0, 18, 50, RED)
         for i in range(13):                                    # "cash from your company": it runs from the shop to his hands
             p = pr(t, t_cash0 - .05 + i * .10, .50)
@@ -167,12 +169,13 @@ def build(T, S, amp):
 
     def s3(c, t):                                              # same place, now rented
         city(c, 31); cx = 690
-        shop_inside(c, cx, 460, 420, t, cust=False)
         dn = pr(t, S[3] - .10, .42) ** 2; hit = math.sin(math.pi * pr(t, S[3] + .32, .3)) if t > S[3] + .32 else 0
+        if dn < 1:
+            shop_inside(c, cx, 460, 420, t, cust=False)        # once the building is down it hides the room
         company(c, cx, GY - 620 * (1 - dn), 500, 500, t, squash=.8 * hit, sign="YOUR COMPANY" if t < t_start - .05 else "RENTED")
         if t < S[3] + .55:
             hook(c, cx, GY - 620 * (1 - dn) - 500 * 1.13 - 20 - 900 * eio(pr(t, S[3] + .34, .4)))
-        person(c, "you", 690, GY, 335, t, keys(t, [(0, POSE["hips"]), (t_rent - .1, POSE["shock"]), (t_5 + .2, POSE["present_l"])]), step(t, [(0, "flat"), (t_rent - .1, "shock"), (t_5 + .5, "sad")]), look=-1, seed=2) if t > S[3] + .4 else None
+        person(c, "you", 690, GY, 335, t, keys(t, [(0, POSE["hips"]), (t_rent - .1, POSE["shock"]), (t_5 + .2, POSE["present_l"])]), step(t, [(0, "flat"), (t_rent - .1, "shock"), (t_5 + .5, "sad")]), look=-1, seed=2, z=70) if t > S[3] + .4 else None
         lx = 190 - 330 * (1 - eo(pr(t, t_move + .1, .45)))
         person(c, "landlord", lx, GY, 570, t, keys(t, [(0, POSE["hips"]), (t_start, ((-.14, -.44), (.33, -.70)))]), "happy", look=1, seed=7, walk=lx if t < t_move + .55 else None)
         hx1 = lx + .33 * 570
@@ -180,38 +183,39 @@ def build(T, S, amp):
         for i in range(9):
             q = pr(t, t_5 + .1 + i * .13, .5)
             if 0 < q < 1:
-                coin(c, mix(560, 170, q), mix(1080, 1010, q) - 330 * math.sin(math.pi * q), 27, spin=t * 9 + i)
+                with solid(c, 110): coin(c, mix(560, 170, q), mix(1080, 1010, q) - 330 * math.sin(math.pi * q), 27, spin=t * 9 + i)
         bx = 955
         person(c, "boss", bx, GY, 560, t, keys(t, [(0, POSE["hold"]), (t_5, POSE["rub"])]), "smirk", look=-1, talk=talk(t), seed=1)
         for i in range(3):
             if t < t_5:
-                money(c, bx - 8 + i * 9, GY - .55 * 560 - i * 16, 130, 56, mine=True, rot=.06 * i)
+                with solid(c, 60 + 34 * i): money(c, bx - 8 + i * 9, GY - .55 * 560 - i * 16, 130, 56, mine=True, rot=.06 * i)
 
     def s4(c, t):                                              # the rent comes out of all six
         panels(c); radial(c, 430, 900, 620, "#3A3A4A", .5)
         person(c, "you", 205, GY, 560, t, keys(t, [(0, POSE["shock"]), (t_x6, POSE["hips"])]), step(t, [(0, "shock"), (t_x6, "sad")]), look=1, seed=2)
         person(c, "boss", 480, GY, 640, t, keys(t, [(0, POSE["hips"]), (t_15 - .2, POSE["up"]), (t_x6, POSE["wide"])]), "smirk", look=step(t, [(0, -1), (t_x6, 1)]), talk=talk(t), seed=1)
         person(c, "landlord", 900, GY, 540, t, keys(t, [(0, POSE["present_l"]), (t_x6, POSE["wide"])]), step(t, [(0, "happy"), (t_x6 + .3, "laugh")]), look=-1, seed=7)
-        c.new_path(); c.move_to(812, GY); c.curve_to(770, GY - 190, 840, GY - 230, 850, GY - 236); c.line_to(950, GY - 236); c.curve_to(960, GY - 230, 1030, GY - 190, 988, GY); c.close_path(); paint(c, "#1B1B23", LINE, 5)
-        text(c, "RENT", 900, GY - 84, 54)
+        with solid(c, 58, 120): c.new_path(); c.move_to(812, GY); c.curve_to(770, GY - 190, 840, GY - 230, 850, GY - 236); c.line_to(950, GY - 236); c.curve_to(960, GY - 230, 1030, GY - 190, 988, GY); c.close_path(); paint(c, "#1B1B23", LINE, 5)
+        with solid(c, 60): text(c, "RENT", 900, GY - 84, 54)
         u, w = 58, 106
         cut = [t_15 - .10] + [t_x6 - .02 + i * .13 for i in range(5)]
-        for i in range(MULT):
-            X = 130 + i * 116
-            dim = 1 if i == 0 or t >= t_x6 - .2 else .35
-            q = pr(t, cut[i], .5)
-            h3 = (4 if q <= 0 else 3) * u                       # whole until the cut, so 20 never reads as 20 + 5
-            on = dim == 1
-            box(c, X - w / 2, GY - h3, w, h3, 7, "#D9D7DE" if on else G2, WHITE if on else G5, 4)
-            for k in (1, 2, 3)[:4 if q <= 0 else 2]:
-                poly(c, [(X - w / 2 + 8, GY - k * u), (X + w / 2 - 8, GY - k * u)], None, G5, 2, close=False)
-            text(c, M(EBITDA1 if t >= cut[i] else EBITDA0), X, GY - 1.5 * u + 13, 36, "#17171C" if on else "#B9B6C6")
-            if 0 < q < 1:                                      # the top quarter flies into the sack
-                p = eio(q)
-                with at(c, mix(X, 900, p), mix(GY - 3.5 * u, GY - 262, p) - 260 * math.sin(math.pi * p), 1 - .35 * p, 2.2 * p):
-                    box(c, -w / 2, -u / 2, w, u, 7, "#B5300F" if on else "#4A1508", RED if on else "#8F230B", 4); text(c, M(RENT), 0, 14, 38, WHITE if on else "#C9A79E")
-            if 0 < q < .4:
-                poly(c, [(X - 78, GY - h3 + 5), (X + 78, GY - h3 - 9)], None, WHITE, 9, 1 - q / .4, close=False)
+        with solid(c, 130):                                    # the six years stand in front of the three of them
+            for i in range(MULT):
+                X = 130 + i * 116
+                dim = 1 if i == 0 or t >= t_x6 - .2 else .35
+                q = pr(t, cut[i], .5)
+                h3 = (4 if q <= 0 else 3) * u                       # whole until the cut, so 20 never reads as 20 + 5
+                on = dim == 1
+                box(c, X - w / 2, GY - h3, w, h3, 7, "#D9D7DE" if on else G2, WHITE if on else G5, 4)
+                for k in (1, 2, 3)[:4 if q <= 0 else 2]:
+                    poly(c, [(X - w / 2 + 8, GY - k * u), (X + w / 2 - 8, GY - k * u)], None, G5, 2, close=False)
+                text(c, M(EBITDA1 if t >= cut[i] else EBITDA0), X, GY - 1.5 * u + 13, 36, "#17171C" if on else "#B9B6C6")
+                if 0 < q < 1:                                      # the top quarter flies into the sack
+                    p = eio(q)
+                    with at(c, mix(X, 900, p), mix(GY - 3.5 * u, GY - 262, p) - 260 * math.sin(math.pi * p), 1 - .35 * p, 2.2 * p):
+                        box(c, -w / 2, -u / 2, w, u, 7, "#B5300F" if on else "#4A1508", RED if on else "#8F230B", 4); text(c, M(RENT), 0, 14, 38, WHITE if on else "#C9A79E")
+                if 0 < q < .4:
+                    poly(c, [(X - 78, GY - h3 + 5), (X + 78, GY - h3 - 9)], None, WHITE, 9, 1 - q / .4, close=False)
         label(c, f"EBITDA  {M(EBITDA0)} - {M(RENT)} = {M(EBITDA1)}", 490, 545, 44, p=pr(t, t_15 - .05, .22))
         label(c, f"6 x {M(EBITDA1)} = {M(V1)}", 490, 412, 66, "#5A1607", RED, p=pr(t, t_90 - .05, .22))
 
@@ -241,11 +245,12 @@ def build(T, S, amp):
         city(c, 41, dim=.6)
         hop = 18 * math.sin(math.pi * pr(t, t_chg, .3))
         for k, (X, s, v) in enumerate(((245, "BEFORE", V0), (835, "AFTER", V1 + SALE))):
-            box(c, X - 225, 700, 450, GY - 700, 14, "#121218", WHITE if k == 0 else RED, 6)
+            with solid(c, -330, 24):                               # the backdrop hangs behind the shop
+                box(c, X - 225, 700, 450, GY - 700, 14, "#2A2A36", WHITE if k == 0 else RED, 6)
             company(c, X, GY - 4, 340, 330, t + k * 3, sign="YOUR SHOP")
             person(c, "you", X - 160, GY - 4, 270, t, "hips", "happy", look=1, seed=2, bounce=hop)
             person(c, "c1", X + 160, GY - 4, 255, t, "hold", "happy", look=-1, seed=5, bounce=hop)
-            label(c, f"{s}  {M(v)}", X, 700, 50, "#0E0E12" if k == 0 else "#5A1607", WHITE if k == 0 else RED, p=pr(t, S[6] - .1 + .2 * k, .22))
+            label(c, f"{s}  {M(v)}", X + (18 if k == 0 else -18), 700, 44, "#0E0E12" if k == 0 else "#5A1607", WHITE if k == 0 else RED, p=pr(t, S[6] - .1 + .2 * k, .22))
         for i, X in enumerate((245, 835)):                     # the scan finds nothing
             q = pr(t, t_noth - .05, .8)
             if 0 < q < 1:
@@ -298,7 +303,7 @@ def build(T, S, amp):
             box(c, -300, -300, 1800, GY + 300, 0, "#B9B6C6", a=.22 * fl)
             poly(c, [(770, -80), (700, 330), (770, 330), (690, 640)], None, WHITE, 11, fl, close=False)
         company(c, 680, GY, 500, 480, t, lit=.10, sign="YOUR COMPANY")
-        with at(c, 745, GY - 60, 1, .05 * math.sin(t * 6)):
+        with solid(c, 130), at(c, 745, GY - 60, 1, .05 * math.sin(t * 6)):
             box(c, -120, -44, 240, 76, 8, "#F4F2F8", WHITE, 3); text(c, "NO SALES", 0, 11, 44, "#17171C")
         rain(c, t)
         person(c, "you", 960, GY, 400, t, "hips", "tired", look=-1, seed=2, lean=.05)
@@ -320,13 +325,13 @@ def build(T, S, amp):
         person(c, "boss", mix(862, 885, a), GY, 580, t, keys(t, [(0, POSE["hips"]), (t_sells - .2, ((-.27, -.54), (.14, -.44))), (t_ask, POSE["hips"]), (t_what, POSE["shock"])], .2), step(t, [(0, "smirk"), (t_what, "shock")]), look=-1, talk=talk(t) if t < t_ask else 0, seed=1)
         q = pr(t, t_sells - .04, .16)
         if q > 0 and t < t_ask + .1:                           # a board is hammered on
-            with at(c, cx, 1120, 1 + 1.3 * (1 - eo(q)), -.06):
+            with solid(c, 130), at(c, cx, 1120, 1 + 1.3 * (1 - eo(q)), -.06):
                 box(c, -190, -66, 380, 128, 12, "#160A07", RED, 8); text(c, "FOR SALE", 0, 26, 76, RED)
         lit = eo(pr(t, t_what - .12, .25)); un = eo(pr(t, t_ask + .05, .4))
         hp = keys(t, [(0, POSE["hips"]), (t_ask - .1, ((-.14, -.44), (.27, -.60)))])
         person(c, "you", 165, GY, 560, t, hp, step(t, [(0, "flat"), (t_ask, "smirk"), (t_r9 + .2, "happy")]), look=1, seed=2)
         if un > 0:
-            paper_bill(c, cx, 850, 330, 400, "LEASE", M(RENT) if lit > .5 else "$ ? ?", "a year, fixed", un)
+            with solid(c, 150): paper_bill(c, cx, 850, 330, 400, "LEASE", M(RENT) if lit > .5 else "$ ? ?", "a year, fixed", un)
         hx1, hy1 = 165 + hp[1][0] * 560, GY + hp[1][1] * 560
         if t > t_ask - .1:                                     # a torch finds the rent
             ty = mix(1240, 1058, lit); d = math.hypot(cx - hx1, ty - hy1); ux, uy = (cx - hx1) / d, (ty - hy1) / d
@@ -335,7 +340,7 @@ def build(T, S, amp):
                 g.add_color_stop_rgba(0, *hx(TEAL, .55 * lit)); g.add_color_stop_rgba(1, *hx(TEAL, .16 * lit))
                 c.new_path(); c.move_to(hx1 + ux * 60 - uy * 20, hy1 + uy * 60 + ux * 20); c.line_to(cx + 150, ty + 62); c.line_to(cx + 150, ty - 72); c.line_to(hx1 + ux * 60 + uy * 20, hy1 + uy * 60 - ux * 20)
                 c.close_path(); c.set_source(g); c.fill()
-                box(c, cx - 150, 998, 300, 122, 14, None, TEAL, 8, lit)
+                with solid(c, 180): box(c, cx - 150, 998, 300, 122, 14, None, TEAL, 8, lit)
             with at(c, hx1, hy1, 1, math.atan2(uy, ux)):
                 box(c, -34, -14, 74, 28, 8, G4, WHITE, 4); poly(c, [(40, -16), (66, -26), (66, 26), (40, 16)], TEAL, WHITE, 4)
         b = pr(t, t_sale - .05, .22) * (1 - pr(t, t_ask - .1, .2))
@@ -417,8 +422,9 @@ def cover(c):
     for i in range(3):
         poly(c, [(600 + i * 60, 1222), (600 + i * 60, 1262)], None, G5, 6, close=False)
     person(c, "boss", 230, 1410, 640, 1.0, ((-.20, -.34), (.12, -.34)), "laugh", look=1, seed=1, lean=-.08)
-    box(c, -60, 1190, 520, 56, 8, "#E9E7EE", WHITE, 4)
-    for i in range(5):
-        poly(c, [(30 + i * 85, 1194), (30 + i * 85, 1242)], None, G5, 3, close=False)
-    with at(c, 330, 1310, 1, -.06):
+    with solid(c, 110, 150):                                   # he carries the floor off in front of him
+        box(c, -60, 1190, 520, 56, 8, "#E9E7EE", WHITE, 4)
+        for i in range(5):
+            poly(c, [(30 + i * 85, 1194), (30 + i * 85, 1242)], None, G5, 3, close=False)
+    with solid(c, 140, 22), at(c, 330, 1310, 1, -.06):
         box(c, -150, -52, 300, 104, 12, "#160A07", RED, 8); text(c, "FOR SALE", 0, 21, 60, RED)

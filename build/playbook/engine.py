@@ -188,6 +188,16 @@ class at:
     def __exit__(s, *e): s.a[0].restore()
 
 
+class solid:
+    """with solid(c, z, depth): in 3D, what is drawn inside stands z px nearer and is `depth` deep; flat cairo ignores it."""
+    def __init__(s, c, z=0., depth=None): s.c, s.z, s.d = c, z, depth
+    def __enter__(s):
+        if hasattr(s.c, "ops"):
+            s.c.save(); s.c.z += s.z; s.c.depth = s.d or s.c.depth
+    def __exit__(s, *e):
+        if hasattr(s.c, "ops"): s.c.restore()
+
+
 # ------------------------------------------------------------------ people
 LOOKS = {
     "boss": dict(skin=DRED, line=RED, body=DRED, leg=DRED, kind="suit", hair="slick", hc="#8F230B"),
@@ -666,3 +676,8 @@ def finish(world, over, blur_px=0.):
 def surface():
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     return s, cairo.Context(s)
+
+
+# ------------------------------------------------------------------ 3D (31 Dec 2026, Pietro: "animations needs to be in 3d")
+from playbook import play3                                             # every drawing function above also draws solids on a studio3d Ctx
+play3.install(globals())
