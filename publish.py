@@ -35,6 +35,7 @@ EASTERN = ZoneInfo("America/New_York")
 # so the manifest may publish at most 3 carousels per Eastern day. Backlog never
 # goes out in a burst.
 MAX_PER_EASTERN_DAY = 3
+ONE_CAROUSEL_FROM = "2026-12-31"   # 31 Dec (Pietro): 4 regular + 3 extra 3D carousels a week = one a day, 08:00 ET (docs/production/carousel-3d.md)
 # Slot times used to release backlog on a day that has no scheduled entry.
 DEFAULT_SLOTS_ET = (clock(8, 0), clock(12, 30), clock(17, 30))
 
@@ -695,6 +696,8 @@ def find_due_posts(manifest, now):
             continue
         if manifest.get("carousels_paused") and not is_reel(post) and not post["id"].startswith("story-"):
             continue                                 # 1 Dec (Pietro): carousels paused for the trial; they stay queued
+        if post.get("kind3d") and now.astimezone(EASTERN).date() != _utc(post["scheduled_utc"]).astimezone(EASTERN).date():
+            continue                                 # 31 Dec: a 3D carousel belongs to its own day (dates in it go stale); a missed one is moved by hand
         if post.get("product_story") and not post["id"].endswith(now.astimezone(EASTERN).date().isoformat()):
             continue                                 # 30 Dec: a product Story belongs to its own day and never posts late
         if manifest.get("stories_paused") and is_story(post) and not post.get("product_story"):
@@ -789,13 +792,14 @@ def apply_daily_cap(manifest, due, now):
     slots |= {datetime.combine(today, t, EASTERN) for t in DEFAULT_SLOTS_ET}
     slots_passed = sum(1 for slot in slots if slot <= now)
 
-    allowance = min(MAX_PER_EASTERN_DAY, slots_passed) - published_today
+    cap = 1 if today.isoformat() >= ONE_CAROUSEL_FROM else MAX_PER_EASTERN_DAY
+    allowance = min(cap, slots_passed) - published_today
     allowance = max(allowance, 0)
     if len(due) > allowance:
         held = [post["id"] for post in due[allowance:]]
         print(
             f"Daily cap: {published_today} published today (ET), "
-            f"{slots_passed} slot(s) passed, cap {MAX_PER_EASTERN_DAY}. "
+            f"{slots_passed} slot(s) passed, cap {cap}. "
             f"Holding {len(held)}: {', '.join(held)}"
         )
     return due[:allowance] + reels + stories

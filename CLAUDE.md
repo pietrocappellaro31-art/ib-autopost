@@ -17,6 +17,8 @@ day post automatically through `publish.py`; YouTube uploads stay manual (Pietro
 
 ## Current defaults (13 Nov 2026)
 
+- **From 1 Jan 2027 (Pietro, 31 Dec): ONE 3D CAROUSEL A DAY, 08:00 ET: 4 regular a week, 3 about open internships or a finance or consulting
+  firm, each ending on one of our products. `docs/production/carousel-3d.md`, `build/carousel3d/`. This replaces "no carousels" below.**
 - **From 30 Dec (Pietro, 30 Dec): EVERY NEW MAIN REEL (slots A and B) OPENS ON A PEOPLE HOOK, one of the six he approved,
   in rotation: `docs/production/reel-hooks.md` (rules and log), `build/studio/hooks.py` (drawn, voiced, timed). It speaks to
   the viewer about their own career, then hands over to the finance question. First use: 31 Dec slot A, `clock`. Log every use.

@@ -8,6 +8,13 @@ What has been settled, and what is still open. Newest first.
 - `music.json`: 5 dB under the voice instead of 9.5. Pop about 30, film scores about 75, trials 1 dB more (about 34 and 84).
 - Rap scores lower (0.3) in `likes`: Pietro likes dark and cinematic, and louder rapping would fight the narrator.
 
+## 31 Dec 2026, 13:40 Rome: carousels are back, in 3D, one a day
+
+- Pietro: "restart with carousels but same graphics line as the reels, in 3d. In each carousels posted we also need to sponsorize one of the
+  products we sell" and "we want three extra carousels per week about internship that opened or specific finance / consulting companies". On
+  the card: 4 regular ones a week. So 7 a week, 08:00 ET. `docs/production/carousel-3d.md`, `build/carousel3d/`.
+- The pause of 14 Dec ends. The three old flat decks still queued are out of the queue (posts.json `retired_2d_carousels`).
+
 ## 30 Dec 2026, 23:52 Rome: music louder on trials, and on film scores everywhere
 
 - Pietro on the 21:36 trial (Avengers: Doomsday End Credits at 18): "The music in the trial reel you posted is clearly not loud enough".
