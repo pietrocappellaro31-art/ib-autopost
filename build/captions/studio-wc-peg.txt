@@ -1,0 +1,20 @@
+$500M for a business, cash-free and debt-free. Debt $100M, cash $20M, working capital $40M against a normal level of $50M. Do the sellers get $420M or $410M?
+
+It's $410M. $420M feels right, and it skips a step you'll be asked about.
+
+Cash-free, debt-free means the price is for the business with no debt and no cash in it. So the sellers pay off the $100M of debt out of the price, and they keep the $20M of cash. That gets you to $420M, and that's where the trap is.
+
+But the price also assumes the business comes with a normal amount of working capital, the peg. Here it's agreed at $50M and they hand over $40M. They're $10M short, so the price drops $10M. $500M - $100M + $20M - $10M = $410M.
+
+Why do we need a peg at all? Picture it from the buyer's side. Before closing, the sellers could chase customers and collect $10M early. Cash goes up $10M, working capital goes down $10M. With the peg it nets to zero and the price stays at $410M. Without it, the sellers walk off with $10M that the buyer then has to put back into the business.
+
+In an interview, if they ask you to walk from the headline price to what the sellers actually receive, that's the bridge you'll want to say out loud: price, minus debt, plus cash, minus any shortfall to the peg (plus any excess over it).
+
+Hypothetical numbers. Net working capital measured against an agreed peg. No debt-like items, fees or tax. You'll see all of these argued over in real deals. Not investment advice.
+
+Send this to a friend with a superday coming up.
+
+Music: Interstellar by Leberch (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#MergersAndAcquisitions #WorkingCapital #InvestmentBanking #FinanceInterview

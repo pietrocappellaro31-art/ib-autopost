@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "wcpeg": dict(
+        # 1 Jan 2027 slot A (built 31 Dec 13:49 ET run; Gazette constitution v1.0): cash-free, debt-free with a working
+        # capital peg (build/studio/wcpeg.py). Pillar A, investment banking (M&A). People hook `night`, first use.
+        slug="studio-wc-peg", page=None, tail=.8,
+        music=dict(id="leberch-interstellar-589820", start=4.0),
+        lines=[
+            dict(key="HK", say="Your interview is tomorrow. Can you answer this?", pause=.05),
+            dict(key="L1", say="Five hundred million, cash-free, debt-free. Sellers get four twenty, or four ten?", pause=1.1),
+            dict(key="L2", say="Cash-free, debt-free means the price assumes no debt and no cash. So the sellers repay the debt: minus a hundred.", pause=.15),
+            dict(key="L3", say="And they keep the cash: plus twenty. Four twenty? That's the trap.", pause=.25),
+            dict(key="L4", say="The price also assumes normal working capital: fifty million. They deliver forty. Ten short: minus ten. Four ten.", pause=.3),
+            dict(key="L5", say="Why a peg? Say they collect ten million from customers early. Cash up ten, working capital down ten.", pause=.15),
+            dict(key="L6", say="With the peg: plus ten, minus ten. Still four ten. Without a peg, they'd get four thirty, and the buyer refills the gap.", pause=.15),
+            dict(key="L7", say="Price, minus debt, plus cash, minus any shortfall to the peg.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("five hundred million", "$500 million"), ("four twenty", "$420 million"), ("four ten", "$410 million"), ("four thirty", "$430 million"),
+                 ("a hundred", "$100 million"), ("fifty million", "$50 million"), ("ten million", "$10 million"),
+                 ("twenty", "$20 million"), ("forty", "$40 million"), ("ten", "$10 million")],
+    ),
     "ratematch": dict(
         # 31 Dec 2026 slot B (built 30 Dec 21:49 ET run; Gazette constitution v1.0): match the cash flow to the discount
         # rate (build/studio/ratematch.py). Pillar F, complement to slot A's unlevered beta. People hook `goldman`.
