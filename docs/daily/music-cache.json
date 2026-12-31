@@ -1,7 +1,7 @@
 {
  "lists": {
   "music|": {
-   "at": "2026-12-30T22:55:32+00:00",
+   "at": "2026-12-31T12:41:46+00:00",
    "tracks": [
     {
      "audio_id": "1707908052621636",
@@ -24,11 +24,11 @@
      "of": 50
     },
     {
-     "audio_id": "3066000936878288",
-     "title": "is it new years yet?",
-     "artist": "Sabrina Carpenter",
+     "audio_id": "2141197403260645",
+     "title": "What's Up - Deep house",
+     "artist": "HARDMAX",
      "type": "music",
-     "duration_ms": 158580,
+     "duration_ms": 515482,
      "ads": false,
      "rank": 3,
      "of": 50
@@ -54,243 +54,23 @@
      "of": 50
     },
     {
-     "audio_id": "1925792488382219",
-     "title": "Get Ready for 2027",
-     "artist": "SVBenz",
-     "type": "music",
-     "duration_ms": 141207,
-     "ads": false,
-     "rank": 6,
-     "of": 50
-    },
-    {
-     "audio_id": "312552925178658",
-     "title": "Raise Your Glass",
-     "artist": "P!NK",
-     "type": "music",
-     "duration_ms": 203306,
-     "ads": false,
-     "rank": 7,
-     "of": 50
-    },
-    {
-     "audio_id": "2141197403260645",
-     "title": "What's Up - Deep house",
-     "artist": "HARDMAX",
-     "type": "music",
-     "duration_ms": 515482,
-     "ads": false,
-     "rank": 8,
-     "of": 50
-    },
-    {
-     "audio_id": "1627547662013117",
-     "title": "Gingerbread Cookie",
-     "artist": "Godeye",
-     "type": "music",
-     "duration_ms": 107500,
-     "ads": false,
-     "rank": 9,
-     "of": 50
-    },
-    {
-     "audio_id": "832229768738606",
-     "title": "End of Beginning",
-     "artist": "Djo",
-     "type": "music",
-     "duration_ms": 159245,
-     "ads": false,
-     "rank": 10,
-     "of": 50
-    },
-    {
-     "audio_id": "3489381707982232",
-     "title": "Mirrors",
-     "artist": "Justin Timberlake",
-     "type": "music",
-     "duration_ms": 483880,
-     "ads": false,
-     "rank": 11,
-     "of": 50
-    },
-    {
-     "audio_id": "1556317719642797",
-     "title": "wassup, been a minute (vocals only)",
-     "artist": "Plu",
-     "type": "music",
-     "duration_ms": 92500,
-     "ads": false,
-     "rank": 12,
-     "of": 50
-    },
-    {
-     "audio_id": "1158357507116923",
-     "title": "I'm Leaving It All Behind",
-     "artist": "Heaven Rivers",
-     "type": "music",
-     "duration_ms": 267200,
-     "ads": false,
-     "rank": 13,
-     "of": 50
-    },
-    {
      "audio_id": "1218662460696401",
      "title": "frank’s interlude (acoustic version)",
      "artist": "blond",
      "type": "music",
      "duration_ms": 352026,
      "ads": false,
-     "rank": 14,
+     "rank": 6,
      "of": 50
     },
     {
-     "audio_id": "2136966506961211",
-     "title": "Avengers: Doomsday End Credits (From \"Avengers: Doomsday\"/Score)",
-     "artist": "Alan Silvestri",
+     "audio_id": "1925792488382219",
+     "title": "Get Ready for 2027",
+     "artist": "SVBenz",
      "type": "music",
-     "duration_ms": 223200,
+     "duration_ms": 141207,
      "ads": false,
-     "rank": 15,
-     "of": 50
-    },
-    {
-     "audio_id": "4788446534767417",
-     "title": "sweet n salty",
-     "artist": "Doja Cat",
-     "type": "music",
-     "duration_ms": 198573,
-     "ads": false,
-     "rank": 16,
-     "of": 50
-    },
-    {
-     "audio_id": "1048449591131661",
-     "title": "Simple Joys",
-     "artist": "Lowtone Music",
-     "type": "music",
-     "duration_ms": 91666,
-     "ads": false,
-     "rank": 17,
-     "of": 50
-    },
-    {
-     "audio_id": "831551163011127",
-     "title": "Sunday Morning",
-     "artist": "Maroon 5",
-     "type": "music",
-     "duration_ms": 242320,
-     "ads": false,
-     "rank": 18,
-     "of": 50
-    },
-    {
-     "audio_id": "1183886391162658",
-     "title": "Geeked",
-     "artist": "West Coast 4 Life",
-     "type": "music",
-     "duration_ms": 194144,
-     "ads": false,
-     "rank": 19,
-     "of": 50
-    },
-    {
-     "audio_id": "1213759944403168",
-     "title": "The Boy Who Lived (from \"Harry Potter and the Philosopher's Stone\")",
-     "artist": "Hans Zimmer, Kara Talve, Anže Rozman",
-     "type": "music",
-     "duration_ms": 296673,
-     "ads": false,
-     "rank": 20,
-     "of": 50
-    },
-    {
-     "audio_id": "2383926925733368",
-     "title": "My Only Vice (feat. The Weeknd)",
-     "artist": "Justice, The Weeknd",
-     "type": "music",
-     "duration_ms": 299887,
-     "ads": false,
-     "rank": 21,
-     "of": 50
-    },
-    {
-     "audio_id": "912443781725928",
-     "title": "Dead (feat. Summer Walker)",
-     "artist": "Cardi B",
-     "type": "music",
-     "duration_ms": 267440,
-     "ads": false,
-     "rank": 22,
-     "of": 50
-    },
-    {
-     "audio_id": "1475122551355970",
-     "title": "Velvet Sunrise Letter",
-     "artist": "XUAN HOANG LE",
-     "type": "music",
-     "duration_ms": 105987,
-     "ads": false,
-     "rank": 23,
-     "of": 50
-    },
-    {
-     "audio_id": "1258821776191042",
-     "title": "Coming Up Roses",
-     "artist": "Harry Styles",
-     "type": "music",
-     "duration_ms": 248866,
-     "ads": false,
-     "rank": 24,
-     "of": 50
-    },
-    {
-     "audio_id": "559236458836817",
-     "title": "Colder Weather",
-     "artist": "Zac Brown Band",
-     "type": "music",
-     "duration_ms": 273893,
-     "ads": false,
-     "rank": 25,
-     "of": 50
-    },
-    {
-     "audio_id": "370698360073920",
-     "title": "Viva La Vida",
-     "artist": "Coldplay",
-     "type": "music",
-     "duration_ms": 241426,
-     "ads": false,
-     "rank": 26,
-     "of": 50
-    },
-    {
-     "audio_id": "1166275563957646",
-     "title": "Anything Could Happen",
-     "artist": "Ellie Goulding",
-     "type": "music",
-     "duration_ms": 286023,
-     "ads": false,
-     "rank": 27,
-     "of": 50
-    },
-    {
-     "audio_id": "978576956681624",
-     "title": "Life Is Good (feat. Drake)",
-     "artist": "Future",
-     "type": "music",
-     "duration_ms": 237735,
-     "ads": false,
-     "rank": 28,
-     "of": 50
-    },
-    {
-     "audio_id": "1657771209379545",
-     "title": "I'm My Own Kind of Beautiful",
-     "artist": "The Unhinged Lasses",
-     "type": "music",
-     "duration_ms": 145546,
-     "ads": false,
-     "rank": 29,
+     "rank": 7,
      "of": 50
     },
     {
@@ -300,205 +80,425 @@
      "type": "music",
      "duration_ms": 150857,
      "ads": false,
+     "rank": 8,
+     "of": 50
+    },
+    {
+     "audio_id": "3066000936878288",
+     "title": "is it new years yet?",
+     "artist": "Sabrina Carpenter",
+     "type": "music",
+     "duration_ms": 158580,
+     "ads": false,
+     "rank": 9,
+     "of": 50
+    },
+    {
+     "audio_id": "1158357507116923",
+     "title": "I'm Leaving It All Behind",
+     "artist": "Heaven Rivers",
+     "type": "music",
+     "duration_ms": 267200,
+     "ads": false,
+     "rank": 10,
+     "of": 50
+    },
+    {
+     "audio_id": "4788446534767417",
+     "title": "sweet n salty",
+     "artist": "Doja Cat",
+     "type": "music",
+     "duration_ms": 198573,
+     "ads": false,
+     "rank": 11,
+     "of": 50
+    },
+    {
+     "audio_id": "1166275563957646",
+     "title": "Anything Could Happen",
+     "artist": "Ellie Goulding",
+     "type": "music",
+     "duration_ms": 286023,
+     "ads": false,
+     "rank": 12,
+     "of": 50
+    },
+    {
+     "audio_id": "1048449591131661",
+     "title": "Simple Joys",
+     "artist": "Lowtone Music",
+     "type": "music",
+     "duration_ms": 91666,
+     "ads": false,
+     "rank": 13,
+     "of": 50
+    },
+    {
+     "audio_id": "383297929094165",
+     "title": "Bulletproof",
+     "artist": "La Roux",
+     "type": "music",
+     "duration_ms": 205933,
+     "ads": false,
+     "rank": 14,
+     "of": 50
+    },
+    {
+     "audio_id": "912443781725928",
+     "title": "Dead (feat. Summer Walker)",
+     "artist": "Cardi B",
+     "type": "music",
+     "duration_ms": 267440,
+     "ads": false,
+     "rank": 15,
+     "of": 50
+    },
+    {
+     "audio_id": "312552925178658",
+     "title": "Raise Your Glass",
+     "artist": "P!NK",
+     "type": "music",
+     "duration_ms": 203306,
+     "ads": false,
+     "rank": 16,
+     "of": 50
+    },
+    {
+     "audio_id": "831551163011127",
+     "title": "Sunday Morning",
+     "artist": "Maroon 5",
+     "type": "music",
+     "duration_ms": 242320,
+     "ads": false,
+     "rank": 17,
+     "of": 50
+    },
+    {
+     "audio_id": "256524671590499",
+     "title": "Summer Breeze (2004 Remaster)",
+     "artist": "Seals and Crofts",
+     "type": "music",
+     "duration_ms": 203160,
+     "ads": false,
+     "rank": 18,
+     "of": 50
+    },
+    {
+     "audio_id": "1570676371546382",
+     "title": "Pop It For Me",
+     "artist": "PlaqueBoyMax, Baby Osamaa",
+     "type": "music",
+     "duration_ms": 191978,
+     "ads": false,
+     "rank": 19,
+     "of": 50
+    },
+    {
+     "audio_id": "3489381707982232",
+     "title": "Mirrors",
+     "artist": "Justin Timberlake",
+     "type": "music",
+     "duration_ms": 483880,
+     "ads": false,
+     "rank": 20,
+     "of": 50
+    },
+    {
+     "audio_id": "1010299534415362",
+     "title": "Shut Up And Drive",
+     "artist": "DJ Lenn-E",
+     "type": "music",
+     "duration_ms": 239075,
+     "ads": false,
+     "rank": 21,
+     "of": 50
+    },
+    {
+     "audio_id": "1614697563446126",
+     "title": "Skit",
+     "artist": "The Lekhak, Bad Junkie",
+     "type": "music",
+     "duration_ms": 63000,
+     "ads": false,
+     "rank": 22,
+     "of": 50
+    },
+    {
+     "audio_id": "1657771209379545",
+     "title": "I'm My Own Kind of Beautiful",
+     "artist": "The Unhinged Lasses",
+     "type": "music",
+     "duration_ms": 145546,
+     "ads": false,
+     "rank": 23,
+     "of": 50
+    },
+    {
+     "audio_id": "555192153428578",
+     "title": "One of One",
+     "artist": "Tee Grizzley",
+     "type": "music",
+     "duration_ms": 132765,
+     "ads": false,
+     "rank": 24,
+     "of": 50
+    },
+    {
+     "audio_id": "2329995130810945",
+     "title": "TROJAN HORSE",
+     "artist": "SEBASTIAN PAUL",
+     "type": "music",
+     "duration_ms": 266393,
+     "ads": false,
+     "rank": 25,
+     "of": 50
+    },
+    {
+     "audio_id": "1453539419152545",
+     "title": "Staying Still",
+     "artist": "Noah Kahan",
+     "type": "music",
+     "duration_ms": 268822,
+     "ads": false,
+     "rank": 26,
+     "of": 50
+    },
+    {
+     "audio_id": "832229768738606",
+     "title": "End of Beginning",
+     "artist": "Djo",
+     "type": "music",
+     "duration_ms": 159245,
+     "ads": false,
+     "rank": 27,
+     "of": 50
+    },
+    {
+     "audio_id": "188067388661443",
+     "title": "Macarena (River Re-Mix 103 BPM)",
+     "artist": "Los Del Rio",
+     "type": "music",
+     "duration_ms": 303000,
+     "ads": false,
+     "rank": 28,
+     "of": 50
+    },
+    {
+     "audio_id": "764262276433108",
+     "title": "Something Good Is Coming",
+     "artist": "melohour",
+     "type": "music",
+     "duration_ms": 267439,
+     "ads": false,
+     "rank": 29,
+     "of": 50
+    },
+    {
+     "audio_id": "1213759944403168",
+     "title": "The Boy Who Lived (from \"Harry Potter and the Philosopher's Stone\")",
+     "artist": "Hans Zimmer, Kara Talve, Anže Rozman",
+     "type": "music",
+     "duration_ms": 296673,
+     "ads": false,
      "rank": 30,
      "of": 50
     },
     {
-     "audio_id": "4532818566965597",
-     "title": "Back To The Floor",
-     "artist": "cloud cover",
+     "audio_id": "286468258728327",
+     "title": "Sometimes",
+     "artist": "Fleetwood Mac",
      "type": "music",
-     "duration_ms": 64968,
-     "ads": null,
+     "duration_ms": 324569,
+     "ads": false,
      "rank": 31,
      "of": 50
     },
     {
-     "audio_id": "1391398235461004",
-     "title": "Good To Be Alone (Instrumental)",
-     "artist": "Julia Gartha",
+     "audio_id": "801170896899256",
+     "title": "What Are You Doing New Year's Eve?",
+     "artist": "Ella Fitzgerald",
      "type": "music",
-     "duration_ms": 122556,
-     "ads": null,
+     "duration_ms": 212106,
+     "ads": false,
      "rank": 32,
      "of": 50
     },
     {
-     "audio_id": "116139831296578",
-     "title": "All That Is Left",
-     "artist": "Global Genius",
+     "audio_id": "3227198484099475",
+     "title": "Inflation Staycation",
+     "artist": "Makana",
      "type": "music",
-     "duration_ms": 203770,
+     "duration_ms": 191320,
      "ads": null,
      "rank": 33,
      "of": 50
     },
     {
-     "audio_id": "2049822528994440",
-     "title": "Some Kids",
-     "artist": "bbox",
+     "audio_id": "386653367826912",
+     "title": "Whistle",
+     "artist": "half.cool",
      "type": "music",
-     "duration_ms": 67873,
+     "duration_ms": 125990,
      "ads": null,
      "rank": 34,
      "of": 50
     },
     {
-     "audio_id": "1117685540117809",
-     "title": "Shoreline (Instrumental)",
-     "artist": "Giulio Cercato",
+     "audio_id": "840391803841418",
+     "title": "Super Seeding",
+     "artist": "Trout Recording",
      "type": "music",
-     "duration_ms": 159119,
+     "duration_ms": 196073,
      "ads": null,
      "rank": 35,
      "of": 50
     },
     {
-     "audio_id": "6571470366234012",
-     "title": "Ice Fishin'",
-     "artist": "Trout Recording",
+     "audio_id": "1615649653514803",
+     "title": "Stronger",
+     "artist": "LAVLO",
      "type": "music",
-     "duration_ms": 196124,
+     "duration_ms": 63194,
      "ads": null,
      "rank": 36,
      "of": 50
     },
     {
-     "audio_id": "253722677051404",
-     "title": "Hot XXXX Chicken",
-     "artist": "Brent Bourgeois",
+     "audio_id": "759566847013072",
+     "title": "Laundromat",
+     "artist": "Company Money",
      "type": "music",
-     "duration_ms": 158873,
+     "duration_ms": 200200,
      "ads": null,
      "rank": 37,
      "of": 50
     },
     {
-     "audio_id": "616876424676694",
-     "title": "Emi Sethura Linga (Instrumental)",
-     "artist": "Damini Bhatla",
+     "audio_id": "745363950549253",
+     "title": "Lookin Round Here",
+     "artist": "The Poison Oaks",
      "type": "music",
-     "duration_ms": 190580,
+     "duration_ms": 243230,
      "ads": null,
      "rank": 38,
      "of": 50
     },
     {
-     "audio_id": "1315978129784986",
-     "title": "Havana Dreams",
-     "artist": "Global Genius",
+     "audio_id": "1104467180218538",
+     "title": "Built To Last",
+     "artist": "Lyle Workman",
      "type": "music",
-     "duration_ms": 149390,
+     "duration_ms": 258496,
      "ads": null,
      "rank": 39,
      "of": 50
     },
     {
-     "audio_id": "1325075732367339",
-     "title": "Desertborn (feat. Loga Ramin Torkian)",
-     "artist": "Daria Novo",
+     "audio_id": "610163928639502",
+     "title": "Boi Na Roda",
+     "artist": "Company Money",
      "type": "music",
-     "duration_ms": 168989,
+     "duration_ms": 180050,
      "ads": null,
      "rank": 40,
      "of": 50
     },
     {
-     "audio_id": "1278888264201782",
-     "title": "Put Your Hands Up",
-     "artist": "cloud cover",
+     "audio_id": "1983259172053259",
+     "title": "Raushni (Instrumental)",
+     "artist": "Brinda",
      "type": "music",
-     "duration_ms": 63260,
+     "duration_ms": 175493,
      "ads": null,
      "rank": 41,
      "of": 50
     },
     {
-     "audio_id": "1891400918224519",
-     "title": "Like A Win (Instrumental)",
-     "artist": "Phury",
+     "audio_id": "365183439214106",
+     "title": "Jetski",
+     "artist": "half.cool",
      "type": "music",
-     "duration_ms": 204188,
+     "duration_ms": 130959,
      "ads": null,
      "rank": 42,
      "of": 50
     },
     {
-     "audio_id": "3000362566777182",
-     "title": "Virtual City",
-     "artist": "Sugartapes",
+     "audio_id": "990102667393541",
+     "title": "A Zero Emerges",
+     "artist": "Magnetic Sirens",
      "type": "music",
-     "duration_ms": 145850,
+     "duration_ms": 63005,
      "ads": null,
      "rank": 43,
      "of": 50
     },
     {
-     "audio_id": "2206809489794688",
-     "title": "Relapse",
-     "artist": "Ross Lara",
+     "audio_id": "1309084214093658",
+     "title": "Smaranam",
+     "artist": "Satish Raghunathan",
      "type": "music",
-     "duration_ms": 143050,
+     "duration_ms": 171376,
      "ads": null,
      "rank": 44,
      "of": 50
     },
     {
-     "audio_id": "1427022751203521",
-     "title": "Waves Of Bliss",
-     "artist": "Lucid Mantra",
+     "audio_id": "1006272304846273",
+     "title": "Our Next Adventure",
+     "artist": "Alex Blue",
      "type": "music",
-     "duration_ms": 200050,
+     "duration_ms": 146550,
      "ads": null,
      "rank": 45,
      "of": 50
     },
     {
-     "audio_id": "999302678391227",
-     "title": "Hang With The Man",
-     "artist": "Cy Curnin",
+     "audio_id": "619074413679707",
+     "title": "City Grind",
+     "artist": "bbox",
      "type": "music",
-     "duration_ms": 216280,
+     "duration_ms": 184159,
      "ads": null,
      "rank": 46,
      "of": 50
     },
     {
-     "audio_id": "1466364650953001",
-     "title": "Good Time (feat. Bryan Todd)",
-     "artist": "Ava Symone",
+     "audio_id": "2017559502014696",
+     "title": "Flow",
+     "artist": "Giulio Cercato",
      "type": "music",
-     "duration_ms": 161925,
+     "duration_ms": 116520,
      "ads": null,
      "rank": 47,
      "of": 50
     },
     {
-     "audio_id": "939045757063263",
-     "title": "Playing Pretend",
-     "artist": "Adam Griffith",
+     "audio_id": "1754168582342552",
+     "title": "Slide Over",
+     "artist": "Fellow Travelers",
      "type": "music",
-     "duration_ms": 185929,
+     "duration_ms": 209303,
      "ads": null,
      "rank": 48,
      "of": 50
     },
     {
-     "audio_id": "801179817846399",
-     "title": "Água",
-     "artist": "Kolektivo",
+     "audio_id": "282282724535656",
+     "title": "Easy To Love (Instrumental)",
+     "artist": "Ruby Amanfu",
      "type": "music",
-     "duration_ms": 202424,
+     "duration_ms": 193926,
      "ads": null,
      "rank": 49,
      "of": 50
     },
     {
-     "audio_id": "642667278597580",
-     "title": "The Seasons",
-     "artist": "Ruby Amanfu",
+     "audio_id": "1655996158236292",
+     "title": "Too Much Is Never Enough (feat. Natalie Carr)",
+     "artist": "Justin Aswell",
      "type": "music",
-     "duration_ms": 176476,
+     "duration_ms": 171250,
      "ads": null,
      "rank": 50,
      "of": 50
@@ -836,196 +836,56 @@
    ]
   },
   "original_sound|": {
-   "at": "2026-12-30T22:55:32+00:00",
+   "at": "2026-12-31T12:41:46+00:00",
    "tracks": [
     {
-     "audio_id": "29606502552342327",
+     "audio_id": "30017964074466412",
      "title": "Audio originale",
-     "artist": "blonded",
+     "artist": "cine4phile",
      "type": "original_sound",
-     "duration_ms": 352000,
+     "duration_ms": 45378,
      "ads": null,
      "rank": 1,
      "of": 25
     },
     {
-     "audio_id": "29270357695882111",
+     "audio_id": "30149762561375966",
      "title": "Audio originale",
-     "artist": "sglowvfx",
+     "artist": "canti.ok",
      "type": "original_sound",
-     "duration_ms": 12680,
+     "duration_ms": 9233,
      "ads": null,
      "rank": 2,
      "of": 25
     },
     {
-     "audio_id": "29463602206674647",
+     "audio_id": "29608407332186154",
      "title": "Audio originale",
-     "artist": "iamtherealkayc",
+     "artist": "bunnyy.beee",
      "type": "original_sound",
-     "duration_ms": 35633,
+     "duration_ms": 7233,
      "ads": null,
      "rank": 3,
      "of": 25
     },
     {
-     "audio_id": "41221149337531188",
+     "audio_id": "30780980768155970",
      "title": "Audio originale",
-     "artist": "rocket_the_cat_official",
+     "artist": "turismosanmigueldeallende",
      "type": "original_sound",
-     "duration_ms": 9116,
+     "duration_ms": 59000,
      "ads": null,
      "rank": 4,
      "of": 25
     },
     {
-     "audio_id": "28669662316041661",
+     "audio_id": "29585853104400419",
      "title": "Audio originale",
-     "artist": "nataliachamova",
+     "artist": "_myles_king_",
      "type": "original_sound",
-     "duration_ms": 14000,
+     "duration_ms": 18700,
      "ads": null,
      "rank": 5,
-     "of": 25
-    },
-    {
-     "audio_id": "27617668707928789",
-     "title": "Audio originale",
-     "artist": "unamamimaestrablog",
-     "type": "original_sound",
-     "duration_ms": 21283,
-     "ads": null,
-     "rank": 6,
-     "of": 25
-    },
-    {
-     "audio_id": "41400188129594509",
-     "title": "Audio originale",
-     "artist": "nikolohniva",
-     "type": "original_sound",
-     "duration_ms": 26133,
-     "ads": null,
-     "rank": 7,
-     "of": 25
-    },
-    {
-     "audio_id": "29897653586513678",
-     "title": "Audio originale",
-     "artist": "__barsh_aa",
-     "type": "original_sound",
-     "duration_ms": 7766,
-     "ads": null,
-     "rank": 8,
-     "of": 25
-    },
-    {
-     "audio_id": "30128301890128073",
-     "title": "Wild Grateful Soul",
-     "artist": "gratefullyjami",
-     "type": "original_sound",
-     "duration_ms": 20000,
-     "ads": null,
-     "rank": 9,
-     "of": 25
-    },
-    {
-     "audio_id": "29338839735787910",
-     "title": "Audio originale",
-     "artist": "gibbythetibby",
-     "type": "original_sound",
-     "duration_ms": 7000,
-     "ads": null,
-     "rank": 10,
-     "of": 25
-    },
-    {
-     "audio_id": "36646627054985601",
-     "title": "Audio originale",
-     "artist": "the.emily.phillips",
-     "type": "original_sound",
-     "duration_ms": 9966,
-     "ads": null,
-     "rank": 11,
-     "of": 25
-    },
-    {
-     "audio_id": "40815433028099908",
-     "title": "Same asshole, new calendar",
-     "artist": "catladylifts",
-     "type": "original_sound",
-     "duration_ms": 12266,
-     "ads": null,
-     "rank": 12,
-     "of": 25
-    },
-    {
-     "audio_id": "29211556931803994",
-     "title": "2026 recap by @northernelg",
-     "artist": "northernelg",
-     "type": "original_sound",
-     "duration_ms": 23366,
-     "ads": null,
-     "rank": 13,
-     "of": 25
-    },
-    {
-     "audio_id": "29501882242813165",
-     "title": "Audio originale",
-     "artist": "madehoops",
-     "type": "original_sound",
-     "duration_ms": 24000,
-     "ads": null,
-     "rank": 14,
-     "of": 25
-    },
-    {
-     "audio_id": "29051134557871648",
-     "title": "Monday not good",
-     "artist": "__3baad",
-     "type": "original_sound",
-     "duration_ms": 15000,
-     "ads": null,
-     "rank": 15,
-     "of": 25
-    },
-    {
-     "audio_id": "30425222023736434",
-     "title": "Audio originale",
-     "artist": "nasa",
-     "type": "original_sound",
-     "duration_ms": 24591,
-     "ads": null,
-     "rank": 16,
-     "of": 25
-    },
-    {
-     "audio_id": "610592804335839",
-     "title": "Audio originale",
-     "artist": "scrubsfeeds",
-     "type": "original_sound",
-     "duration_ms": 6081,
-     "ads": null,
-     "rank": 17,
-     "of": 25
-    },
-    {
-     "audio_id": "1117648610460319",
-     "title": "Audio originale",
-     "artist": "2000shottie",
-     "type": "original_sound",
-     "duration_ms": 7433,
-     "ads": null,
-     "rank": 18,
-     "of": 25
-    },
-    {
-     "audio_id": "29504325552529929",
-     "title": "Audio originale",
-     "artist": "sosoyamazaki",
-     "type": "original_sound",
-     "duration_ms": 6566,
-     "ads": null,
-     "rank": 19,
      "of": 25
     },
     {
@@ -1035,7 +895,127 @@
      "type": "original_sound",
      "duration_ms": 11888,
      "ads": null,
-     "rank": 20,
+     "rank": 6,
+     "of": 25
+    },
+    {
+     "audio_id": "41221149337531188",
+     "title": "Audio originale",
+     "artist": "rocket_the_cat_official",
+     "type": "original_sound",
+     "duration_ms": 9116,
+     "ads": null,
+     "rank": 7,
+     "of": 25
+    },
+    {
+     "audio_id": "29211556931803994",
+     "title": "2026 recap by @northernelg",
+     "artist": "northernelg",
+     "type": "original_sound",
+     "duration_ms": 23366,
+     "ads": null,
+     "rank": 8,
+     "of": 25
+    },
+    {
+     "audio_id": "29051134557871648",
+     "title": "Monday not good",
+     "artist": "__3baad",
+     "type": "original_sound",
+     "duration_ms": 15000,
+     "ads": null,
+     "rank": 9,
+     "of": 25
+    },
+    {
+     "audio_id": "28439230192337877",
+     "title": "Rip Aunt Dolly💗",
+     "artist": "itsjorfav",
+     "type": "original_sound",
+     "duration_ms": 9635,
+     "ads": null,
+     "rank": 10,
+     "of": 25
+    },
+    {
+     "audio_id": "29215122364855815",
+     "title": "Audio originale",
+     "artist": "lyricalemonade",
+     "type": "original_sound",
+     "duration_ms": 45360,
+     "ads": null,
+     "rank": 11,
+     "of": 25
+    },
+    {
+     "audio_id": "40776856908626621",
+     "title": "Audio originale",
+     "artist": "444princessmia",
+     "type": "original_sound",
+     "duration_ms": 15933,
+     "ads": null,
+     "rank": 12,
+     "of": 25
+    },
+    {
+     "audio_id": "29580435061599274",
+     "title": "Audio originale",
+     "artist": "itstartswithyou.jessica",
+     "type": "original_sound",
+     "duration_ms": 14279,
+     "ads": null,
+     "rank": 13,
+     "of": 25
+    },
+    {
+     "audio_id": "27617668707928789",
+     "title": "Audio originale",
+     "artist": "unamamimaestrablog",
+     "type": "original_sound",
+     "duration_ms": 21283,
+     "ads": null,
+     "rank": 14,
+     "of": 25
+    },
+    {
+     "audio_id": "30128301890128073",
+     "title": "Wild Grateful Soul",
+     "artist": "gratefullyjami",
+     "type": "original_sound",
+     "duration_ms": 20000,
+     "ads": null,
+     "rank": 15,
+     "of": 25
+    },
+    {
+     "audio_id": "29642764282029816",
+     "title": "2027 FART",
+     "artist": "thecoachsalazar",
+     "type": "original_sound",
+     "duration_ms": 15069,
+     "ads": null,
+     "rank": 16,
+     "of": 25
+    },
+    {
+     "audio_id": "29463602206674647",
+     "title": "Audio originale",
+     "artist": "iamtherealkayc",
+     "type": "original_sound",
+     "duration_ms": 35633,
+     "ads": null,
+     "rank": 17,
+     "of": 25
+    },
+    {
+     "audio_id": "40815433028099908",
+     "title": "Same asshole, new calendar",
+     "artist": "catladylifts",
+     "type": "original_sound",
+     "duration_ms": 12266,
+     "ads": null,
+     "rank": 18,
      "of": 25
     },
     {
@@ -1045,27 +1025,7 @@
      "type": "original_sound",
      "duration_ms": 58699,
      "ads": null,
-     "rank": 21,
-     "of": 25
-    },
-    {
-     "audio_id": "1016142193420494",
-     "title": "Audio originale",
-     "artist": "f1rstmotors",
-     "type": "original_sound",
-     "duration_ms": 28815,
-     "ads": null,
-     "rank": 22,
-     "of": 25
-    },
-    {
-     "audio_id": "3132622323696161",
-     "title": "I Know What You Want x Madison Calley",
-     "artist": "madisoncalley",
-     "type": "original_sound",
-     "duration_ms": 57885,
-     "ads": null,
-     "rank": 23,
+     "rank": 19,
      "of": 25
     },
     {
@@ -1075,7 +1035,27 @@
      "type": "original_sound",
      "duration_ms": 24217,
      "ads": null,
-     "rank": 24,
+     "rank": 20,
+     "of": 25
+    },
+    {
+     "audio_id": "1016142193420494",
+     "title": "Audio originale",
+     "artist": "f1rstmotors",
+     "type": "original_sound",
+     "duration_ms": 28815,
+     "ads": null,
+     "rank": 21,
+     "of": 25
+    },
+    {
+     "audio_id": "3132622323696161",
+     "title": "I Know What You Want x Madison Calley",
+     "artist": "madisoncalley",
+     "type": "original_sound",
+     "duration_ms": 57885,
+     "ads": null,
+     "rank": 22,
      "of": 25
     },
     {
@@ -1085,13 +1065,33 @@
      "type": "original_sound",
      "duration_ms": 29465,
      "ads": null,
+     "rank": 23,
+     "of": 25
+    },
+    {
+     "audio_id": "1048526387234935",
+     "title": "Audio originale",
+     "artist": "justtrip.it",
+     "type": "original_sound",
+     "duration_ms": 36074,
+     "ads": null,
+     "rank": 24,
+     "of": 25
+    },
+    {
+     "audio_id": "285192784590236",
+     "title": "Gifts to your future self",
+     "artist": "adam.dodson",
+     "type": "original_sound",
+     "duration_ms": 39101,
+     "ads": null,
      "rank": 25,
      "of": 25
     }
    ]
   },
   "music|dark cinematic": {
-   "at": "2026-12-30T20:34:06+00:00",
+   "at": "2026-12-31T12:41:46+00:00",
    "tracks": [
     {
      "audio_id": "5513486825393122",
@@ -1723,6 +1723,121 @@
   "music|We Do What We Want Alan Fitzpatrick": {
    "at": "2026-12-30T17:34:06+00:00",
    "tracks": []
+  },
+  "music|dark ambient": {
+   "at": "2026-12-31T12:41:46+00:00",
+   "tracks": [
+    {
+     "audio_id": "5513486825393122",
+     "title": "Hidden Beneath",
+     "artist": "Sam Marshall",
+     "type": "music",
+     "duration_ms": 219924,
+     "ads": null,
+     "rank": 1,
+     "of": 11
+    },
+    {
+     "audio_id": "497518643975940",
+     "title": "We Fly High",
+     "artist": "Giulio Cercato",
+     "type": "music",
+     "duration_ms": 160725,
+     "ads": null,
+     "rank": 2,
+     "of": 11
+    },
+    {
+     "audio_id": "1041859307965419",
+     "title": "Steady (Instrumental)",
+     "artist": "Jazmine",
+     "type": "music",
+     "duration_ms": 155725,
+     "ads": null,
+     "rank": 3,
+     "of": 11
+    },
+    {
+     "audio_id": "1866485437031985",
+     "title": "Understory",
+     "artist": "Ross Lara",
+     "type": "music",
+     "duration_ms": 317873,
+     "ads": null,
+     "rank": 4,
+     "of": 11
+    },
+    {
+     "audio_id": "1361915537947793",
+     "title": "Smooth Like Silk",
+     "artist": "Brian Withycombe",
+     "type": "music",
+     "duration_ms": 168044,
+     "ads": null,
+     "rank": 5,
+     "of": 11
+    },
+    {
+     "audio_id": "1369509361952542",
+     "title": "Aura",
+     "artist": "cloud cover",
+     "type": "music",
+     "duration_ms": 77420,
+     "ads": null,
+     "rank": 6,
+     "of": 11
+    },
+    {
+     "audio_id": "920231970522157",
+     "title": "Open Air",
+     "artist": "Tokay",
+     "type": "music",
+     "duration_ms": 179761,
+     "ads": null,
+     "rank": 7,
+     "of": 11
+    },
+    {
+     "audio_id": "297719304615733",
+     "title": "Deep Space",
+     "artist": "Middle Mountain",
+     "type": "music",
+     "duration_ms": 260089,
+     "ads": null,
+     "rank": 8,
+     "of": 11
+    },
+    {
+     "audio_id": "957044555314519",
+     "title": "Soft Murmurs",
+     "artist": "Marshall Watson",
+     "type": "music",
+     "duration_ms": 270610,
+     "ads": null,
+     "rank": 9,
+     "of": 11
+    },
+    {
+     "audio_id": "1450347925774368",
+     "title": "Emotions",
+     "artist": "Tokay",
+     "type": "music",
+     "duration_ms": 235430,
+     "ads": null,
+     "rank": 10,
+     "of": 11
+    },
+    {
+     "audio_id": "2411121782610171",
+     "title": "Dark Ambient",
+     "artist": "Daria Novo",
+     "type": "music",
+     "duration_ms": 187550,
+     "ads": null,
+     "rank": 11,
+     "of": 11
+    }
+   ]
   }
  },
  "trend_days": {
@@ -1777,6 +1892,58 @@
    "939045757063263",
    "801179817846399",
    "642667278597580"
+  ],
+  "2026-12-31": [
+   "1707908052621636",
+   "472269787264806",
+   "2141197403260645",
+   "2368953103910396",
+   "157664248261611",
+   "1218662460696401",
+   "1925792488382219",
+   "1983900752266678",
+   "3066000936878288",
+   "1158357507116923",
+   "4788446534767417",
+   "1166275563957646",
+   "1048449591131661",
+   "383297929094165",
+   "912443781725928",
+   "312552925178658",
+   "831551163011127",
+   "256524671590499",
+   "1570676371546382",
+   "3489381707982232",
+   "1010299534415362",
+   "1614697563446126",
+   "1657771209379545",
+   "555192153428578",
+   "2329995130810945",
+   "1453539419152545",
+   "832229768738606",
+   "188067388661443",
+   "764262276433108",
+   "1213759944403168",
+   "286468258728327",
+   "801170896899256",
+   "3227198484099475",
+   "386653367826912",
+   "840391803841418",
+   "1615649653514803",
+   "759566847013072",
+   "745363950549253",
+   "1104467180218538",
+   "610163928639502",
+   "1983259172053259",
+   "365183439214106",
+   "990102667393541",
+   "1309084214093658",
+   "1006272304846273",
+   "619074413679707",
+   "2017559502014696",
+   "1754168582342552",
+   "282282724535656",
+   "1655996158236292"
   ]
  },
  "features": {
@@ -1835,6 +2002,22 @@
    "brightness": 0.39,
    "grow_db": 4.2,
    "seconds": 51
+  },
+  "1852688158814799": {
+   "lufs": -13.1,
+   "tempo": 103,
+   "energy": 0.54,
+   "brightness": 0.31,
+   "grow_db": 2.8,
+   "seconds": 60
+  },
+  "5513486825393122": {
+   "lufs": -19.7,
+   "tempo": 99,
+   "energy": 0.3,
+   "brightness": 0.08,
+   "grow_db": 14.5,
+   "seconds": 60
   }
  },
  "favourites": {
