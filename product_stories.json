@@ -142,7 +142,7 @@
     "product-stories/open-pwp-advisory-3.jpg"
    ],
    "on": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "last_day": "2027-01-05",
    "source": "https://pwpcareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-pwpext/brand-4/xf-1e4e063aaf90/candidate/jobboard/vacancy/2/adv/"
   },
@@ -168,7 +168,7 @@
     "product-stories/open-db-early-3.jpg"
    ],
    "on": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "last_day": "2027-01-16",
    "source": "https://careers.db.com/students-graduates/your-application/"
   },
@@ -181,7 +181,7 @@
     "product-stories/open-pwp-cma-3.jpg"
    ],
    "on": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "last_day": "2027-01-17",
    "source": "https://pwpcareers.tal.net/vx/lang-en-GB/mobile-0/appcentre-pwpext/brand-4/xf-1e4e063aaf90/candidate/jobboard/vacancy/2/adv/"
   },
@@ -194,9 +194,22 @@
     "product-stories/open-wf-ib-3.jpg"
    ],
    "on": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "last_day": "2027-01-24",
    "source": "https://www.wellsfargojobs.com/en/jobs/r-588577/2028-investment-banking-summer-internship-early-careers/"
+  },
+  {
+   "id": "open-wf-chi",
+   "product": "behavioral",
+   "images": [
+    "product-stories/open-wf-chi-1.jpg",
+    "product-stories/open-wf-chi-2.jpg",
+    "product-stories/open-wf-chi-3.jpg"
+   ],
+   "on": null,
+   "checked": "2026-12-31",
+   "last_day": "2027-01-24",
+   "source": "https://www.wellsfargojobs.com/en/jobs/r-588594/2028-investment-banking-summer-internship-early-careers-chicago-dc/"
   },
   {
    "id": "open-citi-ib",
@@ -210,6 +223,32 @@
    "checked": "2026-12-30",
    "last_day": "2027-02-01",
    "source": "https://jobs.citi.com/job/new-york/banking-investment-banking-summer-analyst-new-york-us-2028/287/104042601824"
+  },
+  {
+   "id": "open-citi-sf",
+   "product": "lbo",
+   "images": [
+    "product-stories/open-citi-sf-1.jpg",
+    "product-stories/open-citi-sf-2.jpg",
+    "product-stories/open-citi-sf-3.jpg"
+   ],
+   "on": null,
+   "checked": "2026-12-30",
+   "last_day": "2027-02-01",
+   "source": "https://jobs.citi.com/job/san-francisco/banking-investment-banking-summer-analyst-san-francisco-technology-us-2028/287/104034779776"
+  },
+  {
+   "id": "open-citi-chi",
+   "product": "three-statements",
+   "images": [
+    "product-stories/open-citi-chi-1.jpg",
+    "product-stories/open-citi-chi-2.jpg",
+    "product-stories/open-citi-chi-3.jpg"
+   ],
+   "on": null,
+   "checked": "2026-12-31",
+   "last_day": "2027-02-01",
+   "source": "https://jobs.citi.com/job/chicago/banking-investment-banking-summer-analyst-chicago-us-2028/287/104042601120"
   },
   {
    "id": "open-citi-latam",
@@ -233,9 +272,35 @@
     "product-stories/open-barclays-sf-3.jpg"
    ],
    "on": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "last_day": null,
    "source": "https://search.jobs.barclays/job/san-francisco/banking-analyst-summer-internship-program-2028-san-francisco/13015/103680420464"
+  },
+  {
+   "id": "open-barclays-hou",
+   "product": "tech-400",
+   "images": [
+    "product-stories/open-barclays-hou-1.jpg",
+    "product-stories/open-barclays-hou-2.jpg",
+    "product-stories/open-barclays-hou-3.jpg"
+   ],
+   "on": null,
+   "checked": "2026-12-30",
+   "last_day": null,
+   "source": "https://search.jobs.barclays/job/houston/banking-analyst-summer-internship-program-2028-houston/13015/102785736256"
+  },
+  {
+   "id": "open-barclays-st",
+   "product": "resume",
+   "images": [
+    "product-stories/open-barclays-st-1.jpg",
+    "product-stories/open-barclays-st-2.jpg",
+    "product-stories/open-barclays-st-3.jpg"
+   ],
+   "on": null,
+   "checked": "2026-12-30",
+   "last_day": null,
+   "source": "https://search.jobs.barclays/job/new-york/sales-trading-and-structuring-analyst-summer-internship-program-2028-new-york/13015/103680420608"
   },
   {
    "id": "open-db-london",
@@ -246,7 +311,7 @@
     "product-stories/open-db-london-3.jpg"
    ],
    "on": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "last_day": "2027-01-31",
    "source": "https://careers.db.com/students-graduates/your-application/"
   }

@@ -27,12 +27,12 @@ class ProductStory(unittest.TestCase):
 
     def test_an_opening_every_day_and_never_a_stale_or_closed_one(self):
         posts, seen = [], []
-        for i in range(30):                                   # nobody reads the firms' pages again after 30 Dec
-            now = AT("2026-12-30", 20, 33) + timedelta(days=i)
+        for i in range(30):                                   # nobody reads the firms' pages again after 31 Dec
+            now = AT("2026-12-31", 20, 33) + timedelta(days=i)
             new = self.entries(now, posts); posts += new
             self.assertEqual(len(new), 2)
             seen.append(new[1]["story_set"])
-        self.assertEqual(seen[2], "open-gs-day"); self.assertEqual(seen.count("open-gs-day"), 1)
+        self.assertEqual(seen[1], "open-gs-day"); self.assertEqual(seen.count("open-gs-day"), 1)
         self.assertEqual(seen[0], "open-pwp-advisory")
         self.assertEqual(len(set(seen[:9])), 9)
         self.assertEqual(set(seen[9:]), {PLAN["opening_fallback"]["id"]})

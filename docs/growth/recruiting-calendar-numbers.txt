@@ -1,9 +1,9 @@
 Houlihan Lokey deadline 'Sunday, 29th November': 2026-11-29 is a Sunday (2025-11-29 is a Saturday)
-latest refresh: pages re-read 7 (distinct row URLs dated 2026-12-30: 7); not re-read: 1
-rows by checked date: 2026-12-13 8, 2026-12-14 50, 2026-12-26 14, 2026-12-30 9
-checked 2026-12-30; firms 20; programmes 81
-status: closed 21, not announced 38, open 11, page not readable 6, rolling 2, upcoming 3
-timing: dated 28, none 34, typical 19
+latest refresh: pages re-read 14 (distinct row URLs dated 2026-12-31: 14); not re-read: 5
+rows by checked date: 2026-12-13 6, 2026-12-14 17, 2026-12-28 1, 2026-12-30 42, 2026-12-31 32
+checked 2026-12-31; firms 20; programmes 98
+status: closed 23, not announced 38, open 26, page not readable 6, rolling 2, upcoming 3
+timing: dated 45, none 34, typical 19
 verify in browser: 20
 firms with at least one dated row: 10 (Bank of America, Barclays, Citi, Deutsche Bank, Goldman Sachs, Houlihan Lokey, Lazard, Perella Weinberg Partners, RBC Capital Markets, Wells Fargo)
 firms with nothing dated, typical or readable as open/closed: 4 (Centerview Partners, Guggenheim Securities, JPMorganChase, UBS)
@@ -11,14 +11,29 @@ firms with nothing dated, typical or readable as open/closed: 4 (Centerview Part
 Dated open or upcoming windows (soonest deadline first):
   Barclays | Banking Analyst (Coverage/M&A) Summer Internship Program 2028 New York City | open | opens 2026-11-23 | closes - | VERIFY
   Barclays | Banking Analyst Summer Internship Program 2028 San Francisco | open | opens 2026-11-23 | closes -
+  Barclays | Banking Analyst Summer Internship Program 2028 Chicago | open | opens 2026-11-23 | closes -
+  Barclays | Banking Analyst (Capital Markets) Summer Internship Program 2028 New York City | open | opens 2026-11-23 | closes -
+  Barclays | Sales, Trading and Structuring Analyst Summer Internship Program 2028 New York | open | opens 2026-11-23 | closes -
+  Barclays | Equity Research Analyst Summer Internship Program 2028 New York | open | opens 2026-11-23 | closes -
+  Barclays | Credit Research Analyst Summer Internship Program 2028 New York | open | opens 2026-11-23 | closes -
+  Barclays | Public Finance Analyst Summer Internship Program 2028 New York | open | opens 2026-11-23 | closes -
+  Citi | Banking - Investment Banking, Summer Analyst, Toronto - CAN, 2028 | open | opens 2026-12-01 | closes -
+  Barclays | Banking Analyst Summer Internship Program 2028 Houston | open | opens 2026-12-15 | closes -
   Goldman Sachs | 2028 Summer Analyst Program | upcoming | opens 2027-01-01 | closes -
-  Perella Weinberg Partners | 2028 US Advisory Summer Analyst (NY, CHI, FL, LA, SF) | open | opens - | closes 2027-01-05 (6 days after 2026-12-30)
-  Deutsche Bank | US 2027 Summer Internship Early Recruitment (New York, Chicago, San Francisco; IB FIC, IBCM Coverage, IBCM Capital Markets) | open | opens 2026-12-15 | closes 2027-01-16 (17 days after 2026-12-30)
-  Perella Weinberg Partners | 2028 Capital Markets Advisory Summer Analyst (NY) | open | opens - | closes 2027-01-17 (18 days after 2026-12-30)
-  Wells Fargo | 2028 Investment Banking Summer Internship - Early Careers (Charlotte, New York) | open | opens - | closes 2027-01-24 (25 days after 2026-12-30)
-  Citi | Banking - Investment Banking, Summer Analyst, New York - US 2028 | open | opens 2026-12-01 | closes 2027-02-01 (33 days after 2026-12-30)
-  Citi | Banking - Capital Markets LatAm, Summer Analyst, New York City - US, 2028 | open | opens 2026-12-01 | closes 2027-02-01 (33 days after 2026-12-30)
-  Deutsche Bank | September 2027 Seasonal Internship, London | upcoming | opens 2027-02-01 | closes 2027-03-07 (67 days after 2026-12-30)
+  Perella Weinberg Partners | 2028 US Advisory Summer Analyst (NY, CHI, FL, LA, SF) | open | opens - | closes 2027-01-05 (5 days after 2026-12-31)
+  Deutsche Bank | US 2027 Summer Internship Early Recruitment (New York, Chicago, San Francisco; IB FIC, IBCM Coverage, IBCM Capital Markets) | open | opens 2026-12-15 | closes 2027-01-16 (16 days after 2026-12-31)
+  Perella Weinberg Partners | 2028 Capital Markets Advisory Summer Analyst (NY) | open | opens - | closes 2027-01-17 (17 days after 2026-12-31)
+  Wells Fargo | 2028 Investment Banking Summer Internship - Early Careers (Charlotte, New York) | open | opens - | closes 2027-01-24 (24 days after 2026-12-31)
+  Wells Fargo | 2028 Investment Banking Summer Internship - Early Careers (Chicago/DC) | open | opens - | closes 2027-01-24 (24 days after 2026-12-31)
+  Wells Fargo | 2028 Investment Banking Summer Internship - Early Careers (Toronto) | open | opens - | closes 2027-01-24 (24 days after 2026-12-31)
+  Citi | Banking - Investment Banking, Summer Analyst, New York - US 2028 | open | opens 2026-12-01 | closes 2027-02-01 (32 days after 2026-12-31)
+  Citi | Banking - Capital Markets LatAm, Summer Analyst, New York City - US, 2028 | open | opens 2026-12-01 | closes 2027-02-01 (32 days after 2026-12-31)
+  Citi | Banking - Investment Banking, Summer Analyst, Chicago - US, 2028 | open | opens 2026-12-01 | closes 2027-02-01 (32 days after 2026-12-31)
+  Citi | Banking - Investment Banking, Summer Analyst, Boston Technology Software - US, 2028 | open | opens 2026-12-01 | closes 2027-02-01 (32 days after 2026-12-31)
+  Citi | Banking - Investment Banking, Summer Analyst, San Francisco Technology - US, 2028 | open | opens 2026-12-01 | closes 2027-02-01 (32 days after 2026-12-31)
+  Citi | Banking - Investment Banking, Summer Analyst, Houston - US, 2028 | open | opens 2026-12-01 | closes 2027-02-01 (32 days after 2026-12-31)
+  Citi | Banking - Investment Banking - LatAm Summer Analyst, New York City - US, 2028 | open | opens 2026-12-01 | closes 2027-02-01 (32 days after 2026-12-31)
+  Deutsche Bank | September 2027 Seasonal Internship, London | upcoming | opens 2027-02-01 | closes 2027-03-07 (66 days after 2026-12-31)
   RBC Capital Markets | 2027 Spring Insight Programmes, London (four two-day programmes) | upcoming | opens - | closes -
 
 ERRORS: none
