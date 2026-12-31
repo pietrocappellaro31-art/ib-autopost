@@ -52,7 +52,7 @@ compliance gate, the no-invention rule, the music library, the voice).
   income, FCF, operating cash flow, gross and net returns, hypothetical and realized. Hypothetical examples say so;
   nothing is investment advice.
 
-- **Animation (Pietro, 31 Dec): always 3D, `docs/production/3d-standard.md`. A flat 2D main animation is a hard-gate failure.**
+- **Animation (Pietro, 31 Dec): always 3D, `docs/production/3d-standard.md`. A flat 2D main animation is a hard-gate failure, for reserve and fallback Reels too: build films on `build/studio3d/` (reference files named there), not on the older flat ones (lbo6s, tvglass, kinetic).**
 
 ## On-screen text
 
