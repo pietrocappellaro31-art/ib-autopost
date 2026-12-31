@@ -25,6 +25,8 @@ Voiced and timed in `build/studio/hooks.py` (its docstring shows the wiring), dr
 3. The hook is the first spoken line and is on screen from frame 0. No kicker, title or chart before it.
 4. The question follows at once, in ONE short line of at most about 6 seconds: hook plus question under 10 seconds. The
    other givens go on screen, not in the voice. The two-answer choice ("$0 or $30M?") stays, as that question.
+   While the question is said the picture keeps changing, at least every 2 seconds (each given arrives or lights up on its
+   word). Not a still card: 31 Dec B held one card from about 3.3 to 10 s, right after the hook.
    `clock` replaces the question line: givens on screen, five real seconds, the obvious wrong answer crossed out, then
    straight into the working. Use it only when the question fits in four givens or fewer.
 5. Honesty: a firm's name never suggests the firm is involved, and never that it asks this question unless a source says so.
