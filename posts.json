@@ -3765,7 +3765,7 @@
       "caption": "Would you sell the building you work in, then rent it back?\n\nHere's the example from the video. The company makes $20M of EBITDA a year and buyers pay 6x, so it's worth $120M with its building. Sell the building alone for $50M and rent it back for $5M a year. EBITDA drops to $15M, and 6x that is $90M. Add the $50M of cash and you're at $140M. That's $20M more, and nobody moved a chair.\n\nWhy? The building sold at 10x its rent. The same $5M was only worth 6x inside the company.\n\nIt's called a sale and leaseback. If you get this in an interview, say where the gain comes from (10x against 6x), then say why it may not be real. A careful buyer counts the lease as debt, and that can wipe out the whole $20M. Also ask which accounting rules apply: under IFRS 16 the rent mostly leaves EBITDA, so the 6x needs a second look.\n\nThe risk? The rent is fixed. It comes due in a bad year too, and the building is no longer yours to sell or borrow against.\n\nSimplified example with round numbers, before tax and fees. Not investment advice.\n\nFollow @investmentbankinginterviews for the finance moves interviewers ask about.\n\nMusic: Finance Money Trading Investment by ApalonBeats (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#SaleAndLeaseback #CorporateFinance #InvestmentBanking #FinanceInterview",
       "first_comment": "Interview check: sell a building for $80M, rent it back at $8M a year. EBITDA was $30M at 6x. What are the company and the cash worth now?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "17905408326654707",
       "video_clean": "playbook-leaseback-clean.mp4",
       "seconds": 45.8,
       "music": {
@@ -3774,7 +3774,15 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "trial": true,
-      "trial_format": "playbook"
+      "trial_format": "playbook",
+      "published_at_utc": "2026-12-31T20:36:15.971289+00:00",
+      "instagram_track": {
+        "audio_id": "1925792488382219",
+        "title": "Get Ready for 2027",
+        "artist": "SVBenz",
+        "volume": 33
+      },
+      "first_comment_id": "18112957742458766"
     },
     {
       "id": "c3d-ev-below-zero",
@@ -3863,7 +3871,39 @@
         "18134377930892598",
         "17937242790162238",
         "18117970031279096"
-      ]
+      ],
+      "insights": {
+        "read_utc": "2026-12-31T20:37:14+00:00",
+        "frames": [
+          {
+            "reach": 16,
+            "views": 28,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 23,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 13,
+            "views": 23,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 22,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 12,
+            "views": 16,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 14,
+            "profile_visits": 1,
+            "follows": 0
+          }
+        ]
+      }
     },
     {
       "id": "reel-studio-wc-peg",
@@ -3886,6 +3926,27 @@
         "source": "Pietro's library (Pixabay), in the file"
       },
       "series_no": 44
+    },
+    {
+      "id": "story-opening-2026-12-31",
+      "type": "story",
+      "product_story": "opening",
+      "story_set": "open-db-early",
+      "product": "behavioral",
+      "scheduled_utc": "2026-12-31T20:00:00",
+      "images": [
+        "product-stories/open-db-early-1.jpg",
+        "product-stories/open-db-early-2.jpg",
+        "product-stories/open-db-early-3.jpg"
+      ],
+      "caption": "",
+      "published_id": "18154308706586266",
+      "published_at_utc": "2026-12-31T20:37:14.396345+00:00",
+      "frame_ids": [
+        "18154308706586266",
+        "18140727706742131",
+        "18117928112582911"
+      ]
     }
   ],
   "reel_slots_et": {

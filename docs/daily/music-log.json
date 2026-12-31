@@ -178,6 +178,40 @@
    "slot": "A",
    "trial": false,
    "file_music": null
+  },
+  {
+   "account": "investmentbankinginterviews",
+   "post_id": "reel-playbook-leaseback",
+   "media_id": "17905408326654707",
+   "category": "finance",
+   "published_utc": "2026-12-31T20:36:15+00:00",
+   "music": true,
+   "title": "Get Ready for 2027",
+   "artist": "SVBenz",
+   "audio_id": "1925792488382219",
+   "audio_type": "music",
+   "trend_rank": 7,
+   "trend_of": 50,
+   "search": null,
+   "favourite": false,
+   "volume": 33,
+   "profile": "voiceover",
+   "score": 66.3,
+   "score_parts": {
+    "trend": 0.93,
+    "relevance": 0.3,
+    "emotion": null,
+    "performance": null,
+    "variety": 1.0
+   },
+   "sound": null,
+   "copyright_check": {
+    "status": "complete",
+    "matches_found": false
+   },
+   "slot": "D",
+   "trial": true,
+   "file_music": null
   }
  ]
 }
