@@ -6,6 +6,7 @@ What has been settled, and what is still open. Newest first.
 
 - Pietro: "music needs to be louder in the reels" and "music must be louder in trials reels as well". Replaces the 18 he chose on 30 Dec.
 - `music.json`: 5 dB under the voice instead of 9.5. Pop about 30, film scores about 75, trials 1 dB more (about 34 and 84).
+- Rap scores lower (0.3) in `likes`: Pietro likes dark and cinematic, and louder rapping would fight the narrator.
 
 ## 30 Dec 2026, 23:52 Rome: music louder on trials, and on film scores everywhere
 
