@@ -148,7 +148,7 @@ def render(stills=None, audit=False):
     T["l4"] = L["L4"]["a"]; T["spread"] = w("L4", "spread"); T["zero4"] = w("L4", "zero"); T["tax"] = w("L4", "tax")
     T["tw4"] = w("L4", "twenty"); T["forty4"] = w("L4", "forty")
     T["l5"] = L["L5"]["a"]; T["biz"] = w("L5", "business"); T["one5"] = w("L5", "one", 3); T["res"] = w("L5", "zero", 0, True)
-    T["l6"] = L["L6"]["a"]; T["rel"] = w("L6", "relever"); T["q12"] = w("L6", "one")
+    T["l6"] = L["L6"]["a"]; T["rel"] = w("L6", "relever"); T["q12"] = w("L6", "one"); T["qtr"] = w("L6", "quarter")
     T["cta"] = L["L7"]["a"] - .15
     BG = background()
 
@@ -177,8 +177,14 @@ def render(stills=None, audit=False):
         assert eq_chips(tt) * NE + waves_done(tt) * NE == RISK
     assert eq_chips(W1) == LEVEL
 
+    def pulse(t, a0, a1, per=1.0):
+        if not (a0 <= t < a1):
+            return 0.0
+        return (.5 - .5 * math.cos(2 * math.pi * (t - a0) / per)) * min(1, (t - a0) / .3, (a1 - t) / .3)
+
     def bob(t, beta):                                      # the market's pulse: a column moves beta times as much
-        return -10 * beta * math.sin(2 * math.pi * (t - HK) / 1.5) * ease_out(prog(t, FILL[1], .8))
+        amp = 10 * (1 + 1.6 * pulse(t, T["fixed"] - .2, T["l4"] - .1, T["l4"] - T["fixed"] + .1)) if beta > 1.05 else 10
+        return -amp * beta * math.sin(2 * math.pi * (t - HK) / 1.5) * ease_out(prog(t, FILL[1], .8))
 
     SQ = RISK / (NE + ND) / PER                            # 9.33 / 14: the no-tax spread over fifteen columns
 
@@ -187,11 +193,6 @@ def render(stills=None, audit=False):
 
     def mkt_now(t):                                        # L2: the market bar wanders, then lands on +10% on "ten"
         return 10 * eio(prog(t, T["l2"] + .3, T["mkt"] + .2 - T["l2"] - .3))   # one move: grows to +10% as "ten" is said
-
-    def pulse(t, a0, a1, per=1.0):
-        if not (a0 <= t < a1):
-            return 0.0
-        return (.5 - .5 * math.cos(2 * math.pi * (t - a0) / per)) * min(1, (t - a0) / .3, (a1 - t) / .3)
 
     def bump(t, a, d=1.0):
         return math.sin(math.pi * prog(t, a - .1, d)) if a is not None else 0.0
@@ -345,6 +346,17 @@ def render(stills=None, audit=False):
         if ka > 0:
             lb = "$50M counts as $40M"
             text(img, lb, "display", fit(lb, "display", 46, 450), SKY, X + TW - 24, lvl(1.45) - 60, ka, anchor="r", t=t)
+            lb2 = "Debt beta 0, fixed debt"
+            text(img, lb2, "display", 44, IVORY, X + TW - 24, lvl(1.45) - 116, ka * ease_out(prog(t, T["tw4"], .3)), anchor="r", t=t)
+        k01 = ease_out(prog(t, T["work"] + .2, .3)) * (1 - prog(t, T["l2"] + 1.2, .3))
+        if k01 > 0:                                         # one chip called out: 0.1 of beta
+            yy = BASE - PER * CH + 2 + bob(t, eq_label(t))
+            s_, c_ = surface()
+            rrect(c_, colx(NE - 1) - 6, yy - 6, colx(NE - 1) + CW + 6, yy + CH + 2, 10)
+            c_.set_source_rgba(*rgba(IVORY, .95 * k01)); c_.set_line_width(4); c_.stroke()
+            c_.move_to(colx(NE - 1) + CW + 8, yy + CH / 2); c_.line_to(CX0 + 10 * P + 16, yy + CH / 2)
+            c_.set_line_width(3); c_.stroke(); img[:] = over(img, s_)
+            text(img, "= 0.1", "display", 52, GOLD, CX0 + 10 * P + 24, yy - 6, k01, t=t)
 
     def market(img, t):
         a = ease_out(prog(t, T["l2"] - .1, .3)) * (1 - prog(t, T["l3"] + .2, .3))
@@ -368,15 +380,23 @@ def render(stills=None, audit=False):
         if a <= 0:
             return
         s, c = surface()
-        rrect(c, X - 4, 468, X + TW - 24, 714, 24); c.set_source_rgba(*rgba(INKD, .82 * a)); c.fill_preserve()
+        rrect(c, X - 4, 448, X + TW - 24, 748, 24); c.set_source_rgba(*rgba(INKD, .82 * a)); c.fill_preserve()
         c.set_source_rgba(*rgba(MINT, .7 * a)); c.set_line_width(3); c.stroke()
         img[:] = over(img, s)
-        l0 = "Unlever: levered / (1 + (1 - t) D/E)"
+        l0, l0b = "Unlever: levered beta /", "(1 + (1 - tax) x D/E)"
         l1 = "1.4 / (1 + 0.8 x 0.5) = 1.0"
         l2 = "Relever at D/E 0.25: 1.2"
-        text(img, l0, "display", fit(l0, "display", 48, TW - 64), IVORY, X + 22, 488, a, t=t)
-        text(img, l1, "display", fit(l1, "display", 56, TW - 64), MINT, X + 22, 556, a * ease_out(prog(t, T["l6"] + .5, .3)), t=t)
-        text(img, l2, "display", fit(l2, "display", 58, TW - 64), GOLD, X + 22, 632, a * ease_out(prog(t, T["q12"] - .1, .3)), t=t)
+        text(img, l0, "display", 50, IVORY, X + 22, 462, a, t=t)
+        text(img, l0b, "display", 50, IVORY, X + 22, 518, a, t=t)
+        text(img, l1, "display", fit(l1, "display", 56, TW - 64), MINT, X + 22, 586, a * ease_out(prog(t, T["l6"] + .5, .3)), t=t)
+        k2 = a * ease_out(prog(t, T["qtr"] - .1, .3))
+        if k2 > 0:
+            s, c = surface(); gp = pulse(t, T["q12"] + .1, T["cta"] - .3, 1.0)
+            rrect(c, X + 8, 654, X + TW - 40, 730, 18); c.set_source_rgba(*rgba(GOLD, (.12 + .18 * gp) * k2)); c.fill()
+            img[:] = over(img, s)
+        sz2 = fit(l2, "display", 58, TW - 64)
+        w2 = text(img, "Relever at D/E 0.25:", "display", sz2, GOLD, X + 22, 662, k2, t=t)
+        text(img, " 1.2", "display", sz2, GOLD, X + 22 + w2, 662, a * ease_out(prog(t, T["q12"] - .05, .2)), t=t)
 
     def pills(img, t):
         a = ease_out(prog(t, HK - .05, .3)) * (1 - prog(t, T["l6"] - .3, .3))
@@ -393,8 +413,9 @@ def render(stills=None, audit=False):
             c.set_source_rgba(*rgba(MINT if win else (52, 38, 32), .96 * a)); c.fill_preserve()
             edge = CORAL if i == 0 else MINT
             c.set_source_rgba(*rgba(edge, (.6 + .4 * pul) * a)); c.set_line_width(4 + 3 * pul); c.stroke()
-            if i == 0:                                      # struck since the clock ran out
-                c.move_to(x0 + 56, yb + ph / 2); c.line_to(x0 + 274, yb + ph / 2)
+            if i == 0 and t >= T["trap"] - .1:              # struck on "That's the trap"
+                ks = ease_out(prog(t, T["trap"] - .1, .3))
+                c.move_to(x0 + 56, yb + ph / 2); c.line_to(x0 + 56 + 218 * ks, yb + ph / 2)
                 c.set_source_rgba(*rgba(CORAL, a)); c.set_line_width(6); c.stroke()
             if win:
                 cx, cy = x0 + 280, yb + ph / 2
@@ -413,7 +434,7 @@ def render(stills=None, audit=False):
         if t < T["l2"] - .1:
             a = seg(HK, T["l2"])
             text(img, "HYPOTHETICAL EXAMPLE", "display", 46, COPPER, X, 250, a, t=t)
-            line("0.93 is the trap", CORAL, 300, a * ease_out(prog(t, T["l1"] - .1, .2)))
+            line("0.93 is the trap", CORAL, 300, a * ease_out(prog(t, T["trap"] - .3, .2)))
             line("Height = beta, 1 chip = 0.1", GOLD, 378, a * ease_out(prog(t, T["work"] - .1, .2)))
             kk_ = a * ease_out(prog(t, T["work"] + .4, .3))
             text(img, "1 column = $10M of capital", "display", fit("1 column = $10M of capital", "display", 46, TW - 30), IVORY, X, 604, kk_, t=t)
@@ -466,12 +487,12 @@ def render(stills=None, audit=False):
             else:
                 c3.set_source_rgba(*rgba(CORAL, .9 * k3)); c3.set_line_width(5); c3.stroke()
         img[:] = over(img, s3)
-        r1, r2 = "0.93: forgets the tax", "1.0 = 1.4 / (1 + 0.8 x 0.5)"
+        r1, r2 = "0.93 ignores the tax shield", "1.0 = 1.4 / (1 + 0.8 x 0.5)"
         text(img, r1, "display", fit(r1, "display", 56, 640), IVORY, X + 356, 616, k3, anchor="c", t=t)
         text(img, r2, "display", fit(r2, "display", 56, 640), INKD, X + 356, 736, k3b, anchor="c", shadow=None, t=t)
-        k4 = ac * ease_out(prog(t, T["cta"] + .9, .3))
-        for i_, q_ in enumerate(("Hypothetical figures.", "Hamada: MM with taxes, debt beta zero.")):
-            text(img, q_, "display", fit(q_, "display", 48, TW), IVORY, X, 880 + 64 * i_, k4, t=t)
+        k4 = ac * ease_out(prog(t, T["cta"] + .5, .3))
+        for i_, q_ in enumerate(("Hypothetical figures.", "Hamada: MM with taxes,", "debt beta zero.")):
+            text(img, q_, "display", 46, IVORY, X, 880 + 60 * i_, k4, t=t)
 
     GL = np.zeros((H + 400, W + 400), np.float32)
     cv2.circle(GL, (W // 2 + 200, H // 2 + 200), 420, 1.0, -1)

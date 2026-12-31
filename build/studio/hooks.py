@@ -261,7 +261,7 @@ class Hook:
             s2, c2 = surface()
             rr(c2, x, y, 356, 126, 18); fill(c2, (58, 24, 30), .95 * k, True); stroke(c2, CORAL, 3, .5 * k)
             img[:] = over(img, s2)
-            C.text(img, a, "display", fit(a, "display", 42, 316), GREY, x + 20, y + 4, k)
+            C.text(img, a, "display", fit(a, "display", 46, 316), GREY, x + 20, y + 4, k)
             C.text(img, b, "display", fit(b, "display", 66, 316), IVORY, x + 20, y + 42, k)
         if not done:
             z = 1 + .12 * beat

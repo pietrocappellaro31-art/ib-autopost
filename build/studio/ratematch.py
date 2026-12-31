@@ -123,7 +123,7 @@ def render(stills=None, audit=False):
     HK = HOOK.start(tl)
     T = {}
     T["l1"] = L["L1"]["a"]; T["lev1"] = w("L1", "levered"); T["h1"] = w("L1", "hundred"); T["t1"] = w("L1", "twenty")
-    T["l2"] = L["L2"]["a"]; T["pour2"] = w("L2", "pour"); T["wide"] = w("L2", "wide"); T["height"] = w("L2", "height")
+    T["l2"] = L["L2"]["a"]; T["val2"] = w("L2", "value"); T["pour2"] = w("L2", "pour"); T["wide"] = w("L2", "wide"); T["height"] = w("L2", "height")
     T["l3"] = L["L3"]["a"]; T["sh3"] = w("L3", "shareholders"); T["coe3"] = w("L3", "their"); T["over3"] = w("L3", "over")
     T["res1"] = w("L3", "million", 0, True)
     T["l4"] = L["L4"]["a"]; T["trap"] = w("L4", "trap"); T["wacc4"] = w("L4", "wacc"); T["pour4"] = w("L4", "pour")
@@ -137,7 +137,7 @@ def render(stills=None, audit=False):
     BG = background()
 
     # ---------------- the state model: sand levels ($M of value) and the completed states
-    IN = [(T["pour2"] - .2, T["pour2"] + .5), (T["wacc4"] - .1, T["wacc4"] + .5), (T["wacc5"] - .1, T["wacc5"] + .5)]
+    IN = [(T["val2"] - .2, T["val2"] + .5), (T["wacc4"] - .1, T["wacc4"] + .5), (T["wacc5"] - .1, T["wacc5"] + .5)]
     P1 = (T["pour2"] + .55, T["res1"])                 # one continuous pour from "pour" to the answer
     P2 = (T["pour4"], T["inv"] + .1)
     P3 = (T["tw1"], T["f150"])
@@ -275,6 +275,14 @@ def render(stills=None, audit=False):
             x1 = lerp(CHS[0]["x"] - 4, CHS[2]["x"] + CHS[2]["w"] + 4, km)
             c.move_to(CHS[0]["x"] - 4, y); c.line_to(x1, y)
             c.set_source_rgba(*rgba(MINT, 1)); c.set_line_width(6 + 4 * bump(t, T["both"], .9)); c.stroke()
+        ka = min(1, prog(t, T["add"] - .05, .2)) * (1 - prog(t, U2 + .1, .25))
+        if ka > 0:                                          # + $2M of interest after tax streams into the third hopper
+            cx = CHS[2]["x"] + CHS[2]["w"] / 2
+            c.set_source_rgba(*rgba(MINT, .95 * ka))
+            for g in range(18):
+                ph = (t * 1.6 + g / 18) % 1.0
+                xx = lerp(1060, cx + 30, ph); yy = GT - 32 - 14 * math.sin(math.pi * ph) + 6 * math.sin(g * 7.1 + t * 5)
+                c.arc(xx, yy, 5, 0, 2 * math.pi); c.fill()
         # the base line
         c.move_to(X - 4, BASE + 8); c.line_to(860, BASE + 8)
         c.set_source_rgba(*rgba(IVORY, .7 * slide(0, t))); c.set_line_width(4); c.stroke()
@@ -386,12 +394,13 @@ def render(stills=None, audit=False):
             x0 = X + i * 380
             win = i == 0 and t >= T["res1"]
             lose = i == 1 and t >= T["res1"]
-            pul = 0 if t >= T["res1"] else max(bump(t, (T["h1"], T["t1"])[i], 1.0), .3 + .2 * math.sin(2 * math.pi * t / 1.4))
+            pul = 0 if t >= T["res1"] else max(bump(t, (T["h1"], T["t1"])[i], 1.0), .4 + .4 * math.sin(2 * math.pi * t / 1.4 + i * math.pi))
             s, c = surface()
             rrect(c, x0, yb, x0 + 330, yb + ph, 40)
             c.set_source_rgba(*rgba(GOLD if win else (24, 50, 54), .96 * a)); c.fill_preserve()
-            edge = GOLD if i == 0 else CORAL
-            c.set_source_rgba(*rgba(edge, (.6 + .4 * pul) * a)); c.set_line_width(4 + 3 * pul); c.stroke()
+            neutral = t < T["res1"]
+            edge = (150, 215, 212) if neutral else (GOLD if i == 0 else CORAL)   # neutral until the verdict
+            c.set_source_rgba(*rgba(edge, ((.3 + .7 * pul) if neutral else (.6 + .4 * pul)) * a)); c.set_line_width(4 + 3 * pul); c.stroke()
             if lose:
                 kl = ease_out(prog(t, T["res1"], .3))
                 c.move_to(x0 + 56, yb + ph / 2); c.line_to(x0 + 56 + 218 * kl, yb + ph / 2)
@@ -432,7 +441,7 @@ def render(stills=None, audit=False):
                 return
             line("$125M is the trap", CORAL, 270, a * ease_out(prog(t, T["trap"] - .15, .15)))
             q = "2/3 x 10% + 1/3 x 5% x 80% = 8%"
-            text(img, q, "display", fit(q, "display", 44, TW), IVORY, X, 426, a * ease_out(prog(t, T["wacc4"] + .35, .25)), t=t)
+            text(img, q, "display", fit(q, "display", 48, TW), IVORY, X, 426, a * ease_out(prog(t, T["wacc4"] + .35, .25)), t=t)
             if t < RES2:
                 line("WACC: lenders + shareholders", IVORY, 350, a * ease_out(prog(t, T["wacc4"] - .1, .2)), 60)
             else:
