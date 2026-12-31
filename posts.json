@@ -3616,32 +3616,32 @@
         "18117652142127622"
       ],
       "insights": {
-        "read_utc": "2026-12-30T23:35:41+00:00",
+        "read_utc": "2026-12-31T17:36:25+00:00",
         "frames": [
           {
-            "reach": 95,
-            "views": 133,
+            "reach": 126,
+            "views": 175,
             "replies": 0,
             "shares": 0,
-            "navigation": 118,
+            "navigation": 154,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 72,
-            "views": 116,
+            "reach": 99,
+            "views": 153,
             "replies": 0,
             "shares": 0,
-            "navigation": 102,
+            "navigation": 133,
             "profile_visits": 2,
             "follows": 0
           },
           {
-            "reach": 65,
-            "views": 85,
+            "reach": 88,
+            "views": 115,
             "replies": 0,
             "shares": 0,
-            "navigation": 85,
+            "navigation": 112,
             "profile_visits": 0,
             "follows": 0
           }
@@ -3660,7 +3660,7 @@
       "caption": "Levered beta 1.4, debt to equity 0.5, tax 20%. What's the unlevered beta: 0.93 or 1.0?\n\nIt's 1.0. 0.93 is what you get when you leave out the tax.\n\nBeta 1.4 means that, on average, when the market moves 10% this stock moves 14%. With $100M of equity and $50M of debt, the lenders get a fixed payment, so the equity carries all of the business's swings.\n\nSpread that over the whole $150M and you get 0.93. But interest is tax deductible, so at a 20% tax rate the $50M of debt counts as $40M. The business without debt is worth $140M in this model, and 1.4 x 100 / 140 = 1.0. The formula: levered beta / (1 + (1 - tax) x D/E) = 1.4 / (1 + 0.8 x 0.5).\n\nWhy interviewers ask: in a DCF you take peers' betas, unlever each one to strip out its debt, compare them, then relever at your target's debt. At a D/E of 0.25 this one becomes 1.0 x (1 + 0.8 x 0.25) = 1.2.\n\nHypothetical numbers for teaching, using the Hamada formula: fixed debt, debt beta of zero. Other conventions exist, so say which one you're using. Not investment advice.\n\nSend this to a friend with a superday coming up.\n\nMusic: Time by SergePavkinMusic (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#WACC #DCF #Beta #InvestmentBanking #FinanceInterview",
       "first_comment": "Interview check: levered beta 1.2, D/E 0.5, tax 25%. What's the unlevered beta?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18143828428732537",
       "video_clean": "studio-unlever-beta-clean.mp4",
       "seconds": 54.0,
       "music": {
@@ -3668,7 +3668,15 @@
         "credit": "Music: Time by SergePavkinMusic (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 42
+      "series_no": 42,
+      "published_at_utc": "2026-12-31T17:36:02.850842+00:00",
+      "instagram_track": {
+        "audio_id": "2141197403260645",
+        "title": "What's Up - Deep house",
+        "artist": "HARDMAX",
+        "volume": 30
+      },
+      "first_comment_id": "18110250974036569"
     },
     {
       "id": "story-opening-2026-12-30",
@@ -3691,32 +3699,32 @@
         "18115964528281329"
       ],
       "insights": {
-        "read_utc": "2026-12-30T23:35:41+00:00",
+        "read_utc": "2026-12-31T17:36:25+00:00",
         "frames": [
           {
-            "reach": 20,
-            "views": 31,
+            "reach": 50,
+            "views": 69,
             "replies": 0,
             "shares": 0,
-            "navigation": 25,
+            "navigation": 58,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 14,
-            "views": 15,
+            "reach": 39,
+            "views": 47,
             "replies": 0,
             "shares": 0,
-            "navigation": 14,
+            "navigation": 41,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 12,
-            "views": 14,
+            "reach": 33,
+            "views": 40,
             "replies": 0,
             "shares": 0,
-            "navigation": 14,
+            "navigation": 36,
             "profile_visits": 0,
             "follows": 0
           }
@@ -3834,6 +3842,27 @@
       "sources": [
         "https://www.mckinsey.com/careers/interviewing",
         "https://www.mckinsey.com/careers/mckinsey-digital-assessment"
+      ]
+    },
+    {
+      "id": "story-question-2026-12-31",
+      "type": "story",
+      "product_story": "question",
+      "story_set": "lbo-irr",
+      "product": "lbo",
+      "scheduled_utc": "2026-12-31T17:00:00",
+      "images": [
+        "product-stories/lbo-irr-1.jpg",
+        "product-stories/lbo-irr-2.jpg",
+        "product-stories/lbo-irr-3.jpg"
+      ],
+      "caption": "",
+      "published_id": "18134377930892598",
+      "published_at_utc": "2026-12-31T17:36:25.274236+00:00",
+      "frame_ids": [
+        "18134377930892598",
+        "17937242790162238",
+        "18117970031279096"
       ]
     }
   ],
