@@ -2,11 +2,16 @@
 
 What has been settled, and what is still open. Newest first.
 
+## 31 Dec 2026, 13:40 Rome: music louder on every Reel
+
+- Pietro: "music needs to be louder in the reels" and "music must be louder in trials reels as well". Replaces the 18 he chose on 30 Dec.
+- `music.json`: 5 dB under the voice instead of 9.5. Pop about 30, film scores about 75, trials 1 dB more (about 34 and 84).
+
 ## 30 Dec 2026, 23:52 Rome: music louder on trials, and on film scores everywhere
 
 - Pietro on the 21:36 trial (Avengers: Doomsday End Credits at 18): "The music in the trial reel you posted is clearly not loud enough".
 - Cause: chart songs cannot be measured, so 18 was used for all; a film score is recorded far quieter than a pop song. Now each kind has
-  its usual loudness (our estimate). Film scores go to about 45, trials get 2 dB more (50 for a film score). Pop stays at the 18 he chose.
+  its usual loudness (our estimate). Film scores go to about 45, trials get 2 dB more (50 for a film score). Pop stayed at the 18 he chose (until 31 Dec).
 
 ## 30 Dec 2026: people hooks on every new main Reel
 

@@ -35,7 +35,7 @@ Trend 35, relevance 30, emotion 20, performance 10, variety 5. A metric with no 
 A Reel doing well does not show that its music did it: subject, hook and slot change too. Treat it as a hint.
 
 ## Volume (Meta's scale, 1 to 100)
-Voiceover 15 to 50, aimed 9.5 dB under the voice: 18 for a pop song, about 45 for a film score, which is recorded far quieter (its loudness is our estimate, `usual_lufs`); trials 2 dB more (`trial_louder_db`; Pietro, 30 Dec: the first trial's music "is clearly not loud enough"). Dialogue 8 to 15, tutorial 5 to 12, text only 30 to 60, cinematic 40 to 80. Inside the range the measured
+Voiceover 15 to 85, aimed 5 dB under the voice (Pietro, 31 Dec: "music needs to be louder in the reels"; it was 9.5): about 30 for a pop song, about 75 for a film score, which is recorded far quieter (its loudness is our estimate, `usual_lufs`); trials 1 dB more (`trial_louder_db`; Pietro, 30 Dec: the first trial's music "is clearly not loud enough"). Dialogue 8 to 15, tutorial 5 to 12, text only 30 to 60, cinematic 40 to 80. Inside the range the measured
 loudness decides, aiming 10 dB under the voice. Meta does not document the curve; it is read as linear amplitude.
 
 ## Limits
