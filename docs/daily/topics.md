@@ -133,6 +133,7 @@ number with no source is cut.
 | 2026-12-31 | Trial Reel (Playbook, slot D) | Sale and leaseback: EBITDA $20M at 6x = $120M with the building; building sold for $50M, rent $5M a year (10x the rent); EBITDA $15M at 6x = $90M, plus $50M cash = $140M, +$20M on paper (10x vs 6x on $5M); counting the lease as debt takes the gain away; IFRS 16 note in the caption (playbook-leaseback) |
 | 2027-01-01 | Reel (studio 3D, slot A) | Cash-free, debt-free price and the working capital peg: $500M headline, debt $100M, cash $20M, working capital $40M vs a $50M peg; sellers get 500 - 100 + 20 - 10 = $410M, not $420M; collecting $10M early (cash 30, working capital 30) still gives $410M with a peg, $430M without one (buyer refills $20M) (studio-wc-peg) |
 | 2027-01-01 | Reel (studio 3D, slot B) | Price cut vs volume (consulting case): price $80, unit cost $60, margin $20 (five $4 chips); a 10% cut is $8, all off the margin, which falls to $12; 12 units x $20 = $240, 12 x $12 = $144, +10% volume 13.2 x $12 = $158.40; back to $240 needs 20 units, +8 = +67%; new volume / old volume = old margin / new margin (fixed costs and unit cost unchanged); hypothetical |
+| 2027-01-01 | Trial Reel (Playbook, slot D) | Stretching supplier payments (DPO): $1M of goods a day, 30 days unpaid = $30M, 90 days = $90M, +$60M of cash at zero interest, profit unchanged, one time only (next year +$0); question: who is still waiting to be paid (playbook-paylater) |
 
 ## Rejected (Reels)
 

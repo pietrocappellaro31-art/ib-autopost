@@ -1,0 +1,18 @@
+How does a company get a $60M loan with no bank and no interest?
+
+It pays its suppliers later. In the video, I buy $1M of goods a day. Paying after 30 days, I always owe $30M. Move to 90 days and I owe $90M. That's $60M more sitting in my account. Same goods, same price, so profit doesn't move.
+
+It's called stretching payables. In an interview you'll get it like this: cash went up, net income didn't, what happened? Look at accounts payable. A higher balance is a source of cash in working capital, and the number to quote is DPO, days payable outstanding.
+
+Then say the part most people miss. It works once. Going from 30 to 90 days brings in $60M. Staying at 90 brings in nothing more the next year, so don't forecast that cash flow as if it repeats.
+
+The risk? The supplier is the one lending. They may raise prices, ship to someone else first, or run out of cash. Go back to 30 days and the $60M leaves again.
+
+Simplified example with round numbers: every day counted, steady purchases, terms both sides agreed. Not investment advice.
+
+Follow @investmentbankinginterviews for the finance moves interviewers ask about.
+
+Music: Corporate Business Background by Alex Morgan (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#WorkingCapital #AccountsPayable #CashFlow #InvestmentBanking #FinanceInterview
