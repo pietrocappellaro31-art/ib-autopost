@@ -1,0 +1,22 @@
+WACC weights: book value or market value? Equity is $200M on the books and $800M on the market. Is the WACC 7% or 8.8%?
+
+It's 8.8%. If you reached for the balance sheet number, that's the trap.
+
+Say debt is $200M at 4% after tax and shareholders want 10%, and you take the weights straight off the balance sheet, where you've got $200M of debt sitting next to $200M of equity. Half and half. 7%.
+
+But book equity is just an accounting number, the money paid in years ago plus whatever profit the company kept since, and it isn't what the shares are worth today. The market says the same equity is worth $800M today. So your capital is really $1,000M: 20% debt, 80% equity. 0.2 x 4% + 0.8 x 10% = 8.8%.
+
+Picture a balance. Every $100M of capital is a block sitting at its own rate on a ruler that runs from 4% to 10%, and the WACC is simply the point where the beam sits level. Add six more blocks of equity and the balance point slides toward 10%.
+
+Why market value? Your shareholders want their return on what their stake is worth now, not on what the books say. For debt you can usually use book value, as long as it trades close to par.
+
+What you say in the room: "I'd weight by market value. Market cap for equity, book debt if it trades near par."
+
+Hypothetical numbers. Not investment advice.
+
+Save this for your next technical round.
+
+Music: The Numbers by ChestnutMusicStudios (Pixabay)
+Narration: AI-generated voice; script is our original work.
+
+#WACC #InvestmentBankingInterview #CorporateFinance #FinanceInterview

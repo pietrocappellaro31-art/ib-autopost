@@ -22,6 +22,25 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "waccweights": dict(
+        # 2 Jan 2027 slot A (built 1 Jan 13:49 ET run; Gazette constitution v1.0): WACC weights, book vs market value
+        # (build/studio/waccweights.py). Pillar C, corporate finance. People hook `nontarget`, first use.
+        slug="studio-wacc-weights", page=None, tail=.8,
+        music=dict(id="chestnutmusicstudios-03-the-numbers-602989", start=3.0),
+        lines=[
+            dict(key="HK", say="Not at a target school? Then you can't miss this one.", pause=.05),
+            dict(key="L1", say="Equity is two hundred million on the books, eight hundred on the market. The WACC: seven percent, or eight point eight?", pause=1.0),
+            dict(key="L2", say="Think of the WACC as a balance. Each block is a hundred million of capital. Debt sits at four percent after tax, equity at ten.", pause=.15),
+            dict(key="L3", say="On book values: two blocks of debt, two of equity. It balances at seven percent.", pause=.2),
+            dict(key="L4", say="Seven? That's the trap. Book equity is an accounting number: what was paid in and kept over the years. The market says it's worth eight hundred million.", pause=.2),
+            dict(key="L5", say="Now it's eight blocks of equity and two of debt. The balance point slides to eight point eight percent.", pause=.25),
+            dict(key="L6", say="Shareholders want ten percent on what their stake is worth today, so weight by market value. Debt at book is a fair stand-in when it trades near par.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("two hundred million", "$200 million"), ("eight hundred million", "$800 million"), ("eight hundred", "$800 million"),
+                 ("a hundred million", "$100 million"), ("seven percent", "7%"), ("eight point eight percent", "8.8%"),
+                 ("eight point eight", "8.8%"), ("four percent", "4%"), ("ten percent", "10%")],
+    ),
     "pricecut": dict(
         # 1 Jan 2027 slot B (built 31 Dec 21:49 ET run; Gazette constitution v1.0): a price cut and the volume needed to
         # keep profit (build/studio/pricecut.py). Pillar D, consulting case. People hook `rejection`, first use.

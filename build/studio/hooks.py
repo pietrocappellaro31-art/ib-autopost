@@ -165,7 +165,7 @@ class Hook:
         self.words(img, [("Got rejected", IVORY, 0), ("after the interview?", GOLD, 0), ("It might be this question.", IVORY, self.at("might") - .15, 60)], t)
 
     def _nontarget(self, img, t):
-        self.words(img, [("Not at a", IVORY, 0), ("target school?", GOLD, 0), ("Don't miss this one.", IVORY, self.at("then"), 64)], t)
+        self.words(img, [("Not at a", IVORY, 0), ("target school?", GOLD, 0), ("Then you can't miss this one.", IVORY, self.at("then"), 60)], t)
 
     def _salary(self, img, t):
         k = self.at("prove") - .1
