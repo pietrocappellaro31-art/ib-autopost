@@ -263,3 +263,9 @@ Cash-free, debt-free with a working capital peg: $500M headline, debt $100M, cas
 ### 1 Jan slot B (31 Dec 21:49 ET run): studio-price-cut queued for 18:00 ET (#45)
 
 Price cut vs volume (consulting case): price $80, unit cost $60, $20 margin; a 10% cut takes $8 off the margin ($12), so 12 units fall from $240 to $144; +10% volume gives $158.40; 20 units (+67%) restore $240. Rule: new volume / old volume = old margin / new margin. Pillar D (slot B's last two were F and A). People hook `rejection` (first use). 59.6 s, Suspense Cinematic by Leberch (Pixabay) in the file, Instagram track at posting on the music-free copy; reel 80/100 (fresh reviewer, round 6, no gate), cover 81, reviewer: fresh general-purpose subagent each round, sha256 be8d2b5044bc1a77380ed91b16f12e905519777faf29bdbe79d9c79e6746246d (music-free copy 85e077a5b89020bc30bfb390b628ec896d213179bae1d2382a5018bc01cf8694), branch reel/studio-price-cut. Comment: "Interview check: price $100, unit cost $70, price cut 10%. How much more volume keeps profit flat?" Rescue check: tomorrow's (1 Jan) A queued with its branch; today's slots recorded as published; no api_block.
+
+### 1 Jan 05:49 ET run: polish
+
+- studio-price-cut (slot B, 18:00 ET) re-queued with a round-7 picture, reel 83/100 (fresh reviewer, no gate), same sound, caption, cover and entry: sha256 a87865e21a4467fd703c3f9dc32aea7f75884f1d66ac7d4c3e159e385a8c002b (music-free copy 62ccf19fcfa8c839bb2bbbdbaf1e4e94b44c89be81ca4a242994aeaf898ce926). Replaces be8d2b50... (80).
+- studio-wc-peg (slot A, 12:30 ET): a round-5 candidate scored 79, below the queued 82; unchanged.
+- Measure: day 1/3/7 insights not available from this session (token only in the publish workflow's secrets).
