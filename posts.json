@@ -3882,32 +3882,16 @@
         "18117970031279096"
       ],
       "insights": {
-        "read_utc": "2027-01-01T13:03:29+00:00",
+        "read_utc": "2027-01-01T17:36:17+00:00",
         "frames": [
+          {},
+          {},
           {
-            "reach": 54,
-            "views": 74,
+            "reach": 46,
+            "views": 59,
             "replies": 0,
             "shares": 0,
-            "navigation": 63,
-            "profile_visits": 0,
-            "follows": 0
-          },
-          {
-            "reach": 41,
-            "views": 56,
-            "replies": 0,
-            "shares": 0,
-            "navigation": 53,
-            "profile_visits": 0,
-            "follows": 0
-          },
-          {
-            "reach": 35,
-            "views": 45,
-            "replies": 0,
-            "shares": 0,
-            "navigation": 39,
+            "navigation": 52,
             "profile_visits": 1,
             "follows": 0
           }
@@ -3926,7 +3910,7 @@
       "caption": "$500M for a business, cash-free and debt-free. Debt $100M, cash $20M, working capital $40M against a normal level of $50M. Do the sellers get $420M or $410M?\n\nIt's $410M. $420M feels right, and it skips a step you'll be asked about.\n\nCash-free, debt-free means the price is for the business with no debt and no cash in it. So the sellers pay off the $100M of debt out of the price, and they keep the $20M of cash. That gets you to $420M, and that's where the trap is.\n\nBut the price also assumes the business comes with a normal amount of working capital, the peg. Here it's agreed at $50M and they hand over $40M. They're $10M short, so the price drops $10M. $500M - $100M + $20M - $10M = $410M.\n\nWhy do we need a peg at all? Picture it from the buyer's side. Before closing, the sellers could chase customers and collect $10M early. Cash goes up $10M, working capital goes down $10M. With the peg it nets to zero and the price stays at $410M. Without it, the sellers walk off with $10M that the buyer then has to put back into the business.\n\nIn an interview, if they ask you to walk from the headline price to what the sellers actually receive, that's the bridge you'll want to say out loud: price, minus debt, plus cash, minus any shortfall to the peg (plus any excess over it).\n\nHypothetical numbers. Net working capital measured against an agreed peg. No debt-like items, fees or tax. You'll see all of these argued over in real deals. Not investment advice.\n\nSend this to a friend with a superday coming up.\n\nMusic: Interstellar by Leberch (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#MergersAndAcquisitions #WorkingCapital #InvestmentBanking #FinanceInterview",
       "first_comment": "Interview check: $300M cash-free, debt-free. Debt $80M, cash $15M, working capital $35M against a $30M peg. What do the sellers get?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18104962616679852",
       "video_clean": "studio-wc-peg-clean.mp4",
       "seconds": 53.3,
       "music": {
@@ -3934,7 +3918,15 @@
         "credit": "Music: Interstellar by Leberch (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 44
+      "series_no": 44,
+      "published_at_utc": "2027-01-01T17:35:54.915491+00:00",
+      "instagram_track": {
+        "audio_id": "1048449591131661",
+        "title": "Simple Joys",
+        "artist": "Lowtone Music",
+        "volume": 30
+      },
+      "first_comment_id": "18127613633465413"
     },
     {
       "id": "story-opening-2026-12-31",
@@ -3957,32 +3949,32 @@
         "18117928112582911"
       ],
       "insights": {
-        "read_utc": "2027-01-01T13:03:29+00:00",
+        "read_utc": "2027-01-01T17:36:17+00:00",
         "frames": [
           {
-            "reach": 27,
-            "views": 37,
+            "reach": 36,
+            "views": 48,
             "replies": 0,
             "shares": 0,
-            "navigation": 32,
+            "navigation": 41,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 26,
-            "views": 33,
+            "reach": 35,
+            "views": 44,
             "replies": 0,
             "shares": 0,
-            "navigation": 30,
+            "navigation": 39,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 22,
-            "views": 24,
+            "reach": 31,
+            "views": 34,
             "replies": 0,
             "shares": 0,
-            "navigation": 22,
+            "navigation": 31,
             "profile_visits": 0,
             "follows": 0
           }
@@ -4052,6 +4044,27 @@
         "c3d-dcf-vs-price-07.jpg",
         "c3d-dcf-vs-price-08.jpg",
         "c3d-dcf-vs-price-09.jpg"
+      ]
+    },
+    {
+      "id": "story-question-2027-01-01",
+      "type": "story",
+      "product_story": "question",
+      "story_set": "fit-failed",
+      "product": "behavioral",
+      "scheduled_utc": "2027-01-01T17:00:00",
+      "images": [
+        "product-stories/fit-failed-1.jpg",
+        "product-stories/fit-failed-2.jpg",
+        "product-stories/fit-failed-3.jpg"
+      ],
+      "caption": "",
+      "published_id": "18203247088349009",
+      "published_at_utc": "2027-01-01T17:36:17.124558+00:00",
+      "frame_ids": [
+        "18203247088349009",
+        "18162250417552662",
+        "17881774476638042"
       ]
     }
   ],

@@ -1,7 +1,7 @@
 {
  "lists": {
   "music|": {
-   "at": "2026-12-31T20:34:10+00:00",
+   "at": "2027-01-01T17:33:57+00:00",
    "tracks": [
     {
      "audio_id": "1707908052621636",
@@ -54,51 +54,51 @@
      "of": 50
     },
     {
-     "audio_id": "1218662460696401",
-     "title": "frank’s interlude (acoustic version)",
-     "artist": "blond",
-     "type": "music",
-     "duration_ms": 352026,
-     "ads": false,
-     "rank": 6,
-     "of": 50
-    },
-    {
      "audio_id": "1925792488382219",
      "title": "Get Ready for 2027",
      "artist": "SVBenz",
      "type": "music",
      "duration_ms": 141207,
      "ads": false,
+     "rank": 6,
+     "of": 50
+    },
+    {
+     "audio_id": "1048449591131661",
+     "title": "Simple Joys",
+     "artist": "Lowtone Music",
+     "type": "music",
+     "duration_ms": 91666,
+     "ads": false,
      "rank": 7,
      "of": 50
     },
     {
-     "audio_id": "1983900752266678",
-     "title": "Return to Sender",
-     "artist": "John Luther",
+     "audio_id": "383297929094165",
+     "title": "Bulletproof",
+     "artist": "La Roux",
      "type": "music",
-     "duration_ms": 150857,
+     "duration_ms": 205933,
      "ads": false,
      "rank": 8,
      "of": 50
     },
     {
-     "audio_id": "3066000936878288",
-     "title": "is it new years yet?",
-     "artist": "Sabrina Carpenter",
+     "audio_id": "1218662460696401",
+     "title": "frank’s interlude (acoustic version)",
+     "artist": "blond",
      "type": "music",
-     "duration_ms": 158580,
+     "duration_ms": 352026,
      "ads": false,
      "rank": 9,
      "of": 50
     },
     {
-     "audio_id": "1158357507116923",
-     "title": "I'm Leaving It All Behind",
-     "artist": "Heaven Rivers",
+     "audio_id": "1614697563446126",
+     "title": "Skit",
+     "artist": "The Lekhak, Bad Junkie",
      "type": "music",
-     "duration_ms": 267200,
+     "duration_ms": 63000,
      "ads": false,
      "rank": 10,
      "of": 50
@@ -114,123 +114,43 @@
      "of": 50
     },
     {
-     "audio_id": "1166275563957646",
-     "title": "Anything Could Happen",
-     "artist": "Ellie Goulding",
+     "audio_id": "3066000936878288",
+     "title": "is it new years yet?",
+     "artist": "Sabrina Carpenter",
      "type": "music",
-     "duration_ms": 286023,
+     "duration_ms": 158580,
      "ads": false,
      "rank": 12,
      "of": 50
     },
     {
-     "audio_id": "1048449591131661",
-     "title": "Simple Joys",
-     "artist": "Lowtone Music",
+     "audio_id": "1158357507116923",
+     "title": "I'm Leaving It All Behind",
+     "artist": "Heaven Rivers",
      "type": "music",
-     "duration_ms": 91666,
+     "duration_ms": 267200,
      "ads": false,
      "rank": 13,
      "of": 50
     },
     {
-     "audio_id": "383297929094165",
-     "title": "Bulletproof",
-     "artist": "La Roux",
+     "audio_id": "1830986458218570",
+     "title": "Bye Bye 2026",
+     "artist": "Bradley McFly, The Christmas Collective",
      "type": "music",
-     "duration_ms": 205933,
+     "duration_ms": 161877,
      "ads": false,
      "rank": 14,
      "of": 50
     },
     {
-     "audio_id": "912443781725928",
-     "title": "Dead (feat. Summer Walker)",
-     "artist": "Cardi B",
+     "audio_id": "647485994553998",
+     "title": "End Of December",
+     "artist": "Burial Etiquette",
      "type": "music",
-     "duration_ms": 267440,
+     "duration_ms": 181941,
      "ads": false,
      "rank": 15,
-     "of": 50
-    },
-    {
-     "audio_id": "312552925178658",
-     "title": "Raise Your Glass",
-     "artist": "P!NK",
-     "type": "music",
-     "duration_ms": 203306,
-     "ads": false,
-     "rank": 16,
-     "of": 50
-    },
-    {
-     "audio_id": "831551163011127",
-     "title": "Sunday Morning",
-     "artist": "Maroon 5",
-     "type": "music",
-     "duration_ms": 242320,
-     "ads": false,
-     "rank": 17,
-     "of": 50
-    },
-    {
-     "audio_id": "256524671590499",
-     "title": "Summer Breeze (2004 Remaster)",
-     "artist": "Seals and Crofts",
-     "type": "music",
-     "duration_ms": 203160,
-     "ads": false,
-     "rank": 18,
-     "of": 50
-    },
-    {
-     "audio_id": "1570676371546382",
-     "title": "Pop It For Me",
-     "artist": "PlaqueBoyMax, Baby Osamaa",
-     "type": "music",
-     "duration_ms": 191978,
-     "ads": false,
-     "rank": 19,
-     "of": 50
-    },
-    {
-     "audio_id": "3489381707982232",
-     "title": "Mirrors",
-     "artist": "Justin Timberlake",
-     "type": "music",
-     "duration_ms": 483880,
-     "ads": false,
-     "rank": 20,
-     "of": 50
-    },
-    {
-     "audio_id": "1010299534415362",
-     "title": "Shut Up And Drive",
-     "artist": "DJ Lenn-E",
-     "type": "music",
-     "duration_ms": 239075,
-     "ads": false,
-     "rank": 21,
-     "of": 50
-    },
-    {
-     "audio_id": "1614697563446126",
-     "title": "Skit",
-     "artist": "The Lekhak, Bad Junkie",
-     "type": "music",
-     "duration_ms": 63000,
-     "ads": false,
-     "rank": 22,
-     "of": 50
-    },
-    {
-     "audio_id": "1657771209379545",
-     "title": "I'm My Own Kind of Beautiful",
-     "artist": "The Unhinged Lasses",
-     "type": "music",
-     "duration_ms": 145546,
-     "ads": false,
-     "rank": 23,
      "of": 50
     },
     {
@@ -240,15 +160,95 @@
      "type": "music",
      "duration_ms": 132765,
      "ads": false,
+     "rank": 16,
+     "of": 50
+    },
+    {
+     "audio_id": "1569361427996417",
+     "title": "Happy New Year",
+     "artist": "ABBA",
+     "type": "music",
+     "duration_ms": 264066,
+     "ads": false,
+     "rank": 17,
+     "of": 50
+    },
+    {
+     "audio_id": "859942429100276",
+     "title": "Enamorado de la Muerte",
+     "artist": "Los Lara",
+     "type": "music",
+     "duration_ms": 182932,
+     "ads": false,
+     "rank": 18,
+     "of": 50
+    },
+    {
+     "audio_id": "296928131130166",
+     "title": "The Months of the Year",
+     "artist": "The Kiboomers",
+     "type": "music",
+     "duration_ms": 89655,
+     "ads": false,
+     "rank": 19,
+     "of": 50
+    },
+    {
+     "audio_id": "3453037571544069",
+     "title": "i'll take my time",
+     "artist": "Nato Kitch",
+     "type": "music",
+     "duration_ms": 111219,
+     "ads": false,
+     "rank": 20,
+     "of": 50
+    },
+    {
+     "audio_id": "1416558626810690",
+     "title": "Runaway (Piano Version)",
+     "artist": "Piano Glow",
+     "type": "music",
+     "duration_ms": 80479,
+     "ads": false,
+     "rank": 21,
+     "of": 50
+    },
+    {
+     "audio_id": "1166275563957646",
+     "title": "Anything Could Happen",
+     "artist": "Ellie Goulding",
+     "type": "music",
+     "duration_ms": 286023,
+     "ads": false,
+     "rank": 22,
+     "of": 50
+    },
+    {
+     "audio_id": "423997465603723",
+     "title": "Get Ready (feat. Kodak Black)",
+     "artist": "Rod Wave",
+     "type": "music",
+     "duration_ms": 231771,
+     "ads": false,
+     "rank": 23,
+     "of": 50
+    },
+    {
+     "audio_id": "1010299534415362",
+     "title": "Shut Up And Drive",
+     "artist": "DJ Lenn-E",
+     "type": "music",
+     "duration_ms": 239075,
+     "ads": false,
      "rank": 24,
      "of": 50
     },
     {
-     "audio_id": "2329995130810945",
-     "title": "TROJAN HORSE",
-     "artist": "SEBASTIAN PAUL",
+     "audio_id": "764262276433108",
+     "title": "Something Good Is Coming",
+     "artist": "melohour",
      "type": "music",
-     "duration_ms": 266393,
+     "duration_ms": 267439,
      "ads": false,
      "rank": 25,
      "of": 50
@@ -264,43 +264,63 @@
      "of": 50
     },
     {
-     "audio_id": "832229768738606",
-     "title": "End of Beginning",
-     "artist": "Djo",
+     "audio_id": "922731251234261",
+     "title": "Bitter Sweet Symphony",
+     "artist": "The Verve",
      "type": "music",
-     "duration_ms": 159245,
+     "duration_ms": 358693,
      "ads": false,
      "rank": 27,
      "of": 50
     },
     {
-     "audio_id": "188067388661443",
-     "title": "Macarena (River Re-Mix 103 BPM)",
-     "artist": "Los Del Rio",
+     "audio_id": "1973063589671450",
+     "title": "The Winner Is",
+     "artist": "Little Olive",
      "type": "music",
-     "duration_ms": 303000,
+     "duration_ms": 187661,
      "ads": false,
      "rank": 28,
      "of": 50
     },
     {
-     "audio_id": "764262276433108",
-     "title": "Something Good Is Coming",
-     "artist": "melohour",
+     "audio_id": "2329995130810945",
+     "title": "TROJAN HORSE",
+     "artist": "SEBASTIAN PAUL",
      "type": "music",
-     "duration_ms": 267439,
+     "duration_ms": 266393,
      "ads": false,
      "rank": 29,
      "of": 50
     },
     {
-     "audio_id": "1213759944403168",
-     "title": "The Boy Who Lived (from \"Harry Potter and the Philosopher's Stone\")",
-     "artist": "Hans Zimmer, Kara Talve, Anže Rozman",
+     "audio_id": "312552925178658",
+     "title": "Raise Your Glass",
+     "artist": "P!NK",
      "type": "music",
-     "duration_ms": 296673,
+     "duration_ms": 203306,
      "ads": false,
      "rank": 30,
+     "of": 50
+    },
+    {
+     "audio_id": "2048312888743839",
+     "title": "In Between Days",
+     "artist": "The Cure",
+     "type": "music",
+     "duration_ms": 177840,
+     "ads": false,
+     "rank": 31,
+     "of": 50
+    },
+    {
+     "audio_id": "1294603777864773",
+     "title": "El Año Viejo",
+     "artist": "Tony Camargo",
+     "type": "music",
+     "duration_ms": 185133,
+     "ads": false,
+     "rank": 32,
      "of": 50
     },
     {
@@ -310,195 +330,175 @@
      "type": "music",
      "duration_ms": 324569,
      "ads": false,
-     "rank": 31,
-     "of": 50
-    },
-    {
-     "audio_id": "801170896899256",
-     "title": "What Are You Doing New Year's Eve?",
-     "artist": "Ella Fitzgerald",
-     "type": "music",
-     "duration_ms": 212106,
-     "ads": false,
-     "rank": 32,
-     "of": 50
-    },
-    {
-     "audio_id": "2573177843168524",
-     "title": "Sweat (Instrumental)",
-     "artist": "Tony Dark Eyes",
-     "type": "music",
-     "duration_ms": 158285,
-     "ads": null,
      "rank": 33,
      "of": 50
     },
     {
-     "audio_id": "1770515913785814",
-     "title": "Summer Vibe (Spanish) (Reels Sound - Listicle)",
-     "artist": "Jennah Bell",
+     "audio_id": "1593403817732751",
+     "title": "I'll Let You Run",
+     "artist": "Kerina Kinch",
      "type": "music",
-     "duration_ms": 13960,
+     "duration_ms": 212927,
      "ads": null,
      "rank": 34,
      "of": 50
     },
     {
-     "audio_id": "1027106428492697",
-     "title": "Love Ran Dry (Instrumental)",
-     "artist": "BLACK DOVES",
+     "audio_id": "1438474371666577",
+     "title": "Mode Time",
+     "artist": "Summer Islands",
      "type": "music",
-     "duration_ms": 183050,
+     "duration_ms": 68621,
      "ads": null,
      "rank": 35,
      "of": 50
     },
     {
-     "audio_id": "2487284694768098",
-     "title": "Atención",
-     "artist": "Kolektivo",
+     "audio_id": "1604845484294818",
+     "title": "Close Enough To Stay",
+     "artist": "Rachael Fuller",
      "type": "music",
-     "duration_ms": 163340,
+     "duration_ms": 198323,
      "ads": null,
      "rank": 36,
      "of": 50
     },
     {
-     "audio_id": "940395604851439",
-     "title": "Set Me Free (Reels Sound - Before & After) - Short Form",
-     "artist": "Mani Draper",
+     "audio_id": "632258878803728",
+     "title": "Shake That Thang",
+     "artist": "Jumbo",
      "type": "music",
-     "duration_ms": 27970,
+     "duration_ms": 163800,
      "ads": null,
      "rank": 37,
      "of": 50
     },
     {
-     "audio_id": "1344068143716777",
-     "title": "Vinyl Horizon",
-     "artist": "Fellow Travelers",
+     "audio_id": "1585340805646465",
+     "title": "Mozart Lacrimosa Remix",
+     "artist": "Giulio Cercato",
      "type": "music",
-     "duration_ms": 63458,
+     "duration_ms": 131130,
      "ads": null,
      "rank": 38,
      "of": 50
     },
     {
-     "audio_id": "2492911680874840",
-     "title": "Ma Reine (Wait For Me)",
-     "artist": "Mathe Wise",
+     "audio_id": "7012222272135597",
+     "title": "Down To The River (prod. by Jonny Houlihan)",
+     "artist": "JoAnna Janét",
      "type": "music",
-     "duration_ms": 220760,
+     "duration_ms": 238263,
      "ads": null,
      "rank": 39,
      "of": 50
     },
     {
-     "audio_id": "1804328876953041",
-     "title": "Unnai Thedi (feat. Asha Latha Kakani) (Instrumental)",
-     "artist": "Jose Franklin",
+     "audio_id": "998072695333315",
+     "title": "Last Night",
+     "artist": "Kolektivo",
      "type": "music",
-     "duration_ms": 159394,
+     "duration_ms": 191780,
      "ads": null,
      "rank": 40,
      "of": 50
     },
     {
-     "audio_id": "2836296480081533",
-     "title": "Love For Likes",
-     "artist": "Company Money",
+     "audio_id": "646374828124949",
+     "title": "Boogie Man Boogie (feat. Late London) (Reels Sound - Lip Sync)",
+     "artist": "Swell Sound",
      "type": "music",
-     "duration_ms": 67272,
+     "duration_ms": 31720,
      "ads": null,
      "rank": 41,
      "of": 50
     },
     {
-     "audio_id": "1677665952865717",
-     "title": "คุ้มแบบนี้ ไม่ซื้อไม่ได้แล้ว (So Cheap, We Have To Buy This Now) (Reels Sound - Before And After)",
-     "artist": "POTG",
+     "audio_id": "2243880519448914",
+     "title": "Monaco (Instrumental)",
+     "artist": "Tony Dark Eyes",
      "type": "music",
-     "duration_ms": 19890,
+     "duration_ms": 131299,
      "ads": null,
      "rank": 42,
      "of": 50
     },
     {
-     "audio_id": "1690006438115563",
-     "title": "The Happening (feat. G7MBL3)",
-     "artist": "d.higgs",
+     "audio_id": "791347242101013",
+     "title": "Optimism",
+     "artist": "Mike Block",
      "type": "music",
-     "duration_ms": 180755,
+     "duration_ms": 165376,
      "ads": null,
      "rank": 43,
      "of": 50
     },
     {
-     "audio_id": "475952991870894",
-     "title": "Happy Go Lucky (Reels Sound - Reveal)",
-     "artist": "Corduroy Egg",
+     "audio_id": "361838936413171",
+     "title": "Glamorous",
+     "artist": "Adam Griffith",
      "type": "music",
-     "duration_ms": 29110,
+     "duration_ms": 157500,
      "ads": null,
      "rank": 44,
      "of": 50
     },
     {
-     "audio_id": "1038184108978486",
-     "title": "Spell",
-     "artist": "cloud cover",
+     "audio_id": "1743732410078008",
+     "title": "Longing",
+     "artist": "Max Holm",
      "type": "music",
-     "duration_ms": 60555,
+     "duration_ms": 66030,
      "ads": null,
      "rank": 45,
      "of": 50
     },
     {
-     "audio_id": "2592486564452452",
-     "title": "Wolves At The Gate (feat. Dren McDonald)",
-     "artist": "Daria Novo",
+     "audio_id": "772215915573686",
+     "title": "Season Steals And Deals (Reels Sound - Before & After)",
+     "artist": "Company Money",
      "type": "music",
-     "duration_ms": 147274,
+     "duration_ms": 33730,
      "ads": null,
      "rank": 46,
      "of": 50
     },
     {
-     "audio_id": "1795095257827640",
-     "title": "Tengo Fe (Instrumental)",
-     "artist": "Daza",
+     "audio_id": "717475930478124",
+     "title": "Sushi",
+     "artist": "Ella Joy Meir",
      "type": "music",
-     "duration_ms": 57347,
+     "duration_ms": 141863,
      "ads": null,
      "rank": 47,
      "of": 50
     },
     {
-     "audio_id": "1188966762056844",
-     "title": "Metaverse",
-     "artist": "The.Wav",
+     "audio_id": "744573213690511",
+     "title": "The Remedy",
+     "artist": "Apesaw",
      "type": "music",
-     "duration_ms": 133516,
+     "duration_ms": 65657,
      "ads": null,
      "rank": 48,
      "of": 50
     },
     {
-     "audio_id": "790720496087436",
-     "title": "No Stoppin' (We Never Quit) (feat. True Dat Collective)",
-     "artist": "Charlie Peacock",
+     "audio_id": "1158774419496511",
+     "title": "Spellbound",
+     "artist": "stereogully",
      "type": "music",
-     "duration_ms": 185115,
+     "duration_ms": 120220,
      "ads": null,
      "rank": 49,
      "of": 50
     },
     {
-     "audio_id": "28572199649030666",
-     "title": "Tape Dexter",
-     "artist": "Summer Islands",
+     "audio_id": "1202607451006786",
+     "title": "Tea Vibes",
+     "artist": "Symphonic Planet",
      "type": "music",
-     "duration_ms": 60520,
+     "duration_ms": 231220,
      "ads": null,
      "rank": 50,
      "of": 50
@@ -836,76 +836,46 @@
    ]
   },
   "original_sound|": {
-   "at": "2026-12-31T20:34:10+00:00",
+   "at": "2027-01-01T17:33:57+00:00",
    "tracks": [
     {
-     "audio_id": "30017964074466412",
+     "audio_id": "28938153925821877",
      "title": "Audio originale",
-     "artist": "cine4phile",
+     "artist": "quase_esqueci",
      "type": "original_sound",
-     "duration_ms": 45378,
+     "duration_ms": 9245,
      "ads": null,
      "rank": 1,
      "of": 25
     },
     {
-     "audio_id": "30149762561375966",
+     "audio_id": "41688654940725476",
      "title": "Audio originale",
-     "artist": "canti.ok",
+     "artist": "bloopiee_e",
      "type": "original_sound",
-     "duration_ms": 9233,
+     "duration_ms": 9611,
      "ads": null,
      "rank": 2,
      "of": 25
     },
     {
-     "audio_id": "29608407332186154",
+     "audio_id": "29295634050135355",
      "title": "Audio originale",
-     "artist": "bunnyy.beee",
+     "artist": "mannnzuraa",
      "type": "original_sound",
-     "duration_ms": 7233,
+     "duration_ms": 8666,
      "ads": null,
      "rank": 3,
      "of": 25
     },
     {
-     "audio_id": "30780980768155970",
-     "title": "Audio originale",
-     "artist": "turismosanmigueldeallende",
+     "audio_id": "28397533689919369",
+     "title": "2026 Recap Long Version by @northernelg",
+     "artist": "northernelg",
      "type": "original_sound",
-     "duration_ms": 59000,
+     "duration_ms": 55933,
      "ads": null,
      "rank": 4,
-     "of": 25
-    },
-    {
-     "audio_id": "29585853104400419",
-     "title": "Audio originale",
-     "artist": "_myles_king_",
-     "type": "original_sound",
-     "duration_ms": 18700,
-     "ads": null,
-     "rank": 5,
-     "of": 25
-    },
-    {
-     "audio_id": "40915312681446297",
-     "title": "Audio originale",
-     "artist": "barbiebazan7",
-     "type": "original_sound",
-     "duration_ms": 11888,
-     "ads": null,
-     "rank": 6,
-     "of": 25
-    },
-    {
-     "audio_id": "41221149337531188",
-     "title": "Audio originale",
-     "artist": "rocket_the_cat_official",
-     "type": "original_sound",
-     "duration_ms": 9116,
-     "ads": null,
-     "rank": 7,
      "of": 25
     },
     {
@@ -915,17 +885,7 @@
      "type": "original_sound",
      "duration_ms": 23366,
      "ads": null,
-     "rank": 8,
-     "of": 25
-    },
-    {
-     "audio_id": "29051134557871648",
-     "title": "Monday not good",
-     "artist": "__3baad",
-     "type": "original_sound",
-     "duration_ms": 15000,
-     "ads": null,
-     "rank": 9,
+     "rank": 5,
      "of": 25
     },
     {
@@ -935,45 +895,85 @@
      "type": "original_sound",
      "duration_ms": 9635,
      "ads": null,
+     "rank": 6,
+     "of": 25
+    },
+    {
+     "audio_id": "29642764282029816",
+     "title": "2027 FART",
+     "artist": "thecoachsalazar",
+     "type": "original_sound",
+     "duration_ms": 15069,
+     "ads": null,
+     "rank": 7,
+     "of": 25
+    },
+    {
+     "audio_id": "29951527834483443",
+     "title": "Audio originale",
+     "artist": "sadbois_official",
+     "type": "original_sound",
+     "duration_ms": 51012,
+     "ads": null,
+     "rank": 8,
+     "of": 25
+    },
+    {
+     "audio_id": "26650224117988875",
+     "title": "Audio originale",
+     "artist": "melissa_braz",
+     "type": "original_sound",
+     "duration_ms": 8000,
+     "ads": null,
+     "rank": 9,
+     "of": 25
+    },
+    {
+     "audio_id": "29585853104400419",
+     "title": "Audio originale",
+     "artist": "_myles_king_",
+     "type": "original_sound",
+     "duration_ms": 18700,
+     "ads": null,
      "rank": 10,
      "of": 25
     },
     {
-     "audio_id": "29215122364855815",
-     "title": "Audio originale",
-     "artist": "lyricalemonade",
+     "audio_id": "29051134557871648",
+     "title": "Monday not good",
+     "artist": "__3baad",
      "type": "original_sound",
-     "duration_ms": 45360,
+     "duration_ms": 15000,
      "ads": null,
      "rank": 11,
      "of": 25
     },
     {
-     "audio_id": "40776856908626621",
+     "audio_id": "30187473324275984",
      "title": "Audio originale",
-     "artist": "444princessmia",
+     "artist": "kaisalbum",
      "type": "original_sound",
-     "duration_ms": 15933,
+     "duration_ms": 14836,
      "ads": null,
      "rank": 12,
      "of": 25
     },
     {
-     "audio_id": "29580435061599274",
+     "audio_id": "41297546626525462",
      "title": "Audio originale",
-     "artist": "itstartswithyou.jessica",
+     "artist": "diosa.sol",
      "type": "original_sound",
-     "duration_ms": 14279,
+     "duration_ms": 10200,
      "ads": null,
      "rank": 13,
      "of": 25
     },
     {
-     "audio_id": "27617668707928789",
+     "audio_id": "40915312681446297",
      "title": "Audio originale",
-     "artist": "unamamimaestrablog",
+     "artist": "barbiebazan7",
      "type": "original_sound",
-     "duration_ms": 21283,
+     "duration_ms": 11888,
      "ads": null,
      "rank": 14,
      "of": 25
@@ -989,33 +989,23 @@
      "of": 25
     },
     {
-     "audio_id": "29642764282029816",
-     "title": "2027 FART",
-     "artist": "thecoachsalazar",
+     "audio_id": "40776856908626621",
+     "title": "Audio originale",
+     "artist": "444princessmia",
      "type": "original_sound",
-     "duration_ms": 15069,
+     "duration_ms": 15933,
      "ads": null,
      "rank": 16,
      "of": 25
     },
     {
-     "audio_id": "29463602206674647",
-     "title": "Audio originale",
-     "artist": "iamtherealkayc",
+     "audio_id": "29840998672192952",
+     "title": "2026 in hindsight",
+     "artist": "thisisvanburen",
      "type": "original_sound",
-     "duration_ms": 35633,
+     "duration_ms": 28000,
      "ads": null,
      "rank": 17,
-     "of": 25
-    },
-    {
-     "audio_id": "40815433028099908",
-     "title": "Same asshole, new calendar",
-     "artist": "catladylifts",
-     "type": "original_sound",
-     "duration_ms": 12266,
-     "ads": null,
-     "rank": 18,
      "of": 25
     },
     {
@@ -1024,6 +1014,16 @@
      "artist": "f1rstmotors",
      "type": "original_sound",
      "duration_ms": 28815,
+     "ads": null,
+     "rank": 18,
+     "of": 25
+    },
+    {
+     "audio_id": "1557001441730708",
+     "title": "M83 Outro",
+     "artist": "alexcisse",
+     "type": "original_sound",
+     "duration_ms": 24217,
      "ads": null,
      "rank": 19,
      "of": 25
@@ -1039,11 +1039,11 @@
      "of": 25
     },
     {
-     "audio_id": "1557001441730708",
-     "title": "M83 Outro",
-     "artist": "alexcisse",
+     "audio_id": "3132622323696161",
+     "title": "I Know What You Want x Madison Calley",
+     "artist": "madisoncalley",
      "type": "original_sound",
-     "duration_ms": 24217,
+     "duration_ms": 57885,
      "ads": null,
      "rank": 21,
      "of": 25
@@ -1059,21 +1059,21 @@
      "of": 25
     },
     {
-     "audio_id": "1048526387234935",
-     "title": "Audio originale",
-     "artist": "justtrip.it",
+     "audio_id": "285192784590236",
+     "title": "Gifts to your future self",
+     "artist": "adam.dodson",
      "type": "original_sound",
-     "duration_ms": 36074,
+     "duration_ms": 39101,
      "ads": null,
      "rank": 23,
      "of": 25
     },
     {
-     "audio_id": "3132622323696161",
-     "title": "I Know What You Want x Madison Calley",
-     "artist": "madisoncalley",
+     "audio_id": "1048526387234935",
+     "title": "Audio originale",
+     "artist": "justtrip.it",
      "type": "original_sound",
-     "duration_ms": 57885,
+     "duration_ms": 36074,
      "ads": null,
      "rank": 24,
      "of": 25
@@ -1091,7 +1091,7 @@
    ]
   },
   "music|dark cinematic": {
-   "at": "2026-12-31T20:34:10+00:00",
+   "at": "2027-01-01T17:33:57+00:00",
    "tracks": [
     {
      "audio_id": "5513486825393122",
@@ -1104,11 +1104,11 @@
      "of": 10
     },
     {
-     "audio_id": "1615649653514803",
-     "title": "Stronger",
-     "artist": "LAVLO",
+     "audio_id": "920231970522157",
+     "title": "Open Air",
+     "artist": "Tokay",
      "type": "music",
-     "duration_ms": 63194,
+     "duration_ms": 179761,
      "ads": null,
      "rank": 2,
      "of": 10
@@ -1124,13 +1124,23 @@
      "of": 10
     },
     {
+     "audio_id": "619028247864759",
+     "title": "Lazy River",
+     "artist": "Phury",
+     "type": "music",
+     "duration_ms": 190284,
+     "ads": null,
+     "rank": 4,
+     "of": 10
+    },
+    {
      "audio_id": "1852688158814799",
      "title": "Hypnotized (Instrumental)",
      "artist": "Company Money",
      "type": "music",
      "duration_ms": 172973,
      "ads": null,
-     "rank": 4,
+     "rank": 5,
      "of": 10
     },
     {
@@ -1140,7 +1150,7 @@
      "type": "music",
      "duration_ms": 67490,
      "ads": null,
-     "rank": 5,
+     "rank": 6,
      "of": 10
     },
     {
@@ -1150,7 +1160,7 @@
      "type": "music",
      "duration_ms": 317873,
      "ads": null,
-     "rank": 6,
+     "rank": 7,
      "of": 10
     },
     {
@@ -1160,7 +1170,7 @@
      "type": "music",
      "duration_ms": 168044,
      "ads": null,
-     "rank": 7,
+     "rank": 8,
      "of": 10
     },
     {
@@ -1170,25 +1180,15 @@
      "type": "music",
      "duration_ms": 165490,
      "ads": null,
-     "rank": 8,
-     "of": 10
-    },
-    {
-     "audio_id": "540038253374475",
-     "title": "Laconia",
-     "artist": "Adam Griffith",
-     "type": "music",
-     "duration_ms": 161079,
-     "ads": null,
      "rank": 9,
      "of": 10
     },
     {
-     "audio_id": "1197857668796525",
-     "title": "Carry On (Instrumental)",
-     "artist": "Giulio Cercato",
+     "audio_id": "1630781615053018",
+     "title": "Fly By",
+     "artist": "NINI",
      "type": "music",
-     "duration_ms": 139805,
+     "duration_ms": 65660,
      "ads": null,
      "rank": 10,
      "of": 10
@@ -1196,8 +1196,28 @@
    ]
   },
   "music|luxury": {
-   "at": "2026-12-30T22:55:32+00:00",
+   "at": "2027-01-01T17:33:57+00:00",
    "tracks": [
+    {
+     "audio_id": "1172872210514753",
+     "title": "Flags (Reels Sound - Reveal)",
+     "artist": "HME",
+     "type": "music",
+     "duration_ms": 22970,
+     "ads": null,
+     "rank": 1,
+     "of": 11
+    },
+    {
+     "audio_id": "523966117385305",
+     "title": "Big Leagues (Instrumental)",
+     "artist": "Mike Floss",
+     "type": "music",
+     "duration_ms": 127863,
+     "ads": null,
+     "rank": 2,
+     "of": 11
+    },
     {
      "audio_id": "1945352069623138",
      "title": "Drift Away",
@@ -1205,7 +1225,17 @@
      "type": "music",
      "duration_ms": 192609,
      "ads": null,
-     "rank": 1,
+     "rank": 3,
+     "of": 11
+    },
+    {
+     "audio_id": "607917953812167",
+     "title": "The Simple Life",
+     "artist": "Dhruv Goel",
+     "type": "music",
+     "duration_ms": 153040,
+     "ads": null,
+     "rank": 4,
      "of": 11
     },
     {
@@ -1215,17 +1245,17 @@
      "type": "music",
      "duration_ms": 164270,
      "ads": null,
-     "rank": 2,
+     "rank": 5,
      "of": 11
     },
     {
-     "audio_id": "2882485818586067",
-     "title": "Intoku (Giving In Secret)",
-     "artist": "Ross Lara",
+     "audio_id": "920231970522157",
+     "title": "Open Air",
+     "artist": "Tokay",
      "type": "music",
-     "duration_ms": 152050,
+     "duration_ms": 179761,
      "ads": null,
-     "rank": 3,
+     "rank": 6,
      "of": 11
     },
     {
@@ -1235,7 +1265,17 @@
      "type": "music",
      "duration_ms": 127830,
      "ads": null,
-     "rank": 4,
+     "rank": 7,
+     "of": 11
+    },
+    {
+     "audio_id": "1033455569449469",
+     "title": "Peace",
+     "artist": "LAVLO",
+     "type": "music",
+     "duration_ms": 66420,
+     "ads": null,
+     "rank": 8,
      "of": 11
     },
     {
@@ -1245,7 +1285,7 @@
      "type": "music",
      "duration_ms": 63400,
      "ads": null,
-     "rank": 5,
+     "rank": 9,
      "of": 11
     },
     {
@@ -1254,46 +1294,6 @@
      "artist": "Afterlight",
      "type": "music",
      "duration_ms": 65244,
-     "ads": null,
-     "rank": 6,
-     "of": 11
-    },
-    {
-     "audio_id": "9121939431256694",
-     "title": "Heart & Soul (Instrumental)",
-     "artist": "Company Money",
-     "type": "music",
-     "duration_ms": 153380,
-     "ads": null,
-     "rank": 7,
-     "of": 11
-    },
-    {
-     "audio_id": "592271352837708",
-     "title": "Beautiful",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 152054,
-     "ads": null,
-     "rank": 8,
-     "of": 11
-    },
-    {
-     "audio_id": "1033616122917539",
-     "title": "Seasons",
-     "artist": "LAVLO",
-     "type": "music",
-     "duration_ms": 60975,
-     "ads": null,
-     "rank": 9,
-     "of": 11
-    },
-    {
-     "audio_id": "1384365937138378",
-     "title": "This Feeling",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 50880,
      "ads": null,
      "rank": 10,
      "of": 11
@@ -1307,360 +1307,6 @@
      "ads": null,
      "rank": 11,
      "of": 11
-    }
-   ]
-  },
-  "music|Insonamia": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": []
-  },
-  "music|Goth Sidewalks and Skeletons": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": []
-  },
-  "music|Everything In Its Right Place Radiohead": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": []
-  },
-  "music|Roi Videoclub": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": []
-  },
-  "music|Golden Brown Stranglers": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": []
-  },
-  "music|La leçon particulière": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": [
-    {
-     "audio_id": "1375849874508217",
-     "title": "Let's Talk About It",
-     "artist": "Bloom",
-     "type": "music",
-     "duration_ms": 63185,
-     "ads": null,
-     "rank": 1,
-     "of": 1
-    }
-   ]
-  },
-  "music|Cult Classic": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": [
-    {
-     "audio_id": "2066615510241403",
-     "title": "Ethiopia",
-     "artist": "Jayme Stone",
-     "type": "music",
-     "duration_ms": 246251,
-     "ads": null,
-     "rank": 1,
-     "of": 10
-    },
-    {
-     "audio_id": "1230234233801424",
-     "title": "Yefeker Eroro (feat. Debo Band)",
-     "artist": "Mike Block (Producer)",
-     "type": "music",
-     "duration_ms": 232152,
-     "ads": null,
-     "rank": 2,
-     "of": 10
-    },
-    {
-     "audio_id": "2821317758248024",
-     "title": "Feels So Good",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 59200,
-     "ads": null,
-     "rank": 3,
-     "of": 10
-    },
-    {
-     "audio_id": "1115228880029100",
-     "title": "Westside",
-     "artist": "Tony Dark Eyes",
-     "type": "music",
-     "duration_ms": 139850,
-     "ads": null,
-     "rank": 4,
-     "of": 10
-    },
-    {
-     "audio_id": "738343045653257",
-     "title": "Voice Of The Nomad (Instrumental)",
-     "artist": "Symphonic Planet",
-     "type": "music",
-     "duration_ms": 222711,
-     "ads": null,
-     "rank": 5,
-     "of": 10
-    },
-    {
-     "audio_id": "1239436176785052",
-     "title": "The Good Life",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 103815,
-     "ads": null,
-     "rank": 6,
-     "of": 10
-    },
-    {
-     "audio_id": "1145119257391358",
-     "title": "A Day In Life (Reels Sound - Listicle)",
-     "artist": "POTG",
-     "type": "music",
-     "duration_ms": 13550,
-     "ads": null,
-     "rank": 7,
-     "of": 10
-    },
-    {
-     "audio_id": "2074989519695963",
-     "title": "Earth (Instrumental)",
-     "artist": "Sugartapes",
-     "type": "music",
-     "duration_ms": 164620,
-     "ads": null,
-     "rank": 8,
-     "of": 10
-    },
-    {
-     "audio_id": "1604453540016996",
-     "title": "A Thousand Stars (feat. Prashanth Techno)",
-     "artist": "Jayanthi Kumaresh",
-     "type": "music",
-     "duration_ms": 233140,
-     "ads": null,
-     "rank": 9,
-     "of": 10
-    },
-    {
-     "audio_id": "821171648364587",
-     "title": "My Love",
-     "artist": "Tokay",
-     "type": "music",
-     "duration_ms": 205960,
-     "ads": null,
-     "rank": 10,
-     "of": 10
-    }
-   ]
-  },
-  "music|We Do What We Want": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": [
-    {
-     "audio_id": "1123342089228911",
-     "title": "The Best Day",
-     "artist": "Ruby Amanfu",
-     "type": "music",
-     "duration_ms": 130317,
-     "ads": null,
-     "rank": 1,
-     "of": 10
-    },
-    {
-     "audio_id": "546205077598768",
-     "title": "Good Thing (Instrumental)",
-     "artist": "Faver",
-     "type": "music",
-     "duration_ms": 211652,
-     "ads": null,
-     "rank": 2,
-     "of": 10
-    },
-    {
-     "audio_id": "1723877611365392",
-     "title": "Today Was A Good Day",
-     "artist": "CaroMia",
-     "type": "music",
-     "duration_ms": 171040,
-     "ads": null,
-     "rank": 3,
-     "of": 10
-    },
-    {
-     "audio_id": "2096607451228502",
-     "title": "Looks Like Reindeer",
-     "artist": "Magnetic Sirens",
-     "type": "music",
-     "duration_ms": 61983,
-     "ads": null,
-     "rank": 4,
-     "of": 10
-    },
-    {
-     "audio_id": "1309901057821448",
-     "title": "Sledding Down The Avenue (Reels Sound - Listicle)",
-     "artist": "Jumbo",
-     "type": "music",
-     "duration_ms": 33548,
-     "ads": null,
-     "rank": 5,
-     "of": 10
-    },
-    {
-     "audio_id": "951029311908601",
-     "title": "Guess Who",
-     "artist": "Jumbo",
-     "type": "music",
-     "duration_ms": 151628,
-     "ads": null,
-     "rank": 6,
-     "of": 10
-    },
-    {
-     "audio_id": "868648898493565",
-     "title": "I Was Made For You",
-     "artist": "Charlie Peacock",
-     "type": "music",
-     "duration_ms": 172570,
-     "ads": null,
-     "rank": 7,
-     "of": 10
-    },
-    {
-     "audio_id": "1599935171754666",
-     "title": "I Heart NY",
-     "artist": "Mark Rudin",
-     "type": "music",
-     "duration_ms": 63210,
-     "ads": null,
-     "rank": 8,
-     "of": 10
-    },
-    {
-     "audio_id": "2536946069842090",
-     "title": "Want It All (feat. Poccex)",
-     "artist": "Jumbo",
-     "type": "music",
-     "duration_ms": 65930,
-     "ads": null,
-     "rank": 9,
-     "of": 10
-    },
-    {
-     "audio_id": "1399560784369394",
-     "title": "Cinnamon (Instrumental)",
-     "artist": "Sugartapes",
-     "type": "music",
-     "duration_ms": 155373,
-     "ads": null,
-     "rank": 10,
-     "of": 10
-    }
-   ]
-  },
-  "music|L.E.S. Childish Gambino": {
-   "at": "2026-12-30T16:52:19+00:00",
-   "tracks": []
-  },
-  "original_sound|we do what we want": {
-   "at": "2026-12-30T16:58:55+00:00",
-   "tracks": [
-    {
-     "audio_id": "742046448631559",
-     "title": "CORTIS (코르티스) Documentary ‘What We Want'",
-     "artist": "khoolofficial",
-     "type": "original_sound",
-     "duration_ms": 37000,
-     "ads": null,
-     "rank": 1,
-     "of": 10
-    },
-    {
-     "audio_id": "1446031437532090",
-     "title": "We Do What We Want ‘26",
-     "artist": "alanfitzpatrick",
-     "type": "original_sound",
-     "duration_ms": 51040,
-     "ads": null,
-     "rank": 2,
-     "of": 10
-    },
-    {
-     "audio_id": "1717562865824367",
-     "title": "what do we want?",
-     "artist": "nadia.tries",
-     "type": "original_sound",
-     "duration_ms": 24636,
-     "ads": null,
-     "rank": 3,
-     "of": 10
-    },
-    {
-     "audio_id": "24899182886425939",
-     "title": "Do What We Want (Waters x Picasso)",
-     "artist": "djwaterss",
-     "type": "original_sound",
-     "duration_ms": 25966,
-     "ads": null,
-     "rank": 4,
-     "of": 10
-    },
-    {
-     "audio_id": "25364358046558768",
-     "title": "We Do What We Want ‘26",
-     "artist": "alanfitzpatrick",
-     "type": "original_sound",
-     "duration_ms": 49120,
-     "ads": null,
-     "rank": 5,
-     "of": 10
-    },
-    {
-     "audio_id": "25372465955762994",
-     "title": "WE DO WHAT WE WANT(when we want when we want to)",
-     "artist": "the.artist.cello",
-     "type": "original_sound",
-     "duration_ms": 6433,
-     "ads": null,
-     "rank": 6,
-     "of": 10
-    },
-    {
-     "audio_id": "25615739014785749",
-     "title": "We Do What We Want ‘26",
-     "artist": "alanfitzpatrick",
-     "type": "original_sound",
-     "duration_ms": 32855,
-     "ads": null,
-     "rank": 7,
-     "of": 10
-    },
-    {
-     "audio_id": "25641168612158780",
-     "title": "We Do What We Want",
-     "artist": "freek_co",
-     "type": "original_sound",
-     "duration_ms": 41958,
-     "ads": null,
-     "rank": 8,
-     "of": 10
-    },
-    {
-     "audio_id": "25652152874416650",
-     "title": "DO WHAT WE WANT - MADHOUSESTATE",
-     "artist": "madhousestate",
-     "type": "original_sound",
-     "duration_ms": 234701,
-     "ads": null,
-     "rank": 9,
-     "of": 10
-    },
-    {
-     "audio_id": "26155601170715340",
-     "title": "We Do What We Want",
-     "artist": "motionrosh",
-     "type": "original_sound",
-     "duration_ms": 37166,
-     "ads": null,
-     "rank": 10,
-     "of": 10
     }
    ]
   },
@@ -1944,6 +1590,58 @@
    "1188966762056844",
    "790720496087436",
    "28572199649030666"
+  ],
+  "2027-01-01": [
+   "1707908052621636",
+   "472269787264806",
+   "2141197403260645",
+   "2368953103910396",
+   "157664248261611",
+   "1925792488382219",
+   "1048449591131661",
+   "383297929094165",
+   "1218662460696401",
+   "1614697563446126",
+   "4788446534767417",
+   "3066000936878288",
+   "1158357507116923",
+   "1830986458218570",
+   "647485994553998",
+   "555192153428578",
+   "1569361427996417",
+   "859942429100276",
+   "296928131130166",
+   "3453037571544069",
+   "1416558626810690",
+   "1166275563957646",
+   "423997465603723",
+   "1010299534415362",
+   "764262276433108",
+   "1453539419152545",
+   "922731251234261",
+   "1973063589671450",
+   "2329995130810945",
+   "312552925178658",
+   "2048312888743839",
+   "1294603777864773",
+   "286468258728327",
+   "1593403817732751",
+   "1438474371666577",
+   "1604845484294818",
+   "632258878803728",
+   "1585340805646465",
+   "7012222272135597",
+   "998072695333315",
+   "646374828124949",
+   "2243880519448914",
+   "791347242101013",
+   "361838936413171",
+   "1743732410078008",
+   "772215915573686",
+   "717475930478124",
+   "744573213690511",
+   "1158774419496511",
+   "1202607451006786"
   ]
  },
  "features": {
