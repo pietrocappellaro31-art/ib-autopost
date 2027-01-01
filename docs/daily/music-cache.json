@@ -505,233 +505,8 @@
     }
    ]
   },
-  "music|power": {
-   "at": "2026-12-30T20:34:06+00:00",
-   "tracks": [
-    {
-     "audio_id": "1781482885196088",
-     "title": "Gotta Go Faster",
-     "artist": "Kolektivo",
-     "type": "music",
-     "duration_ms": 154469,
-     "ads": null,
-     "rank": 1,
-     "of": 22
-    },
-    {
-     "audio_id": "1579921342191993",
-     "title": "Motive (Instrumental)",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 189134,
-     "ads": null,
-     "rank": 2,
-     "of": 22
-    },
-    {
-     "audio_id": "1105679376462286",
-     "title": "Work",
-     "artist": "Chela Rivas",
-     "type": "music",
-     "duration_ms": 176180,
-     "ads": null,
-     "rank": 3,
-     "of": 22
-    },
-    {
-     "audio_id": "2371659366443335",
-     "title": "Good Day",
-     "artist": "COACH",
-     "type": "music",
-     "duration_ms": 198157,
-     "ads": null,
-     "rank": 4,
-     "of": 22
-    },
-    {
-     "audio_id": "1198038750753302",
-     "title": "Run It Up",
-     "artist": "SugarBeats",
-     "type": "music",
-     "duration_ms": 203823,
-     "ads": null,
-     "rank": 5,
-     "of": 22
-    },
-    {
-     "audio_id": "1108285910189784",
-     "title": "Knockout",
-     "artist": "Adam Griffith",
-     "type": "music",
-     "duration_ms": 137167,
-     "ads": null,
-     "rank": 6,
-     "of": 22
-    },
-    {
-     "audio_id": "1945352069623138",
-     "title": "Drift Away",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 192609,
-     "ads": null,
-     "rank": 7,
-     "of": 22
-    },
-    {
-     "audio_id": "950192110125594",
-     "title": "The Candy Factory",
-     "artist": "Global Genius",
-     "type": "music",
-     "duration_ms": 165970,
-     "ads": null,
-     "rank": 8,
-     "of": 22
-    },
-    {
-     "audio_id": "9121939431256694",
-     "title": "Heart & Soul (Instrumental)",
-     "artist": "Company Money",
-     "type": "music",
-     "duration_ms": 153380,
-     "ads": null,
-     "rank": 9,
-     "of": 22
-    },
-    {
-     "audio_id": "1615649653514803",
-     "title": "Stronger",
-     "artist": "LAVLO",
-     "type": "music",
-     "duration_ms": 63194,
-     "ads": null,
-     "rank": 10,
-     "of": 22
-    },
-    {
-     "audio_id": "3846481242297548",
-     "title": "Power Drift",
-     "artist": "Adam Griffith",
-     "type": "music",
-     "duration_ms": 162120,
-     "ads": null,
-     "rank": 11,
-     "of": 22
-    },
-    {
-     "audio_id": "9513789255356881",
-     "title": "Power On (Instrumental)",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 116549,
-     "ads": null,
-     "rank": 12,
-     "of": 22
-    },
-    {
-     "audio_id": "2422994201393793",
-     "title": "Power On",
-     "artist": "Giulio Cercato",
-     "type": "music",
-     "duration_ms": 116549,
-     "ads": null,
-     "rank": 13,
-     "of": 22
-    },
-    {
-     "audio_id": "865871322866438",
-     "title": "Power Of Good Hair",
-     "artist": "Company Money",
-     "type": "music",
-     "duration_ms": 16766,
-     "ads": null,
-     "rank": 14,
-     "of": 22
-    },
-    {
-     "audio_id": "253162663163012",
-     "title": "Power Trip",
-     "artist": "Adam Griffith",
-     "type": "music",
-     "duration_ms": 248986,
-     "ads": null,
-     "rank": 15,
-     "of": 22
-    },
-    {
-     "audio_id": "461805834401075",
-     "title": "Power Struggle",
-     "artist": "Global Genius",
-     "type": "music",
-     "duration_ms": 188513,
-     "ads": null,
-     "rank": 16,
-     "of": 22
-    },
-    {
-     "audio_id": "550723776899092",
-     "title": "Power Is Relative",
-     "artist": "Trout Recording",
-     "type": "music",
-     "duration_ms": 181850,
-     "ads": null,
-     "rank": 17,
-     "of": 22
-    },
-    {
-     "audio_id": "653854519158407",
-     "title": "Power Thru (feat. Plum Soul)",
-     "artist": "Jumbo",
-     "type": "music",
-     "duration_ms": 224050,
-     "ads": null,
-     "rank": 18,
-     "of": 22
-    },
-    {
-     "audio_id": "5384656054879004",
-     "title": "Power Up",
-     "artist": "Sam Marshall",
-     "type": "music",
-     "duration_ms": 189380,
-     "ads": null,
-     "rank": 19,
-     "of": 22
-    },
-    {
-     "audio_id": "3012759208747090",
-     "title": "Power Hungry",
-     "artist": "Jared Newman",
-     "type": "music",
-     "duration_ms": 199901,
-     "ads": null,
-     "rank": 20,
-     "of": 22
-    },
-    {
-     "audio_id": "4045057998950978",
-     "title": "Powersurge",
-     "artist": "Golden Braid Productions",
-     "type": "music",
-     "duration_ms": 177981,
-     "ads": null,
-     "rank": 21,
-     "of": 22
-    },
-    {
-     "audio_id": "2113958125511350",
-     "title": "Power In One",
-     "artist": "Charlie Peacock",
-     "type": "music",
-     "duration_ms": 163035,
-     "ads": null,
-     "rank": 22,
-     "of": 22
-    }
-   ]
-  },
   "music|dark piano": {
-   "at": "2026-12-30T22:55:32+00:00",
+   "at": "2027-01-01T22:38:58+00:00",
    "tracks": [
     {
      "audio_id": "1579921342191993",
@@ -754,13 +529,23 @@
      "of": 10
     },
     {
+     "audio_id": "920231970522157",
+     "title": "Open Air",
+     "artist": "Tokay",
+     "type": "music",
+     "duration_ms": 179761,
+     "ads": null,
+     "rank": 3,
+     "of": 10
+    },
+    {
      "audio_id": "1041859307965419",
      "title": "Steady (Instrumental)",
      "artist": "Jazmine",
      "type": "music",
      "duration_ms": 155725,
      "ads": null,
-     "rank": 3,
+     "rank": 4,
      "of": 10
     },
     {
@@ -769,16 +554,6 @@
      "artist": "Sam Marshall",
      "type": "music",
      "duration_ms": 188973,
-     "ads": null,
-     "rank": 4,
-     "of": 10
-    },
-    {
-     "audio_id": "1277541923560144",
-     "title": "She's In Love (But Ooh)",
-     "artist": "GEEZ",
-     "type": "music",
-     "duration_ms": 197750,
      "ads": null,
      "rank": 5,
      "of": 10
@@ -794,41 +569,41 @@
      "of": 10
     },
     {
-     "audio_id": "632269391951772",
-     "title": "The Pearly Gates",
-     "artist": "Brent Bourgeois",
+     "audio_id": "4319336215018695",
+     "title": "This What We Doin (Instrumental)",
+     "artist": "Sbvce",
      "type": "music",
-     "duration_ms": 201682,
+     "duration_ms": 156101,
      "ads": null,
      "rank": 7,
      "of": 10
     },
     {
-     "audio_id": "1602016994895947",
-     "title": "On The Beach",
-     "artist": "Jesse Robitaille",
+     "audio_id": "626555190406117",
+     "title": "Cute 8 Bit (Reels Sound - Photo Dump)",
+     "artist": "POTG",
      "type": "music",
-     "duration_ms": 68840,
+     "duration_ms": 11560,
      "ads": null,
      "rank": 8,
      "of": 10
     },
     {
-     "audio_id": "177945734116924",
-     "title": "Beautiful (Instrumental)",
-     "artist": "Jonny Houlihan",
+     "audio_id": "1311947147517698",
+     "title": "1985",
+     "artist": "Tony Dark Eyes",
      "type": "music",
-     "duration_ms": 213983,
+     "duration_ms": 201981,
      "ads": null,
      "rank": 9,
      "of": 10
     },
     {
-     "audio_id": "1852688158814799",
-     "title": "Hypnotized (Instrumental)",
-     "artist": "Company Money",
+     "audio_id": "3934898500170786",
+     "title": "Mystical Caverns",
+     "artist": "bbox",
      "type": "music",
-     "duration_ms": 172973,
+     "duration_ms": 195050,
      "ads": null,
      "rank": 10,
      "of": 10
@@ -1309,66 +1084,6 @@
      "of": 11
     }
    ]
-  },
-  "music|Insonamia Ronald Figo": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|Everything In Its Right Place Alexandra Fever": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|Roi Mckyyy": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|La leçon particulière Francis Lai": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|Cult Classic ta2cute": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|Les Fironn": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|Make You Whole Andronicus": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|The Lost Soul Down NBSPLV": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|SimpsonWave1995 FrankJavCee": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|God's promise daniel.mp3": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|Chasing Cities Tyron": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|lilacs azrxel": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|Liverpool Street In The Rain Mall Grab": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|All For Nothing Zachariehs": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
-  },
-  "music|We Do What We Want Alan Fitzpatrick": {
-   "at": "2026-12-30T17:34:06+00:00",
-   "tracks": []
   },
   "music|dark ambient": {
    "at": "2026-12-31T20:34:10+00:00",

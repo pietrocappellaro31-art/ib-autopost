@@ -316,6 +316,40 @@
    "slot": "A",
    "trial": false,
    "file_music": null
+  },
+  {
+   "account": "investmentbankinginterviews",
+   "post_id": "reel-playbook-paylater",
+   "media_id": "18139430663506958",
+   "category": "finance",
+   "published_utc": "2027-01-01T22:40:51+00:00",
+   "music": true,
+   "title": "Bulletproof",
+   "artist": "La Roux",
+   "audio_id": "383297929094165",
+   "audio_type": "music",
+   "trend_rank": 8,
+   "trend_of": 50,
+   "search": null,
+   "favourite": false,
+   "volume": 33,
+   "profile": "voiceover",
+   "score": 65.7,
+   "score_parts": {
+    "trend": 0.91,
+    "relevance": 0.3,
+    "emotion": null,
+    "performance": null,
+    "variety": 1.0
+   },
+   "sound": null,
+   "copyright_check": {
+    "status": "complete",
+    "matches_found": false
+   },
+   "slot": "D",
+   "trial": true,
+   "file_music": null
   }
  ]
 }
