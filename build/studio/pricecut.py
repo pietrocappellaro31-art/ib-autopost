@@ -124,7 +124,7 @@ def render(stills=None, audit=False, picture=False):
     T["thirteen"] = w("L5", "thirteen"); T["fifty5"] = w("L5", "eight", 0, True); T["trap"] = w("L5", "trap")
     T["l6"] = L["L6"]["a"]; T["twenty6"] = w("L6", "twenty"); T["eight6"] = w("L6", "eight"); T["ans"] = w("L6", "sixty")
     T["l7"] = L["L7"]["a"]; T["fixed7"] = w("L7", "fixed"); T["margin7"] = w("L7", "new"); T["old7"] = w("L7", "equals")
-    T["new7"] = w("L7", "new", 1); T["oldv"] = w("L7", "old", 0); T["oldm"] = w("L7", "old", 1)
+    T["new7"] = w("L7", "new", 1); T["onlym"] = w("L7", "margin"); T["oldv"] = w("L7", "old", 0); T["oldm"] = w("L7", "old", 1)
     T["cta"] = L["L8"]["a"] - .15
 
     # ---------------- the state model
@@ -240,7 +240,7 @@ def render(stills=None, audit=False, picture=False):
                 y = BASE - hc - hq * (j + .5)
                 with c.at(x + dx, y + dy, dz, turn=tr, sc=1 + 1.0 * math.sin(math.pi * min(1, abs(dx) / 600)) if dx > 0 and col != GOLD else 1):
                     c.box(0, 0, wid + 6, hq - max(3, ppd * 1.1), col, d=dep + 6, r=min(5, hq * .25), mt="metal", a=a * al,
-                          em=.25 if col != GOLD else .3 * max(bump(t, T["one5"], 1.2), bump(t, T["eight6"], 1.0), bump(t, T["new7"], 1.1)))
+                          em=.25 if col != GOLD else .3 * max(bump(t, T["one5"], 1.2), bump(t, T["eight6"], 1.0), bump(t, T["new7"], 1.1), bump(t, T["onlym"], 1.2)))
 
     def solids(c, t):
         cols = columns(t)
@@ -369,16 +369,22 @@ def render(stills=None, audit=False, picture=False):
             n = units(t)
             per = 20 if t < FLY[1] else 12
             s_ = "13.2 x $12" if ghost else f"{n} x ${per}"
-            text(img, s_, "display", 60, col, 856, 786, ka, anchor="r", t=t)
+            text(img, s_, "display", 60, col, 806, 786, ka, anchor="r", t=t)
         kg = ease_out(prog(t, GH[0] + .3, .3)) * (1 - ease_out(prog(t, GE, .3)))
         if kg > 0:
-            text(img, "+1.2 units", "display", 50, CORAL, 856, 1110, kg, anchor="r", t=t)
+            text(img, "+1.2", "display", 60, CORAL, 656, 1060, kg, t=t); text(img, "units", "display", 56, CORAL, 656, 1130, kg, t=t)
         for (a0, s_, col_) in ((T["margin7"] - .1, "New volume: 20 units", MINT), (T["oldv"] - .1, "Old volume: 12 units", GOLD)):
             kv = ease_out(prog(t, a0, .2)) * (1 - ease_out(prog(t, a0 + 1.15, .2)))
             if kv > 0:
                 text(img, s_, "display", 54, col_, X, 590, kv, t=t)
         kl = ease_out(prog(t, CHIPS[1], .3)) * fade
-        text(img, "1 chip = $4", "display", 54, IVORY, X, BASE + 8, kl, t=t)
+        text(img, "1 chip = $4", "display", 62, IVORY, X, BASE + 6, kl, t=t)
+        # L5: what one unit is worth after the cut, beside the row, gone before the +10% ghost arrives
+        ku = ease_out(prog(t, T["l5"] - .1, .3)) * (1 - ease_out(prog(t, GH[0] - .35, .25)))
+        if ku > 0:
+            for q_, (s_, col_, sz_) in enumerate((("Each unit:", SOFT, 52), ("3 chips", GOLD, 60), ("= $12", GOLD, 60), ("Price $72", CORAL, 56))):
+                kq_ = ku * (ease_out(prog(t, T["l5"] + .4, .3)) if q_ == 3 else 1)
+                text(img, s_, "display", fit(s_, "display", sz_, 284), col_, 572, 930 + 70 * q_, kq_, t=t)
 
     def header(img, t):
         FF = lambda s_, sz: min(sz, fit(s_, "display", sz, TW - 6))
@@ -418,9 +424,11 @@ def render(stills=None, audit=False, picture=False):
         elif t < T["cta"] - .1:
             a = seg(T["l7"], T["cta"])
             line("Fixed costs cancel.", SOFT, 262, a * ease_out(prog(t, T["l7"] - .1, .2)), 60)
+            kom = ease_out(prog(t, T["onlym"] - .1, .2)) * (1 - ease_out(prog(t, T["margin7"] - .25, .15)))
+            line("Only the margin matters.", GOLD, 336, a * kom, 60)
             line("New volume / old volume", IVORY, 336, a * ease_out(prog(t, T["margin7"] - .1, .2)), 60)
             line("= old margin / new margin", GOLD, 410, a * ease_out(prog(t, T["old7"] - .1, .2)), 60)
-            line("= $20 / $12 = 1.67x: +67%", MINT, 484, a * ease_out(prog(t, T["new7"] + .1, .2)), 60)
+            line("= $20 / $12 = 1.67x: +67%", MINT, 484, a * ease_out(prog(t, T["oldm"] + .2, .2)), 64)
 
     def cta(img, t):
         ac = ease_out(prog(t, T["cta"] - .1, .15))
