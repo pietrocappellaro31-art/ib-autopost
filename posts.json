@@ -4016,6 +4016,26 @@
       },
       "trial": true,
       "trial_format": "playbook"
+    },
+    {
+      "id": "c3d-dcf-vs-price",
+      "series": "Technical of the Day",
+      "kind3d": "regular",
+      "product": "tech-400",
+      "scheduled_utc": "2027-01-03T13:00:00",
+      "caption": "Your DCF says $50 a share. The stock trades at $40. Do you buy?\n\n\"Yes, it's 25% upside\" is too quick. The share price is a forecast too, so turn it around and ask what it assumes.\n\nOur example: 40M shares, no debt, $80M of free cash flow next year, 8% WACC. With 4% growth forever, $80M / (8% - 4%) = $2,000M, or $50 a share.\n\nAt $40 the company is worth $1,600M. $80M / $1,600M is 5%, so the market is pricing in 8% - 5% = 3% growth.\n\nOne point of growth. That's the whole gap. Or keep 4% and use a 9% WACC, and you land on $40 just the same.\n\nWhat to say in the room: $40 prices in about 3% growth, my $50 needs 4%, and I'd buy only if I can defend the 4%.\n\nSimplified example, invented company. Not investment advice.\n\n650 questions with model answers are in our Technical Interview Playbook, $24. Link in bio.\n\nSend this to a friend who trusts their DCF a little too much.\n\n#investmentbanking #ibinterview #dcf #valuation",
+      "published_id": null,
+      "images": [
+        "c3d-dcf-vs-price-01.jpg",
+        "c3d-dcf-vs-price-02.jpg",
+        "c3d-dcf-vs-price-03.jpg",
+        "c3d-dcf-vs-price-04.jpg",
+        "c3d-dcf-vs-price-05.jpg",
+        "c3d-dcf-vs-price-06.jpg",
+        "c3d-dcf-vs-price-07.jpg",
+        "c3d-dcf-vs-price-08.jpg",
+        "c3d-dcf-vs-price-09.jpg"
+      ]
     }
   ],
   "reel_slots_et": {

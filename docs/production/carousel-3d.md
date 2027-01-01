@@ -58,3 +58,4 @@ today's, build tomorrow's" re-reads the pages of an opening or company deck, sta
 | 2027-01-01 | regular | c3d-ev-below-zero | negative enterprise value | tech-400 | |
 | 2027-01-02 | opening | c3d-five-deadlines-jan | 5 US deadlines by 1 Feb | resume | |
 | 2027-01-05 | company | c3d-mckinsey-three-tests | McKinsey's three tests | behavioral | |
+| 2027-01-03 | regular | c3d-dcf-vs-price | DCF $50, stock $40: the growth the price assumes | tech-400 | The sums on slide 5 are the smallest type in the deck: next time put a sum on the floor or a wide card, never above the number on a narrow block. Product: 2 of the last 4 decks sell tech-400, so use lbo or all-access next. |

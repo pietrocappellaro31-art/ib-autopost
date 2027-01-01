@@ -134,6 +134,7 @@ number with no source is cut.
 | 2027-01-01 | Reel (studio 3D, slot A) | Cash-free, debt-free price and the working capital peg: $500M headline, debt $100M, cash $20M, working capital $40M vs a $50M peg; sellers get 500 - 100 + 20 - 10 = $410M, not $420M; collecting $10M early (cash 30, working capital 30) still gives $410M with a peg, $430M without one (buyer refills $20M) (studio-wc-peg) |
 | 2027-01-01 | Reel (studio 3D, slot B) | Price cut vs volume (consulting case): price $80, unit cost $60, margin $20 (five $4 chips); a 10% cut is $8, all off the margin, which falls to $12; 12 units x $20 = $240, 12 x $12 = $144, +10% volume 13.2 x $12 = $158.40; back to $240 needs 20 units, +8 = +67%; new volume / old volume = old margin / new margin (fixed costs and unit cost unchanged); hypothetical |
 | 2027-01-01 | Trial Reel (Playbook, slot D) | Stretching supplier payments (DPO): $1M of goods a day, 30 days unpaid = $30M, 90 days = $90M, +$60M of cash at zero interest, profit unchanged, one time only (next year +$0); question: who is still waiting to be paid (playbook-paylater) |
+| 2027-01-03 | Carousel (3D, regular) | Reverse DCF: 40M shares, no debt, FCF $80M, WACC 8%, growth 4% = $2,000M, $50 a share; at $40, $1,600M, yield 5%, so the price assumes 3% growth; or 4% growth at a 9% WACC (c3d-dcf-vs-price, bank c4-dcf-vs-price) |
 
 ## Rejected (Reels)
 
