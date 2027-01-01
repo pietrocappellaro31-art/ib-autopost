@@ -41,16 +41,16 @@
    "trial": false,
    "file_music": null,
    "metrics": {
-    "hours_live": 13.9,
+    "hours_live": 37.8,
     "likes": 0,
     "comments": 1,
-    "reach": 119,
-    "views": 147,
-    "saves": 1,
+    "reach": 128,
+    "views": 158,
+    "saves": 2,
     "shares": 0,
-    "avg_watch_ms": 5329,
-    "total_watch_ms": 666127,
-    "read_utc": "2026-12-31T07:27:31+00:00"
+    "avg_watch_ms": 5495,
+    "total_watch_ms": 752877,
+    "read_utc": "2027-01-01T07:27:00+00:00"
    }
   },
   {
@@ -87,16 +87,16 @@
    "trial": true,
    "file_music": null,
    "metrics": {
-    "hours_live": 10.9,
-    "likes": 2,
+    "hours_live": 34.8,
+    "likes": 5,
     "comments": 1,
-    "reach": 327,
-    "views": 380,
-    "saves": 3,
+    "reach": 572,
+    "views": 655,
+    "saves": 4,
     "shares": 1,
-    "avg_watch_ms": 9790,
-    "total_watch_ms": 3230702,
-    "read_utc": "2026-12-31T07:27:31+00:00"
+    "avg_watch_ms": 10515,
+    "total_watch_ms": 6067288,
+    "read_utc": "2027-01-01T07:27:00+00:00"
    }
   },
   {
@@ -133,16 +133,16 @@
    "trial": false,
    "file_music": null,
    "metrics": {
-    "hours_live": 7.9,
+    "hours_live": 31.9,
     "likes": 0,
     "comments": 1,
-    "reach": 112,
-    "views": 133,
+    "reach": 117,
+    "views": 142,
     "saves": 1,
     "shares": 0,
-    "avg_watch_ms": 6976,
-    "total_watch_ms": 795273,
-    "read_utc": "2026-12-31T07:27:31+00:00"
+    "avg_watch_ms": 6865,
+    "total_watch_ms": 837557,
+    "read_utc": "2027-01-01T07:27:00+00:00"
    }
   },
   {
@@ -177,7 +177,19 @@
    },
    "slot": "A",
    "trial": false,
-   "file_music": null
+   "file_music": null,
+   "metrics": {
+    "hours_live": 13.9,
+    "likes": 13,
+    "comments": 1,
+    "reach": 1095,
+    "views": 1386,
+    "saves": 22,
+    "shares": 9,
+    "avg_watch_ms": 10893,
+    "total_watch_ms": 12178417,
+    "read_utc": "2027-01-01T07:27:00+00:00"
+   }
   },
   {
    "account": "investmentbankinginterviews",
@@ -211,7 +223,19 @@
    },
    "slot": "D",
    "trial": true,
-   "file_music": null
+   "file_music": null,
+   "metrics": {
+    "hours_live": 10.8,
+    "likes": 0,
+    "comments": 1,
+    "reach": 140,
+    "views": 157,
+    "saves": 1,
+    "shares": 0,
+    "avg_watch_ms": 10141,
+    "total_watch_ms": 1419875,
+    "read_utc": "2027-01-01T07:27:00+00:00"
+   }
   },
   {
    "account": "investmentbankinginterviews",
@@ -245,7 +269,19 @@
    },
    "slot": "B",
    "trial": false,
-   "file_music": null
+   "file_music": null,
+   "metrics": {
+    "hours_live": 7.8,
+    "likes": 2,
+    "comments": 1,
+    "reach": 125,
+    "views": 151,
+    "saves": 1,
+    "shares": 0,
+    "avg_watch_ms": 6418,
+    "total_watch_ms": 815148,
+    "read_utc": "2027-01-01T07:27:00+00:00"
+   }
   }
  ]
 }
