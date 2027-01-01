@@ -22,6 +22,26 @@ FPS = 30
 
 # ---------------------------------------------------------------- the film's words
 FILMS = {
+    "pricecut": dict(
+        # 1 Jan 2027 slot B (built 31 Dec 21:49 ET run; Gazette constitution v1.0): a price cut and the volume needed to
+        # keep profit (build/studio/pricecut.py). Pillar D, consulting case. People hook `rejection`, first use.
+        slug="studio-price-cut", page=None, tail=.8,
+        music=dict(id="leberch-suspense-cinematic-248035", start=3.0),
+        lines=[
+            dict(key="HK", say="Got rejected after the interview? It might be this question.", pause=.05),
+            dict(key="L1", say="Cut the price ten percent. How much more volume keeps profit the same? Ten percent, or sixty seven?", pause=1.0),
+            dict(key="L2", say="One unit sells for eighty dollars and costs sixty to make: twenty of margin, five chips of four dollars.", pause=.15),
+            dict(key="L3", say="Sell twelve units: two hundred forty of profit before fixed costs.", pause=.2),
+            dict(key="L4", say="Now cut the price ten percent. That's eight dollars, and all of it comes out of the margin. Two of the five chips, on every unit.", pause=.2),
+            dict(key="L5", say="Twelve units now make one forty four. Ten percent more volume is thirteen point two units: about one fifty eight. That's the trap.", pause=.25),
+            dict(key="L6", say="To earn two forty at a twelve dollar margin, you need twenty units. Eight more. Sixty seven percent.", pause=.25),
+            dict(key="L7", say="Fixed costs don't move, so only the margin matters. New volume over old volume equals old margin over new margin.", pause=.1),
+            dict(key="L8", say="Send this to a friend with a superday coming up.", pause=.05),
+        ],
+        display=[("two hundred forty", "$240"), ("one forty four", "$144"), ("one fifty eight", "$158"), ("two forty", "$240"),
+                 ("sixty seven percent", "67%"), ("ten percent", "10%"), ("sixty seven", "67%"), ("eighty dollars", "$80"),
+                 ("four dollars", "$4"), ("eight dollars", "$8"), ("twelve dollars", "$12")],
+    ),
     "wcpeg": dict(
         # 1 Jan 2027 slot A (built 31 Dec 13:49 ET run; Gazette constitution v1.0): cash-free, debt-free with a working
         # capital peg (build/studio/wcpeg.py). Pillar A, investment banking (M&A). People hook `night`, first use.
@@ -1105,7 +1125,7 @@ def check(final, work, film, tl):
     heard = transcribe(str(work / "heard.wav"))
     said = " ".join(l["say"] for l in film["lines"])
     def plain(s):
-        s = s.lower().replace("re-lever", "relever").replace("'s ", "s ").replace("'s.", "s.").replace("super day", "superday").replace("whack", "wacc").replace("poor ", "pour ")  # 30 Dec: WACC is said "wack"; pour/poor  # 30 Dec: recogniser spelling.replace("break even", "breakeven").replace("$", " $").replace("%", " percent")  # 24 Dec: "10%" heard for "ten percent"
+        s = s.lower().replace("re-lever", "relever").replace("'s ", "s ").replace("'s.", "s.").replace("super day", "superday").replace("whack", "wacc").replace("poor ", "pour ").replace("break even", "breakeven").replace("$", " $").replace("%", " percent")  # 30 Dec: WACC is said "wack"; pour/poor; recogniser spelling; 24 Dec: "10%" heard for "ten percent"; 31 Dec: the chain after the first comment had never run
         nums = {"a", "and", "point", "dollar", "dollars", "hundred", "thousand", "million", "billion", "zero", "one", "two",
                 "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
                 "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty",
