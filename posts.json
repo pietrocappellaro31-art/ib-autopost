@@ -3799,7 +3799,7 @@
       "product": "tech-400",
       "scheduled_utc": "2027-01-01T13:00:00",
       "caption": "Can enterprise value be negative? You have 5 seconds.\n\nEquity value $50M. Debt $20M. Cash $100M.\n\nEV is equity value plus debt minus cash, so 50 + 20 - 100 = -$30M. A share price can't fall below zero, but cash gets subtracted, and that's where it turns.\n\nWhat does it mean? You'd pay $50M for every share and hold $80M of net cash, with the business on top. The market isn't being silly. It may expect losses to burn that cash before shareholders ever see it.\n\nOne more line that scores in the room: EV multiples stop meaning anything when EV is negative.\n\nSimplified example, invented company. Not investment advice.\n\n650 questions with model answers are in our Technical Interview Playbook, $24. Link in bio.\n\nSave this for the night before your interview.\n\n#investmentbanking #ibinterview #enterprisevalue #valuation",
-      "published_id": null,
+      "published_id": "17920037772583063",
       "images": [
         "c3d-ev-below-zero-01.jpg",
         "c3d-ev-below-zero-02.jpg",
@@ -3810,7 +3810,8 @@
         "c3d-ev-below-zero-07.jpg",
         "c3d-ev-below-zero-08.jpg",
         "c3d-ev-below-zero-09.jpg"
-      ]
+      ],
+      "published_at_utc": "2027-01-01T13:03:29.634657+00:00"
     },
     {
       "id": "c3d-five-deadlines-jan",
@@ -3881,32 +3882,32 @@
         "18117970031279096"
       ],
       "insights": {
-        "read_utc": "2026-12-31T23:36:09+00:00",
+        "read_utc": "2027-01-01T13:03:29+00:00",
         "frames": [
           {
-            "reach": 20,
-            "views": 32,
+            "reach": 54,
+            "views": 74,
             "replies": 0,
             "shares": 0,
-            "navigation": 27,
+            "navigation": 63,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 16,
-            "views": 26,
+            "reach": 41,
+            "views": 56,
             "replies": 0,
             "shares": 0,
-            "navigation": 25,
+            "navigation": 53,
             "profile_visits": 0,
             "follows": 0
           },
           {
-            "reach": 14,
-            "views": 19,
+            "reach": 35,
+            "views": 45,
             "replies": 0,
             "shares": 0,
-            "navigation": 17,
+            "navigation": 39,
             "profile_visits": 1,
             "follows": 0
           }
@@ -3956,19 +3957,35 @@
         "18117928112582911"
       ],
       "insights": {
-        "read_utc": "2026-12-31T23:36:09+00:00",
+        "read_utc": "2027-01-01T13:03:29+00:00",
         "frames": [
           {
-            "reach": 5,
-            "views": 11,
+            "reach": 27,
+            "views": 37,
             "replies": 0,
             "shares": 0,
-            "navigation": 8,
+            "navigation": 32,
             "profile_visits": 0,
             "follows": 0
           },
-          {},
-          {}
+          {
+            "reach": 26,
+            "views": 33,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 30,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 22,
+            "views": 24,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 22,
+            "profile_visits": 0,
+            "follows": 0
+          }
         ]
       }
     },
