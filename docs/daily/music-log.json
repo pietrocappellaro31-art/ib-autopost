@@ -41,16 +41,16 @@
    "trial": false,
    "file_music": null,
    "metrics": {
-    "hours_live": 37.8,
-    "likes": 0,
+    "hours_live": 72.3,
+    "likes": 1,
     "comments": 1,
-    "reach": 128,
-    "views": 158,
+    "reach": 138,
+    "views": 172,
     "saves": 2,
     "shares": 0,
-    "avg_watch_ms": 5495,
-    "total_watch_ms": 752877,
-    "read_utc": "2027-01-01T07:27:00+00:00"
+    "avg_watch_ms": 6238,
+    "total_watch_ms": 929529,
+    "read_utc": "2027-01-02T17:51:27+00:00"
    }
   },
   {
@@ -87,16 +87,16 @@
    "trial": true,
    "file_music": null,
    "metrics": {
-    "hours_live": 34.8,
+    "hours_live": 69.3,
     "likes": 5,
     "comments": 1,
-    "reach": 572,
-    "views": 655,
+    "reach": 573,
+    "views": 656,
     "saves": 4,
     "shares": 1,
-    "avg_watch_ms": 10515,
-    "total_watch_ms": 6067288,
-    "read_utc": "2027-01-01T07:27:00+00:00"
+    "avg_watch_ms": 10498,
+    "total_watch_ms": 6068070,
+    "read_utc": "2027-01-02T17:51:27+00:00"
    }
   },
   {
@@ -133,16 +133,16 @@
    "trial": false,
    "file_music": null,
    "metrics": {
-    "hours_live": 31.9,
+    "hours_live": 66.3,
     "likes": 0,
     "comments": 1,
-    "reach": 117,
-    "views": 142,
+    "reach": 124,
+    "views": 151,
     "saves": 1,
     "shares": 0,
-    "avg_watch_ms": 6865,
-    "total_watch_ms": 837557,
-    "read_utc": "2027-01-01T07:27:00+00:00"
+    "avg_watch_ms": 6934,
+    "total_watch_ms": 901501,
+    "read_utc": "2027-01-02T17:51:27+00:00"
    }
   },
   {
@@ -179,16 +179,16 @@
    "trial": false,
    "file_music": null,
    "metrics": {
-    "hours_live": 13.9,
+    "hours_live": 48.3,
     "likes": 13,
     "comments": 1,
-    "reach": 1095,
-    "views": 1386,
+    "reach": 1112,
+    "views": 1421,
     "saves": 22,
     "shares": 9,
-    "avg_watch_ms": 10893,
-    "total_watch_ms": 12178417,
-    "read_utc": "2027-01-01T07:27:00+00:00"
+    "avg_watch_ms": 10993,
+    "total_watch_ms": 12576858,
+    "read_utc": "2027-01-02T17:51:27+00:00"
    }
   },
   {
@@ -225,16 +225,16 @@
    "trial": true,
    "file_music": null,
    "metrics": {
-    "hours_live": 10.8,
+    "hours_live": 45.3,
     "likes": 0,
     "comments": 1,
-    "reach": 140,
-    "views": 157,
+    "reach": 194,
+    "views": 217,
     "saves": 1,
     "shares": 0,
-    "avg_watch_ms": 10141,
-    "total_watch_ms": 1419875,
-    "read_utc": "2027-01-01T07:27:00+00:00"
+    "avg_watch_ms": 9576,
+    "total_watch_ms": 1857755,
+    "read_utc": "2027-01-02T17:51:27+00:00"
    }
   },
   {
@@ -271,16 +271,16 @@
    "trial": false,
    "file_music": null,
    "metrics": {
-    "hours_live": 7.8,
+    "hours_live": 42.3,
     "likes": 2,
     "comments": 1,
-    "reach": 125,
-    "views": 151,
-    "saves": 1,
+    "reach": 149,
+    "views": 187,
+    "saves": 2,
     "shares": 0,
-    "avg_watch_ms": 6418,
-    "total_watch_ms": 815148,
-    "read_utc": "2027-01-01T07:27:00+00:00"
+    "avg_watch_ms": 7154,
+    "total_watch_ms": 1130386,
+    "read_utc": "2027-01-02T17:51:27+00:00"
    }
   },
   {
@@ -315,7 +315,19 @@
    },
    "slot": "A",
    "trial": false,
-   "file_music": null
+   "file_music": null,
+   "metrics": {
+    "hours_live": 24.3,
+    "likes": 11,
+    "comments": 1,
+    "reach": 1026,
+    "views": 1284,
+    "saves": 20,
+    "shares": 4,
+    "avg_watch_ms": 10756,
+    "total_watch_ms": 11369266,
+    "read_utc": "2027-01-02T17:51:27+00:00"
+   }
   },
   {
    "account": "investmentbankinginterviews",
@@ -349,7 +361,19 @@
    },
    "slot": "D",
    "trial": true,
-   "file_music": null
+   "file_music": null,
+   "metrics": {
+    "hours_live": 19.2,
+    "likes": 0,
+    "comments": 1,
+    "reach": 223,
+    "views": 249,
+    "saves": 0,
+    "shares": 0,
+    "avg_watch_ms": 9570,
+    "total_watch_ms": 2162878,
+    "read_utc": "2027-01-02T17:51:27+00:00"
+   }
   },
   {
    "account": "investmentbankinginterviews",
@@ -383,7 +407,19 @@
    },
    "slot": "B",
    "trial": false,
-   "file_music": null
+   "file_music": null,
+   "metrics": {
+    "hours_live": 16.8,
+    "likes": 0,
+    "comments": 1,
+    "reach": 126,
+    "views": 144,
+    "saves": 0,
+    "shares": 1,
+    "avg_watch_ms": 4517,
+    "total_watch_ms": 587271,
+    "read_utc": "2027-01-02T17:51:27+00:00"
+   }
   }
  ]
 }
