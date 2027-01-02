@@ -3993,7 +3993,7 @@
       "caption": "You cut the price 10%. How much more volume do you need to keep the same profit: 10% or 67%?\n\nIt's 67%. 10% is the answer that jumps out first in a case, and it's the trap.\n\nSay a unit sells for $80 and costs $60 to make. That leaves $20 of margin on each one. Cutting the price 10% takes $8 off, and the cost of making the unit doesn't change, so every dollar of that $8 comes out of the margin. $20 becomes $12. A 10% price cut just took 40% of your margin.\n\nTwelve units used to bring in 12 x $20 = $240 before fixed costs. Now they bring in 12 x $12 = $144. Sell 10% more and you're at about 13.2 units, around $158. Nowhere near $240.\n\nTo get back to $240 at a $12 margin you need 20 units. That's 8 more, or 67%.\n\nFixed costs stay the same, so they cancel out. The shortcut for the interview room: volume needed = old margin / new margin. Here that's $20 / $12 = 1.67x. The thinner the margin, the worse a price cut gets.\n\nHypothetical numbers. Fixed costs and cost per unit assumed unchanged. Real cases add things like competitor reactions and capacity. Not investment advice.\n\nSend this to a friend with a case interview coming up.\n\nMusic: Suspense Cinematic by Leberch (Pixabay)\nNarration: AI-generated voice; script is our original work.\n\n#CaseInterview #ConsultingInterview #ManagementConsulting #Pricing",
       "first_comment": "Interview check: price $100, unit cost $70, price cut 10%. How much more volume keeps profit flat?",
       "ai_label": true,
-      "published_id": null,
+      "published_id": "18105572984532169",
       "video_clean": "studio-price-cut-clean.mp4",
       "seconds": 59.6,
       "music": {
@@ -4001,7 +4001,15 @@
         "credit": "Music: Suspense Cinematic by Leberch (Pixabay)",
         "source": "Pietro's library (Pixabay), in the file"
       },
-      "series_no": 45
+      "series_no": 45,
+      "published_at_utc": "2027-01-02T01:04:06.995109+00:00",
+      "instagram_track": {
+        "audio_id": "2368953103910396",
+        "title": "Close Up (Sollos Relax Mix)",
+        "artist": "Olivia Dean",
+        "volume": 30
+      },
+      "first_comment_id": "18110486860996616"
     },
     {
       "id": "reel-playbook-paylater",
@@ -4075,32 +4083,32 @@
         "17881774476638042"
       ],
       "insights": {
-        "read_utc": "2027-01-01T22:41:46+00:00",
+        "read_utc": "2027-01-02T01:04:08+00:00",
         "frames": [
           {
+            "reach": 29,
+            "views": 37,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 35,
+            "profile_visits": 0,
+            "follows": 1
+          },
+          {
             "reach": 21,
+            "views": 27,
+            "replies": 1,
+            "shares": 0,
+            "navigation": 25,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 19,
             "views": 24,
             "replies": 0,
             "shares": 0,
-            "navigation": 22,
-            "profile_visits": 0,
-            "follows": 0
-          },
-          {
-            "reach": 16,
-            "views": 20,
-            "replies": 0,
-            "shares": 0,
-            "navigation": 19,
-            "profile_visits": 0,
-            "follows": 0
-          },
-          {
-            "reach": 13,
-            "views": 17,
-            "replies": 0,
-            "shares": 0,
-            "navigation": 15,
+            "navigation": 21,
             "profile_visits": 0,
             "follows": 0
           }
@@ -4126,7 +4134,39 @@
         "17887826415651862",
         "18012587165792811",
         "18200904877406515"
-      ]
+      ],
+      "insights": {
+        "read_utc": "2027-01-02T01:04:08+00:00",
+        "frames": [
+          {
+            "reach": 7,
+            "views": 9,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 8,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 6,
+            "views": 8,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 8,
+            "profile_visits": 0,
+            "follows": 0
+          },
+          {
+            "reach": 5,
+            "views": 8,
+            "replies": 0,
+            "shares": 0,
+            "navigation": 6,
+            "profile_visits": 0,
+            "follows": 0
+          }
+        ]
+      }
     }
   ],
   "reel_slots_et": {

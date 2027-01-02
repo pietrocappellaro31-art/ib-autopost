@@ -350,6 +350,40 @@
    "slot": "D",
    "trial": true,
    "file_music": null
+  },
+  {
+   "account": "investmentbankinginterviews",
+   "post_id": "reel-studio-price-cut",
+   "media_id": "18105572984532169",
+   "category": "finance",
+   "published_utc": "2027-01-02T01:04:07+00:00",
+   "music": true,
+   "title": "Close Up (Sollos Relax Mix)",
+   "artist": "Olivia Dean",
+   "audio_id": "2368953103910396",
+   "audio_type": "music",
+   "trend_rank": 4,
+   "trend_of": 50,
+   "search": null,
+   "favourite": false,
+   "volume": 30,
+   "profile": "voiceover",
+   "score": 65.0,
+   "score_parts": {
+    "trend": 0.97,
+    "relevance": 0.45,
+    "emotion": 0.3,
+    "performance": null,
+    "variety": 1.0
+   },
+   "sound": null,
+   "copyright_check": {
+    "status": "complete",
+    "matches_found": false
+   },
+   "slot": "B",
+   "trial": false,
+   "file_music": null
   }
  ]
 }
